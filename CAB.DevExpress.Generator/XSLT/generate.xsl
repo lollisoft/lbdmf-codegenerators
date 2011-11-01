@@ -2,6 +2,8 @@
 <xsl:import href="exsl.xsl"/>
 
 <xsl:import href="DevExpressSmartClient.sln.xsl"/>
+<xsl:import href="release.bat.xsl"/>
+<xsl:import href="Build.bat.xsl"/>
 
 <!--
 <xsl:import href="ShellForm.cs.xsl"/>
@@ -159,6 +161,20 @@ InternalDBName <xsl:value-of select="$InternalDBName"/>
 
 <exsl:document href="DevExpressSmartClient/{$ApplicationName}/DevExpressSmartClient.sln" method="text">
 <xsl:call-template name="DevExpressSmartClient.sln">
+		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
+		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
+</xsl:call-template>
+</exsl:document>
+
+<exsl:document href="DevExpressSmartClient/{$ApplicationName}/release.bat" method="text">
+<xsl:call-template name="release.bat">
+		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
+		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
+</xsl:call-template>
+</exsl:document>
+
+<exsl:document href="DevExpressSmartClient/{$ApplicationName}/Build.bat" method="text">
+<xsl:call-template name="Build.bat">
 		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
 		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
 </xsl:call-template>
