@@ -1,7 +1,7 @@
 ﻿<xsl:stylesheet version="1.1" xmlns:xsl="http://www.w3.org/1999/XSL/Transform" xmlns:exsl="http://exslt.org/common" extension-element-prefixes="exsl">
 <xsl:import href="exsl.xsl"/>
 
-<xsl:template name="ShellApplication.sln">
+<xsl:template name="DevExpressSmartClient.sln">
 <xsl:param name="ApplicationID"/><xsl:param name="ApplicationName"/>
 Microsoft Visual Studio Solution File, Format Version 10.00
 # Visual Studio 2008
@@ -13,13 +13,13 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CompositeUI.WinForms", "..\
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CABDevExpress.ExtensionKit", "..\..\Blocks\CABDevExpress.ExtensionKit\CABDevExpress.ExtensionKit.csproj", "{811DD8C8-6696-4566-A142-8ED28759D7A5}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "<xsl:value-of select"$ApplicationName"/><xsl:value-of select"$ApplicationName"/>Common", "<xsl:value-of select"$ApplicationName"/>Common\<xsl:value-of select"$ApplicationName"/>Common.csproj", "{5461523C-4DCE-4672-BC72-7F0C99501F43}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "<xsl:value-of select="$ApplicationName"/><xsl:value-of select="$ApplicationName"/>Common", "<xsl:value-of select="$ApplicationName"/>Common\<xsl:value-of select="$ApplicationName"/>Common.csproj", "{5461523C-4DCE-4672-BC72-7F0C99501F43}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "<xsl:value-of select"$ApplicationName"/>Module", "<xsl:value-of select"$ApplicationName"/>Module\<xsl:value-of select"$ApplicationName"/>Module.csproj", "{F5E262B3-2535-4579-B2A6-3FC5BD45EABB}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "<xsl:value-of select="$ApplicationName"/>Module", "<xsl:value-of select="$ApplicationName"/>Module\<xsl:value-of select="$ApplicationName"/>Module.csproj", "{F5E262B3-2535-4579-B2A6-3FC5BD45EABB}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "<xsl:value-of select"$ApplicationName"/>Shell", "<xsl:value-of select"$ApplicationName"/>Shell\<xsl:value-of select"$ApplicationName"/>Shell.csproj", "{62B89443-7C08-4753-9C43-F53DABF7549D}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "<xsl:value-of select="$ApplicationName"/>Shell", "<xsl:value-of select="$ApplicationName"/>Shell\<xsl:value-of select="$ApplicationName"/>Shell.csproj", "{62B89443-7C08-4753-9C43-F53DABF7549D}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CustomerMapExtensionModule", "<xsl:value-of select"$ApplicationName"/>ModuleExtension\CustomerMapExtensionModule.csproj", "{A7848178-09E6-4FC7-A21E-9CB9418984A5}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CustomerMapExtensionModule", "<xsl:value-of select="$ApplicationName"/>ModuleExtension\CustomerMapExtensionModule.csproj", "{A7848178-09E6-4FC7-A21E-9CB9418984A5}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
