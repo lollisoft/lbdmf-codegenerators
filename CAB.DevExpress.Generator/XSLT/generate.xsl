@@ -14,6 +14,16 @@
 <xsl:import href="Shell/ShellRibbonForm.cs.xsl"/>
 <xsl:import href="Shell/ShellRibbonForm.Designer.cs.xsl"/>
 <xsl:import href="Shell/ShellRibbonForm.resx.xsl"/>
+<xsl:import href="Shell/RibbonSkins.cs.xsl"/>
+<xsl:import href="Shell/RibbonWindows.cs.xsl"/>
+<xsl:import href="Shell/Skins.cs.xsl"/>
+<xsl:import href="Shell/ProfileCatalog.xml.xsl"/>
+<xsl:import href="Shell/SkinMenu.cs.xsl"/>
+<xsl:import href="Shell/UIElementBuilder.cs.xsl"/>
+<xsl:import href="Shell/WindowMenu.cs.xsl"/>
+<xsl:import href="Shell/WindowMenuHelper.cs.xsl"/>
+
+
 
 <xsl:output method="text" indent="no"/>
 
@@ -137,6 +147,62 @@ InternalDBName <xsl:value-of select="$InternalDBName"/>
 
 <exsl:document href="DevExpressSmartClient/{$ApplicationName}/Shell/ShellRibbonForm.resx" method="text">
 <xsl:call-template name="ShellRibbonForm.resx">
+		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
+		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
+</xsl:call-template>
+</exsl:document>
+
+<exsl:document href="DevExpressSmartClient/{$ApplicationName}/Shell/RibbonSkins.cs" method="text">
+<xsl:call-template name="RibbonSkins.cs">
+		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
+		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
+</xsl:call-template>
+</exsl:document>
+
+<exsl:document href="DevExpressSmartClient/{$ApplicationName}/Shell/RibbonWindows.cs" method="text">
+<xsl:call-template name="RibbonWindows.cs">
+		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
+		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
+</xsl:call-template>
+</exsl:document>
+
+<exsl:document href="DevExpressSmartClient/{$ApplicationName}/Shell/Skins.cs" method="text">
+<xsl:call-template name="Skins.cs">
+		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
+		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
+</xsl:call-template>
+</exsl:document>
+
+<exsl:document href="DevExpressSmartClient/{$ApplicationName}/Shell/ProfileCatalog.xml" method="text">
+<xsl:call-template name="ProfileCatalog.xml">
+		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
+		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
+</xsl:call-template>
+</exsl:document>
+
+<exsl:document href="DevExpressSmartClient/{$ApplicationName}/Shell/SkinMenu.cs" method="text">
+<xsl:call-template name="SkinMenu.cs">
+		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
+		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
+</xsl:call-template>
+</exsl:document>
+
+<exsl:document href="DevExpressSmartClient/{$ApplicationName}/Shell/UIElementBuilder.cs" method="text">
+<xsl:call-template name="UIElementBuilder.cs">
+		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
+		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
+</xsl:call-template>
+</exsl:document>
+
+<exsl:document href="DevExpressSmartClient/{$ApplicationName}/Shell/WindowMenu.cs" method="text">
+<xsl:call-template name="WindowMenu.cs">
+		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
+		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
+</xsl:call-template>
+</exsl:document>
+
+<exsl:document href="DevExpressSmartClient/{$ApplicationName}/Shell/WindowMenuHelper.cs" method="text">
+<xsl:call-template name="WindowMenuHelper.cs">
 		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
 		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
 </xsl:call-template>
