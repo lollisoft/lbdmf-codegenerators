@@ -17,7 +17,7 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "<xsl:value-of select="$Appl
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "<xsl:value-of select="$ApplicationName"/>Module", "<xsl:value-of select="$ApplicationName"/>Module\<xsl:value-of select="$ApplicationName"/>Module.csproj", "{F5E262B3-2535-4579-B2A6-3FC5BD45EABB}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "<xsl:value-of select="$ApplicationName"/>Shell", "<xsl:value-of select="$ApplicationName"/>Shell\<xsl:value-of select="$ApplicationName"/>Shell.csproj", "{62B89443-7C08-4753-9C43-F53DABF7549D}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Shell", "Shell\Shell.csproj", "{62B89443-7C08-4753-9C43-F53DABF7549D}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CustomerMapExtensionModule", "<xsl:value-of select="$ApplicationName"/>ModuleExtension\CustomerMapExtensionModule.csproj", "{A7848178-09E6-4FC7-A21E-9CB9418984A5}"
 EndProject

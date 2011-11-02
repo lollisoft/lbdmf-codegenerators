@@ -5,31 +5,15 @@
 <xsl:import href="release.bat.xsl"/>
 <xsl:import href="Build.bat.xsl"/>
 <xsl:import href="readme.txt.xsl"/>
-
-<!--
-<xsl:import href="ShellForm.cs.xsl"/>
-<xsl:import href="ShellForm.Designer.cs.xsl"/>
-<xsl:import href="ShellForm.resx.xsl"/>
-<xsl:import href="ShellApplication.sln.xsl"/>
-<xsl:import href="ShellApplication.csproj.xsl"/>
-<xsl:import href="ShellApplication.cs.xsl"/>
-<xsl:import href="ShellWorkItem.cs.xsl"/>
-
-<xsl:import href="ProfileCatalog.xml.xsl"/>
-<xsl:import href="CommandMap.cs.xsl"/>
-<xsl:import href="CommandMap.xsd.xsl"/>
-<xsl:import href="CommandMap.xsx.xsl"/>
-<xsl:import href="MainController.cs.xsl"/>
-<xsl:import href="CommandMap.xml.xsl"/>
-
-<xsl:import href="Properties/AssemblyInfo.cs.xsl"/>
-<xsl:import href="Properties/Resources.Designer.cs.xsl"/>
-<xsl:import href="Properties/Resources.resx.xsl"/>
-<xsl:import href="Properties/Settings.Designer.cs.xsl"/>
-<xsl:import href="Properties/Settings.settings.xsl"/>
-
-<xsl:import href="Module.xsl"/>
--->
+<xsl:import href="Shell/Shell.csproj.xsl"/>
+<xsl:import href="Shell/App.config.xsl"/>
+<xsl:import href="Shell/ShellApplication.cs.xsl"/>
+<xsl:import href="Shell/ShellForm.cs.xsl"/>
+<xsl:import href="Shell/ShellForm.Designer.cs.xsl"/>
+<xsl:import href="Shell/ShellForm.resx.xsl"/>
+<xsl:import href="Shell/ShellRibbonForm.cs.xsl"/>
+<xsl:import href="Shell/ShellRibbonForm.Designer.cs.xsl"/>
+<xsl:import href="Shell/ShellRibbonForm.resx.xsl"/>
 
 <xsl:output method="text" indent="no"/>
 
@@ -67,99 +51,6 @@ DBName <xsl:value-of select="$DBName"/>
 InternalDBName <xsl:value-of select="$InternalDBName"/>
 .
 
-<!--
-<exsl:document href="SmartClient/ShellApplication/Properties/AssemblyInfo.cs" method="text">
-<xsl:call-template name="AssemblyInfo.cs">
-		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
-		<xsl:with-param name="DBName" select="$DBName"/>
-		<xsl:with-param name="InternalDBName" select="$InternalDBName"/>
-</xsl:call-template>
-</exsl:document>
-<exsl:document href="SmartClient/ShellApplication/Properties/Resources.Designer.cs" method="text">
-<xsl:call-template name="Resources.Designer.cs">
-		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
-		<xsl:with-param name="DBName" select="$DBName"/>
-		<xsl:with-param name="InternalDBName" select="$InternalDBName"/>
-</xsl:call-template>
-</exsl:document>
-<exsl:document href="SmartClient/ShellApplication/Properties/Resources.resx" method="text">
-<xsl:call-template name="Resources.resx">
-		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
-		<xsl:with-param name="DBName" select="$DBName"/>
-		<xsl:with-param name="InternalDBName" select="$InternalDBName"/>
-</xsl:call-template>
-</exsl:document>
-<exsl:document href="SmartClient/ShellApplication/Properties/Settings.Designer.cs" method="text">
-<xsl:call-template name="Settings.Designer.cs">
-		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
-		<xsl:with-param name="DBName" select="$DBName"/>
-		<xsl:with-param name="InternalDBName" select="$InternalDBName"/>
-</xsl:call-template>
-</exsl:document>
-<exsl:document href="SmartClient/ShellApplication/Properties/Settings.settings" method="text">
-<xsl:call-template name="Settings.settings">
-		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
-		<xsl:with-param name="DBName" select="$DBName"/>
-		<xsl:with-param name="DBUser" select="$DBUser"/>
-		<xsl:with-param name="InternalDBName" select="$InternalDBName"/>
-</xsl:call-template>
-</exsl:document>
-<exsl:document href="SmartClient/ShellApplication/ShellWorkItem.cs" method="text">
-<xsl:call-template name="ShellWorkItem.cs">
-		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
-		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
-</xsl:call-template>
-</exsl:document>
-<exsl:document href="SmartClient/ShellApplication/ShellForm.cs" method="text">
-<xsl:call-template name="ShellForm.cs">
-		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
-		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
-</xsl:call-template>
-</exsl:document>
-<exsl:document href="SmartClient/ShellApplication/ShellForm.Designer.cs" method="text">
-<xsl:call-template name="ShellForm.Designer.cs">
-		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
-		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
-</xsl:call-template>
-</exsl:document>
-<exsl:document href="SmartClient/ShellApplication/ShellForm.resx" method="text">
-<xsl:call-template name="ShellForm.resx">
-		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
-		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
-</xsl:call-template>
-</exsl:document>
-<exsl:document href="SmartClient/ShellApplication/ShellApplication.cs" method="text">
-<xsl:call-template name="ShellApplication.cs">
-		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
-		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
-</xsl:call-template>
-</exsl:document>
-<exsl:document href="SmartClient/ShellApplication/ShellApplication.csproj" method="text">
-<xsl:call-template name="ShellApplication.csproj">
-		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
-		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
-</xsl:call-template>
-</exsl:document>
-<exsl:document href="SmartClient/ShellApplication/ShellApplication.sln" method="text">
-<xsl:call-template name="ShellApplication.sln">
-		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
-		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
-</xsl:call-template>
-</exsl:document>
-<exsl:document href="SmartClient/ShellApplication/ProfileCatalog.xml" method="text">
-<xsl:call-template name="ProfileCatalog.xml">
-		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
-		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
-</xsl:call-template>
-</exsl:document>
-
-<xsl:call-template name="Module">
-		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
-		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
-</xsl:call-template>
--->
-
-
 <exsl:document href="DevExpressSmartClient/{$ApplicationName}/{$ApplicationName}.sln" method="text">
 <xsl:call-template name="DevExpressSmartClient.sln">
 		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
@@ -187,38 +78,71 @@ InternalDBName <xsl:value-of select="$InternalDBName"/>
 		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
 </xsl:call-template>
 </exsl:document>
-<!--
-<exsl:document href="SmartClient/ShellApplication/CommandMap.cs" method="text">
-<xsl:call-template name="CommandMap.cs">
+
+<exsl:document href="DevExpressSmartClient/{$ApplicationName}/Shell/Shell.csproj" method="text">
+<xsl:call-template name="Shell.csproj">
 		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
 		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
 </xsl:call-template>
 </exsl:document>
-<exsl:document href="SmartClient/ShellApplication/CommandMap.xsd" method="text">
-<xsl:call-template name="CommandMap.xsd">
+
+<exsl:document href="DevExpressSmartClient/{$ApplicationName}/Shell/App.config" method="text">
+<xsl:call-template name="App.config">
 		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
 		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
 </xsl:call-template>
 </exsl:document>
-<exsl:document href="SmartClient/ShellApplication/CommandMap.xsx" method="text">
-<xsl:call-template name="CommandMap.xsx">
+
+<exsl:document href="DevExpressSmartClient/{$ApplicationName}/Shell/ShellApplication.cs" method="text">
+<xsl:call-template name="ShellApplication.cs">
 		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
 		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
 </xsl:call-template>
 </exsl:document>
-<exsl:document href="SmartClient/ShellApplication/MainController.cs" method="text">
-<xsl:call-template name="MainController.cs">
+
+<exsl:document href="DevExpressSmartClient/{$ApplicationName}/Shell/ShellForm.cs" method="text">
+<xsl:call-template name="ShellForm.cs">
 		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
 		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
 </xsl:call-template>
 </exsl:document>
-<exsl:document href="SmartClient/ShellApplication/CommandMap.xml" method="text">
-<xsl:call-template name="CommandMap.xml">
+
+<exsl:document href="DevExpressSmartClient/{$ApplicationName}/Shell/ShellForm.Designer.cs" method="text">
+<xsl:call-template name="ShellForm.Designer.cs">
 		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
 		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
 </xsl:call-template>
 </exsl:document>
--->
+
+<exsl:document href="DevExpressSmartClient/{$ApplicationName}/Shell/ShellForm.resx" method="text">
+<xsl:call-template name="ShellForm.resx">
+		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
+		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
+</xsl:call-template>
+</exsl:document>
+
+<exsl:document href="DevExpressSmartClient/{$ApplicationName}/Shell/ShellRibbonForm.cs" method="text">
+<xsl:call-template name="ShellRibbonForm.cs">
+		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
+		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
+</xsl:call-template>
+</exsl:document>
+
+<exsl:document href="DevExpressSmartClient/{$ApplicationName}/Shell/ShellRibbonForm.Designer.cs" method="text">
+<xsl:call-template name="ShellRibbonForm.Designer.cs">
+		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
+		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
+</xsl:call-template>
+</exsl:document>
+
+<exsl:document href="DevExpressSmartClient/{$ApplicationName}/Shell/ShellRibbonForm.resx" method="text">
+<xsl:call-template name="ShellRibbonForm.resx">
+		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
+		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
+</xsl:call-template>
+</exsl:document>
+
+
 </xsl:template>
 
 <!-- here is the template that does the replacement -->
