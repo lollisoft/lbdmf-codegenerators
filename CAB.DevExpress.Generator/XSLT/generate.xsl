@@ -29,6 +29,11 @@
 <xsl:import href="Shell/Properties/Resources.Designer.cs.xsl"/>
 <xsl:import href="Shell/Properties/AssemblyInfo.cs.xsl"/>
 
+<xsl:import href="Shell/Config/ShellItemsSection.cs.xsl"/>
+<xsl:import href="Shell/Config/MenuItemElementCollection.cs.xsl"/>
+<xsl:import href="Shell/Config/MenuItemElement.cs.xsl"/>
+
+
 <xsl:output method="text" indent="no"/>
 
 <xsl:template match="lbDMF">
@@ -242,6 +247,27 @@ InternalDBName <xsl:value-of select="$InternalDBName"/>
 
 <exsl:document href="DevExpressSmartClient/{$ApplicationName}/Shell/Properties/AssemblyInfo.cs" method="text">
 <xsl:call-template name="AssemblyInfo.cs">
+		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
+		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
+</xsl:call-template>
+</exsl:document>
+
+<exsl:document href="DevExpressSmartClient/{$ApplicationName}/Shell/Config/ShellItemsSection.cs" method="text">
+<xsl:call-template name="ShellItemsSection.cs">
+		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
+		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
+</xsl:call-template>
+</exsl:document>
+
+<exsl:document href="DevExpressSmartClient/{$ApplicationName}/Shell/Config/MenuItemElementCollection.cs" method="text">
+<xsl:call-template name="MenuItemElementCollection.cs">
+		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
+		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
+</xsl:call-template>
+</exsl:document>
+
+<exsl:document href="DevExpressSmartClient/{$ApplicationName}/Shell/Config/MenuItemElement.cs" method="text">
+<xsl:call-template name="MenuItemElement.cs">
 		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
 		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
 </xsl:call-template>
