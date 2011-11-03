@@ -23,7 +23,11 @@
 <xsl:import href="Shell/WindowMenu.cs.xsl"/>
 <xsl:import href="Shell/WindowMenuHelper.cs.xsl"/>
 
-
+<xsl:import href="Shell/Properties/Settings.settings.xsl"/>
+<xsl:import href="Shell/Properties/Settings.Designer.cs.xsl"/>
+<xsl:import href="Shell/Properties/Resources.resx.xsl"/>
+<xsl:import href="Shell/Properties/Resources.Designer.cs.xsl"/>
+<xsl:import href="Shell/Properties/AssemblyInfo.cs.xsl"/>
 
 <xsl:output method="text" indent="no"/>
 
@@ -203,6 +207,41 @@ InternalDBName <xsl:value-of select="$InternalDBName"/>
 
 <exsl:document href="DevExpressSmartClient/{$ApplicationName}/Shell/WindowMenuHelper.cs" method="text">
 <xsl:call-template name="WindowMenuHelper.cs">
+		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
+		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
+</xsl:call-template>
+</exsl:document>
+
+<exsl:document href="DevExpressSmartClient/{$ApplicationName}/Shell/Properties/Settings.settings" method="text">
+<xsl:call-template name="Settings.settings">
+		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
+		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
+</xsl:call-template>
+</exsl:document>
+
+<exsl:document href="DevExpressSmartClient/{$ApplicationName}/Shell/Properties/Settings.Designer.cs" method="text">
+<xsl:call-template name="Settings.Designer.cs">
+		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
+		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
+</xsl:call-template>
+</exsl:document>
+
+<exsl:document href="DevExpressSmartClient/{$ApplicationName}/Shell/Properties/Resources.resx" method="text">
+<xsl:call-template name="Resources.resx">
+		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
+		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
+</xsl:call-template>
+</exsl:document>
+
+<exsl:document href="DevExpressSmartClient/{$ApplicationName}/Shell/Properties/Resources.Designer.cs" method="text">
+<xsl:call-template name="Resources.Designer.cs">
+		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
+		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
+</xsl:call-template>
+</exsl:document>
+
+<exsl:document href="DevExpressSmartClient/{$ApplicationName}/Shell/Properties/AssemblyInfo.cs" method="text">
+<xsl:call-template name="AssemblyInfo.cs">
 		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
 		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
 </xsl:call-template>
