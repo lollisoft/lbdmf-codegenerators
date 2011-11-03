@@ -6,7 +6,7 @@
 using System.Drawing;
 using System.Windows.Forms;
 using <xsl:value-of select="$ApplicationName"/>Shell.Properties;
-using <xsl:value-of select="$ApplicationName"/>Module.Constants;
+//using <xsl:value-of select="$ApplicationName"/>Module.Constants;
 using CABDevExpress.Workspaces;
 using DevExpress.XtraBars;
 using DevExpress.XtraTabbedMdi;

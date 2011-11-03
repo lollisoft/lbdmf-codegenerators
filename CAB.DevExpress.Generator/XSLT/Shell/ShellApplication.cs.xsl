@@ -15,7 +15,7 @@
 //===============================================================================
 
 using System;
-using <xsl:value-of select="$ApplicationName"/>Module.Constants;
+//using <xsl:value-of select="$ApplicationName"/>Module.Constants;
 using CABDevExpress;
 using CABDevExpress.UIElements;
 using CABDevExpress.Workspaces;

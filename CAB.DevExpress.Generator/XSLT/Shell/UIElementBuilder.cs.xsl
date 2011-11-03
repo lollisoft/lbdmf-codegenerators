@@ -6,7 +6,7 @@
 using System;
 using System.Configuration;
 using <xsl:value-of select="$ApplicationName"/>Shell.Config;
-using <xsl:value-of select="$ApplicationName"/>Module.Constants;
+//using <xsl:value-of select="$ApplicationName"/>Module.Constants;
 using DevExpress.XtraBars;
 using DevExpress.XtraBars.Ribbon;
 using DevExpress.XtraEditors;

@@ -6,7 +6,7 @@
 using System;
 using System.Collections.Generic;
 using System.Drawing;
-using <xsl:value-of select="$ApplicationName"/>Module.Constants;
+//using <xsl:value-of select="$ApplicationName"/>Module.Constants;
 using CABDevExpress.UIElements;
 using DevExpress.LookAndFeel;
 using DevExpress.Skins;

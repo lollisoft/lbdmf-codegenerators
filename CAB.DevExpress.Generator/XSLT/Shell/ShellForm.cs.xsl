@@ -16,7 +16,7 @@
 
 using System;
 using System.Windows.Forms;
-using <xsl:value-of select="$ApplicationName"/>Module.Constants;
+//using <xsl:value-of select="$ApplicationName"/>Module.Constants;
 using CABDevExpress.Workspaces;
 using DevExpress.XtraEditors;
 using Microsoft.Practices.CompositeUI;

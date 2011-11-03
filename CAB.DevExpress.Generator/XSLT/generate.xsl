@@ -1,6 +1,10 @@
 <xsl:stylesheet version="1.1" xmlns:xsl="http://www.w3.org/1999/XSL/Transform" xmlns:exsl="http://exslt.org/common" extension-element-prefixes="exsl">
 <xsl:import href="exsl.xsl"/>
 
+<xsl:import href="CommonDefinitions/CommonDefinitions.cs.xsl"/>
+
+
+
 <xsl:import href="DevExpressSmartClient.sln.xsl"/>
 <xsl:import href="release.bat.xsl"/>
 <xsl:import href="Build.bat.xsl"/>
@@ -69,6 +73,15 @@ Create <xsl:value-of select="$OrginalApplicationName"/>
 DBName <xsl:value-of select="$DBName"/>
 InternalDBName <xsl:value-of select="$InternalDBName"/>
 .
+
+
+<exsl:document href="DevExpressSmartClient/{$ApplicationName}/CommonDefinitions/CommonDefinitions.cs" method="text">
+<xsl:call-template name="CommonDefinitions.cs">
+		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
+		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
+</xsl:call-template>
+</exsl:document>
+
 
 <exsl:document href="DevExpressSmartClient/{$ApplicationName}/{$ApplicationName}.sln" method="text">
 <xsl:call-template name="DevExpressSmartClient.sln">
