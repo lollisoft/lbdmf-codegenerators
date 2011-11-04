@@ -1,0 +1,67 @@
+﻿<xsl:stylesheet version="1.1" xmlns:xsl="http://www.w3.org/1999/XSL/Transform" xmlns:exsl="http://exslt.org/common" extension-element-prefixes="exsl">
+<xsl:import href="../exsl.xsl"/>
+
+<xsl:template name="Common.csproj">
+<xsl:param name="ApplicationID"/><xsl:param name="ApplicationName"/>&lt;Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003" ToolsVersion="3.5"&gt;
+  &lt;PropertyGroup&gt;
+    &lt;Configuration Condition=" '$(Configuration)' == '' "&gt;Debug&lt;/Configuration&gt;
+    &lt;Platform Condition=" '$(Platform)' == '' "&gt;AnyCPU&lt;/Platform&gt;
+    &lt;ProductVersion&gt;9.0.30729&lt;/ProductVersion&gt;
+    &lt;SchemaVersion&gt;2.0&lt;/SchemaVersion&gt;
+    &lt;ProjectGuid&gt;{5461523C-4DCE-4672-BC72-7F0C99501F43}&lt;/ProjectGuid&gt;
+    &lt;OutputType&gt;Library&lt;/OutputType&gt;
+    &lt;AppDesignerFolder&gt;Properties&lt;/AppDesignerFolder&gt;
+    &lt;RootNamespace&gt;<xsl:value-of select="$ApplicationName"/>Common&lt;/RootNamespace&gt;
+    &lt;AssemblyName&gt;<xsl:value-of select="$ApplicationName"/>Common&lt;/AssemblyName&gt;
+    &lt;SccProjectName&gt;
+    &lt;/SccProjectName&gt;
+    &lt;SccLocalPath&gt;
+    &lt;/SccLocalPath&gt;
+    &lt;SccAuxPath&gt;
+    &lt;/SccAuxPath&gt;
+    &lt;SccProvider&gt;
+    &lt;/SccProvider&gt;
+    &lt;FileUpgradeFlags&gt;
+    &lt;/FileUpgradeFlags&gt;
+    &lt;OldToolsVersion&gt;2.0&lt;/OldToolsVersion&gt;
+    &lt;UpgradeBackupLocation&gt;
+    &lt;/UpgradeBackupLocation&gt;
+  &lt;/PropertyGroup&gt;
+  &lt;PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' "&gt;
+    &lt;DebugSymbols&gt;true&lt;/DebugSymbols&gt;
+    &lt;DebugType&gt;full&lt;/DebugType&gt;
+    &lt;Optimize&gt;false&lt;/Optimize&gt;
+    &lt;OutputPath&gt;..\bin\&lt;/OutputPath&gt;
+    &lt;DefineConstants&gt;DEBUG;TRACE&lt;/DefineConstants&gt;
+    &lt;ErrorReport&gt;prompt&lt;/ErrorReport&gt;
+    &lt;WarningLevel&gt;4&lt;/WarningLevel&gt;
+  &lt;/PropertyGroup&gt;
+  &lt;PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' "&gt;
+    &lt;DebugType&gt;pdbonly&lt;/DebugType&gt;
+    &lt;Optimize&gt;true&lt;/Optimize&gt;
+    &lt;OutputPath&gt;..\bin\&lt;/OutputPath&gt;
+    &lt;DefineConstants&gt;TRACE&lt;/DefineConstants&gt;
+    &lt;ErrorReport&gt;prompt&lt;/ErrorReport&gt;
+    &lt;WarningLevel&gt;4&lt;/WarningLevel&gt;
+  &lt;/PropertyGroup&gt;
+  &lt;ItemGroup&gt;
+    &lt;Reference Include="System" /&gt;
+    &lt;Reference Include="System.Data" /&gt;
+    &lt;Reference Include="System.Xml" /&gt;
+  &lt;/ItemGroup&gt;
+  &lt;ItemGroup&gt;
+    &lt;Compile Include="BusinessEntities\Customer.cs" /&gt;
+    &lt;Compile Include="BusinessEntities\CustomerAccount.cs" /&gt;
+    &lt;Compile Include="IShowInShell.cs" /&gt;
+    &lt;Compile Include="Properties\AssemblyInfo.cs" /&gt;
+  &lt;/ItemGroup&gt;
+  &lt;ItemGroup&gt;
+    &lt;ProjectReference Include="..\..\..\Blocks\CAB\CS\Source\CompositeUI\CompositeUI.csproj"&gt;
+      &lt;Project&gt;{C478E40B-A05E-4C69-9AB3-7A3BB374243F}&lt;/Project&gt;
+      &lt;Name&gt;CompositeUI&lt;/Name&gt;
+    &lt;/ProjectReference&gt;
+  &lt;/ItemGroup&gt;
+  &lt;Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" /&gt;
+&lt;/Project&gt;
+</xsl:template>
+</xsl:stylesheet>
