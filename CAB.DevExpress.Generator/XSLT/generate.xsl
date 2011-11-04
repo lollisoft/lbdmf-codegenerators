@@ -37,6 +37,11 @@
 <xsl:import href="Shell/Config/MenuItemElementCollection.cs.xsl"/>
 <xsl:import href="Shell/Config/MenuItemElement.cs.xsl"/>
 
+<xsl:import href="Common/IShowInShell.cs.xsl"/>
+<xsl:import href="Common/Common.csproj.xsl"/>
+<xsl:import href="Common/Properties/AssemblyInfo.cs.xsl"/>
+
+<xsl:import href="Common/BusinessEntities/Entity.cs.xsl"/>
 
 <xsl:output method="text" indent="no"/>
 
@@ -285,6 +290,63 @@ InternalDBName <xsl:value-of select="$InternalDBName"/>
 		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
 </xsl:call-template>
 </exsl:document>
+
+<exsl:document href="DevExpressSmartClient/{$ApplicationName}/Common/IShowInShell.cs" method="text">
+<xsl:call-template name="IShowInShell.cs">
+		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
+		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
+</xsl:call-template>
+</exsl:document>
+
+<exsl:document href="DevExpressSmartClient/{$ApplicationName}/Common/{$ApplicationName}Common.csproj" method="text">
+<xsl:call-template name="Common.csproj">
+		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
+		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
+</xsl:call-template>
+</exsl:document>
+
+<exsl:document href="DevExpressSmartClient/{$ApplicationName}/Common/Properties/AssemblyInfo.cs" method="text">
+<xsl:call-template name="Common.AssemblyInfo.cs">
+		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
+		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
+</xsl:call-template>
+</exsl:document>
+
+<xsl:for-each select="formulare/formular[@applicationid=$ApplicationID]">
+<xsl:variable name="FormularID" select="@ID"/>
+<xsl:variable name="tempFormularName" select="@name"/>
+<xsl:variable name="FormularName">
+	<xsl:call-template name="SubstringReplace">
+		<xsl:with-param name="stringIn">
+	<xsl:call-template name="SubstringReplace">
+		<xsl:with-param name="stringIn">
+	<xsl:call-template name="SubstringReplace">
+		<xsl:with-param name="stringIn">
+			<xsl:value-of select="$tempFormularName"/>
+		</xsl:with-param>
+		<xsl:with-param name="substringIn" select="'-'"/>
+		<xsl:with-param name="substringOut" select="''"/>
+	</xsl:call-template>
+		</xsl:with-param>
+		<xsl:with-param name="substringIn" select="'>'"/>
+		<xsl:with-param name="substringOut" select="''"/>
+	</xsl:call-template>
+		</xsl:with-param>
+		<xsl:with-param name="substringIn" select="' '"/>
+		<xsl:with-param name="substringOut" select="''"/>
+	</xsl:call-template>
+</xsl:variable>
+
+<exsl:document href="DevExpressSmartClient/{$ApplicationName}/Common/BusinessEntities/{$FormularName}.cs" method="text">
+<xsl:call-template name="Entity.cs">
+		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
+		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
+		<xsl:with-param name="FormularID" select="$FormularID"/>
+		<xsl:with-param name="FormularName" select="$FormularName"/>
+</xsl:call-template>
+</exsl:document>
+
+</xsl:for-each>
 
 
 </xsl:template>
