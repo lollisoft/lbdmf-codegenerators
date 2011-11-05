@@ -61,6 +61,33 @@
 
 <xsl:import href="Module/Services/Service.cs.xsl"/>
 
+<xsl:import href="Module/WorkItems/PerApplication/AboutView.cs.xsl"/>
+<xsl:import href="Module/WorkItems/PerApplication/AboutView.Designer.cs.xsl"/>
+<xsl:import href="Module/WorkItems/PerApplication/AboutView.resx.xsl"/>
+
+<xsl:import href="Module/WorkItems/PerApplication/WorkItem.cs.xsl"/>
+
+<!-- Special case. Extend this later. -->
+<xsl:import href="Module/WorkItems/PerApplication/QueueController.cs.xsl"/>
+<xsl:import href="Module/WorkItems/PerApplication/QueueView.cs.xsl"/>
+<xsl:import href="Module/WorkItems/PerApplication/QueueView.Designer.cs.xsl"/>
+<xsl:import href="Module/WorkItems/PerApplication/QueueView.resx.xsl"/>
+
+
+<!-- Per form in application work space. -->
+<xsl:import href="Module/WorkItems/PerApplication/View.cs.xsl"/>
+<xsl:import href="Module/WorkItems/PerApplication/View.Designer.cs.xsl"/>
+<xsl:import href="Module/WorkItems/PerApplication/View.resx.xsl"/>
+
+
+<xsl:import href="Module/WorkItems/PerApplication/StatisticsBarView.cs.xsl"/>
+<xsl:import href="Module/WorkItems/PerApplication/StatisticsBarView.Designer.cs.xsl"/>
+<xsl:import href="Module/WorkItems/PerApplication/StatisticsBarView.resx.xsl"/>
+
+<xsl:import href="Module/WorkItems/PerApplication/UserInfoView.cs.xsl"/>
+<xsl:import href="Module/WorkItems/PerApplication/UserInfoView.Designer.cs.xsl"/>
+<xsl:import href="Module/WorkItems/PerApplication/UserInfoView.resx.xsl"/>
+
 
 
 
@@ -410,14 +437,108 @@ InternalDBName <xsl:value-of select="$InternalDBName"/>
 </xsl:call-template>
 </exsl:document>
 
+<exsl:document href="DevExpressSmartClient/{$ApplicationName}/Module/WorkItems/{$ApplicationName}/About{$ApplicationName}View.cs" method="text">
+<xsl:call-template name="AboutView.cs">
+		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
+		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
+</xsl:call-template>
+</exsl:document>
+
+<exsl:document href="DevExpressSmartClient/{$ApplicationName}/Module/WorkItems/{$ApplicationName}/About{$ApplicationName}View.Designer.cs" method="text">
+<xsl:call-template name="AboutView.Designer.cs">
+		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
+		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
+</xsl:call-template>
+</exsl:document>
+
+<exsl:document href="DevExpressSmartClient/{$ApplicationName}/Module/WorkItems/{$ApplicationName}/About{$ApplicationName}View.resx" method="text">
+<xsl:call-template name="AboutView.resx">
+		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
+		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
+</xsl:call-template>
+</exsl:document>
+
+<exsl:document href="DevExpressSmartClient/{$ApplicationName}/Module/WorkItems/{$ApplicationName}/{$ApplicationName}WorkItem.cs" method="text">
+<xsl:call-template name="WorkItem.cs">
+		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
+		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
+</xsl:call-template>
+</exsl:document>
+
+<!-- Special case. Extend this later. -->
+
+<exsl:document href="DevExpressSmartClient/{$ApplicationName}/Module/WorkItems/{$ApplicationName}/CustomerQueueController.cs" method="text">
+<xsl:call-template name="QueueController.cs">
+		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
+		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
+</xsl:call-template>
+</exsl:document>
+
+<exsl:document href="DevExpressSmartClient/{$ApplicationName}/Module/WorkItems/{$ApplicationName}/CustomerQueueView.cs" method="text">
+<xsl:call-template name="QueueView.cs">
+		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
+		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
+</xsl:call-template>
+</exsl:document>
+
+<exsl:document href="DevExpressSmartClient/{$ApplicationName}/Module/WorkItems/{$ApplicationName}/CustomerQueueView.Designer.cs" method="text">
+<xsl:call-template name="QueueView.Designer.cs">
+		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
+		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
+</xsl:call-template>
+</exsl:document>
+
+<exsl:document href="DevExpressSmartClient/{$ApplicationName}/Module/WorkItems/{$ApplicationName}/CustomerQueueView.resx" method="text">
+<xsl:call-template name="QueueView.resx">
+		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
+		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
+</xsl:call-template>
+</exsl:document>
 
 
 
 
+<exsl:document href="DevExpressSmartClient/{$ApplicationName}/Module/WorkItems/{$ApplicationName}/StatisticsBarView.cs" method="text">
+<xsl:call-template name="StatisticsBarView.cs">
+		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
+		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
+</xsl:call-template>
+</exsl:document>
 
+<exsl:document href="DevExpressSmartClient/{$ApplicationName}/Module/WorkItems/{$ApplicationName}/StatisticsBarView.Designer.cs" method="text">
+<xsl:call-template name="StatisticsBarView.Designer.cs">
+		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
+		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
+</xsl:call-template>
+</exsl:document>
 
+<exsl:document href="DevExpressSmartClient/{$ApplicationName}/Module/WorkItems/{$ApplicationName}/StatisticsBarView.resx" method="text">
+<xsl:call-template name="StatisticsBarView.resx">
+		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
+		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
+</xsl:call-template>
+</exsl:document>
 
+<exsl:document href="DevExpressSmartClient/{$ApplicationName}/Module/WorkItems/{$ApplicationName}/UserInfoView.cs" method="text">
+<xsl:call-template name="UserInfoView.cs">
+		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
+		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
+</xsl:call-template>
+</exsl:document>
 
+<exsl:document href="DevExpressSmartClient/{$ApplicationName}/Module/WorkItems/{$ApplicationName}/UserInfoView.Designer.cs" method="text">
+<xsl:call-template name="UserInfoView.Designer.cs">
+		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
+		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
+</xsl:call-template>
+</exsl:document>
+
+<exsl:document href="DevExpressSmartClient/{$ApplicationName}/Module/WorkItems/{$ApplicationName}/UserInfoView.resx" method="text">
+<xsl:call-template name="UserInfoView.resx">
+		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
+		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
+</xsl:call-template>
+</exsl:document>
 
 
 
@@ -473,6 +594,29 @@ InternalDBName <xsl:value-of select="$InternalDBName"/>
 		<xsl:with-param name="FormularName" select="$FormularName"/>
 </xsl:call-template>
 </exsl:document>
+
+<exsl:document href="DevExpressSmartClient/{$ApplicationName}/Module/WorkItems/{$ApplicationName}/{$FormularName}View.cs" method="text">
+<xsl:call-template name="View.cs">
+		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
+		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
+</xsl:call-template>
+</exsl:document>
+
+<exsl:document href="DevExpressSmartClient/{$ApplicationName}/Module/WorkItems/{$ApplicationName}/{$FormularName}View.Designer.cs" method="text">
+<xsl:call-template name="View.Designer.cs">
+		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
+		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
+</xsl:call-template>
+</exsl:document>
+
+<exsl:document href="DevExpressSmartClient/{$ApplicationName}/Module/WorkItems/{$ApplicationName}/{$FormularName}View.resx" method="text">
+<xsl:call-template name="View.resx">
+		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
+		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
+</xsl:call-template>
+</exsl:document>
+
+
 
 </xsl:for-each>
 
