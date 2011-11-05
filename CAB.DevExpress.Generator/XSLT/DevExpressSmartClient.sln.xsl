@@ -15,7 +15,7 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CABDevExpress.ExtensionKit"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "<xsl:value-of select="$ApplicationName"/>Common", "Common\<xsl:value-of select="$ApplicationName"/>Common.csproj", "{5461523C-4DCE-4672-BC72-7F0C99501F43}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "<xsl:value-of select="$ApplicationName"/>Module", "Module\<xsl:value-of select="$ApplicationName"/>Module.csproj", "{F5E262B3-2535-4579-B2A6-3FC5BD45EABB}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "<xsl:value-of select="$ApplicationName"/>Module", "Module\Module.csproj", "{F5E262B3-2535-4579-B2A6-3FC5BD45EABB}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Shell", "Shell\Shell.csproj", "{62B89443-7C08-4753-9C43-F53DABF7549D}"
 EndProject

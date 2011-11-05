@@ -367,7 +367,7 @@ InternalDBName <xsl:value-of select="$InternalDBName"/>
 </xsl:call-template>
 </exsl:document>
 
-<exsl:document href="DevExpressSmartClient/{$ApplicationName}/Module/ModuleInit.cs" method="text">
+<exsl:document href="DevExpressSmartClient/{$ApplicationName}/Module/{$ApplicationName}ModuleInit.cs" method="text">
 <xsl:call-template name="ModuleInit.cs">
 		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
 		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
