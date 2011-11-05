@@ -43,6 +43,27 @@
 
 <xsl:import href="Common/BusinessEntities/Entity.cs.xsl"/>
 
+<xsl:import href="Module/Module.csproj.xsl"/>
+<xsl:import href="Module/ModuleInit.cs.xsl"/>
+
+<xsl:import href="Module/Constants/CommandNames.cs.xsl"/>
+<xsl:import href="Module/Constants/EventNames.cs.xsl"/>
+<xsl:import href="Module/Constants/ExtensionSiteNames.cs.xsl"/>
+<xsl:import href="Module/Constants/SmartPartNames.cs.xsl"/>
+<xsl:import href="Module/Constants/WorkItemStates.cs.xsl"/>
+<xsl:import href="Module/Constants/WorkspaceNames.cs.xsl"/>
+
+<xsl:import href="Module/Properties/AssemblyInfo.cs.xsl"/>
+<xsl:import href="Module/Properties/Resources.Designer.cs.xsl"/>
+<xsl:import href="Module/Properties/Resources.resx.xsl"/>
+
+<xsl:import href="Module/Properties/DataSources/Common.X.datasource.xsl"/>
+
+<xsl:import href="Module/Services/Service.cs.xsl"/>
+
+
+
+
 <xsl:output method="text" indent="no"/>
 
 <xsl:template match="lbDMF">
@@ -312,6 +333,95 @@ InternalDBName <xsl:value-of select="$InternalDBName"/>
 </xsl:call-template>
 </exsl:document>
 
+<exsl:document href="DevExpressSmartClient/{$ApplicationName}/Module/Module.csproj" method="text">
+<xsl:call-template name="Module.csproj">
+		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
+		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
+</xsl:call-template>
+</exsl:document>
+
+<exsl:document href="DevExpressSmartClient/{$ApplicationName}/Module/ModuleInit.cs" method="text">
+<xsl:call-template name="ModuleInit.cs">
+		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
+		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
+</xsl:call-template>
+</exsl:document>
+
+<exsl:document href="DevExpressSmartClient/{$ApplicationName}/Module/Constants/CommandNames.cs" method="text">
+<xsl:call-template name="CommandNames.cs">
+		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
+		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
+</xsl:call-template>
+</exsl:document>
+
+<exsl:document href="DevExpressSmartClient/{$ApplicationName}/Module/Constants/EventNames.cs" method="text">
+<xsl:call-template name="EventNames.cs">
+		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
+		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
+</xsl:call-template>
+</exsl:document>
+
+<exsl:document href="DevExpressSmartClient/{$ApplicationName}/Module/Constants/ExtensionSiteNames.cs" method="text">
+<xsl:call-template name="ExtensionSiteNames.cs">
+		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
+		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
+</xsl:call-template>
+</exsl:document>
+
+<exsl:document href="DevExpressSmartClient/{$ApplicationName}/Module/Constants/SmartPartNames.cs" method="text">
+<xsl:call-template name="SmartPartNames.cs">
+		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
+		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
+</xsl:call-template>
+</exsl:document>
+
+<exsl:document href="DevExpressSmartClient/{$ApplicationName}/Module/Constants/WorkItemStates.cs" method="text">
+<xsl:call-template name="WorkItemStates.cs">
+		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
+		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
+</xsl:call-template>
+</exsl:document>
+
+<exsl:document href="DevExpressSmartClient/{$ApplicationName}/Module/Constants/WorkspaceNames.cs" method="text">
+<xsl:call-template name="WorkspaceNames.cs">
+		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
+		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
+</xsl:call-template>
+</exsl:document>
+
+<exsl:document href="DevExpressSmartClient/{$ApplicationName}/Module/Properties/AssemblyInfo.cs" method="text">
+<xsl:call-template name="ModuleAssemblyInfo.cs">
+		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
+		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
+</xsl:call-template>
+</exsl:document>
+
+<exsl:document href="DevExpressSmartClient/{$ApplicationName}/Module/Properties/Resources.Designer.cs" method="text">
+<xsl:call-template name="ModuleResources.Designer.cs">
+		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
+		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
+</xsl:call-template>
+</exsl:document>
+
+<exsl:document href="DevExpressSmartClient/{$ApplicationName}/Module/Properties/Resources.resx" method="text">
+<xsl:call-template name="ModuleResources.resx">
+		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
+		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
+</xsl:call-template>
+</exsl:document>
+
+
+
+
+
+
+
+
+
+
+
+
+
 <xsl:for-each select="formulare/formular[@applicationid=$ApplicationID]">
 <xsl:variable name="FormularID" select="@ID"/>
 <xsl:variable name="tempFormularName" select="@name"/>
@@ -346,7 +456,26 @@ InternalDBName <xsl:value-of select="$InternalDBName"/>
 </xsl:call-template>
 </exsl:document>
 
+<exsl:document href="DevExpressSmartClient/{$ApplicationName}/Module/Properties/DataSources/{$ApplicationName}Common.{$FormularName}.datasource" method="text">
+<xsl:call-template name="Common.X.datasource">
+		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
+		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
+		<xsl:with-param name="FormularID" select="$FormularID"/>
+		<xsl:with-param name="FormularName" select="$FormularName"/>
+</xsl:call-template>
+</exsl:document>
+
+<exsl:document href="DevExpressSmartClient/{$ApplicationName}/Module/Services/{$FormularName}Service.cs" method="text">
+<xsl:call-template name="Service.cs">
+		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
+		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
+		<xsl:with-param name="FormularID" select="$FormularID"/>
+		<xsl:with-param name="FormularName" select="$FormularName"/>
+</xsl:call-template>
+</exsl:document>
+
 </xsl:for-each>
+
 
 
 </xsl:template>
