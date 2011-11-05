@@ -45,6 +45,14 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 		/// &lt;/summary&gt;
 		private void InitializeComponent()
 		{
+			int tabIndex = 0;
+			int yPosStart = 40;
+			int yPos = yPosStart;
+
+			
+
+
+
 			this.components = new System.ComponentModel.Container();
 			this.lblFirstName = new System.Windows.Forms.Label();
 			this.lblLastName = new System.Windows.Forms.Label();
@@ -141,12 +149,95 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 
 		#endregion
 
+		<xsl:for-each select="//lbDMF/formularfields/formular[@formularid=$FormularID]">
+<xsl:variable name="FieldName" select="@name"/> 
+<xsl:variable name="TableName" select="@tablename"/>
+
+<xsl:variable name="ViewIn" select="//lbDMF/formularparameter/parameter[@formularid=$FormularID][@name=$FieldName]/@value"/>
+
+<xsl:if test="//lbDMF/formularparameter/parameter[@formularid=$FormularID][@name=$FieldName][@value='header_group']">
+<xsl:choose>
+	<xsl:when test="@isfk='1'">
+            System.Windows.Forms.Label lbl<xsl:value-of select="@name"/> = new System.Windows.Forms.Label();
+    </xsl:when>
+	<xsl:when test="//lbDMF/columntypes/columntype[@name=$FieldName][@tablename=$TableName][@specialcolumn='1']">
+		// Special column <xsl:value-of select="@name"/>
+	</xsl:when>
+	<xsl:otherwise>
+		<xsl:choose>
+			<xsl:when test="@dbtype='Bit'">
+            System.Windows.Forms.Label lbl<xsl:value-of select="@name"/>;
+			</xsl:when>
+			<xsl:when test="@dbtype='Float'">
+            System.Windows.Forms.Label lbl<xsl:value-of select="@name"/>;
+			</xsl:when>
+			<xsl:when test="@dbtype='Integer'">
+            System.Windows.Forms.Label lbl<xsl:value-of select="@name"/>;
+			</xsl:when>
+			<xsl:when test="@dbtype='String'">
+            System.Windows.Forms.Label lbl<xsl:value-of select="@name"/>;
+			</xsl:when>
+			<xsl:when test="@dbtype='Binary'">
+            //System.Windows.Forms.Label lbl<xsl:value-of select="@name"/>;
+			</xsl:when>
+			<xsl:otherwise>
+			// Unknown typ <xsl:value-of select="@dbtype"/>
+            //System.Windows.Forms.Label lbl<xsl:value-of select="@name"/>;
+			</xsl:otherwise>
+		</xsl:choose>
+	</xsl:otherwise>
+</xsl:choose>
+</xsl:if>
+
+
+
+
+</xsl:for-each>
+
+		<xsl:for-each select="//lbDMF/formularfields/formular[@formularid=$FormularID]">
+<xsl:variable name="FieldName" select="@name"/> 
+<xsl:variable name="TableName" select="@tablename"/>
+
+<xsl:if test="//lbDMF/formularparameter/parameter[@formularid=$FormularID][@name=$FieldName][@value='header_group']">
+
+<xsl:choose>
+	<xsl:when test="@isfk='1'">
+            System.Windows.Forms.Label <xsl:value-of select="@name"/>Label = new System.Windows.Forms.Label();
+    </xsl:when>
+	<xsl:when test="//lbDMF/columntypes/columntype[@name=$FieldName][@tablename=$TableName][@specialcolumn='1']">
+		// Special column <xsl:value-of select="@name"/>
+	</xsl:when>
+	<xsl:otherwise>
+		<xsl:choose>
+			<xsl:when test="@dbtype='Bit'">
+            private DevExpress.XtraEditors.TextEdit txt<xsl:value-of select="@name"/>;
+			</xsl:when>
+			<xsl:when test="@dbtype='Float'">
+            private DevExpress.XtraEditors.TextEdit txt<xsl:value-of select="@name"/>;
+			</xsl:when>
+			<xsl:when test="@dbtype='Integer'">
+            private DevExpress.XtraEditors.TextEdit txt<xsl:value-of select="@name"/>;
+			</xsl:when>
+			<xsl:when test="@dbtype='String'">
+            private DevExpress.XtraEditors.TextEdit txt<xsl:value-of select="@name"/>;
+			</xsl:when>
+			<xsl:when test="@dbtype='Binary'">
+            //private DevExpress.XtraEditors.TextEdit txt<xsl:value-of select="@name"/>;
+			</xsl:when>
+			<xsl:otherwise>
+			// Unknown typ <xsl:value-of select="@dbtype"/>
+            //private DevExpress.XtraEditors.TextEdit txt<xsl:value-of select="@name"/>;
+			</xsl:otherwise>
+		</xsl:choose>
+	</xsl:otherwise>
+</xsl:choose>
+
+</xsl:if>
+
+</xsl:for-each>
+		
 		private System.Windows.Forms.Label lbl<xsl:value-of select="$FormularName"/>ID;
-		private System.Windows.Forms.Label lblFirstName;
-		private System.Windows.Forms.Label lblLastName;
 		private DevExpress.XtraEditors.TextEdit txt<xsl:value-of select="$FormularName"/>ID;
-		private DevExpress.XtraEditors.TextEdit txtFirstName;
-		private DevExpress.XtraEditors.TextEdit txtLastName;
 		private System.Windows.Forms.BindingSource <xsl:value-of select="$FormularName"/>BindingSource;
 	}
 }
