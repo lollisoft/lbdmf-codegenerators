@@ -2,8 +2,7 @@
 <xsl:import href="../../exsl.xsl"/>
 
 <xsl:template name="ModuleResources.resx">
-<xsl:param name="ApplicationID"/><xsl:param name="ApplicationName"/>
-&lt;?xml version="1.0" encoding="utf-8"?&gt;
+<xsl:param name="ApplicationID"/><xsl:param name="ApplicationName"/>&lt;?xml version="1.0" encoding="utf-8"?&gt;
 &lt;root&gt;
   &lt;!-- 
     Microsoft ResX Schema 

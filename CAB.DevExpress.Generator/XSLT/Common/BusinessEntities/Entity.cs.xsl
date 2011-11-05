@@ -21,10 +21,9 @@ namespace <xsl:value-of select="$ApplicationName"/>Common
 	[Serializable]
 	public class <xsl:value-of select="$FormularName"/>
 	{
-		static private int ids = 0;
 		private readonly int id;
 
-		public <xsl:value-of select="$FormularName"/>(<xsl:for-each select="//lbDMF/formularfields/formular[@formularid=$FormularID]">
+		public <xsl:value-of select="$FormularName"/>(int _id, <xsl:for-each select="//lbDMF/formularfields/formular[@formularid=$FormularID]">
 <xsl:variable name="FieldName" select="@name"/> 
 <xsl:variable name="TableName" select="@tablename"/>
 <xsl:choose>
@@ -59,7 +58,7 @@ namespace <xsl:value-of select="$ApplicationName"/>Common
 </xsl:choose>
 </xsl:for-each>)
 		{
-			id = <xsl:value-of select="$FormularName"/>.ids++;
+			id = _id;
 		<xsl:for-each select="//lbDMF/formularfields/formular[@formularid=$FormularID]">
 <xsl:variable name="FieldName" select="@name"/> 
 <xsl:variable name="TableName" select="@tablename"/>

@@ -786,7 +786,7 @@ InternalDBName <xsl:value-of select="$InternalDBName"/>
 
 <!-- Master Detail Fall. -->
 
-<exsl:document href="DevExpressSmartClient/{$ApplicationName}/Module/WorkItems/{$FormularName}/{$FormularName}View.resx" method="text">
+<exsl:document href="DevExpressSmartClient/{$ApplicationName}/Module/WorkItems/{$FormularName}/{$FormularName}sView.resx" method="text">
 <xsl:call-template name="PerFormMasterDetailView.resx">
 		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
 		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
@@ -795,7 +795,7 @@ InternalDBName <xsl:value-of select="$InternalDBName"/>
 </xsl:call-template>
 </exsl:document>
 
-<exsl:document href="DevExpressSmartClient/{$ApplicationName}/Module/WorkItems/{$FormularName}/{$FormularName}View.Designer.cs" method="text">
+<exsl:document href="DevExpressSmartClient/{$ApplicationName}/Module/WorkItems/{$FormularName}/{$FormularName}sView.Designer.cs" method="text">
 <xsl:call-template name="PerFormMasterDetailView.Designer.cs">
 		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
 		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
@@ -804,7 +804,7 @@ InternalDBName <xsl:value-of select="$InternalDBName"/>
 </xsl:call-template>
 </exsl:document>
 
-<exsl:document href="DevExpressSmartClient/{$ApplicationName}/Module/WorkItems/{$FormularName}/{$FormularName}View.cs" method="text">
+<exsl:document href="DevExpressSmartClient/{$ApplicationName}/Module/WorkItems/{$FormularName}/{$FormularName}sView.cs" method="text">
 <xsl:call-template name="PerFormMasterDetailView.cs">
 		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
 		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
