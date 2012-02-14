@@ -161,7 +161,19 @@ namespace <xsl:value-of select="$ApplicationName"/>Common
 
 		public override string ToString()
 		{
-			return string.Format("{0}, {1}", LastName, FirstName);
+			string FormatStringValue = "";
+		<xsl:for-each select="//lbDMF/formularfields/formular[@formularid=$FormularID]">
+<xsl:variable name="FieldName" select="@name"/> 
+<xsl:variable name="TableName" select="@tablename"/>
+			<xsl:if test="position()!=0">
+			FormatStringValue += ", ";
+			</xsl:if>
+			FormatStringValue += "{<xsl:value-of select="position()-1"/>}";
+</xsl:for-each>
+			return string.Format(FormatStringValue<xsl:for-each select="//lbDMF/formularfields/formular[@formularid=$FormularID]">
+<xsl:variable name="FieldName" select="@name"/> 
+<xsl:variable name="TableName" select="@tablename"/>
+			<xsl:if test="position()!=0">, </xsl:if><xsl:value-of select="@name"/></xsl:for-each>).Substring(0, 20);
 		}
 	}
 }
