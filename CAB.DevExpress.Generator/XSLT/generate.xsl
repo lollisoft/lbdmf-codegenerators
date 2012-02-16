@@ -195,6 +195,8 @@ InternalDBName <xsl:value-of select="$InternalDBName"/>
 <xsl:call-template name="Shell.csproj">
 		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
 		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
+		<xsl:with-param name="DevExpressVersion" select="'11.2.8.0'"/>
+		<xsl:with-param name="DevExpressFileVersion" select="'v11.2'"/>
 </xsl:call-template>
 </exsl:document>
 
@@ -377,6 +379,8 @@ InternalDBName <xsl:value-of select="$InternalDBName"/>
 <xsl:call-template name="Common.csproj">
 		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
 		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
+		<xsl:with-param name="DevExpressVersion" select="'11.2.8.0'"/>
+		<xsl:with-param name="DevExpressFileVersion" select="'v11.2'"/>
 </xsl:call-template>
 </exsl:document>
 
@@ -391,6 +395,8 @@ InternalDBName <xsl:value-of select="$InternalDBName"/>
 <xsl:call-template name="Module.csproj">
 		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
 		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
+		<xsl:with-param name="DevExpressVersion" select="'11.2.8.0'"/>
+		<xsl:with-param name="DevExpressFileVersion" select="'v11.2'"/>
 </xsl:call-template>
 </exsl:document>
 
