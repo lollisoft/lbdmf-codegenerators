@@ -60,6 +60,9 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.Customer
 		public <xsl:value-of select="$FormularName"/>sView()
 		{
 			InitializeComponent();
+			
+			// If the grid must be readonly, apply this
+			//this.gridAccountsView.OptionsBehavior.Editable = false;
 
 			gridAccountsView.MouseDown += grid_MouseDown;
 		}

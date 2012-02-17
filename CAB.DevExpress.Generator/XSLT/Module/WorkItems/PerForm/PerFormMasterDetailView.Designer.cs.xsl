@@ -77,7 +77,6 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.Customer
 			// 
 			this.gridAccountsView.GridControl = this.gridAccounts;
 			this.gridAccountsView.Name = "gridView1";
-			this.gridAccountsView.OptionsBehavior.Editable = false;
 			this.gridAccountsView.OptionsSelection.EnableAppearanceFocusedCell = false;
 			// 
 			// <xsl:value-of select="$FormularName"/>sView
