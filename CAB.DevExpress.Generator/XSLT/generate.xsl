@@ -59,6 +59,7 @@
 
 <xsl:import href="Module/Properties/DataSources/Common.X.datasource.xsl"/>
 
+<xsl:import href="Module/Services/QueuingService.cs.xsl"/>
 <xsl:import href="Module/Services/Service.cs.xsl"/>
 
 <xsl:import href="Module/WorkItems/PerApplication/AboutView.cs.xsl"/>
@@ -621,6 +622,17 @@ InternalDBName <xsl:value-of select="$InternalDBName"/>
 
 <exsl:document href="DevExpressSmartClient/{$ApplicationName}/Module/Services/{$FormularName}Service.cs" method="text">
 <xsl:call-template name="Service.cs">
+		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
+		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
+		<xsl:with-param name="FormularID" select="$FormularID"/>
+		<xsl:with-param name="FormularName" select="$FormularName"/>
+</xsl:call-template>
+</exsl:document>
+
+<!-- TODO: Add check if the entity has a queue method defined -->
+
+<exsl:document href="DevExpressSmartClient/{$ApplicationName}/Module/Services/{$FormularName}QueueService.cs" method="text">
+<xsl:call-template name="QueuingService.cs">
 		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
 		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
 		<xsl:with-param name="FormularID" select="$FormularID"/>

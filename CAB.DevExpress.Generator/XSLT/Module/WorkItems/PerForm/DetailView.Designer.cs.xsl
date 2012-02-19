@@ -45,9 +45,6 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 		/// &lt;/summary&gt;
 		private void InitializeComponent()
 		{
-			int tabIndex = 0;
-			int yPosStart = 40;
-			int yPos = yPosStart;
             this.components = new System.ComponentModel.Container();
             this.<xsl:value-of select="$FormularName"/>BindingSource = new System.Windows.Forms.BindingSource(this.components);
             this.barManager1 = new DevExpress.XtraBars.BarManager(this.components);
@@ -176,7 +173,7 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
             this.layoutControl1.OptionsView.HighlightFocusedItem = true;
             this.layoutControl1.Root = this.layoutControlGroupFormularFields;
             this.layoutControl1.Size = new System.Drawing.Size(383, 256);
-            this.layoutControl1.TabIndex = 28;
+            this.layoutControl1.TabIndex = 0;
             this.layoutControl1.Text = "layoutControl1";
 
 		<xsl:for-each select="//lbDMF/formularfields/formular[@formularid=$FormularID]">
@@ -188,9 +185,9 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
             // text<xsl:value-of select="@name"/>
             // 
             this.text<xsl:value-of select="@name"/>.DataBindings.Add(new System.Windows.Forms.Binding("EditValue", this.<xsl:value-of select="$FormularName"/>BindingSource, "<xsl:value-of select="@name"/>", true));
-            this.text<xsl:value-of select="@name"/>.Location = new System.Drawing.Point(64, yPos);
+            this.text<xsl:value-of select="@name"/>.Location = new System.Drawing.Point(64, <xsl:value-of select="position()*30+40"/>);
             this.text<xsl:value-of select="@name"/>.Name = "text<xsl:value-of select="@name"/>";
-            this.text<xsl:value-of select="@name"/>.Size = new System.Drawing.Size(122, yPos);
+            this.text<xsl:value-of select="@name"/>.Size = new System.Drawing.Size(122, <xsl:value-of select="position()*30+40"/>);
             this.text<xsl:value-of select="@name"/>.StyleController = this.layoutControl1;
             this.text<xsl:value-of select="@name"/>.TabIndex = <xsl:value-of select="position()"/>;
 
@@ -199,14 +196,12 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
             // 
             this.layoutControlItem<xsl:value-of select="@name"/>.Control = this.text<xsl:value-of select="@name"/>;
             this.layoutControlItem<xsl:value-of select="@name"/>.CustomizationFormText = "<xsl:value-of select="@name"/>";
-            this.layoutControlItem<xsl:value-of select="@name"/>.Location = new System.Drawing.Point(64, yPos);
+            this.layoutControlItem<xsl:value-of select="@name"/>.Location = new System.Drawing.Point(64, <xsl:value-of select="position()*30+40"/>);
             this.layoutControlItem<xsl:value-of select="@name"/>.Name = "<xsl:value-of select="@name"/>";
             this.layoutControlItem<xsl:value-of select="@name"/>.Padding = new DevExpress.XtraLayout.Utils.Padding(5, 5, 5, 5);
             this.layoutControlItem<xsl:value-of select="@name"/>.Size = new System.Drawing.Size(130, 30);
-            this.layoutControlItem<xsl:value-of select="@name"/>.Text = "<xsl:value-of select="@name"/>";
-            this.layoutControlItem<xsl:value-of select="@name"/>.TextSize = new System.Drawing.Size(51, 13);
-
-			yPos += 30;
+            this.layoutControlItem<xsl:value-of select="@name"/>.Text = "<xsl:value-of select="@name"/>:";
+            this.layoutControlItem<xsl:value-of select="@name"/>.TextSize = new System.Drawing.Size(60, 13);
 </xsl:if>
 
 </xsl:for-each>

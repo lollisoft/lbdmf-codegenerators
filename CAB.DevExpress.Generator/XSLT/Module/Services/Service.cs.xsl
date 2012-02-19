@@ -28,7 +28,7 @@ using System;
 
 namespace <xsl:value-of select="$ApplicationName"/>Module.Services
 {
-	class MockValue {
+	public class MockValue {
 		static Random r = new Random();
 		
 		public string StringValue { get { return "Mock value " + r.Next(10); } }
