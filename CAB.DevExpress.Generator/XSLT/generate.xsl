@@ -198,6 +198,10 @@ InternalDBName <xsl:value-of select="$InternalDBName"/>
 		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
 		<xsl:with-param name="DevExpressVersion" select="'11.2.8.0'"/>
 		<xsl:with-param name="DevExpressFileVersion" select="'v11.2'"/>
+		<xsl:with-param name="ManifestCertificateThumbprint" select="'96E407C2AD66F9ACCEBA3505EEA776B0EDA5BC71'"/>
+		<xsl:with-param name="ManifestKeyFile" select="'Lollisoft_Prototypes.pfx'"/>
+		<xsl:with-param name="PublisherName" select="'Lollisoft Software Entwicklung'"/>
+		<xsl:with-param name="SupportUrl" select="'http://www.lollisoft.de'"/>
 </xsl:call-template>
 </exsl:document>
 

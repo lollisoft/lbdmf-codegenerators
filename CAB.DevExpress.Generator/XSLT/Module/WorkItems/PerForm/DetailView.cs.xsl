@@ -59,7 +59,7 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 
         private string GetLayoutFileName()
         {
-            return GetType().FullName + ".Layout.xml";
+            return Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments), GetType().FullName + ".Layout.xml");
         }
 
 		protected override void OnLoad(EventArgs e)

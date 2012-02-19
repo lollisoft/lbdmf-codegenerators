@@ -57,7 +57,7 @@
     &lt;DebugType&gt;pdbonly&lt;/DebugType&gt;
     &lt;Optimize&gt;true&lt;/Optimize&gt;
     &lt;OutputPath&gt;..\bin\&lt;/OutputPath&gt;
-    &lt;DefineConstants&gt;TRACE&lt;/DefineConstants&gt;
+    &lt;DefineConstants&gt;TRACE;UseRibbonForm&lt;/DefineConstants&gt;
     &lt;ErrorReport&gt;prompt&lt;/ErrorReport&gt;
     &lt;WarningLevel&gt;4&lt;/WarningLevel&gt;
   &lt;/PropertyGroup&gt;

@@ -70,10 +70,10 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 			this.tabbedWorkspace1.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
 			                                                                      | System.Windows.Forms.AnchorStyles.Left)
 			                                                                     | System.Windows.Forms.AnchorStyles.Right)));
-			this.tabbedWorkspace1.Location = new System.Drawing.Point(4, 96);
+			this.tabbedWorkspace1.Location = new System.Drawing.Point(4, 122);
 			this.tabbedWorkspace1.Name = "tabbedWorkspace1";
 			this.tabbedWorkspace1.SelectedTabPage = this.tabSummary;
-			this.tabbedWorkspace1.Size = new System.Drawing.Size(539, 320);
+			this.tabbedWorkspace1.Size = new System.Drawing.Size(539, 294);
 			this.tabbedWorkspace1.TabIndex = 1;
 			this.tabbedWorkspace1.TabPages.AddRange(new DevExpress.XtraTab.XtraTabPage[] {
 			                                                                             	this.tabSummary,
@@ -135,7 +135,7 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 			                                                                        | System.Windows.Forms.AnchorStyles.Right)));
 			this.<xsl:value-of select="$FormularName"/>HeaderView1.Location = new System.Drawing.Point(4, 4);
 			this.<xsl:value-of select="$FormularName"/>HeaderView1.Name = "<xsl:value-of select="$FormularName"/>HeaderView1";
-			this.<xsl:value-of select="$FormularName"/>HeaderView1.Size = new System.Drawing.Size(535, 85);
+			this.<xsl:value-of select="$FormularName"/>HeaderView1.Size = new System.Drawing.Size(535, 111);
 			this.<xsl:value-of select="$FormularName"/>HeaderView1.TabIndex = 0;
 			// 
 			// <xsl:value-of select="$FormularName"/>SummaryView

@@ -146,12 +146,18 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 			// 
 			this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
 			this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-			this.Controls.Add(this.txtLastName);
-			this.Controls.Add(this.txtFirstName);
 			this.Controls.Add(this.txt<xsl:value-of select="$FormularName"/>ID);
 			this.Controls.Add(this.lbl<xsl:value-of select="$FormularName"/>ID);
-			this.Controls.Add(this.lblLastName);
-			this.Controls.Add(this.lblFirstName);
+		<xsl:for-each select="//lbDMF/formularfields/formular[@formularid=$FormularID]">
+<xsl:variable name="FieldName" select="@name"/> 
+<xsl:variable name="TableName" select="@tablename"/>
+
+<xsl:if test="//lbDMF/formularparameter/parameter[@formularid=$FormularID][@name=$FieldName][@value='header_group']">
+			this.Controls.Add(this.lbl<xsl:value-of select="@name"/>);
+			this.Controls.Add(this.txt<xsl:value-of select="@name"/>);
+</xsl:if>
+
+</xsl:for-each>
 			this.Name = "<xsl:value-of select="$FormularName"/>HeaderView";
 
 <!-- Count the fields to calculate the height of the form 26 = field height, 6 = offset from 0 to first field, 1 = one pixel -->
