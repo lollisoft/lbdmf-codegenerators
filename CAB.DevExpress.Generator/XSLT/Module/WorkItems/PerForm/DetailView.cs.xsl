@@ -21,6 +21,7 @@ using DevExpress.XtraEditors;
 using Microsoft.Practices.CompositeUI;
 using Microsoft.Practices.CompositeUI.SmartParts;
 using Microsoft.Practices.ObjectBuilder;
+using System.IO;
 
 namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-of select="$FormularName"/>
 {
@@ -56,9 +57,20 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 			set { controller = value; }
 		}
 
+        private string GetLayoutFileName()
+        {
+            return GetType().FullName + ".Layout.xml";
+        }
+
 		protected override void OnLoad(EventArgs e)
 		{
 			base.OnLoad(e);
+            if (!File.Exists(GetLayoutFileName()))
+                layoutControl1.SaveLayoutToXml(GetLayoutFileName());
+            layoutControl1.RestoreLayoutFromXml(GetLayoutFileName());
+            layoutControl1.OptionsCustomizationForm.ShowLoadButton = false;
+            layoutControl1.OptionsCustomizationForm.ShowSaveButton = false;
+
 
 			if (_<xsl:value-of select="$FormularName"/> != null)
 			{
@@ -70,6 +82,11 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 		{
 			controller.Show<xsl:value-of select="$FormularName"/>Comments();
 		}
+
+        private void layoutControl1_HideCustomization(object sender, EventArgs e)
+        {
+            layoutControl1.SaveLayoutToXml(GetLayoutFileName());
+        }
 	}
 }
 </xsl:template>

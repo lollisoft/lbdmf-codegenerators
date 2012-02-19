@@ -175,6 +175,7 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
             this.layoutControl1.Size = new System.Drawing.Size(383, 256);
             this.layoutControl1.TabIndex = 0;
             this.layoutControl1.Text = "layoutControl1";
+            this.layoutControl1.HideCustomization += new System.EventHandler(this.layoutControl1_HideCustomization);
 
 		<xsl:for-each select="//lbDMF/formularfields/formular[@formularid=$FormularID]">
 <xsl:variable name="FieldName" select="@name"/> 
