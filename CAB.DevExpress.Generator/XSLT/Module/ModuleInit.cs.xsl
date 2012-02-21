@@ -14,12 +14,15 @@
 // FITNESS FOR A PARTICULAR PURPOSE.
 //===============================================================================
 
+using System;
 using <xsl:value-of select="$ApplicationName"/>Module.Constants;
 using <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-of select="$ApplicationName"/>;
 using Microsoft.Practices.CompositeUI;
 using Microsoft.Practices.CompositeUI.SmartParts;
 using Microsoft.Practices.ObjectBuilder;
+using DevExpress.XtraEditors;
 using DevExpress.XtraBars;
+using DevExpress.XtraBars.Ribbon;
 using <xsl:value-of select="$ApplicationName"/>Module.Properties;
 
 namespace <xsl:value-of select="$ApplicationName"/>Module
@@ -42,6 +45,8 @@ namespace <xsl:value-of select="$ApplicationName"/>Module
 		{
 			AddCustomerMenuItem();
 
+            AddModuleRibbonPage();
+
 			//Retrieve well known workspaces
 			IWorkspace navbarWorkspace = workItem.Workspaces[WorkspaceNames.ShellNavBarWorkspace];
 			IWorkspace contentWorkspace = workItem.Workspaces[WorkspaceNames.ShellContentWorkspace];
@@ -52,6 +57,73 @@ namespace <xsl:value-of select="$ApplicationName"/>Module
 			IWorkspace dockWorkspace = workItem.Workspaces[WorkspaceNames.DockManagerWorkspace];
 			<xsl:value-of select="$ApplicationName"/>WorkItem.Show(dockWorkspace);
 		}
+		
+        private void AddModuleRibbonPage()
+        {
+            //RibbonPage ribbonPage = new RibbonPage(ExtensionSiteNames.RibbonLookAndFeel);
+            string BankTellerRibbon = "BankTeller";
+            string BankTellerRibbonGroup = "BankTeller Group";
+
+            try
+            {
+                RibbonPage ribbonPage = new RibbonPage(BankTellerRibbon);
+                workItem.UIExtensionSites[ExtensionSiteNames.Ribbon].Add&lt;RibbonPage&gt;(ribbonPage);
+                workItem.UIExtensionSites.RegisterSite(BankTellerRibbon, ribbonPage);
+
+                RibbonPageGroup ribbonGroup = new RibbonPageGroup(BankTellerRibbonGroup);
+                workItem.UIExtensionSites[BankTellerRibbon].Add&lt;RibbonPageGroup&gt;(ribbonGroup);
+                workItem.UIExtensionSites.RegisterSite(BankTellerRibbonGroup, ribbonGroup);
+
+                //BankTellerModuleCommand1
+                const string acceptCustomerCaption1 = "Command 1";
+                var command1 = new BarButtonItem
+                {
+                    Caption = acceptCustomerCaption1,
+                    Hint = "Hier k&amp;ouml;nnen Sie " + acceptCustomerCaption1,
+                    Glyph = Resources.BankTellerModuleCommand1,
+                    LargeGlyph = Resources.BankTellerModuleCommand1,
+                    //ItemShortcut = new BarShortcut(Keys.Control | Keys.A)
+                };
+
+                //BankTellerModuleCommand1
+                const string acceptCustomerCaption2 = "Command 2";
+                var command2 = new BarButtonItem
+                {
+                    Caption = acceptCustomerCaption2,
+                    Hint = "Hier k&amp;ouml;nnen Sie " + acceptCustomerCaption2,
+                    Glyph = Resources.BankTellerModuleCommand1,
+                    LargeGlyph = Resources.BankTellerModuleCommand1,
+                    //ItemShortcut = new BarShortcut(Keys.Control | Keys.A)
+                };
+
+                createCommand(BankTellerRibbonGroup, acceptCustomerCaption1, command1);
+                createCommand(BankTellerRibbonGroup, acceptCustomerCaption2, command2);
+
+            }
+            catch (Exception e)
+            {
+                XtraMessageBox.Show("Failed to init module ribbon page: " + e.Message, "Error");
+            }
+        }
+
+        private void createCommand(string BankTellerRibbonGroup, string acceptCustomerCaption, BarButtonItem command1)
+        {
+            string extensionSite;
+#if UseRibbonForm
+            extensionSite = ExtensionSiteNames.File;
+            // add also the the Quick Access Toolbar and to the ApplicationMenu
+            workItem.UIExtensionSites[ExtensionSiteNames.RibbonQuickAccessToolbar].Add(command1);
+            workItem.UIExtensionSites[BankTellerRibbonGroup].Add(command1);
+#else
+                queueItem = new BarSubItem { Caption = "Queue" };
+
+                workItem.UIExtensionSites[ExtensionSiteNames.File].Add(queueItem);
+                workItem.UIExtensionSites.RegisterSite(ExtensionSiteNames.Queue, queueItem);
+                extensionSite = ExtensionSiteNames.Queue;
+                workItem.UIExtensionSites[ExtensionSiteNames.ToolBar].Add(command1);
+#endif
+            workItem.Commands[acceptCustomerCaption].AddInvoker(command1, "ItemClick");
+        }
 
 		private void AddCustomerMenuItem()
 		{

@@ -86,6 +86,13 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.Properties
             }
         }
         
+        internal static System.Drawing.Bitmap BankTellerModuleCommand1 {
+            get {
+                object obj = ResourceManager.GetObject("BankTellerModuleCommand1", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+
         /// &lt;summary&gt;
         ///   Looks up a localized string similar to <xsl:value-of select="$ApplicationName"/>Module.CustomerMenu.
         /// &lt;/summary&gt;

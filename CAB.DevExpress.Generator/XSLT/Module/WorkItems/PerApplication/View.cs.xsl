@@ -7,6 +7,7 @@
 using System;
 using DevExpress.XtraEditors;
 using Microsoft.Practices.CompositeUI.SmartParts;
+using Microsoft.Practices.CompositeUI.Commands;
 
 namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-of select="$ApplicationName"/>
 {
@@ -17,6 +18,18 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 		{
 			InitializeComponent();
 		}
+
+        [CommandHandler("Command 1")]
+        public void OnAcceptCustomer(object sender, EventArgs e)
+        {
+            XtraMessageBox.Show("Command 1 issued");
+        }
+
+        [CommandHandler("Command 2")]
+        public void OnAcceptCustomer1(object sender, EventArgs e)
+        {
+            XtraMessageBox.Show("Command 2 issued");
+        }
 
 		public ISmartPartInfo GetSmartPartInfo(Type smartPartInfoType)
 		{
