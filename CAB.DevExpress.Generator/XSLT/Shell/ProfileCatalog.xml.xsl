@@ -6,7 +6,7 @@
 &lt;SolutionProfile xmlns="http://schemas.microsoft.com/pag/cab-profile" &gt;
 	&lt;Modules&gt;
 		&lt;ModuleInfo AssemblyFile="<xsl:value-of select="$ApplicationName"/>Module.dll" /&gt;
-		<!--&lt;ModuleInfo AssemblyFile="CustomerMapExtensionModule.dll" /&gt;-->
+		&lt;!--&lt;ModuleInfo AssemblyFile="CustomerMapExtensionModule.dll" /&gt;--&gt;
 	&lt;/Modules&gt;
 &lt;/SolutionProfile&gt;
 </xsl:template>

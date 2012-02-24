@@ -58,10 +58,10 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 
 			var <xsl:value-of select="$FormularName"/> = (<xsl:value-of select="$ApplicationName"/>Common.<xsl:value-of select="$FormularName"/>)State[WorkItemStates.<xsl:value-of select="$FormularName"/>];
 
-			OnStatusTextUpdate(string.Format("Editing {0}, {1}", <xsl:value-of select="$FormularName"/>.LastName, <xsl:value-of select="$FormularName"/>.FirstName));
+			OnStatusTextUpdate(string.Format("Editing {0}", <xsl:value-of select="$FormularName"/>.ToString()));
 			var smartPartInfo = new XtraWindowSmartPartInfo
 			                    	{
-			                    		Title = (<xsl:value-of select="$FormularName"/>.LastName + " " + <xsl:value-of select="$FormularName"/>.FirstName)
+			                    		Title = <xsl:value-of select="$FormularName"/>.ToString()
 			                    	};
 			//<xsl:value-of select="$FormularName"/>SummaryView.Dock = DockStyle.Fill;
 			parentWorkspace.Show(<xsl:value-of select="$FormularName"/>SummaryView, smartPartInfo);
@@ -90,7 +90,7 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 
 			addressLabel = new BarStaticItem();
 			UIExtensionSites[ExtensionSiteNames.MainStatus].Add(addressLabel);
-			addressLabel.Caption = <xsl:value-of select="$FormularName"/>.Address1;
+			addressLabel.Caption = <xsl:value-of select="$FormularName"/>.ToString(); //<xsl:value-of select="$FormularName"/>.Address1;
 		}
 
 		private void AddMenuItems()

@@ -74,31 +74,42 @@ namespace <xsl:value-of select="$ApplicationName"/>Module
                 workItem.UIExtensionSites[BankTellerRibbon].Add&lt;RibbonPageGroup&gt;(ribbonGroup);
                 workItem.UIExtensionSites.RegisterSite(BankTellerRibbonGroup, ribbonGroup);
 
-                //BankTellerModuleCommand1
-                const string acceptCustomerCaption1 = "Command 1";
-                var command1 = new BarButtonItem
+<xsl:for-each select="formulare/formular[@applicationid=$ApplicationID]">
+<xsl:variable name="FormularID" select="@ID"/>
+<xsl:variable name="tempFormularName" select="@name"/>
+<xsl:variable name="FormularName">
+	<xsl:call-template name="SubstringReplace">
+		<xsl:with-param name="stringIn">
+	<xsl:call-template name="SubstringReplace">
+		<xsl:with-param name="stringIn">
+	<xsl:call-template name="SubstringReplace">
+		<xsl:with-param name="stringIn">
+			<xsl:value-of select="$tempFormularName"/>
+		</xsl:with-param>
+		<xsl:with-param name="substringIn" select="'-'"/>
+		<xsl:with-param name="substringOut" select="''"/>
+	</xsl:call-template>
+		</xsl:with-param>
+		<xsl:with-param name="substringIn" select="'>'"/>
+		<xsl:with-param name="substringOut" select="''"/>
+	</xsl:call-template>
+		</xsl:with-param>
+		<xsl:with-param name="substringIn" select="' '"/>
+		<xsl:with-param name="substringOut" select="''"/>
+	</xsl:call-template>
+</xsl:variable>
+                //<xsl:value-of select="$FormularName"/>
+                const string <xsl:value-of select="$FormularName"/> = "<xsl:value-of select="@menuname"/>";
+                var btn<xsl:value-of select="$FormularName"/> = new BarButtonItem
                 {
-                    Caption = acceptCustomerCaption1,
-                    Hint = "Hier k&amp;ouml;nnen Sie " + acceptCustomerCaption1,
-                    Glyph = Resources.BankTellerModuleCommand1,
-                    LargeGlyph = Resources.BankTellerModuleCommand1,
+                    Caption = <xsl:value-of select="$FormularName"/>,
+                    Hint = "<xsl:value-of select="@menuhilfe"/>",
+                    Glyph = Resources.<xsl:value-of select="$FormularName"/>,
+                    LargeGlyph = Resources.<xsl:value-of select="$FormularName"/>,
                     //ItemShortcut = new BarShortcut(Keys.Control | Keys.A)
                 };
-
-                //BankTellerModuleCommand1
-                const string acceptCustomerCaption2 = "Command 2";
-                var command2 = new BarButtonItem
-                {
-                    Caption = acceptCustomerCaption2,
-                    Hint = "Hier k&amp;ouml;nnen Sie " + acceptCustomerCaption2,
-                    Glyph = Resources.BankTellerModuleCommand1,
-                    LargeGlyph = Resources.BankTellerModuleCommand1,
-                    //ItemShortcut = new BarShortcut(Keys.Control | Keys.A)
-                };
-
-                createCommand(BankTellerRibbonGroup, acceptCustomerCaption1, command1);
-                createCommand(BankTellerRibbonGroup, acceptCustomerCaption2, command2);
-
+                createCommand(BankTellerRibbonGroup, <xsl:value-of select="$FormularName"/>, btn<xsl:value-of select="$FormularName"/>);
+</xsl:for-each>
             }
             catch (Exception e)
             {

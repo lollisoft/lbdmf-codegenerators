@@ -118,10 +118,10 @@
     &lt;/Compile&gt;
     &lt;Compile Include="WorkItems\Customer\CustomerDetailController.cs" /&gt;
     &lt;Compile Include="Services\CustomerAccountService.cs" /&gt;
-    &lt;Compile Include="WorkItems\Customer\CustomerAccountsView.cs"&gt;
+    &lt;Compile Include="WorkItems\CustomerAccount\CustomerAccountsView.cs"&gt;
       &lt;SubType&gt;UserControl&lt;/SubType&gt;
     &lt;/Compile&gt;
-    &lt;Compile Include="WorkItems\Customer\CustomerAccountsView.Designer.cs"&gt;
+    &lt;Compile Include="WorkItems\CustomerAccount\CustomerAccountsView.Designer.cs"&gt;
       &lt;DependentUpon&gt;CustomerAccountsView.cs&lt;/DependentUpon&gt;
     &lt;/Compile&gt;
     &lt;Compile Include="WorkItems\Customer\CustomerCommentsView.cs"&gt;
@@ -203,7 +203,7 @@
       &lt;SubType&gt;Designer&lt;/SubType&gt;
       &lt;DependentUpon&gt;StatisticsBarView.cs&lt;/DependentUpon&gt;
     &lt;/EmbeddedResource&gt;
-    &lt;EmbeddedResource Include="WorkItems\Customer\CustomerAccountsView.resx"&gt;
+    &lt;EmbeddedResource Include="WorkItems\CustomerAccount\CustomerAccountsView.resx"&gt;
       &lt;DependentUpon&gt;CustomerAccountsView.cs&lt;/DependentUpon&gt;
       &lt;SubType&gt;Designer&lt;/SubType&gt;
     &lt;/EmbeddedResource&gt;

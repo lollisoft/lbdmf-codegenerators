@@ -86,12 +86,37 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.Properties
             }
         }
         
-        internal static System.Drawing.Bitmap BankTellerModuleCommand1 {
+<xsl:for-each select="formulare/formular[@applicationid=$ApplicationID]">
+<xsl:variable name="FormularID" select="@ID"/>
+<xsl:variable name="tempFormularName" select="@name"/>
+<xsl:variable name="FormularName">
+	<xsl:call-template name="SubstringReplace">
+		<xsl:with-param name="stringIn">
+	<xsl:call-template name="SubstringReplace">
+		<xsl:with-param name="stringIn">
+	<xsl:call-template name="SubstringReplace">
+		<xsl:with-param name="stringIn">
+			<xsl:value-of select="$tempFormularName"/>
+		</xsl:with-param>
+		<xsl:with-param name="substringIn" select="'-'"/>
+		<xsl:with-param name="substringOut" select="''"/>
+	</xsl:call-template>
+		</xsl:with-param>
+		<xsl:with-param name="substringIn" select="'>'"/>
+		<xsl:with-param name="substringOut" select="''"/>
+	</xsl:call-template>
+		</xsl:with-param>
+		<xsl:with-param name="substringIn" select="' '"/>
+		<xsl:with-param name="substringOut" select="''"/>
+	</xsl:call-template>
+</xsl:variable>
+        internal static System.Drawing.Bitmap <xsl:value-of select="$FormularName"/> {
             get {
-                object obj = ResourceManager.GetObject("BankTellerModuleCommand1", resourceCulture);
+                object obj = ResourceManager.GetObject("<xsl:value-of select="$FormularName"/>", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
+</xsl:for-each>
 
         /// &lt;summary&gt;
         ///   Looks up a localized string similar to <xsl:value-of select="$ApplicationName"/>Module.CustomerMenu.

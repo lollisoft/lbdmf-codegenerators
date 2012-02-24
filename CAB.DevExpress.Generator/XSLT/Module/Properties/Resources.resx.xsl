@@ -155,9 +155,34 @@
   &lt;data name="Edit32" type="System.Resources.ResXFileRef, System.Windows.Forms"&gt;
     &lt;value&gt;..\Resources\Edit32.png;System.Drawing.Bitmap, System.Drawing, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a&lt;/value&gt;
   &lt;/data&gt;
-  &lt;data name="BankTellerModuleCommand1" type="System.Resources.ResXFileRef, System.Windows.Forms"&gt;
-    &lt;value&gt;..\Resources\kthememgr.png;System.Drawing.Bitmap, System.Drawing, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a&lt;/value&gt;
+<xsl:for-each select="formulare/formular[@applicationid=$ApplicationID]">
+<xsl:variable name="FormularID" select="@ID"/>
+<xsl:variable name="tempFormularName" select="@name"/>
+<xsl:variable name="FormularName">
+	<xsl:call-template name="SubstringReplace">
+		<xsl:with-param name="stringIn">
+	<xsl:call-template name="SubstringReplace">
+		<xsl:with-param name="stringIn">
+	<xsl:call-template name="SubstringReplace">
+		<xsl:with-param name="stringIn">
+			<xsl:value-of select="$tempFormularName"/>
+		</xsl:with-param>
+		<xsl:with-param name="substringIn" select="'-'"/>
+		<xsl:with-param name="substringOut" select="''"/>
+	</xsl:call-template>
+		</xsl:with-param>
+		<xsl:with-param name="substringIn" select="'>'"/>
+		<xsl:with-param name="substringOut" select="''"/>
+	</xsl:call-template>
+		</xsl:with-param>
+		<xsl:with-param name="substringIn" select="' '"/>
+		<xsl:with-param name="substringOut" select="''"/>
+	</xsl:call-template>
+</xsl:variable>
+  &lt;data name="<xsl:value-of select="$FormularName"/>" type="System.Resources.ResXFileRef, System.Windows.Forms"&gt;
+    &lt;value&gt;..\Resources\<xsl:value-of select="@toolbarimage"/>;System.Drawing.Bitmap, System.Drawing, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a&lt;/value&gt;
   &lt;/data&gt;
+</xsl:for-each>
 &lt;/root&gt;
 </xsl:template>
 </xsl:stylesheet>

@@ -19,18 +19,6 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 			InitializeComponent();
 		}
 
-        [CommandHandler("Command 1")]
-        public void OnAcceptCustomer(object sender, EventArgs e)
-        {
-            XtraMessageBox.Show("Command 1 issued");
-        }
-
-        [CommandHandler("Command 2")]
-        public void OnAcceptCustomer1(object sender, EventArgs e)
-        {
-            XtraMessageBox.Show("Command 2 issued");
-        }
-
 		public ISmartPartInfo GetSmartPartInfo(Type smartPartInfoType)
 		{
 			return infoProvider.GetSmartPartInfo(smartPartInfoType);

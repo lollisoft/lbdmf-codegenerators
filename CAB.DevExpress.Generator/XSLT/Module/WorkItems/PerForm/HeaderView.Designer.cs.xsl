@@ -128,7 +128,7 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 			// 
 			this.txt<xsl:value-of select="@name"/>.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
 			                                                                 | System.Windows.Forms.AnchorStyles.Right)));
-			this.txt<xsl:value-of select="@name"/>.DataBindings.Add(new System.Windows.Forms.Binding("EditValue", this.<xsl:value-of select="$FormularName"/>BindingSource, "<xsl:value-of select="@name"/>", true));
+			this.txt<xsl:value-of select="@name"/>.DataBindings.Add(new System.Windows.Forms.Binding("EditValue", this.<xsl:value-of select="$FormularName"/>BindingSource, "_<xsl:value-of select="@name"/>", true));
 			this.txt<xsl:value-of select="@name"/>.Location = new System.Drawing.Point(73, <xsl:value-of select="position()*26+6"/>);
 			this.txt<xsl:value-of select="@name"/>.Name = "txt<xsl:value-of select="@name"/>";
 			this.txt<xsl:value-of select="@name"/>.Properties.ReadOnly = true;

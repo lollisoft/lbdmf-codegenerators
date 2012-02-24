@@ -29,6 +29,7 @@ using Microsoft.Practices.CompositeUI.Commands;
 using Microsoft.Practices.CompositeUI.EventBroker;
 using Microsoft.Practices.CompositeUI.Services;
 using Microsoft.Practices.CompositeUI.SmartParts;
+using DevExpress.XtraEditors;
 
 namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-of select="$ApplicationName"/>
 {
@@ -196,6 +197,37 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
             var xtraWindow = new XtraWindowWorkspace();
             xtraWindow.Show(SmartParts[SmartPartNames.HelpAbout], smartPartInfo);
         }
+
+<xsl:for-each select="formulare/formular[@applicationid=$ApplicationID]">
+<xsl:variable name="FormularID" select="@ID"/>
+<xsl:variable name="tempFormularName" select="@name"/>
+<xsl:variable name="FormularName">
+	<xsl:call-template name="SubstringReplace">
+		<xsl:with-param name="stringIn">
+	<xsl:call-template name="SubstringReplace">
+		<xsl:with-param name="stringIn">
+	<xsl:call-template name="SubstringReplace">
+		<xsl:with-param name="stringIn">
+			<xsl:value-of select="$tempFormularName"/>
+		</xsl:with-param>
+		<xsl:with-param name="substringIn" select="'-'"/>
+		<xsl:with-param name="substringOut" select="''"/>
+	</xsl:call-template>
+		</xsl:with-param>
+		<xsl:with-param name="substringIn" select="'>'"/>
+		<xsl:with-param name="substringOut" select="''"/>
+	</xsl:call-template>
+		</xsl:with-param>
+		<xsl:with-param name="substringIn" select="' '"/>
+		<xsl:with-param name="substringOut" select="''"/>
+	</xsl:call-template>
+</xsl:variable>
+        [CommandHandler("<xsl:value-of select="@menuname"/>")]
+        public void On<xsl:value-of select="$FormularName"/>(object sender, EventArgs e)
+        {
+            XtraMessageBox.Show("<xsl:value-of select="@menuname"/> issued");
+        }
+</xsl:for-each>
 
 		[CommandHandler(CommandNames.HelpAbout)]
 		public void OnHelpAbout(object sender, EventArgs e)
