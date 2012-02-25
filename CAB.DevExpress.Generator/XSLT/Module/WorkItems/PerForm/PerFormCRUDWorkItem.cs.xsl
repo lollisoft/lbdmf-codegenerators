@@ -108,7 +108,8 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
         [CommandHandler("Delete")]
         public void OnDelete(object sender, EventArgs e)
         {
-			if (!EnableSharedCRUDEvents) return;
+			if (!EnableSharedCRUDEvents ) return;
+			if (<xsl:value-of select="$FormularName"/>SimpleCRUDFormView.IsDisposed) return;
             XtraMessageBox.Show("<xsl:value-of select="$FormularName"/> Delete clicked");
         }
 
@@ -116,6 +117,7 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
         public void OnNew(object sender, EventArgs e)
         {
 			if (!EnableSharedCRUDEvents) return;
+			if (<xsl:value-of select="$FormularName"/>SimpleCRUDFormView.IsDisposed) return;
             XtraMessageBox.Show("<xsl:value-of select="$FormularName"/> New clicked");
         }
 
@@ -123,6 +125,7 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
         public void OnFirst(object sender, EventArgs e)
         {
 			if (!EnableSharedCRUDEvents) return;
+			if (<xsl:value-of select="$FormularName"/>SimpleCRUDFormView.IsDisposed) return;
             XtraMessageBox.Show("<xsl:value-of select="$FormularName"/> First clicked");
         }
 
@@ -130,6 +133,7 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
         public void OnPrevious(object sender, EventArgs e)
         {
 			if (!EnableSharedCRUDEvents) return;
+			if (<xsl:value-of select="$FormularName"/>SimpleCRUDFormView.IsDisposed) return;
             XtraMessageBox.Show("<xsl:value-of select="$FormularName"/> Previous clicked");
         }
 
@@ -137,6 +141,7 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
         public void OnNext(object sender, EventArgs e)
         {
 			if (!EnableSharedCRUDEvents) return;
+			if (<xsl:value-of select="$FormularName"/>SimpleCRUDFormView.IsDisposed) return;
             XtraMessageBox.Show("<xsl:value-of select="$FormularName"/> Next clicked");
         }
 
@@ -144,6 +149,7 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
         public void OnLast(object sender, EventArgs e)
         {
 			if (!EnableSharedCRUDEvents) return;
+			if (<xsl:value-of select="$FormularName"/>SimpleCRUDFormView.IsDisposed) return;
             XtraMessageBox.Show("<xsl:value-of select="$FormularName"/> Last clicked");
         }
 		
