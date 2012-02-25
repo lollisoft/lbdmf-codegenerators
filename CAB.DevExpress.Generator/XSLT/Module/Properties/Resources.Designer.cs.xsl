@@ -86,6 +86,55 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.Properties
             }
         }
         
+        internal static System.Drawing.Bitmap CommitRow {
+            get {
+                object obj = ResourceManager.GetObject("CommitRow", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+
+        internal static System.Drawing.Bitmap DeleteRow {
+            get {
+                object obj = ResourceManager.GetObject("DeleteRow", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+
+        internal static System.Drawing.Bitmap NewRow {
+            get {
+                object obj = ResourceManager.GetObject("NewRow", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+
+        internal static System.Drawing.Bitmap FirstRow {
+            get {
+                object obj = ResourceManager.GetObject("FirstRow", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+
+        internal static System.Drawing.Bitmap PreviousRow {
+            get {
+                object obj = ResourceManager.GetObject("PreviousRow", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+
+        internal static System.Drawing.Bitmap NextRow {
+            get {
+                object obj = ResourceManager.GetObject("NextRow", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+
+        internal static System.Drawing.Bitmap LastRow {
+            get {
+                object obj = ResourceManager.GetObject("LastRow", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+		
 <xsl:for-each select="formulare/formular[@applicationid=$ApplicationID]">
 <xsl:variable name="FormularID" select="@ID"/>
 <xsl:variable name="tempFormularName" select="@name"/>

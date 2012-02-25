@@ -28,6 +28,7 @@ using Microsoft.Practices.CompositeUI.EventBroker;
 using Microsoft.Practices.CompositeUI.SmartParts;
 using Microsoft.Practices.CompositeUI.Utility;
 using Microsoft.Practices.CompositeUI.WinForms;
+using DevExpress.XtraEditors;
 
 namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-of select="$FormularName"/>
 {
@@ -35,7 +36,20 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 	{
 		public static readonly string <xsl:value-of select="$FormularName"/>DETAIL_TABWORKSPACE = "tabbedWorkspace1";
 
+		private WorkItem parentWorkItem;
+		
+		// React upon CRUD events only when active
+		bool EnableSharedCRUDEvents;
+
+		[ServiceDependency]
+		public WorkItem ParentWorkItem
+		{
+			set { parentWorkItem = value; }
+		}
+
+		
 		private BarItem edit<xsl:value-of select="$FormularName"/>MenuItem1;
+		
 		private <xsl:value-of select="$FormularName"/>SimpleCRUDFormView<xsl:value-of select="' '"/><xsl:value-of select="$FormularName"/>SimpleCRUDFormView;
 		private BarStaticItem addressLabel;
 
@@ -84,8 +98,55 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
             this.Activate();
         }
 
-        
+        [CommandHandler("Save")]
+        public void OnSave(object sender, EventArgs e)
+        {
+			if (!EnableSharedCRUDEvents) return;
+			XtraMessageBox.Show("<xsl:value-of select="$FormularName"/> Save clicked");
+        }
 
+        [CommandHandler("Delete")]
+        public void OnDelete(object sender, EventArgs e)
+        {
+			if (!EnableSharedCRUDEvents) return;
+            XtraMessageBox.Show("<xsl:value-of select="$FormularName"/> Delete clicked");
+        }
+
+        [CommandHandler("New")]
+        public void OnNew(object sender, EventArgs e)
+        {
+			if (!EnableSharedCRUDEvents) return;
+            XtraMessageBox.Show("<xsl:value-of select="$FormularName"/> New clicked");
+        }
+
+        [CommandHandler("First")]
+        public void OnFirst(object sender, EventArgs e)
+        {
+			if (!EnableSharedCRUDEvents) return;
+            XtraMessageBox.Show("<xsl:value-of select="$FormularName"/> First clicked");
+        }
+
+        [CommandHandler("Previous")]
+        public void OnPrevious(object sender, EventArgs e)
+        {
+			if (!EnableSharedCRUDEvents) return;
+            XtraMessageBox.Show("<xsl:value-of select="$FormularName"/> Previous clicked");
+        }
+
+        [CommandHandler("Next")]
+        public void OnNext(object sender, EventArgs e)
+        {
+			if (!EnableSharedCRUDEvents) return;
+            XtraMessageBox.Show("<xsl:value-of select="$FormularName"/> Next clicked");
+        }
+
+        [CommandHandler("Last")]
+        public void OnLast(object sender, EventArgs e)
+        {
+			if (!EnableSharedCRUDEvents) return;
+            XtraMessageBox.Show("<xsl:value-of select="$FormularName"/> Last clicked");
+        }
+		
 		private void UpdateUserAddressLabel(<xsl:value-of select="$ApplicationName"/>Common.<xsl:value-of select="$FormularName"/><xsl:value-of select="' '"/><xsl:value-of select="$FormularName"/>)
 		{
 			if (addressLabel != null) return;
@@ -95,28 +156,40 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 			addressLabel.Caption = <xsl:value-of select="$FormularName"/>.ToString(); //<xsl:value-of select="$FormularName"/>.Address1;
 		}
 
+        private void createCommand(string BankTellerRibbonGroup, string Caption, BarItem command1, string extensionSite)
+        {
+            //extensionSite = ExtensionSiteNames.File;
+            // add also the the Quick Access Toolbar and to the ApplicationMenu
+            parentWorkItem.UIExtensionSites[ExtensionSiteNames.RibbonQuickAccessToolbar].Add(command1);
+            parentWorkItem.UIExtensionSites[BankTellerRibbonGroup].Add(command1);
+
+            parentWorkItem.Commands[Caption].AddInvoker(command1, "ItemClick");
+        }
+
+        private void CreateBarButtonItem(string BankTellerRibbonGroup, string extensionSite, string Caption, Bitmap icon, ref BarItem item)
+        {
+            if (item == null)
+            {
+                item = new BarButtonItem
+                {
+                    Caption = Caption,
+                    Hint = Caption,
+                    Glyph = icon,
+                    LargeGlyph = icon
+                };
+                //UIExtensionSites[ExtensionSiteNames.File].Add(item);
+				createCommand(BankTellerRibbonGroup, Caption, item, extensionSite);
+            }
+        }
+
 		private void AddMenuItems()
 		{
-			if (edit<xsl:value-of select="$FormularName"/>MenuItem1 != null) return;
-
-            const string editCaption = "Edit";
-            edit<xsl:value-of select="$FormularName"/>MenuItem1 = new BarButtonItem 
-                                        {
-                                            Caption = editCaption,
-                                            Hint = editCaption,
-                                            Glyph = Resources.Edit16,
-                                            LargeGlyph = Resources.Edit32
-                                        };
-#if UseRibbonForm
-            UIExtensionSites[ExtensionSiteNames.File].Add(edit<xsl:value-of select="$FormularName"/>MenuItem1);
-#else
-			UIExtensionSites[Resources.<xsl:value-of select="$FormularName"/>MenuExtensionSite].Add(edit<xsl:value-of select="$FormularName"/>MenuItem1);
-            UIExtensionSites[ExtensionSiteNames.ToolBar].Add(edit<xsl:value-of select="$FormularName"/>MenuItem1);
-#endif
 		}
 
 		private void SetUIElementVisibility(bool visible)
 		{
+			EnableSharedCRUDEvents = visible;
+
 			if (edit<xsl:value-of select="$FormularName"/>MenuItem1 != null)
 				edit<xsl:value-of select="$FormularName"/>MenuItem1.Visibility = visible ? BarItemVisibility.Always : BarItemVisibility.Never;
 

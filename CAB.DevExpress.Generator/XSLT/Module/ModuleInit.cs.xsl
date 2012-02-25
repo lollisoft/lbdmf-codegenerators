@@ -24,6 +24,7 @@ using DevExpress.XtraEditors;
 using DevExpress.XtraBars;
 using DevExpress.XtraBars.Ribbon;
 using <xsl:value-of select="$ApplicationName"/>Module.Properties;
+using System.Drawing;
 
 namespace <xsl:value-of select="$ApplicationName"/>Module
 {
@@ -41,6 +42,15 @@ namespace <xsl:value-of select="$ApplicationName"/>Module
 			this.workItem = workItem;
 		}
 
+		private BarButtonItem editMenuItemSave;
+        private BarButtonItem editMenuItemNew;
+        private BarButtonItem editMenuItemDelete;
+        private BarButtonItem editMenuItemFirst;
+        private BarButtonItem editMenuItemPrevious;
+        private BarButtonItem editMenuItemNext;
+        private BarButtonItem editMenuItemLast;
+
+		
 		public override void Load()
 		{
 			AddCustomerMenuItem();
@@ -63,6 +73,7 @@ namespace <xsl:value-of select="$ApplicationName"/>Module
             //RibbonPage ribbonPage = new RibbonPage(ExtensionSiteNames.RibbonLookAndFeel);
             string BankTellerRibbon = "BankTeller";
             string BankTellerRibbonGroup = "BankTeller Group";
+            string BankTellerRibbonCRUDGroup = "BankTeller CRUD Group";
 
             try
             {
@@ -73,6 +84,10 @@ namespace <xsl:value-of select="$ApplicationName"/>Module
                 RibbonPageGroup ribbonGroup = new RibbonPageGroup(BankTellerRibbonGroup);
                 workItem.UIExtensionSites[BankTellerRibbon].Add&lt;RibbonPageGroup&gt;(ribbonGroup);
                 workItem.UIExtensionSites.RegisterSite(BankTellerRibbonGroup, ribbonGroup);
+
+                RibbonPageGroup ribbonCRUDGroup = new RibbonPageGroup(BankTellerRibbonCRUDGroup);
+                workItem.UIExtensionSites[BankTellerRibbon].Add&lt;RibbonPageGroup&gt;(ribbonCRUDGroup);
+                workItem.UIExtensionSites.RegisterSite(BankTellerRibbonCRUDGroup, ribbonCRUDGroup);
 
 <xsl:for-each select="formulare/formular[@applicationid=$ApplicationID]">
 <xsl:variable name="FormularID" select="@ID"/>
@@ -108,8 +123,16 @@ namespace <xsl:value-of select="$ApplicationName"/>Module
                     LargeGlyph = Resources.<xsl:value-of select="$FormularName"/>,
                     //ItemShortcut = new BarShortcut(Keys.Control | Keys.A)
                 };
-                createCommand(BankTellerRibbonGroup, <xsl:value-of select="$FormularName"/>, btn<xsl:value-of select="$FormularName"/>);
+                createCommandButton(BankTellerRibbonGroup, <xsl:value-of select="$FormularName"/>, btn<xsl:value-of select="$FormularName"/>);
 </xsl:for-each>
+
+            CreateBarButtonItem(BankTellerRibbonCRUDGroup, "Save", Resources.CommitRow, ref editMenuItemSave);
+            CreateBarButtonItem(BankTellerRibbonCRUDGroup, "Delete", Resources.DeleteRow, ref editMenuItemDelete);
+            CreateBarButtonItem(BankTellerRibbonCRUDGroup, "New", Resources.NewRow, ref editMenuItemNew);
+            CreateBarButtonItem(BankTellerRibbonCRUDGroup, "First", Resources.FirstRow, ref editMenuItemFirst);
+            CreateBarButtonItem(BankTellerRibbonCRUDGroup, "Previous", Resources.PreviousRow, ref editMenuItemPrevious);
+            CreateBarButtonItem(BankTellerRibbonCRUDGroup, "Next", Resources.NextRow, ref editMenuItemNext);
+            CreateBarButtonItem(BankTellerRibbonCRUDGroup, "Last", Resources.LastRow, ref editMenuItemLast);
             }
             catch (Exception e)
             {
@@ -117,7 +140,7 @@ namespace <xsl:value-of select="$ApplicationName"/>Module
             }
         }
 
-        private void createCommand(string BankTellerRibbonGroup, string acceptCustomerCaption, BarButtonItem command1)
+        private void createCommandButton(string BankTellerRibbonGroup, string acceptCustomerCaption, BarButtonItem command1)
         {
             string extensionSite;
 #if UseRibbonForm
@@ -134,6 +157,22 @@ namespace <xsl:value-of select="$ApplicationName"/>Module
                 workItem.UIExtensionSites[ExtensionSiteNames.ToolBar].Add(command1);
 #endif
             workItem.Commands[acceptCustomerCaption].AddInvoker(command1, "ItemClick");
+        }
+
+        private void CreateBarButtonItem(string BankTellerRibbonGroup, string Caption, Bitmap icon, ref BarButtonItem item)
+        {
+            if (item == null)
+            {
+                item = new BarButtonItem
+                {
+                    Caption = Caption,
+                    Hint = Caption,
+                    Glyph = icon,
+                    LargeGlyph = icon
+                };
+                //UIExtensionSites[ExtensionSiteNames.File].Add(item);
+				createCommandButton(BankTellerRibbonGroup, Caption, item);
+            }
         }
 
 		private void AddCustomerMenuItem()
