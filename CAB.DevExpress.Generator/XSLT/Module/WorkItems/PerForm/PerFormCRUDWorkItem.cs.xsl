@@ -51,7 +51,10 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 
 		public void Show(IWorkspace parentWorkspace)
 		{
-			<xsl:value-of select="$FormularName"/>SimpleCRUDFormView = Items.AddNew&lt;<xsl:value-of select="$FormularName"/>SimpleCRUDFormView&gt;();
+            if (<xsl:value-of select="$FormularName"/>SimpleCRUDFormView != null &amp;&amp; <xsl:value-of select="$FormularName"/>SimpleCRUDFormView.IsDisposed)
+	    		<xsl:value-of select="$FormularName"/>SimpleCRUDFormView = Items.AddNew&lt;<xsl:value-of select="$FormularName"/>SimpleCRUDFormView&gt;();
+            else if (<xsl:value-of select="$FormularName"/>SimpleCRUDFormView == null)
+                <xsl:value-of select="$FormularName"/>SimpleCRUDFormView = Items.AddNew&lt;<xsl:value-of select="$FormularName"/>SimpleCRUDFormView&gt;();
 
 			AddMenuItems();
 
