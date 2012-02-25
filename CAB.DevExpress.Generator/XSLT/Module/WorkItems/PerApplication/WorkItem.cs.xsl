@@ -19,7 +19,32 @@ using System.Windows.Forms;
 using <xsl:value-of select="$ApplicationName"/>Common;
 using <xsl:value-of select="$ApplicationName"/>Module.Constants;
 using <xsl:value-of select="$ApplicationName"/>Module.Properties;
-using <xsl:value-of select="$ApplicationName"/>Module.WorkItems.Customer;
+<xsl:for-each select="formulare/formular[@applicationid=$ApplicationID]">
+<xsl:variable name="FormularID" select="@ID"/>
+<xsl:variable name="tempFormularName" select="@name"/>
+<xsl:variable name="FormularName">
+	<xsl:call-template name="SubstringReplace">
+		<xsl:with-param name="stringIn">
+	<xsl:call-template name="SubstringReplace">
+		<xsl:with-param name="stringIn">
+	<xsl:call-template name="SubstringReplace">
+		<xsl:with-param name="stringIn">
+			<xsl:value-of select="$tempFormularName"/>
+		</xsl:with-param>
+		<xsl:with-param name="substringIn" select="'-'"/>
+		<xsl:with-param name="substringOut" select="''"/>
+	</xsl:call-template>
+		</xsl:with-param>
+		<xsl:with-param name="substringIn" select="'>'"/>
+		<xsl:with-param name="substringOut" select="''"/>
+	</xsl:call-template>
+		</xsl:with-param>
+		<xsl:with-param name="substringIn" select="' '"/>
+		<xsl:with-param name="substringOut" select="''"/>
+	</xsl:call-template>
+</xsl:variable>
+using <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-of select="$FormularName"/>;
+</xsl:for-each>
 using CABDevExpress.SmartPartInfos;
 using CABDevExpress.Workspaces;
 using DevExpress.XtraBars;
@@ -225,7 +250,14 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
         [CommandHandler("<xsl:value-of select="@menuname"/>")]
         public void On<xsl:value-of select="$FormularName"/>(object sender, EventArgs e)
         {
-            XtraMessageBox.Show("<xsl:value-of select="@menuname"/> issued");
+            var workItem = WorkItems.Get&lt;<xsl:value-of select="$FormularName"/>CRUDWorkItem&gt;("<xsl:value-of select="$FormularName"/>");
+
+            if (workItem == null)
+            {
+                workItem = WorkItems.AddNew&lt;<xsl:value-of select="$FormularName"/>CRUDWorkItem&gt;("<xsl:value-of select="$FormularName"/>");
+            }
+
+            workItem.Show(contentWorkspace);
         }
 </xsl:for-each>
 

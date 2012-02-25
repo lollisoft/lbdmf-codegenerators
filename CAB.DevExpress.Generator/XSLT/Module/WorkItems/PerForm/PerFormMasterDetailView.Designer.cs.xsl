@@ -15,7 +15,7 @@
 // FITNESS FOR A PARTICULAR PURPOSE.
 //===============================================================================
 
-using <xsl:value-of select="$FormularName"/>=<xsl:value-of select="$ApplicationName"/>Common.<xsl:value-of select="$FormularName"/>;
+//using <xsl:value-of select="$FormularName"/>=<xsl:value-of select="$ApplicationName"/>Common.<xsl:value-of select="$FormularName"/>;
 
                                                                     <!-- Master Sonderfall -->
 namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.Customer
@@ -59,7 +59,7 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.Customer
 			// 
 			// <xsl:value-of select="$FormularName"/>BindingSource
 			// 
-			this.<xsl:value-of select="$FormularName"/>BindingSource.DataSource = typeof(<xsl:value-of select="$FormularName"/>);
+			this.<xsl:value-of select="$FormularName"/>BindingSource.DataSource = typeof(<xsl:value-of select="$ApplicationName"/>Common.<xsl:value-of select="$FormularName"/>);
 			// 
 			// gridAccounts
 			// 

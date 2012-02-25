@@ -139,6 +139,38 @@
     &lt;/Compile&gt;
     &lt;Compile Include="WorkItems\Customer\CustomerSummaryController.cs" /&gt;
     &lt;Compile Include="WorkItems\Customer\CustomerWorkItem.cs" /&gt;
+<xsl:for-each select="formulare/formular[@applicationid=$ApplicationID]">
+<xsl:variable name="FormularID" select="@ID"/>
+<xsl:variable name="tempFormularName" select="@name"/>
+<xsl:variable name="FormularName">
+	<xsl:call-template name="SubstringReplace">
+		<xsl:with-param name="stringIn">
+	<xsl:call-template name="SubstringReplace">
+		<xsl:with-param name="stringIn">
+	<xsl:call-template name="SubstringReplace">
+		<xsl:with-param name="stringIn">
+			<xsl:value-of select="$tempFormularName"/>
+		</xsl:with-param>
+		<xsl:with-param name="substringIn" select="'-'"/>
+		<xsl:with-param name="substringOut" select="''"/>
+	</xsl:call-template>
+		</xsl:with-param>
+		<xsl:with-param name="substringIn" select="'>'"/>
+		<xsl:with-param name="substringOut" select="''"/>
+	</xsl:call-template>
+		</xsl:with-param>
+		<xsl:with-param name="substringIn" select="' '"/>
+		<xsl:with-param name="substringOut" select="''"/>
+	</xsl:call-template>
+</xsl:variable>
+    &lt;Compile Include="WorkItems\<xsl:value-of select="$FormularName"/>\<xsl:value-of select="$FormularName"/>CRUDWorkItem.cs" /&gt;
+    &lt;Compile Include="WorkItems\<xsl:value-of select="$FormularName"/>\<xsl:value-of select="$FormularName"/>SimpleCRUDFormView.cs"&gt;
+      &lt;SubType&gt;UserControl&lt;/SubType&gt;
+    &lt;/Compile&gt;
+    &lt;Compile Include="WorkItems\<xsl:value-of select="$FormularName"/>\<xsl:value-of select="$FormularName"/>SimpleCRUDFormView.Designer.cs"&gt;
+      &lt;DependentUpon&gt;<xsl:value-of select="$FormularName"/>SimpleCRUDFormView.cs&lt;/DependentUpon&gt;
+    &lt;/Compile&gt;
+</xsl:for-each>
     &lt;Compile Include="WorkItems\Customer\CustomerHeaderView.cs"&gt;
       &lt;SubType&gt;UserControl&lt;/SubType&gt;
     &lt;/Compile&gt;
@@ -211,6 +243,35 @@
       &lt;DependentUpon&gt;CustomerCommentsView.cs&lt;/DependentUpon&gt;
       &lt;SubType&gt;Designer&lt;/SubType&gt;
     &lt;/EmbeddedResource&gt;
+<xsl:for-each select="formulare/formular[@applicationid=$ApplicationID]">
+<xsl:variable name="FormularID" select="@ID"/>
+<xsl:variable name="tempFormularName" select="@name"/>
+<xsl:variable name="FormularName">
+	<xsl:call-template name="SubstringReplace">
+		<xsl:with-param name="stringIn">
+	<xsl:call-template name="SubstringReplace">
+		<xsl:with-param name="stringIn">
+	<xsl:call-template name="SubstringReplace">
+		<xsl:with-param name="stringIn">
+			<xsl:value-of select="$tempFormularName"/>
+		</xsl:with-param>
+		<xsl:with-param name="substringIn" select="'-'"/>
+		<xsl:with-param name="substringOut" select="''"/>
+	</xsl:call-template>
+		</xsl:with-param>
+		<xsl:with-param name="substringIn" select="'>'"/>
+		<xsl:with-param name="substringOut" select="''"/>
+	</xsl:call-template>
+		</xsl:with-param>
+		<xsl:with-param name="substringIn" select="' '"/>
+		<xsl:with-param name="substringOut" select="''"/>
+	</xsl:call-template>
+</xsl:variable>
+    &lt;EmbeddedResource Include="WorkItems\<xsl:value-of select="$FormularName"/>\<xsl:value-of select="$FormularName"/>SimpleCRUDFormView.resx"&gt;
+      &lt;DependentUpon&gt;<xsl:value-of select="$FormularName"/>SimpleCRUDFormView.cs&lt;/DependentUpon&gt;
+      &lt;SubType&gt;Designer&lt;/SubType&gt;
+    &lt;/EmbeddedResource&gt;
+</xsl:for-each>	
     &lt;EmbeddedResource Include="WorkItems\Customer\CustomerHeaderView.resx"&gt;
       &lt;DependentUpon&gt;CustomerHeaderView.cs&lt;/DependentUpon&gt;
       &lt;SubType&gt;Designer&lt;/SubType&gt;
