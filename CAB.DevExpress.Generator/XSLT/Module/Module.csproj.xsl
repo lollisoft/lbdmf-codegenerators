@@ -170,6 +170,12 @@
     &lt;Compile Include="WorkItems\<xsl:value-of select="$FormularName"/>\<xsl:value-of select="$FormularName"/>SimpleCRUDFormView.Designer.cs"&gt;
       &lt;DependentUpon&gt;<xsl:value-of select="$FormularName"/>SimpleCRUDFormView.cs&lt;/DependentUpon&gt;
     &lt;/Compile&gt;
+    &lt;Compile Include="WorkItems\<xsl:value-of select="$FormularName"/>\<xsl:value-of select="$FormularName"/>LayoutCRUDFormView.cs"&gt;
+      &lt;SubType&gt;UserControl&lt;/SubType&gt;
+    &lt;/Compile&gt;
+    &lt;Compile Include="WorkItems\<xsl:value-of select="$FormularName"/>\<xsl:value-of select="$FormularName"/>LayoutCRUDFormView.Designer.cs"&gt;
+      &lt;DependentUpon&gt;<xsl:value-of select="$FormularName"/>LayoutCRUDFormView.cs&lt;/DependentUpon&gt;
+    &lt;/Compile&gt;
 </xsl:for-each>
     &lt;Compile Include="WorkItems\Customer\CustomerHeaderView.cs"&gt;
       &lt;SubType&gt;UserControl&lt;/SubType&gt;
@@ -269,6 +275,10 @@
 </xsl:variable>
     &lt;EmbeddedResource Include="WorkItems\<xsl:value-of select="$FormularName"/>\<xsl:value-of select="$FormularName"/>SimpleCRUDFormView.resx"&gt;
       &lt;DependentUpon&gt;<xsl:value-of select="$FormularName"/>SimpleCRUDFormView.cs&lt;/DependentUpon&gt;
+      &lt;SubType&gt;Designer&lt;/SubType&gt;
+    &lt;/EmbeddedResource&gt;
+    &lt;EmbeddedResource Include="WorkItems\<xsl:value-of select="$FormularName"/>\<xsl:value-of select="$FormularName"/>LayoutCRUDFormView.resx"&gt;
+      &lt;DependentUpon&gt;<xsl:value-of select="$FormularName"/>LayoutCRUDFormView.cs&lt;/DependentUpon&gt;
       &lt;SubType&gt;Designer&lt;/SubType&gt;
     &lt;/EmbeddedResource&gt;
 </xsl:for-each>	

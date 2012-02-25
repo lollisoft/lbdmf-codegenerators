@@ -105,6 +105,9 @@
 <xsl:import href="Module/WorkItems/PerForm/SimpleCRUDFormView.Designer.cs.xsl"/>
 <xsl:import href="Module/WorkItems/PerForm/SimpleCRUDFormView.cs.xsl"/>
 
+<xsl:import href="Module/WorkItems/PerForm/LayoutCRUDFormView.resx.xsl"/>
+<xsl:import href="Module/WorkItems/PerForm/LayoutCRUDFormView.Designer.cs.xsl"/>
+<xsl:import href="Module/WorkItems/PerForm/LayoutCRUDFormView.cs.xsl"/>
 
 <xsl:import href="Module/WorkItems/PerForm/PerFormCRUDWorkItem.cs.xsl"/>
 
@@ -761,10 +764,32 @@ InternalDBName <xsl:value-of select="$InternalDBName"/>
 </xsl:call-template>
 </exsl:document>
 
+<exsl:document href="DevExpressSmartClient/{$ApplicationName}/Module/WorkItems/{$FormularName}/{$FormularName}LayoutCRUDFormView.resx" method="text">
+<xsl:call-template name="LayoutCRUDFormView.resx">
+		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
+		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
+		<xsl:with-param name="FormularID" select="$FormularID"/>
+		<xsl:with-param name="FormularName" select="$FormularName"/>
+</xsl:call-template>
+</exsl:document>
 
+<exsl:document href="DevExpressSmartClient/{$ApplicationName}/Module/WorkItems/{$FormularName}/{$FormularName}LayoutCRUDFormView.Designer.cs" method="text">
+<xsl:call-template name="LayoutCRUDFormView.Designer.cs">
+		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
+		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
+		<xsl:with-param name="FormularID" select="$FormularID"/>
+		<xsl:with-param name="FormularName" select="$FormularName"/>
+</xsl:call-template>
+</exsl:document>
 
-
-
+<exsl:document href="DevExpressSmartClient/{$ApplicationName}/Module/WorkItems/{$FormularName}/{$FormularName}LayoutCRUDFormView.cs" method="text">
+<xsl:call-template name="LayoutCRUDFormView.cs">
+		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
+		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
+		<xsl:with-param name="FormularID" select="$FormularID"/>
+		<xsl:with-param name="FormularName" select="$FormularName"/>
+</xsl:call-template>
+</exsl:document>
 
 <exsl:document href="DevExpressSmartClient/{$ApplicationName}/Module/WorkItems/{$FormularName}/{$FormularName}SimpleCRUDFormView.resx" method="text">
 <xsl:call-template name="SimpleCRUDFormView.resx">

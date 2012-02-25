@@ -51,6 +51,7 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 		private BarItem edit<xsl:value-of select="$FormularName"/>MenuItem1;
 		
 		private <xsl:value-of select="$FormularName"/>SimpleCRUDFormView<xsl:value-of select="' '"/><xsl:value-of select="$FormularName"/>SimpleCRUDFormView;
+		private <xsl:value-of select="$FormularName"/>LayoutCRUDFormView<xsl:value-of select="' '"/><xsl:value-of select="$FormularName"/>LayoutCRUDFormView;
 		private BarStaticItem addressLabel;
 
 		// This event is published to indicate that the module would like to
@@ -63,13 +64,30 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 		[EventPublication(EventNames.StatusUpdate, PublicationScope.Global)]
 		public event EventHandler&lt;DataEventArgs&lt;string&gt;&gt; UpdateStatusTextEvent;
 
-		public void Show(IWorkspace parentWorkspace)
+		bool IsLayout;
+		
+		protected void ShowSimple()
 		{
+			IsLayout = false;
             if (<xsl:value-of select="$FormularName"/>SimpleCRUDFormView != null &amp;&amp; <xsl:value-of select="$FormularName"/>SimpleCRUDFormView.IsDisposed)
 	    		<xsl:value-of select="$FormularName"/>SimpleCRUDFormView = Items.AddNew&lt;<xsl:value-of select="$FormularName"/>SimpleCRUDFormView&gt;();
             else if (<xsl:value-of select="$FormularName"/>SimpleCRUDFormView == null)
                 <xsl:value-of select="$FormularName"/>SimpleCRUDFormView = Items.AddNew&lt;<xsl:value-of select="$FormularName"/>SimpleCRUDFormView&gt;();
+		}
 
+		protected void ShowLayout()
+		{
+			IsLayout = true;
+            if (<xsl:value-of select="$FormularName"/>LayoutCRUDFormView != null &amp;&amp; <xsl:value-of select="$FormularName"/>LayoutCRUDFormView.IsDisposed)
+	    		<xsl:value-of select="$FormularName"/>LayoutCRUDFormView = Items.AddNew&lt;<xsl:value-of select="$FormularName"/>LayoutCRUDFormView&gt;();
+            else if (<xsl:value-of select="$FormularName"/>LayoutCRUDFormView == null)
+                <xsl:value-of select="$FormularName"/>LayoutCRUDFormView = Items.AddNew&lt;<xsl:value-of select="$FormularName"/>LayoutCRUDFormView&gt;();
+		}
+		
+		public void Show(IWorkspace parentWorkspace)
+		{
+			ShowLayout();
+			
 			AddMenuItems();
 
 			var <xsl:value-of select="$FormularName"/> = (<xsl:value-of select="$ApplicationName"/>Common.<xsl:value-of select="$FormularName"/>)State[WorkItemStates.<xsl:value-of select="$FormularName"/>];
@@ -79,8 +97,17 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 			                    	{
 			                    		Title = ""//<xsl:value-of select="$FormularName"/>.ToString()
 			                    	};
-			<xsl:value-of select="$FormularName"/>SimpleCRUDFormView.Dock = DockStyle.Fill;
-			parentWorkspace.Show(<xsl:value-of select="$FormularName"/>SimpleCRUDFormView, smartPartInfo);
+									
+			if (IsLayout)
+			{
+				<xsl:value-of select="$FormularName"/>LayoutCRUDFormView.Dock = DockStyle.Fill;
+				parentWorkspace.Show(<xsl:value-of select="$FormularName"/>LayoutCRUDFormView, smartPartInfo);
+			}
+			else
+			{
+				<xsl:value-of select="$FormularName"/>SimpleCRUDFormView.Dock = DockStyle.Fill;
+				parentWorkspace.Show(<xsl:value-of select="$FormularName"/>SimpleCRUDFormView, smartPartInfo);
+			}
 
 			//UpdateUserAddressLabel(<xsl:value-of select="$FormularName"/>);
 
@@ -94,22 +121,38 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 
         void parentWorkspace_SmartPartActivated(object sender, WorkspaceEventArgs e)
         {
-        if ((e.SmartPart==<xsl:value-of select="$FormularName"/>SimpleCRUDFormView)&amp;&amp; (this.Status==WorkItemStatus.Inactive))
-            this.Activate();
+			if (IsLayout)
+			{
+				if ((e.SmartPart==<xsl:value-of select="$FormularName"/>LayoutCRUDFormView)&amp;&amp; (this.Status==WorkItemStatus.Inactive))
+					this.Activate();
+			}
+			else
+			{
+				if ((e.SmartPart==<xsl:value-of select="$FormularName"/>SimpleCRUDFormView)&amp;&amp; (this.Status==WorkItemStatus.Inactive))
+					this.Activate();
+			}
         }
+
+		protected bool IsViewDisposed()
+		{
+			if (!IsLayout &amp;&amp; <xsl:value-of select="$FormularName"/>SimpleCRUDFormView.IsDisposed) return true;
+			if (IsLayout &amp;&amp; <xsl:value-of select="$FormularName"/>LayoutCRUDFormView.IsDisposed) return true;
+			return false;
+		}
 
         [CommandHandler("Save")]
         public void OnSave(object sender, EventArgs e)
         {
 			if (!EnableSharedCRUDEvents) return;
+			if (IsViewDisposed()) return;
 			XtraMessageBox.Show("<xsl:value-of select="$FormularName"/> Save clicked");
         }
-
+		
         [CommandHandler("Delete")]
         public void OnDelete(object sender, EventArgs e)
         {
 			if (!EnableSharedCRUDEvents ) return;
-			if (<xsl:value-of select="$FormularName"/>SimpleCRUDFormView.IsDisposed) return;
+			if (IsViewDisposed()) return;
             XtraMessageBox.Show("<xsl:value-of select="$FormularName"/> Delete clicked");
         }
 
@@ -117,7 +160,7 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
         public void OnNew(object sender, EventArgs e)
         {
 			if (!EnableSharedCRUDEvents) return;
-			if (<xsl:value-of select="$FormularName"/>SimpleCRUDFormView.IsDisposed) return;
+			if (IsViewDisposed()) return;
             XtraMessageBox.Show("<xsl:value-of select="$FormularName"/> New clicked");
         }
 
@@ -125,7 +168,7 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
         public void OnFirst(object sender, EventArgs e)
         {
 			if (!EnableSharedCRUDEvents) return;
-			if (<xsl:value-of select="$FormularName"/>SimpleCRUDFormView.IsDisposed) return;
+			if (IsViewDisposed()) return;
             XtraMessageBox.Show("<xsl:value-of select="$FormularName"/> First clicked");
         }
 
@@ -133,7 +176,7 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
         public void OnPrevious(object sender, EventArgs e)
         {
 			if (!EnableSharedCRUDEvents) return;
-			if (<xsl:value-of select="$FormularName"/>SimpleCRUDFormView.IsDisposed) return;
+			if (IsViewDisposed()) return;
             XtraMessageBox.Show("<xsl:value-of select="$FormularName"/> Previous clicked");
         }
 
@@ -141,7 +184,7 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
         public void OnNext(object sender, EventArgs e)
         {
 			if (!EnableSharedCRUDEvents) return;
-			if (<xsl:value-of select="$FormularName"/>SimpleCRUDFormView.IsDisposed) return;
+			if (IsViewDisposed()) return;
             XtraMessageBox.Show("<xsl:value-of select="$FormularName"/> Next clicked");
         }
 
@@ -149,7 +192,7 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
         public void OnLast(object sender, EventArgs e)
         {
 			if (!EnableSharedCRUDEvents) return;
-			if (<xsl:value-of select="$FormularName"/>SimpleCRUDFormView.IsDisposed) return;
+			if (IsViewDisposed()) return;
             XtraMessageBox.Show("<xsl:value-of select="$FormularName"/> Last clicked");
         }
 		
