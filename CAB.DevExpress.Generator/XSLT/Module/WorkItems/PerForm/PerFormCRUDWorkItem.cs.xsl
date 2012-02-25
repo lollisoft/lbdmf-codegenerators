@@ -37,9 +37,18 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 		public static readonly string <xsl:value-of select="$FormularName"/>DETAIL_TABWORKSPACE = "tabbedWorkspace1";
 
 		private WorkItem parentWorkItem;
-		
+        private Services.<xsl:value-of select="$FormularName"/>Service _<xsl:value-of select="$FormularName"/>Service;
+        private BankTellerCommon.<xsl:value-of select="$FormularName"/> current<xsl:value-of select="$FormularName"/>;
+		private int index;
+
 		// React upon CRUD events only when active
 		bool EnableSharedCRUDEvents;
+
+        [ServiceDependency]
+        public Services.<xsl:value-of select="$FormularName"/>Service <xsl:value-of select="$FormularName"/>Service
+        {
+            set { _<xsl:value-of select="$FormularName"/>Service = value; index = 0;}
+        }
 
 		[ServiceDependency]
 		public WorkItem ParentWorkItem
@@ -133,6 +142,27 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 			}
         }
 
+		protected void Refresh()
+		{
+			if (!IsLayout) <xsl:value-of select="$FormularName"/>SimpleCRUDFormView.Refresh();
+			if (IsLayout) <xsl:value-of select="$FormularName"/>LayoutCRUDFormView.Refresh();
+		}
+		
+		protected void SetViewEntity()
+		{
+			if (!IsLayout) <xsl:value-of select="$FormularName"/>SimpleCRUDFormView.<xsl:value-of select="$FormularName"/> = current<xsl:value-of select="$FormularName"/>;
+			if (IsLayout) <xsl:value-of select="$FormularName"/>LayoutCRUDFormView.<xsl:value-of select="$FormularName"/> = current<xsl:value-of select="$FormularName"/>;
+			Refresh();
+		}
+
+		protected <xsl:value-of select="$ApplicationName"/>Common.<xsl:value-of select="$FormularName"/> GetViewEntity()
+		{
+			if (!IsLayout) 
+				return <xsl:value-of select="$FormularName"/>SimpleCRUDFormView.<xsl:value-of select="$FormularName"/>;
+			else
+				return <xsl:value-of select="$FormularName"/>LayoutCRUDFormView.<xsl:value-of select="$FormularName"/>;
+		}
+		
 		protected bool IsViewDisposed()
 		{
 			if (!IsLayout &amp;&amp; <xsl:value-of select="$FormularName"/>SimpleCRUDFormView.IsDisposed) return true;
@@ -145,7 +175,7 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
         {
 			if (!EnableSharedCRUDEvents) return;
 			if (IsViewDisposed()) return;
-			XtraMessageBox.Show("<xsl:value-of select="$FormularName"/> Save clicked");
+            _<xsl:value-of select="$FormularName"/>Service.Save(current<xsl:value-of select="$FormularName"/>);
         }
 		
         [CommandHandler("Delete")]
@@ -153,7 +183,12 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
         {
 			if (!EnableSharedCRUDEvents ) return;
 			if (IsViewDisposed()) return;
-            XtraMessageBox.Show("<xsl:value-of select="$FormularName"/> Delete clicked");
+            _<xsl:value-of select="$FormularName"/>Service.Delete(current<xsl:value-of select="$FormularName"/>);
+			
+			if (index &gt; _<xsl:value-of select="$FormularName"/>Service.Count() - 1) index--;
+			if (_<xsl:value-of select="$FormularName"/>Service.Count() == 0)
+				current<xsl:value-of select="$FormularName"/> = null;
+			SetViewEntity();
         }
 
         [CommandHandler("New")]
@@ -161,7 +196,10 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
         {
 			if (!EnableSharedCRUDEvents) return;
 			if (IsViewDisposed()) return;
-            XtraMessageBox.Show("<xsl:value-of select="$FormularName"/> New clicked");
+            _<xsl:value-of select="$FormularName"/>Service.Save(current<xsl:value-of select="$FormularName"/>);
+            current<xsl:value-of select="$FormularName"/> = new BankTellerCommon.<xsl:value-of select="$FormularName"/>();
+            _<xsl:value-of select="$FormularName"/>Service.Add(current<xsl:value-of select="$FormularName"/>);
+			SetViewEntity();
         }
 
         [CommandHandler("First")]
@@ -169,7 +207,10 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
         {
 			if (!EnableSharedCRUDEvents) return;
 			if (IsViewDisposed()) return;
-            XtraMessageBox.Show("<xsl:value-of select="$FormularName"/> First clicked");
+            _<xsl:value-of select="$FormularName"/>Service.Save(current<xsl:value-of select="$FormularName"/>);
+            index = 0;
+            current<xsl:value-of select="$FormularName"/> = _<xsl:value-of select="$FormularName"/>Service.GetByIndex(index);
+			SetViewEntity();
         }
 
         [CommandHandler("Previous")]
@@ -177,7 +218,10 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
         {
 			if (!EnableSharedCRUDEvents) return;
 			if (IsViewDisposed()) return;
-            XtraMessageBox.Show("<xsl:value-of select="$FormularName"/> Previous clicked");
+            if (index &gt; 0) index--;
+            _<xsl:value-of select="$FormularName"/>Service.Save(current<xsl:value-of select="$FormularName"/>);
+            current<xsl:value-of select="$FormularName"/> = _<xsl:value-of select="$FormularName"/>Service.GetByIndex(index);
+			SetViewEntity();
         }
 
         [CommandHandler("Next")]
@@ -185,7 +229,10 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
         {
 			if (!EnableSharedCRUDEvents) return;
 			if (IsViewDisposed()) return;
-            XtraMessageBox.Show("<xsl:value-of select="$FormularName"/> Next clicked");
+            if (index &lt; _<xsl:value-of select="$FormularName"/>Service.Count() - 1) index++;
+            _<xsl:value-of select="$FormularName"/>Service.Save(current<xsl:value-of select="$FormularName"/>);
+            current<xsl:value-of select="$FormularName"/> = _<xsl:value-of select="$FormularName"/>Service.GetByIndex(index);
+			SetViewEntity();
         }
 
         [CommandHandler("Last")]
@@ -193,7 +240,10 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
         {
 			if (!EnableSharedCRUDEvents) return;
 			if (IsViewDisposed()) return;
-            XtraMessageBox.Show("<xsl:value-of select="$FormularName"/> Last clicked");
+            index = _<xsl:value-of select="$FormularName"/>Service.Count() - 1;
+            _<xsl:value-of select="$FormularName"/>Service.Save(current<xsl:value-of select="$FormularName"/>);
+            current<xsl:value-of select="$FormularName"/> = _<xsl:value-of select="$FormularName"/>Service.GetByIndex(index);
+			SetViewEntity();
         }
 		
 		private void UpdateUserAddressLabel(<xsl:value-of select="$ApplicationName"/>Common.<xsl:value-of select="$FormularName"/><xsl:value-of select="' '"/><xsl:value-of select="$FormularName"/>)

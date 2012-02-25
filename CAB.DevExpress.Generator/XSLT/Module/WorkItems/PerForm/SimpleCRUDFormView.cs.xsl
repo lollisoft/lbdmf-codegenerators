@@ -31,6 +31,7 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 		public <xsl:value-of select="$ApplicationName"/>Common.<xsl:value-of select="$FormularName"/><xsl:value-of select="' '"/><xsl:value-of select="$FormularName"/>
 		{
 			set { _<xsl:value-of select="$FormularName"/> = value; }
+			get { return _<xsl:value-of select="$FormularName"/>; }
 		}
 
 		private <xsl:value-of select="$ApplicationName"/>Common.<xsl:value-of select="$FormularName"/><xsl:value-of select="' '"/>_<xsl:value-of select="$FormularName"/>;

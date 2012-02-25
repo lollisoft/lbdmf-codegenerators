@@ -23,6 +23,11 @@ namespace <xsl:value-of select="$ApplicationName"/>Common
 	{
 		private readonly int id;
 
+		public <xsl:value-of select="$FormularName"/>()
+		{
+			id = -1;
+		}
+		
 		public <xsl:value-of select="$FormularName"/>(int _id, <xsl:for-each select="//lbDMF/formularfields/formular[@formularid=$FormularID]">
 <xsl:variable name="FieldName" select="@name"/> 
 <xsl:variable name="TableName" select="@tablename"/>

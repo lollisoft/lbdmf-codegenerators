@@ -1,0 +1,99 @@
+<xsl:stylesheet version="1.1" xmlns:xsl="http://www.w3.org/1999/XSL/Transform" xmlns:exsl="http://exslt.org/common" extension-element-prefixes="exsl">
+<xsl:import href="../../../exsl.xsl"/>
+
+<xsl:template name="LayoutCRUDFormView.cs">
+<xsl:param name="ApplicationID"/><xsl:param name="ApplicationName"/>
+<xsl:param name="FormularID"/><xsl:param name="FormularName"/>
+//===============================================================================
+// Microsoft patterns &amp; practices
+// CompositeUI Application Block
+//===============================================================================
+// Copyright (c) Microsoft Corporation.  All rights reserved.
+// THIS CODE AND INFORMATION IS PROVIDED "AS IS" WITHOUT WARRANTY
+// OF ANY KIND, EITHER EXPRESSED OR IMPLIED, INCLUDING BUT NOT
+// LIMITED TO THE IMPLIED WARRANTIES OF MERCHANTABILITY AND
+// FITNESS FOR A PARTICULAR PURPOSE.
+//===============================================================================
+
+using System;
+using DevExpress.XtraBars;
+using DevExpress.XtraEditors;
+using Microsoft.Practices.CompositeUI;
+using Microsoft.Practices.CompositeUI.SmartParts;
+using Microsoft.Practices.ObjectBuilder;
+using System.IO;
+
+namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-of select="$FormularName"/>
+{
+	[SmartPart]
+	public partial class <xsl:value-of select="$FormularName"/>LayoutCRUDFormView : XtraUserControl
+	{
+		private <xsl:value-of select="$ApplicationName"/>Common.<xsl:value-of select="$FormularName"/><xsl:value-of select="' '"/>_<xsl:value-of select="$FormularName"/>;
+		private WorkItem parentWorkItem;
+		//private <xsl:value-of select="$FormularName"/>DetailController controller;
+
+		public <xsl:value-of select="$FormularName"/>LayoutCRUDFormView()
+		{
+			InitializeComponent();
+		}
+
+		[ServiceDependency]
+		public WorkItem ParentWorkItem
+		{
+			set { parentWorkItem = value; }
+		}
+
+		// The <xsl:value-of select="$FormularName"/> state is stored in our parent work item
+		[State]
+		public <xsl:value-of select="$ApplicationName"/>Common.<xsl:value-of select="$FormularName"/><xsl:value-of select="' '"/><xsl:value-of select="$FormularName"/>
+		{
+			set { _<xsl:value-of select="$FormularName"/> = value; }
+			get { return _<xsl:value-of select="$FormularName"/>; }
+		}
+
+		//// We use our controller so we can show the comments page
+		//[CreateNew]
+		//public <xsl:value-of select="$FormularName"/>DetailController Controller
+		//{
+		//	set { controller = value; }
+		//}
+
+        private string GetLayoutFileName()
+        {
+            return Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments), GetType().FullName + ".Layout.xml");
+        }
+
+		protected override void OnLoad(EventArgs e)
+		{
+			base.OnLoad(e);
+            if (!File.Exists(GetLayoutFileName()))
+                layoutControl1.SaveLayoutToXml(GetLayoutFileName());
+            layoutControl1.RestoreLayoutFromXml(GetLayoutFileName());
+            layoutControl1.OptionsCustomizationForm.ShowLoadButton = false;
+            layoutControl1.OptionsCustomizationForm.ShowSaveButton = false;
+
+			Refresh();
+		}
+
+		public void Refresh()
+		{
+			if (_<xsl:value-of select="$FormularName"/> != null)
+			{
+				<xsl:value-of select="$FormularName"/>BindingSource.Clear();
+				<xsl:value-of select="$FormularName"/>BindingSource.Add(_<xsl:value-of select="$FormularName"/>);
+			}
+		}
+		
+		private void OnShowComments(object sender, ItemClickEventArgs e)
+		{
+			//controller.Show<xsl:value-of select="$FormularName"/>Comments();
+		}
+
+        private void layoutControl1_HideCustomization(object sender, EventArgs e)
+        {
+            layoutControl1.SaveLayoutToXml(GetLayoutFileName());
+        }
+	}
+}
+</xsl:template>
+</xsl:stylesheet>

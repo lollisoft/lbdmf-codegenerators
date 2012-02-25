@@ -96,7 +96,33 @@
       &lt;DesignTime&gt;True&lt;/DesignTime&gt;
       &lt;DependentUpon&gt;Resources.resx&lt;/DependentUpon&gt;
     &lt;/Compile&gt;
-    &lt;Compile Include="Services\CustomerQueueService.cs" /&gt;
+<xsl:for-each select="formulare/formular[@applicationid=$ApplicationID]">
+<xsl:variable name="FormularID" select="@ID"/>
+<xsl:variable name="tempFormularName" select="@name"/>
+<xsl:variable name="FormularName">
+	<xsl:call-template name="SubstringReplace">
+		<xsl:with-param name="stringIn">
+	<xsl:call-template name="SubstringReplace">
+		<xsl:with-param name="stringIn">
+	<xsl:call-template name="SubstringReplace">
+		<xsl:with-param name="stringIn">
+			<xsl:value-of select="$tempFormularName"/>
+		</xsl:with-param>
+		<xsl:with-param name="substringIn" select="'-'"/>
+		<xsl:with-param name="substringOut" select="''"/>
+	</xsl:call-template>
+		</xsl:with-param>
+		<xsl:with-param name="substringIn" select="'>'"/>
+		<xsl:with-param name="substringOut" select="''"/>
+	</xsl:call-template>
+		</xsl:with-param>
+		<xsl:with-param name="substringIn" select="' '"/>
+		<xsl:with-param name="substringOut" select="''"/>
+	</xsl:call-template>
+</xsl:variable>
+    &lt;Compile Include="Services\<xsl:value-of select="$FormularName"/>QueueService.cs" /&gt;
+    &lt;Compile Include="Services\<xsl:value-of select="$FormularName"/>Service.cs" /&gt;
+</xsl:for-each>
     &lt;Compile Include="WorkItems\<xsl:value-of select="$ApplicationName"/>\About<xsl:value-of select="$ApplicationName"/>View.cs"&gt;
       &lt;SubType&gt;UserControl&lt;/SubType&gt;
     &lt;/Compile&gt;
@@ -117,7 +143,6 @@
       &lt;DependentUpon&gt;StatisticsBarView.cs&lt;/DependentUpon&gt;
     &lt;/Compile&gt;
     &lt;Compile Include="WorkItems\Customer\CustomerDetailController.cs" /&gt;
-    &lt;Compile Include="Services\CustomerAccountService.cs" /&gt;
     &lt;Compile Include="WorkItems\CustomerAccount\CustomerAccountsView.cs"&gt;
       &lt;SubType&gt;UserControl&lt;/SubType&gt;
     &lt;/Compile&gt;

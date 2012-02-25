@@ -28,7 +28,7 @@ using System;
 
 namespace <xsl:value-of select="$ApplicationName"/>Module.Services
 {
-	public class MockValue {
+	public class MockValue<xsl:value-of select="$FormularName"/> {
 		static Random r = new Random();
 		
 		public string StringValue { get { return "Mock value " + r.Next(10); } }
@@ -42,7 +42,7 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.Services
 		public <xsl:value-of select="$FormularName"/>Service()
 		{
 			int AccountIDValue = 1;
-			MockValue mv = new MockValue();
+			MockValue<xsl:value-of select="$FormularName"/> mv = new MockValue<xsl:value-of select="$FormularName"/>();
 			<xsl:value-of select="$FormularName"/>s = new ListDictionary&lt;int, <xsl:value-of select="$FormularName"/>&gt;
 			                   	{
 <xsl:call-template name="MockData">
@@ -51,21 +51,6 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.Services
 		<xsl:with-param name="FormularName" select="$FormularName"/>
 </xsl:call-template>,
 <xsl:call-template name="MockData">
-		<xsl:with-param name="CustomerID" select="'1'"/>
-		<xsl:with-param name="FormularID" select="$FormularID"/>
-		<xsl:with-param name="FormularName" select="$FormularName"/>
-</xsl:call-template>,
-<xsl:call-template name="MockData">
-		<xsl:with-param name="CustomerID" select="'2'"/>
-		<xsl:with-param name="FormularID" select="$FormularID"/>
-		<xsl:with-param name="FormularName" select="$FormularName"/>
-</xsl:call-template>,
-<xsl:call-template name="MockData">
-		<xsl:with-param name="CustomerID" select="'2'"/>
-		<xsl:with-param name="FormularID" select="$FormularID"/>
-		<xsl:with-param name="FormularName" select="$FormularName"/>
-</xsl:call-template>,
-<xsl:call-template name="MockData">
 		<xsl:with-param name="CustomerID" select="'2'"/>
 		<xsl:with-param name="FormularID" select="$FormularID"/>
 		<xsl:with-param name="FormularName" select="$FormularName"/>
@@ -76,46 +61,88 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.Services
 		<xsl:with-param name="FormularName" select="$FormularName"/>
 </xsl:call-template>,
 <xsl:call-template name="MockData">
-		<xsl:with-param name="CustomerID" select="'3'"/>
-		<xsl:with-param name="FormularID" select="$FormularID"/>
-		<xsl:with-param name="FormularName" select="$FormularName"/>
-</xsl:call-template>,
-<xsl:call-template name="MockData">
-		<xsl:with-param name="CustomerID" select="'3'"/>
-		<xsl:with-param name="FormularID" select="$FormularID"/>
-		<xsl:with-param name="FormularName" select="$FormularName"/>
-</xsl:call-template>,
-<xsl:call-template name="MockData">
-		<xsl:with-param name="CustomerID" select="'3'"/>
-		<xsl:with-param name="FormularID" select="$FormularID"/>
-		<xsl:with-param name="FormularName" select="$FormularName"/>
-</xsl:call-template>,
-<xsl:call-template name="MockData">
 		<xsl:with-param name="CustomerID" select="'4'"/>
 		<xsl:with-param name="FormularID" select="$FormularID"/>
 		<xsl:with-param name="FormularName" select="$FormularName"/>
 </xsl:call-template>,
 <xsl:call-template name="MockData">
-		<xsl:with-param name="CustomerID" select="'4'"/>
+		<xsl:with-param name="CustomerID" select="'5'"/>
 		<xsl:with-param name="FormularID" select="$FormularID"/>
 		<xsl:with-param name="FormularName" select="$FormularName"/>
 </xsl:call-template>,
 <xsl:call-template name="MockData">
-		<xsl:with-param name="CustomerID" select="'4'"/>
+		<xsl:with-param name="CustomerID" select="'6'"/>
 		<xsl:with-param name="FormularID" select="$FormularID"/>
 		<xsl:with-param name="FormularName" select="$FormularName"/>
 </xsl:call-template>,
 <xsl:call-template name="MockData">
-		<xsl:with-param name="CustomerID" select="'4'"/>
+		<xsl:with-param name="CustomerID" select="'7'"/>
+		<xsl:with-param name="FormularID" select="$FormularID"/>
+		<xsl:with-param name="FormularName" select="$FormularName"/>
+</xsl:call-template>,
+<xsl:call-template name="MockData">
+		<xsl:with-param name="CustomerID" select="'8'"/>
+		<xsl:with-param name="FormularID" select="$FormularID"/>
+		<xsl:with-param name="FormularName" select="$FormularName"/>
+</xsl:call-template>,
+<xsl:call-template name="MockData">
+		<xsl:with-param name="CustomerID" select="'9'"/>
+		<xsl:with-param name="FormularID" select="$FormularID"/>
+		<xsl:with-param name="FormularName" select="$FormularName"/>
+</xsl:call-template>,
+<xsl:call-template name="MockData">
+		<xsl:with-param name="CustomerID" select="'10'"/>
+		<xsl:with-param name="FormularID" select="$FormularID"/>
+		<xsl:with-param name="FormularName" select="$FormularName"/>
+</xsl:call-template>,
+<xsl:call-template name="MockData">
+		<xsl:with-param name="CustomerID" select="'11'"/>
+		<xsl:with-param name="FormularID" select="$FormularID"/>
+		<xsl:with-param name="FormularName" select="$FormularName"/>
+</xsl:call-template>,
+<xsl:call-template name="MockData">
+		<xsl:with-param name="CustomerID" select="'12'"/>
+		<xsl:with-param name="FormularID" select="$FormularID"/>
+		<xsl:with-param name="FormularName" select="$FormularName"/>
+</xsl:call-template>,
+<xsl:call-template name="MockData">
+		<xsl:with-param name="CustomerID" select="'13'"/>
 		<xsl:with-param name="FormularID" select="$FormularID"/>
 		<xsl:with-param name="FormularName" select="$FormularName"/>
 </xsl:call-template>								};
 		}
 
+		public void Add(<xsl:value-of select="$FormularName"/> new<xsl:value-of select="$FormularName"/>)
+		{
+		
+		}
+
+		public void Delete(<xsl:value-of select="$FormularName"/> new<xsl:value-of select="$FormularName"/>)
+		{
+		
+		}
+
+		public void Save(<xsl:value-of select="$FormularName"/> new<xsl:value-of select="$FormularName"/>)
+		{
+		
+		}
+		
+		public int Count()
+		{
+			return <xsl:value-of select="$FormularName"/>s.Count;
+		}
+		
+		public <xsl:value-of select="$FormularName"/> GetByIndex(int index)
+		{
+			return <xsl:value-of select="$FormularName"/>s.Values[index];
+		}
+		
+<xsl:if test="$FormularName='CustomerAccount'">
 		public IEnumerable GetByCustomerID(int customerID)
 		{
-			return <xsl:value-of select="$FormularName"/>s[customerID];
+			return CustomerAccounts[customerID];
 		}
+</xsl:if>
 	}
 }
 </xsl:template>
