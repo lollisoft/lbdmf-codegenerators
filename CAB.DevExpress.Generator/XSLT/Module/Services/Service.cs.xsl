@@ -157,9 +157,26 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.Services
 <xsl:param name="CustomerID"/>
 <xsl:param name="FormularID"/>
 <xsl:param name="FormularName"/>
-<xsl:for-each select="//lbDMF/formularfields/formular[@formularid=$FormularID]"><xsl:variable name="FieldName" select="@name"/><xsl:variable name="TableName" select="@tablename"/>{<xsl:value-of select="$CustomerID"/>, new <xsl:value-of select="$FormularName"/>(AccountIDValue++, <xsl:for-each select="//lbDMF/formularfields/formular[@formularid=$FormularID]">
-<xsl:variable name="FieldName" select="@name"/><xsl:variable name="TableName" select="@tablename"/>mv.<xsl:value-of select="@dbtype"/>Value<xsl:if test="position()!=last()">, </xsl:if></xsl:for-each>)}<xsl:if test="position()!=last()">,
+
+<xsl:if test="$FormularName='CustomerAccount'">
+<xsl:for-each select="//lbDMF/formularfields/formular[@formularid=$FormularID]">
+<xsl:variable name="FieldName" select="@name"/>
+<xsl:variable name="TableName" select="@tablename"/>
+{<xsl:value-of select="$CustomerID"/>, new <xsl:value-of select="$FormularName"/>(AccountIDValue++, <xsl:for-each select="//lbDMF/formularfields/formular[@formularid=$FormularID]">
+<xsl:variable name="FieldName" select="@name"/>
+<xsl:variable name="TableName" select="@tablename"/>mv.<xsl:value-of select="@dbtype"/>Value<xsl:if test="position()!=last()">, </xsl:if></xsl:for-each>)}<xsl:if test="position()!=last()">,
 </xsl:if></xsl:for-each>
+</xsl:if>
+
+<xsl:if test="$FormularName='Customer'">
+
+<xsl:variable name="FieldName" select="@name"/>
+<xsl:variable name="TableName" select="@tablename"/>
+{<xsl:value-of select="$CustomerID"/>, new <xsl:value-of select="$FormularName"/>(AccountIDValue++, <xsl:for-each select="//lbDMF/formularfields/formular[@formularid=$FormularID]">
+<xsl:variable name="FieldName" select="@name"/>
+<xsl:variable name="TableName" select="@tablename"/>mv.<xsl:value-of select="@dbtype"/>Value<xsl:if test="position()!=last()">, </xsl:if></xsl:for-each>)}<xsl:if test="position()!=last()">
+</xsl:if>
+</xsl:if>
 </xsl:template>
 
 </xsl:stylesheet>
