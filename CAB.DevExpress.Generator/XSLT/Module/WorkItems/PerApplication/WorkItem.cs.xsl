@@ -60,6 +60,7 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 {
 	public class <xsl:value-of select="$ApplicationName"/>WorkItem : WorkItem, IShowInShell
 	{
+        private ViewMode viewMode = ViewMode.ViewFixedForm;
 		private BarItem queueItem;
 		private IWorkspace contentWorkspace;
 
@@ -223,6 +224,24 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
             xtraWindow.Show(SmartParts[SmartPartNames.HelpAbout], smartPartInfo);
         }
 
+        [CommandHandler("ViewGrid")]
+        public void OnViewGrid(object sender, EventArgs e)
+        {
+			viewMode = ViewMode.ViewGrid;
+        }
+
+        [CommandHandler("ViewFixedForm")]
+        public void OnViewFixedForm(object sender, EventArgs e)
+        {
+			viewMode = ViewMode.ViewFixedForm;
+        }
+
+        [CommandHandler("ViewDesignableForm")]
+        public void OnViewDesignableForm(object sender, EventArgs e)
+        {
+			viewMode = ViewMode.ViewDesignableForm;
+        }
+
 <xsl:for-each select="formulare/formular[@applicationid=$ApplicationID]">
 <xsl:variable name="FormularID" select="@ID"/>
 <xsl:variable name="tempFormularName" select="@name"/>
@@ -257,6 +276,7 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
                 workItem = WorkItems.AddNew&lt;<xsl:value-of select="$FormularName"/>CRUDWorkItem&gt;("<xsl:value-of select="$FormularName"/>");
             }
 
+			workItem.ViewMode = viewMode;
             workItem.Show(contentWorkspace);
         }
 </xsl:for-each>
@@ -286,6 +306,12 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 			SmartParts.AddNew&lt;StatisticsBarView&gt;(DockableStatisticsView);
 			dockWorkspace.Show(SmartParts[DockableStatisticsView], info);
 		}
+	}
+	
+	public enum ViewMode {
+		ViewGrid,
+		ViewFixedForm,
+		ViewDesignableForm
 	}
 }
 </xsl:template>

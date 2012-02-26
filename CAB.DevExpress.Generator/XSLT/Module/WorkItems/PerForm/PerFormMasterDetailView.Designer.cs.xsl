@@ -18,7 +18,7 @@
 //using <xsl:value-of select="$FormularName"/>=<xsl:value-of select="$ApplicationName"/>Common.<xsl:value-of select="$FormularName"/>;
 
                                                                     <!-- Master Sonderfall -->
-namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.Customer
+namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-of select="$FormularName"/>
 {
 	partial class <xsl:value-of select="$FormularName"/>sView
 	{

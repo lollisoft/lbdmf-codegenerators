@@ -54,7 +54,7 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 			this.tabSummary = new DevExpress.XtraTab.XtraTabPage();
 			this.<xsl:value-of select="$FormularName"/>DetailView1 = new <xsl:value-of select="$FormularName"/>DetailView();
 			this.tabAccounts = new DevExpress.XtraTab.XtraTabPage();
-			this.<xsl:value-of select="$FormularName"/>AccountsView1 = new <xsl:value-of select="$FormularName"/>AccountsView();
+			this.<xsl:value-of select="$FormularName"/>AccountsView1 = new <xsl:value-of select="$FormularName"/>Account.<xsl:value-of select="$FormularName"/>AccountsView();
 			this.SaveButton = new DevExpress.XtraEditors.SimpleButton();
 			this.<xsl:value-of select="$FormularName"/>ContextMenu = new System.Windows.Forms.ContextMenuStrip(this.components);
 			this.<xsl:value-of select="$FormularName"/>HeaderView1 = new <xsl:value-of select="$FormularName"/>HeaderView();
@@ -162,7 +162,7 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 		private DevExpress.XtraTab.XtraTabPage tabSummary;
 		private <xsl:value-of select="$FormularName"/>DetailView <xsl:value-of select="$FormularName"/>DetailView1;
 		private DevExpress.XtraTab.XtraTabPage tabAccounts;
-		private <xsl:value-of select="$FormularName"/>AccountsView <xsl:value-of select="$FormularName"/>AccountsView1;
+		private <xsl:value-of select="$FormularName"/>Account.<xsl:value-of select="$FormularName"/>AccountsView <xsl:value-of select="$FormularName"/>AccountsView1;
 		private <xsl:value-of select="$FormularName"/>HeaderView <xsl:value-of select="$FormularName"/>HeaderView1;
 		private DevExpress.XtraEditors.SimpleButton SaveButton;
 		private System.Windows.Forms.ContextMenuStrip <xsl:value-of select="$FormularName"/>ContextMenu;

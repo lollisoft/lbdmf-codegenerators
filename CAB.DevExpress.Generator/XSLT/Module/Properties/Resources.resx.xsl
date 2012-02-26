@@ -176,6 +176,15 @@
   &lt;data name="LastRow" type="System.Resources.ResXFileRef, System.Windows.Forms"&gt;
     &lt;value&gt;..\Resources\arrow-right-double-3.ico;System.Drawing.Bitmap, System.Drawing, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a&lt;/value&gt;
   &lt;/data&gt;
+  &lt;data name="ViewGrid" type="System.Resources.ResXFileRef, System.Windows.Forms"&gt;
+    &lt;value&gt;..\Resources\view-grid.ico;System.Drawing.Bitmap, System.Drawing, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a&lt;/value&gt;
+  &lt;/data&gt;
+  &lt;data name="ViewFixedForm" type="System.Resources.ResXFileRef, System.Windows.Forms"&gt;
+    &lt;value&gt;..\Resources\view-media-playlist-4.ico;System.Drawing.Bitmap, System.Drawing, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a&lt;/value&gt;
+  &lt;/data&gt;
+  &lt;data name="ViewDesignableForm" type="System.Resources.ResXFileRef, System.Windows.Forms"&gt;
+    &lt;value&gt;..\Resources\tools-wizard-3.ico;System.Drawing.Bitmap, System.Drawing, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a&lt;/value&gt;
+  &lt;/data&gt;
 <xsl:for-each select="formulare/formular[@applicationid=$ApplicationID]">
 <xsl:variable name="FormularID" select="@ID"/>
 <xsl:variable name="tempFormularName" select="@name"/>

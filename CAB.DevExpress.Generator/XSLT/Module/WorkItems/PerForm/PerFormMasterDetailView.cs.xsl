@@ -28,14 +28,14 @@ using DevExpress.XtraGrid.Views.Grid.ViewInfo;
 using Microsoft.Practices.CompositeUI;
 using Microsoft.Practices.CompositeUI.SmartParts;
                                                                     <!-- Master Sonderfall -->
-namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.Customer
+namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-of select="$FormularName"/>
 {
 	[SmartPart]
 	public partial class <xsl:value-of select="$FormularName"/>sView : XtraUserControl
 	{
 		<!-- Master Sonderfall -->
 		private <xsl:value-of select="$ApplicationName"/>Common.Customer<xsl:value-of select="' '"/>_Customer;
-		private <xsl:value-of select="$FormularName"/>Service accountService;
+		private <xsl:value-of select="$FormularName"/>Service _<xsl:value-of select="$FormularName"/>Service;
 
 		private readonly DXMenuItem popupMenuItem = new DXMenuItem("Say Hello...");
 
@@ -47,11 +47,21 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.Customer
 			set { _Customer = value; }
 		}
 
-		// Make sure our required <xsl:value-of select="$FormularName"/>Service is available
+<xsl:if test="$FormularName='Customer'">
+		private <xsl:value-of select="$FormularName"/>AccountService accountService;
+		// Make sure our required <xsl:value-of select="$FormularName"/>AccountService is available
 		[ServiceDependency]
-		public <xsl:value-of select="$FormularName"/>Service AccountService
+		public <xsl:value-of select="$FormularName"/>AccountService AccountService
 		{
 			set { accountService = value; }
+		}
+</xsl:if>
+
+		// Make sure our required <xsl:value-of select="$FormularName"/>Service is available
+		[ServiceDependency]
+		public <xsl:value-of select="$FormularName"/>Service <xsl:value-of select="$FormularName"/>Service
+		{
+			set { _<xsl:value-of select="$FormularName"/>Service = value; }
 		}
 
 		[ServiceDependency]
@@ -94,11 +104,10 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.Customer
 		private void <xsl:value-of select="$FormularName"/>sView_Load(object sender, EventArgs e)
 		{
 			HookupCabEvents();
-                <!-- Master Sonderfall -->
-			if (_Customer != null)                            <!-- Master Sonderfall -->
-				gridAccounts.DataSource = accountService.GetByCustomerID(
-				<!-- Master Sonderfall -->
-				_Customer.ID);
+<xsl:if test="$FormularName='Customer'">
+			if (_Customer != null)
+				gridAccounts.DataSource = accountService.GetByCustomerID(_Customer.ID);
+</xsl:if>
 		}
 
 		private void HookupCabEvents()

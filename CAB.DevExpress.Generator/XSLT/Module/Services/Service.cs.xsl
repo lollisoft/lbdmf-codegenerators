@@ -25,6 +25,7 @@ using <xsl:value-of select="$ApplicationName"/>Common;
 using Microsoft.Practices.CompositeUI;
 using Microsoft.Practices.CompositeUI.Utility;
 using System;
+using System.Collections.Generic;
 
 namespace <xsl:value-of select="$ApplicationName"/>Module.Services
 {
@@ -37,13 +38,18 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.Services
 	[Service]
 	public class <xsl:value-of select="$FormularName"/>Service
 	{
-		private readonly ListDictionary&lt;int, <xsl:value-of select="$FormularName"/>&gt; <xsl:value-of select="$FormularName"/>s;
+		private ListDictionary&lt;int, <xsl:value-of select="$FormularName"/>&gt; _<xsl:value-of select="$FormularName"/>List;
+
+        public List&lt;<xsl:value-of select="$FormularName"/>&gt; <xsl:value-of select="$FormularName"/>List
+        {
+            get { return _<xsl:value-of select="$FormularName"/>List.Values; }
+        }
 
 		public <xsl:value-of select="$FormularName"/>Service()
 		{
 			int AccountIDValue = 1;
 			MockValue<xsl:value-of select="$FormularName"/> mv = new MockValue<xsl:value-of select="$FormularName"/>();
-			<xsl:value-of select="$FormularName"/>s = new ListDictionary&lt;int, <xsl:value-of select="$FormularName"/>&gt;
+			_<xsl:value-of select="$FormularName"/>List = new ListDictionary&lt;int, <xsl:value-of select="$FormularName"/>&gt;
 			                   	{
 <xsl:call-template name="MockData">
 		<xsl:with-param name="CustomerID" select="'1'"/>
@@ -129,18 +135,18 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.Services
 		
 		public int Count()
 		{
-			return <xsl:value-of select="$FormularName"/>s.Count;
+			return _<xsl:value-of select="$FormularName"/>List.Count;
 		}
 		
 		public <xsl:value-of select="$FormularName"/> GetByIndex(int index)
 		{
-			return <xsl:value-of select="$FormularName"/>s.Values[index];
+			return _<xsl:value-of select="$FormularName"/>List.Values[index];
 		}
 		
 <xsl:if test="$FormularName='CustomerAccount'">
 		public IEnumerable GetByCustomerID(int customerID)
 		{
-			return CustomerAccounts[customerID];
+			return _<xsl:value-of select="$FormularName"/>List[customerID];
 		}
 </xsl:if>
 	}

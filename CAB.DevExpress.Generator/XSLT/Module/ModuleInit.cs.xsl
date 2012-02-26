@@ -50,6 +50,9 @@ namespace <xsl:value-of select="$ApplicationName"/>Module
         private BarButtonItem editMenuItemNext;
         private BarButtonItem editMenuItemLast;
 
+        private BarButtonItem editMenuItemSimpleMode;
+        private BarButtonItem editMenuItemDesignableMode;
+        private BarButtonItem editMenuItemGridMode;
 		
 		public override void Load()
 		{
@@ -74,6 +77,7 @@ namespace <xsl:value-of select="$ApplicationName"/>Module
             string BankTellerRibbon = "BankTeller";
             string BankTellerRibbonGroup = "BankTeller Group";
             string BankTellerRibbonCRUDGroup = "BankTeller CRUD Group";
+            string BankTellerRibbonCRUDWindowGroup = "BankTeller Window Group";
 
             try
             {
@@ -88,6 +92,10 @@ namespace <xsl:value-of select="$ApplicationName"/>Module
                 RibbonPageGroup ribbonCRUDGroup = new RibbonPageGroup(BankTellerRibbonCRUDGroup);
                 workItem.UIExtensionSites[BankTellerRibbon].Add&lt;RibbonPageGroup&gt;(ribbonCRUDGroup);
                 workItem.UIExtensionSites.RegisterSite(BankTellerRibbonCRUDGroup, ribbonCRUDGroup);
+
+                RibbonPageGroup ribbonCRUDWindowGroup = new RibbonPageGroup(BankTellerRibbonCRUDWindowGroup);
+                workItem.UIExtensionSites[BankTellerRibbon].Add&lt;RibbonPageGroup&gt;(ribbonCRUDWindowGroup);
+                workItem.UIExtensionSites.RegisterSite(BankTellerRibbonCRUDWindowGroup, ribbonCRUDWindowGroup);
 
 <xsl:for-each select="formulare/formular[@applicationid=$ApplicationID]">
 <xsl:variable name="FormularID" select="@ID"/>
@@ -133,6 +141,10 @@ namespace <xsl:value-of select="$ApplicationName"/>Module
             CreateBarButtonItem(BankTellerRibbonCRUDGroup, "Previous", Resources.PreviousRow, ref editMenuItemPrevious);
             CreateBarButtonItem(BankTellerRibbonCRUDGroup, "Next", Resources.NextRow, ref editMenuItemNext);
             CreateBarButtonItem(BankTellerRibbonCRUDGroup, "Last", Resources.LastRow, ref editMenuItemLast);
+
+            CreateBarButtonItem(BankTellerRibbonCRUDWindowGroup, "ViewGrid", Resources.ViewGrid, ref editMenuItemGridMode);
+            CreateBarButtonItem(BankTellerRibbonCRUDWindowGroup, "ViewFixedForm", Resources.ViewFixedForm, ref editMenuItemSimpleMode);
+            CreateBarButtonItem(BankTellerRibbonCRUDWindowGroup, "ViewDesignableForm", Resources.ViewDesignableForm, ref editMenuItemDesignableMode);
             }
             catch (Exception e)
             {

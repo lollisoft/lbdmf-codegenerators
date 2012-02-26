@@ -134,6 +134,27 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.Properties
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
+
+        internal static System.Drawing.Bitmap ViewGrid {
+            get {
+                object obj = ResourceManager.GetObject("ViewGrid", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+
+        internal static System.Drawing.Bitmap ViewFixedForm {
+            get {
+                object obj = ResourceManager.GetObject("ViewFixedForm", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+
+        internal static System.Drawing.Bitmap ViewDesignableForm {
+            get {
+                object obj = ResourceManager.GetObject("ViewDesignableForm", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
 		
 <xsl:for-each select="formulare/formular[@applicationid=$ApplicationID]">
 <xsl:variable name="FormularID" select="@ID"/>

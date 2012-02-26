@@ -143,12 +143,6 @@
       &lt;DependentUpon&gt;StatisticsBarView.cs&lt;/DependentUpon&gt;
     &lt;/Compile&gt;
     &lt;Compile Include="WorkItems\Customer\CustomerDetailController.cs" /&gt;
-    &lt;Compile Include="WorkItems\CustomerAccount\CustomerAccountsView.cs"&gt;
-      &lt;SubType&gt;UserControl&lt;/SubType&gt;
-    &lt;/Compile&gt;
-    &lt;Compile Include="WorkItems\CustomerAccount\CustomerAccountsView.Designer.cs"&gt;
-      &lt;DependentUpon&gt;CustomerAccountsView.cs&lt;/DependentUpon&gt;
-    &lt;/Compile&gt;
     &lt;Compile Include="WorkItems\Customer\CustomerCommentsView.cs"&gt;
       &lt;SubType&gt;UserControl&lt;/SubType&gt;
     &lt;/Compile&gt;
@@ -188,6 +182,19 @@
 		<xsl:with-param name="substringOut" select="''"/>
 	</xsl:call-template>
 </xsl:variable>
+    &lt;Compile Include="WorkItems\<xsl:value-of select="$FormularName"/>\<xsl:value-of select="$FormularName"/>sView.cs"&gt;
+      &lt;SubType&gt;UserControl&lt;/SubType&gt;
+    &lt;/Compile&gt;
+    &lt;Compile Include="WorkItems\<xsl:value-of select="$FormularName"/>\<xsl:value-of select="$FormularName"/>sView.Designer.cs"&gt;
+      &lt;DependentUpon&gt;<xsl:value-of select="$FormularName"/>sView.cs&lt;/DependentUpon&gt;
+    &lt;/Compile&gt;
+    &lt;Compile Include="WorkItems\<xsl:value-of select="$FormularName"/>\<xsl:value-of select="$FormularName"/>PerFormGridView.cs"&gt;
+      &lt;SubType&gt;UserControl&lt;/SubType&gt;
+    &lt;/Compile&gt;
+    &lt;Compile Include="WorkItems\<xsl:value-of select="$FormularName"/>\<xsl:value-of select="$FormularName"/>PerFormGridView.Designer.cs"&gt;
+      &lt;DependentUpon&gt;<xsl:value-of select="$FormularName"/>PerFormGridView.cs&lt;/DependentUpon&gt;
+    &lt;/Compile&gt;
+    &lt;Compile Include="WorkItems\<xsl:value-of select="$ApplicationName"/>\<xsl:value-of select="$FormularName"/>CRUDController.cs" /&gt;
     &lt;Compile Include="WorkItems\<xsl:value-of select="$FormularName"/>\<xsl:value-of select="$FormularName"/>CRUDWorkItem.cs" /&gt;
     &lt;Compile Include="WorkItems\<xsl:value-of select="$FormularName"/>\<xsl:value-of select="$FormularName"/>SimpleCRUDFormView.cs"&gt;
       &lt;SubType&gt;UserControl&lt;/SubType&gt;
@@ -266,10 +273,6 @@
       &lt;SubType&gt;Designer&lt;/SubType&gt;
       &lt;DependentUpon&gt;StatisticsBarView.cs&lt;/DependentUpon&gt;
     &lt;/EmbeddedResource&gt;
-    &lt;EmbeddedResource Include="WorkItems\CustomerAccount\CustomerAccountsView.resx"&gt;
-      &lt;DependentUpon&gt;CustomerAccountsView.cs&lt;/DependentUpon&gt;
-      &lt;SubType&gt;Designer&lt;/SubType&gt;
-    &lt;/EmbeddedResource&gt;
     &lt;EmbeddedResource Include="WorkItems\Customer\CustomerCommentsView.resx"&gt;
       &lt;DependentUpon&gt;CustomerCommentsView.cs&lt;/DependentUpon&gt;
       &lt;SubType&gt;Designer&lt;/SubType&gt;
@@ -298,6 +301,14 @@
 		<xsl:with-param name="substringOut" select="''"/>
 	</xsl:call-template>
 </xsl:variable>
+    &lt;EmbeddedResource Include="WorkItems\<xsl:value-of select="$FormularName"/>\<xsl:value-of select="$FormularName"/>sView.resx"&gt;
+      &lt;DependentUpon&gt;<xsl:value-of select="$FormularName"/>sView.cs&lt;/DependentUpon&gt;
+      &lt;SubType&gt;Designer&lt;/SubType&gt;
+    &lt;/EmbeddedResource&gt;
+    &lt;EmbeddedResource Include="WorkItems\<xsl:value-of select="$FormularName"/>\<xsl:value-of select="$FormularName"/>PerFormGridView.resx"&gt;
+      &lt;DependentUpon&gt;<xsl:value-of select="$FormularName"/>PerFormGridView.cs&lt;/DependentUpon&gt;
+      &lt;SubType&gt;Designer&lt;/SubType&gt;
+    &lt;/EmbeddedResource&gt;
     &lt;EmbeddedResource Include="WorkItems\<xsl:value-of select="$FormularName"/>\<xsl:value-of select="$FormularName"/>SimpleCRUDFormView.resx"&gt;
       &lt;DependentUpon&gt;<xsl:value-of select="$FormularName"/>SimpleCRUDFormView.cs&lt;/DependentUpon&gt;
       &lt;SubType&gt;Designer&lt;/SubType&gt;
