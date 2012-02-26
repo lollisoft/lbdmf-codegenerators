@@ -55,66 +55,79 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.Services
 		<xsl:with-param name="CustomerID" select="'1'"/>
 		<xsl:with-param name="FormularID" select="$FormularID"/>
 		<xsl:with-param name="FormularName" select="$FormularName"/>
+		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
 </xsl:call-template>,
 <xsl:call-template name="MockData">
 		<xsl:with-param name="CustomerID" select="'2'"/>
 		<xsl:with-param name="FormularID" select="$FormularID"/>
 		<xsl:with-param name="FormularName" select="$FormularName"/>
+		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
 </xsl:call-template>,
 <xsl:call-template name="MockData">
 		<xsl:with-param name="CustomerID" select="'3'"/>
 		<xsl:with-param name="FormularID" select="$FormularID"/>
 		<xsl:with-param name="FormularName" select="$FormularName"/>
+		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
 </xsl:call-template>,
 <xsl:call-template name="MockData">
 		<xsl:with-param name="CustomerID" select="'4'"/>
 		<xsl:with-param name="FormularID" select="$FormularID"/>
 		<xsl:with-param name="FormularName" select="$FormularName"/>
+		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
 </xsl:call-template>,
 <xsl:call-template name="MockData">
 		<xsl:with-param name="CustomerID" select="'5'"/>
 		<xsl:with-param name="FormularID" select="$FormularID"/>
 		<xsl:with-param name="FormularName" select="$FormularName"/>
+		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
 </xsl:call-template>,
 <xsl:call-template name="MockData">
 		<xsl:with-param name="CustomerID" select="'6'"/>
 		<xsl:with-param name="FormularID" select="$FormularID"/>
 		<xsl:with-param name="FormularName" select="$FormularName"/>
+		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
 </xsl:call-template>,
 <xsl:call-template name="MockData">
 		<xsl:with-param name="CustomerID" select="'7'"/>
 		<xsl:with-param name="FormularID" select="$FormularID"/>
 		<xsl:with-param name="FormularName" select="$FormularName"/>
+		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
 </xsl:call-template>,
 <xsl:call-template name="MockData">
 		<xsl:with-param name="CustomerID" select="'8'"/>
 		<xsl:with-param name="FormularID" select="$FormularID"/>
 		<xsl:with-param name="FormularName" select="$FormularName"/>
+		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
 </xsl:call-template>,
 <xsl:call-template name="MockData">
 		<xsl:with-param name="CustomerID" select="'9'"/>
 		<xsl:with-param name="FormularID" select="$FormularID"/>
 		<xsl:with-param name="FormularName" select="$FormularName"/>
+		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
 </xsl:call-template>,
 <xsl:call-template name="MockData">
 		<xsl:with-param name="CustomerID" select="'10'"/>
 		<xsl:with-param name="FormularID" select="$FormularID"/>
 		<xsl:with-param name="FormularName" select="$FormularName"/>
+		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
 </xsl:call-template>,
 <xsl:call-template name="MockData">
 		<xsl:with-param name="CustomerID" select="'11'"/>
 		<xsl:with-param name="FormularID" select="$FormularID"/>
 		<xsl:with-param name="FormularName" select="$FormularName"/>
+		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
 </xsl:call-template>,
 <xsl:call-template name="MockData">
 		<xsl:with-param name="CustomerID" select="'12'"/>
 		<xsl:with-param name="FormularID" select="$FormularID"/>
 		<xsl:with-param name="FormularName" select="$FormularName"/>
+		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
 </xsl:call-template>,
 <xsl:call-template name="MockData">
 		<xsl:with-param name="CustomerID" select="'13'"/>
 		<xsl:with-param name="FormularID" select="$FormularID"/>
 		<xsl:with-param name="FormularName" select="$FormularName"/>
+		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
 </xsl:call-template>								};
 		}
 
@@ -157,7 +170,9 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.Services
 <xsl:param name="CustomerID"/>
 <xsl:param name="FormularID"/>
 <xsl:param name="FormularName"/>
-
+<xsl:param name="ApplicationName"/>
+<xsl:choose>
+<xsl:when test="$ApplicationName='BankTeller'">
 <xsl:if test="$FormularName='CustomerAccount'">
 <xsl:for-each select="//lbDMF/formularfields/formular[@formularid=$FormularID]">
 <xsl:variable name="FieldName" select="@name"/>
@@ -177,6 +192,16 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.Services
 <xsl:variable name="TableName" select="@tablename"/>mv.<xsl:value-of select="@dbtype"/>Value<xsl:if test="position()!=last()">, </xsl:if></xsl:for-each>)}<xsl:if test="position()!=last()">
 </xsl:if>
 </xsl:if>
+</xsl:when>
+<xsl:otherwise>
+<xsl:variable name="FieldName" select="@name"/>
+<xsl:variable name="TableName" select="@tablename"/>
+{<xsl:value-of select="$CustomerID"/>, new <xsl:value-of select="$FormularName"/>(AccountIDValue++, <xsl:for-each select="//lbDMF/formularfields/formular[@formularid=$FormularID]">
+<xsl:variable name="FieldName" select="@name"/>
+<xsl:variable name="TableName" select="@tablename"/>mv.<xsl:value-of select="@dbtype"/>Value<xsl:if test="position()!=last()">, </xsl:if></xsl:for-each>)}<xsl:if test="position()!=last()">
+</xsl:if>
+</xsl:otherwise>
+</xsl:choose>
 </xsl:template>
 
 </xsl:stylesheet>

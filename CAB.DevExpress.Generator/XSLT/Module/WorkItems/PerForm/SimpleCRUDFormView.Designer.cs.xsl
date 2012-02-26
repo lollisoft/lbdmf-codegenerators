@@ -225,9 +225,11 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 <xsl:choose>
 	<xsl:when test="@isfk='1'">
             System.Windows.Forms.Label <xsl:value-of select="@name"/>Label = new System.Windows.Forms.Label();
+            private DevExpress.XtraEditors.TextEdit txt<xsl:value-of select="@name"/>;
     </xsl:when>
 	<xsl:when test="//lbDMF/columntypes/columntype[@name=$FieldName][@tablename=$TableName][@specialcolumn='1']">
 		// Special column <xsl:value-of select="@name"/>
+            private DevExpress.XtraEditors.TextEdit txt<xsl:value-of select="@name"/>;
 	</xsl:when>
 	<xsl:otherwise>
 		<xsl:choose>

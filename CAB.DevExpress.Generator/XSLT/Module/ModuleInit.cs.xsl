@@ -74,28 +74,28 @@ namespace <xsl:value-of select="$ApplicationName"/>Module
         private void AddModuleRibbonPage()
         {
             //RibbonPage ribbonPage = new RibbonPage(ExtensionSiteNames.RibbonLookAndFeel);
-            string BankTellerRibbon = "BankTeller";
-            string BankTellerRibbonGroup = "BankTeller Group";
-            string BankTellerRibbonCRUDGroup = "BankTeller CRUD Group";
-            string BankTellerRibbonCRUDWindowGroup = "BankTeller Window Group";
+            string <xsl:value-of select="$ApplicationName"/>Ribbon = "<xsl:value-of select="$ApplicationName"/>";
+            string <xsl:value-of select="$ApplicationName"/>RibbonGroup = "<xsl:value-of select="$ApplicationName"/> Group";
+            string <xsl:value-of select="$ApplicationName"/>RibbonCRUDGroup = "<xsl:value-of select="$ApplicationName"/> CRUD Group";
+            string <xsl:value-of select="$ApplicationName"/>RibbonCRUDWindowGroup = "<xsl:value-of select="$ApplicationName"/> Window Group";
 
             try
             {
-                RibbonPage ribbonPage = new RibbonPage(BankTellerRibbon);
+                RibbonPage ribbonPage = new RibbonPage(<xsl:value-of select="$ApplicationName"/>Ribbon);
                 workItem.UIExtensionSites[ExtensionSiteNames.Ribbon].Add&lt;RibbonPage&gt;(ribbonPage);
-                workItem.UIExtensionSites.RegisterSite(BankTellerRibbon, ribbonPage);
+                workItem.UIExtensionSites.RegisterSite(<xsl:value-of select="$ApplicationName"/>Ribbon, ribbonPage);
 
-                RibbonPageGroup ribbonGroup = new RibbonPageGroup(BankTellerRibbonGroup);
-                workItem.UIExtensionSites[BankTellerRibbon].Add&lt;RibbonPageGroup&gt;(ribbonGroup);
-                workItem.UIExtensionSites.RegisterSite(BankTellerRibbonGroup, ribbonGroup);
+                RibbonPageGroup ribbonGroup = new RibbonPageGroup(<xsl:value-of select="$ApplicationName"/>RibbonGroup);
+                workItem.UIExtensionSites[<xsl:value-of select="$ApplicationName"/>Ribbon].Add&lt;RibbonPageGroup&gt;(ribbonGroup);
+                workItem.UIExtensionSites.RegisterSite(<xsl:value-of select="$ApplicationName"/>RibbonGroup, ribbonGroup);
 
-                RibbonPageGroup ribbonCRUDGroup = new RibbonPageGroup(BankTellerRibbonCRUDGroup);
-                workItem.UIExtensionSites[BankTellerRibbon].Add&lt;RibbonPageGroup&gt;(ribbonCRUDGroup);
-                workItem.UIExtensionSites.RegisterSite(BankTellerRibbonCRUDGroup, ribbonCRUDGroup);
+                RibbonPageGroup ribbonCRUDGroup = new RibbonPageGroup(<xsl:value-of select="$ApplicationName"/>RibbonCRUDGroup);
+                workItem.UIExtensionSites[<xsl:value-of select="$ApplicationName"/>Ribbon].Add&lt;RibbonPageGroup&gt;(ribbonCRUDGroup);
+                workItem.UIExtensionSites.RegisterSite(<xsl:value-of select="$ApplicationName"/>RibbonCRUDGroup, ribbonCRUDGroup);
 
-                RibbonPageGroup ribbonCRUDWindowGroup = new RibbonPageGroup(BankTellerRibbonCRUDWindowGroup);
-                workItem.UIExtensionSites[BankTellerRibbon].Add&lt;RibbonPageGroup&gt;(ribbonCRUDWindowGroup);
-                workItem.UIExtensionSites.RegisterSite(BankTellerRibbonCRUDWindowGroup, ribbonCRUDWindowGroup);
+                RibbonPageGroup ribbonCRUDWindowGroup = new RibbonPageGroup(<xsl:value-of select="$ApplicationName"/>RibbonCRUDWindowGroup);
+                workItem.UIExtensionSites[<xsl:value-of select="$ApplicationName"/>Ribbon].Add&lt;RibbonPageGroup&gt;(ribbonCRUDWindowGroup);
+                workItem.UIExtensionSites.RegisterSite(<xsl:value-of select="$ApplicationName"/>RibbonCRUDWindowGroup, ribbonCRUDWindowGroup);
 
 <xsl:for-each select="formulare/formular[@applicationid=$ApplicationID]">
 <xsl:variable name="FormularID" select="@ID"/>
@@ -131,20 +131,20 @@ namespace <xsl:value-of select="$ApplicationName"/>Module
                     LargeGlyph = Resources.<xsl:value-of select="$FormularName"/>,
                     //ItemShortcut = new BarShortcut(Keys.Control | Keys.A)
                 };
-                createCommandButton(BankTellerRibbonGroup, <xsl:value-of select="$FormularName"/>, btn<xsl:value-of select="$FormularName"/>);
+                createCommandButton(<xsl:value-of select="$ApplicationName"/>RibbonGroup, <xsl:value-of select="$FormularName"/>, btn<xsl:value-of select="$FormularName"/>);
 </xsl:for-each>
 
-            CreateBarButtonItem(BankTellerRibbonCRUDGroup, "Save", Resources.CommitRow, ref editMenuItemSave);
-            CreateBarButtonItem(BankTellerRibbonCRUDGroup, "Delete", Resources.DeleteRow, ref editMenuItemDelete);
-            CreateBarButtonItem(BankTellerRibbonCRUDGroup, "New", Resources.NewRow, ref editMenuItemNew);
-            CreateBarButtonItem(BankTellerRibbonCRUDGroup, "First", Resources.FirstRow, ref editMenuItemFirst);
-            CreateBarButtonItem(BankTellerRibbonCRUDGroup, "Previous", Resources.PreviousRow, ref editMenuItemPrevious);
-            CreateBarButtonItem(BankTellerRibbonCRUDGroup, "Next", Resources.NextRow, ref editMenuItemNext);
-            CreateBarButtonItem(BankTellerRibbonCRUDGroup, "Last", Resources.LastRow, ref editMenuItemLast);
+            CreateBarButtonItem(<xsl:value-of select="$ApplicationName"/>RibbonCRUDGroup, "Save", Resources.CommitRow, ref editMenuItemSave);
+            CreateBarButtonItem(<xsl:value-of select="$ApplicationName"/>RibbonCRUDGroup, "Delete", Resources.DeleteRow, ref editMenuItemDelete);
+            CreateBarButtonItem(<xsl:value-of select="$ApplicationName"/>RibbonCRUDGroup, "New", Resources.NewRow, ref editMenuItemNew);
+            CreateBarButtonItem(<xsl:value-of select="$ApplicationName"/>RibbonCRUDGroup, "First", Resources.FirstRow, ref editMenuItemFirst);
+            CreateBarButtonItem(<xsl:value-of select="$ApplicationName"/>RibbonCRUDGroup, "Previous", Resources.PreviousRow, ref editMenuItemPrevious);
+            CreateBarButtonItem(<xsl:value-of select="$ApplicationName"/>RibbonCRUDGroup, "Next", Resources.NextRow, ref editMenuItemNext);
+            CreateBarButtonItem(<xsl:value-of select="$ApplicationName"/>RibbonCRUDGroup, "Last", Resources.LastRow, ref editMenuItemLast);
 
-            CreateBarButtonItem(BankTellerRibbonCRUDWindowGroup, "ViewGrid", Resources.ViewGrid, ref editMenuItemGridMode);
-            CreateBarButtonItem(BankTellerRibbonCRUDWindowGroup, "ViewFixedForm", Resources.ViewFixedForm, ref editMenuItemSimpleMode);
-            CreateBarButtonItem(BankTellerRibbonCRUDWindowGroup, "ViewDesignableForm", Resources.ViewDesignableForm, ref editMenuItemDesignableMode);
+            CreateBarButtonItem(<xsl:value-of select="$ApplicationName"/>RibbonCRUDWindowGroup, "ViewGrid", Resources.ViewGrid, ref editMenuItemGridMode);
+            CreateBarButtonItem(<xsl:value-of select="$ApplicationName"/>RibbonCRUDWindowGroup, "ViewFixedForm", Resources.ViewFixedForm, ref editMenuItemSimpleMode);
+            CreateBarButtonItem(<xsl:value-of select="$ApplicationName"/>RibbonCRUDWindowGroup, "ViewDesignableForm", Resources.ViewDesignableForm, ref editMenuItemDesignableMode);
             }
             catch (Exception e)
             {
@@ -152,14 +152,14 @@ namespace <xsl:value-of select="$ApplicationName"/>Module
             }
         }
 
-        private void createCommandButton(string BankTellerRibbonGroup, string acceptCustomerCaption, BarButtonItem command1)
+        private void createCommandButton(string <xsl:value-of select="$ApplicationName"/>RibbonGroup, string acceptCustomerCaption, BarButtonItem command1)
         {
             string extensionSite;
 #if UseRibbonForm
             extensionSite = ExtensionSiteNames.File;
             // add also the the Quick Access Toolbar and to the ApplicationMenu
             workItem.UIExtensionSites[ExtensionSiteNames.RibbonQuickAccessToolbar].Add(command1);
-            workItem.UIExtensionSites[BankTellerRibbonGroup].Add(command1);
+            workItem.UIExtensionSites[<xsl:value-of select="$ApplicationName"/>RibbonGroup].Add(command1);
 #else
                 queueItem = new BarSubItem { Caption = "Queue" };
 
@@ -171,7 +171,7 @@ namespace <xsl:value-of select="$ApplicationName"/>Module
             workItem.Commands[acceptCustomerCaption].AddInvoker(command1, "ItemClick");
         }
 
-        private void CreateBarButtonItem(string BankTellerRibbonGroup, string Caption, Bitmap icon, ref BarButtonItem item)
+        private void CreateBarButtonItem(string <xsl:value-of select="$ApplicationName"/>RibbonGroup, string Caption, Bitmap icon, ref BarButtonItem item)
         {
             if (item == null)
             {
@@ -183,7 +183,7 @@ namespace <xsl:value-of select="$ApplicationName"/>Module
                     LargeGlyph = icon
                 };
                 //UIExtensionSites[ExtensionSiteNames.File].Add(item);
-				createCommandButton(BankTellerRibbonGroup, Caption, item);
+				createCommandButton(<xsl:value-of select="$ApplicationName"/>RibbonGroup, Caption, item);
             }
         }
 

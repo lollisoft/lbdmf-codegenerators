@@ -39,7 +39,7 @@
     &lt;ManifestKeyFile&gt;<xsl:value-of select="$ManifestKeyFile"/>&lt;/ManifestKeyFile&gt;
     &lt;GenerateManifests&gt;true&lt;/GenerateManifests&gt;
     &lt;SignManifests&gt;true&lt;/SignManifests&gt;
-    &lt;PublishUrl&gt;\\Vmhost.behrens.de\lothar\ClickOncePublish\BankTeller\&lt;/PublishUrl&gt;
+    &lt;PublishUrl&gt;\\Vmhost.behrens.de\lothar\ClickOncePublish\<xsl:value-of select="$ApplicationName"/>\&lt;/PublishUrl&gt;
     &lt;Install&gt;true&lt;/Install&gt;
     &lt;InstallFrom&gt;Unc&lt;/InstallFrom&gt;
     &lt;UpdateEnabled&gt;true&lt;/UpdateEnabled&gt;

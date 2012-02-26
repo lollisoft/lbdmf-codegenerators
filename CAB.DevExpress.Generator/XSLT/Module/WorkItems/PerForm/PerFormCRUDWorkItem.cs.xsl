@@ -29,7 +29,7 @@ using Microsoft.Practices.CompositeUI.SmartParts;
 using Microsoft.Practices.CompositeUI.Utility;
 using Microsoft.Practices.CompositeUI.WinForms;
 using DevExpress.XtraEditors;
-using BankTellerModule.WorkItems.BankTeller;
+using <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-of select="$ApplicationName"/>;
 
 namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-of select="$FormularName"/>
 {
@@ -48,7 +48,7 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 
 		private WorkItem parentWorkItem;
         private Services.<xsl:value-of select="$FormularName"/>Service _<xsl:value-of select="$FormularName"/>Service;
-        private BankTellerCommon.<xsl:value-of select="$FormularName"/> current<xsl:value-of select="$FormularName"/>;
+        private <xsl:value-of select="$ApplicationName"/>Common.<xsl:value-of select="$FormularName"/> current<xsl:value-of select="$FormularName"/>;
 		private int index;
 
 		// React upon CRUD events only when active
@@ -110,9 +110,9 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 		
 		public void Show(IWorkspace parentWorkspace)
 		{
-            if (viewMode == BankTellerModule.WorkItems.BankTeller.ViewMode.ViewDesignableForm) ShowLayout();
-            if (viewMode == BankTellerModule.WorkItems.BankTeller.ViewMode.ViewFixedForm) ShowSimple();
-            if (viewMode == BankTellerModule.WorkItems.BankTeller.ViewMode.ViewGrid) ShowGrid();
+            if (viewMode == <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-of select="$ApplicationName"/>.ViewMode.ViewDesignableForm) ShowLayout();
+            if (viewMode == <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-of select="$ApplicationName"/>.ViewMode.ViewFixedForm) ShowSimple();
+            if (viewMode == <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-of select="$ApplicationName"/>.ViewMode.ViewGrid) ShowGrid();
 			
 			AddMenuItems();
 
@@ -124,19 +124,19 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 			                    		Title = ""//<xsl:value-of select="$FormularName"/>.ToString()
 			                    	};
 									
-            if (viewMode == BankTellerModule.WorkItems.BankTeller.ViewMode.ViewDesignableForm)
+            if (viewMode == <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-of select="$ApplicationName"/>.ViewMode.ViewDesignableForm)
 			{
 				<xsl:value-of select="$FormularName"/>LayoutCRUDFormView.Dock = DockStyle.Fill;
 				parentWorkspace.Show(<xsl:value-of select="$FormularName"/>LayoutCRUDFormView, smartPartInfo);
 			}
 			
-            if (viewMode == BankTellerModule.WorkItems.BankTeller.ViewMode.ViewFixedForm)
+            if (viewMode == <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-of select="$ApplicationName"/>.ViewMode.ViewFixedForm)
             {
 				<xsl:value-of select="$FormularName"/>SimpleCRUDFormView.Dock = DockStyle.Fill;
 				parentWorkspace.Show(<xsl:value-of select="$FormularName"/>SimpleCRUDFormView, smartPartInfo);
 			}
 			
-            if (viewMode == BankTellerModule.WorkItems.BankTeller.ViewMode.ViewGrid)
+            if (viewMode == <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-of select="$ApplicationName"/>.ViewMode.ViewGrid)
             {
 				<xsl:value-of select="$FormularName"/>GridCRUDFormView.Dock = DockStyle.Fill;
 				parentWorkspace.Show(<xsl:value-of select="$FormularName"/>GridCRUDFormView, smartPartInfo);
@@ -154,19 +154,19 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 
         void parentWorkspace_SmartPartActivated(object sender, WorkspaceEventArgs e)
         {
-			if (viewMode == BankTellerModule.WorkItems.BankTeller.ViewMode.ViewDesignableForm)
+			if (viewMode == <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-of select="$ApplicationName"/>.ViewMode.ViewDesignableForm)
 			{
 				if ((e.SmartPart==<xsl:value-of select="$FormularName"/>LayoutCRUDFormView)&amp;&amp; (this.Status==WorkItemStatus.Inactive))
 					this.Activate();
 			}
 
-			if (viewMode == BankTellerModule.WorkItems.BankTeller.ViewMode.ViewFixedForm)
+			if (viewMode == <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-of select="$ApplicationName"/>.ViewMode.ViewFixedForm)
 			{
 				if ((e.SmartPart==<xsl:value-of select="$FormularName"/>SimpleCRUDFormView)&amp;&amp; (this.Status==WorkItemStatus.Inactive))
 					this.Activate();
 			}
 
-			if (viewMode == BankTellerModule.WorkItems.BankTeller.ViewMode.ViewGrid)
+			if (viewMode == <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-of select="$ApplicationName"/>.ViewMode.ViewGrid)
 			{
 				if ((e.SmartPart==<xsl:value-of select="$FormularName"/>GridCRUDFormView)&amp;&amp; (this.Status==WorkItemStatus.Inactive))
 					this.Activate();
@@ -176,9 +176,9 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 
 		protected void Refresh()
 		{
-			if (viewMode == BankTellerModule.WorkItems.BankTeller.ViewMode.ViewDesignableForm) <xsl:value-of select="$FormularName"/>LayoutCRUDFormView.Refresh();
-			if (viewMode == BankTellerModule.WorkItems.BankTeller.ViewMode.ViewFixedForm) <xsl:value-of select="$FormularName"/>SimpleCRUDFormView.Refresh();
-			if (viewMode == BankTellerModule.WorkItems.BankTeller.ViewMode.ViewGrid) <xsl:value-of select="$FormularName"/>GridCRUDFormView.Refresh();
+			if (viewMode == <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-of select="$ApplicationName"/>.ViewMode.ViewDesignableForm) <xsl:value-of select="$FormularName"/>LayoutCRUDFormView.Refresh();
+			if (viewMode == <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-of select="$ApplicationName"/>.ViewMode.ViewFixedForm) <xsl:value-of select="$FormularName"/>SimpleCRUDFormView.Refresh();
+			if (viewMode == <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-of select="$ApplicationName"/>.ViewMode.ViewGrid) <xsl:value-of select="$FormularName"/>GridCRUDFormView.Refresh();
 		}
 		
 		public void WorkWith<xsl:value-of select="$FormularName"/>(<xsl:value-of select="$ApplicationName"/>Common.<xsl:value-of select="$FormularName"/> _<xsl:value-of select="$FormularName"/>) {
@@ -187,25 +187,25 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 		
 		protected void SetViewEntity()
 		{
-			if (viewMode == BankTellerModule.WorkItems.BankTeller.ViewMode.ViewDesignableForm) <xsl:value-of select="$FormularName"/>LayoutCRUDFormView.<xsl:value-of select="$FormularName"/> = current<xsl:value-of select="$FormularName"/>;
-			if (viewMode == BankTellerModule.WorkItems.BankTeller.ViewMode.ViewFixedForm) <xsl:value-of select="$FormularName"/>SimpleCRUDFormView.<xsl:value-of select="$FormularName"/> = current<xsl:value-of select="$FormularName"/>;
-			if (viewMode == BankTellerModule.WorkItems.BankTeller.ViewMode.ViewGrid) <xsl:value-of select="$FormularName"/>GridCRUDFormView.Select<xsl:value-of select="$FormularName"/>(current<xsl:value-of select="$FormularName"/>);
+			if (viewMode == <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-of select="$ApplicationName"/>.ViewMode.ViewDesignableForm) <xsl:value-of select="$FormularName"/>LayoutCRUDFormView.<xsl:value-of select="$FormularName"/> = current<xsl:value-of select="$FormularName"/>;
+			if (viewMode == <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-of select="$ApplicationName"/>.ViewMode.ViewFixedForm) <xsl:value-of select="$FormularName"/>SimpleCRUDFormView.<xsl:value-of select="$FormularName"/> = current<xsl:value-of select="$FormularName"/>;
+			if (viewMode == <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-of select="$ApplicationName"/>.ViewMode.ViewGrid) <xsl:value-of select="$FormularName"/>GridCRUDFormView.Select<xsl:value-of select="$FormularName"/>(current<xsl:value-of select="$FormularName"/>);
 			Refresh();
 		}
 
 		protected <xsl:value-of select="$ApplicationName"/>Common.<xsl:value-of select="$FormularName"/> GetViewEntity()
 		{
-			if (viewMode == BankTellerModule.WorkItems.BankTeller.ViewMode.ViewDesignableForm) return <xsl:value-of select="$FormularName"/>LayoutCRUDFormView.<xsl:value-of select="$FormularName"/>;
-			if (viewMode == BankTellerModule.WorkItems.BankTeller.ViewMode.ViewFixedForm) return <xsl:value-of select="$FormularName"/>SimpleCRUDFormView.<xsl:value-of select="$FormularName"/>;
-			if (viewMode == BankTellerModule.WorkItems.BankTeller.ViewMode.ViewGrid) return <xsl:value-of select="$FormularName"/>GridCRUDFormView.<xsl:value-of select="$FormularName"/>;
+			if (viewMode == <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-of select="$ApplicationName"/>.ViewMode.ViewDesignableForm) return <xsl:value-of select="$FormularName"/>LayoutCRUDFormView.<xsl:value-of select="$FormularName"/>;
+			if (viewMode == <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-of select="$ApplicationName"/>.ViewMode.ViewFixedForm) return <xsl:value-of select="$FormularName"/>SimpleCRUDFormView.<xsl:value-of select="$FormularName"/>;
+			if (viewMode == <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-of select="$ApplicationName"/>.ViewMode.ViewGrid) return <xsl:value-of select="$FormularName"/>GridCRUDFormView.<xsl:value-of select="$FormularName"/>;
 			throw new Exception("View mode not supported");
 		}
 		
 		protected bool IsViewDisposed()
 		{
-			if (viewMode == BankTellerModule.WorkItems.BankTeller.ViewMode.ViewDesignableForm &amp;&amp; <xsl:value-of select="$FormularName"/>LayoutCRUDFormView.IsDisposed) return true;
-			if (viewMode == BankTellerModule.WorkItems.BankTeller.ViewMode.ViewFixedForm &amp;&amp; <xsl:value-of select="$FormularName"/>SimpleCRUDFormView.IsDisposed) return true;
-			if (viewMode == BankTellerModule.WorkItems.BankTeller.ViewMode.ViewGrid &amp;&amp; <xsl:value-of select="$FormularName"/>GridCRUDFormView.IsDisposed) return true;
+			if (viewMode == <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-of select="$ApplicationName"/>.ViewMode.ViewDesignableForm &amp;&amp; <xsl:value-of select="$FormularName"/>LayoutCRUDFormView.IsDisposed) return true;
+			if (viewMode == <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-of select="$ApplicationName"/>.ViewMode.ViewFixedForm &amp;&amp; <xsl:value-of select="$FormularName"/>SimpleCRUDFormView.IsDisposed) return true;
+			if (viewMode == <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-of select="$ApplicationName"/>.ViewMode.ViewGrid &amp;&amp; <xsl:value-of select="$FormularName"/>GridCRUDFormView.IsDisposed) return true;
 			return false;
 		}
 
@@ -236,7 +236,7 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 			if (!EnableSharedCRUDEvents) return;
 			if (IsViewDisposed()) return;
             _<xsl:value-of select="$FormularName"/>Service.Save(current<xsl:value-of select="$FormularName"/>);
-            current<xsl:value-of select="$FormularName"/> = new BankTellerCommon.<xsl:value-of select="$FormularName"/>();
+            current<xsl:value-of select="$FormularName"/> = new <xsl:value-of select="$ApplicationName"/>Common.<xsl:value-of select="$FormularName"/>();
             _<xsl:value-of select="$FormularName"/>Service.Add(current<xsl:value-of select="$FormularName"/>);
 			SetViewEntity();
         }
@@ -294,17 +294,17 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 			addressLabel.Caption = <xsl:value-of select="$FormularName"/>.ToString(); //<xsl:value-of select="$FormularName"/>.Address1;
 		}
 
-        private void createCommand(string BankTellerRibbonGroup, string Caption, BarItem command1, string extensionSite)
+        private void createCommand(string <xsl:value-of select="$ApplicationName"/>RibbonGroup, string Caption, BarItem command1, string extensionSite)
         {
             //extensionSite = ExtensionSiteNames.File;
             // add also the the Quick Access Toolbar and to the ApplicationMenu
             parentWorkItem.UIExtensionSites[ExtensionSiteNames.RibbonQuickAccessToolbar].Add(command1);
-            parentWorkItem.UIExtensionSites[BankTellerRibbonGroup].Add(command1);
+            parentWorkItem.UIExtensionSites[<xsl:value-of select="$ApplicationName"/>RibbonGroup].Add(command1);
 
             parentWorkItem.Commands[Caption].AddInvoker(command1, "ItemClick");
         }
 
-        private void CreateBarButtonItem(string BankTellerRibbonGroup, string extensionSite, string Caption, Bitmap icon, ref BarItem item)
+        private void CreateBarButtonItem(string <xsl:value-of select="$ApplicationName"/>RibbonGroup, string extensionSite, string Caption, Bitmap icon, ref BarItem item)
         {
             if (item == null)
             {
@@ -316,7 +316,7 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
                     LargeGlyph = icon
                 };
                 //UIExtensionSites[ExtensionSiteNames.File].Add(item);
-				createCommand(BankTellerRibbonGroup, Caption, item, extensionSite);
+				createCommand(<xsl:value-of select="$ApplicationName"/>RibbonGroup, Caption, item, extensionSite);
             }
         }
 

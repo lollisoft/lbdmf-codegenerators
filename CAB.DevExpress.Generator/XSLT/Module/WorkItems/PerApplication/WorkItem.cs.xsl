@@ -94,15 +94,19 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 		private void AddShowNavBarGroups(IWorkspace navbarWorkspace)
 		{
 			SmartParts.AddNew&lt;UserInfoView&gt;("UserInfo");	//named because it will be used in a placeholder
+<xsl:if test="$ApplicationName='BankTeller'">
 			var customerView = SmartParts.AddNew&lt;CustomerView&gt;();
+</xsl:if>	
 			var statisticsBarView = SmartParts.AddNew&lt;StatisticsBarView&gt;(SmartPartNames.Statistics);
 
+<xsl:if test="$ApplicationName='BankTeller'">
 			var customerInfo = new XtraNavBarGroupSmartPartInfo
 			                   	{
 			                   		Title = "Customers",
 			                   		LargeImage = Resources.customersLarge,
 			                   		SmallImage = Resources.customersSmall
 			                   	};
+</xsl:if>	
 
 			var statsInfo = new XtraNavBarGroupSmartPartInfo
 			                	{
@@ -111,7 +115,9 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 			                		SmallImage = Resources.statsSmall
 			                	};
 
+<xsl:if test="$ApplicationName='BankTeller'">
 			navbarWorkspace.Show(customerView, customerInfo);
+</xsl:if>	
 			navbarWorkspace.Show(statisticsBarView, statsInfo);
 		}
 
@@ -119,6 +125,7 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 		{
 			if (queueItem != null) return;
 
+<xsl:if test="$ApplicationName='BankTeller'">
             const string acceptCustomerCaption = "Accept Customer";
             var acceptCustomer = new BarButtonItem
             {
@@ -145,6 +152,7 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 #endif
             UIExtensionSites[extensionSite].Add(acceptCustomer);
 			Commands[CommandNames.AcceptCustomer].AddInvoker(acceptCustomer, "ItemClick");
+</xsl:if>	
 		}
 
 		private bool ShowQueueMenu
@@ -166,6 +174,7 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 			ShowQueueMenu = true;
 		}
 
+<xsl:if test="$ApplicationName='BankTeller'">
 		// When the user clicks on a customer in their customer queue, the
 		// CustomerQueueController calls us to tell us to start working with
 		// the customer.
@@ -197,6 +206,7 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 
 			workItem.Show(contentWorkspace);
 		}
+</xsl:if>
 
         /// &lt;summary&gt;
         /// Usage sample for the CABDevExpress.Extension Kit XtraWindowWorkspace and XtraWindowSmartPartInfo

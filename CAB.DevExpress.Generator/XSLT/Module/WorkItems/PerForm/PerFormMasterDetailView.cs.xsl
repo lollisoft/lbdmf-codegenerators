@@ -34,18 +34,22 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 	public partial class <xsl:value-of select="$FormularName"/>sView : XtraUserControl
 	{
 		<!-- Master Sonderfall -->
+<xsl:if test="$FormularName='CustomerAccount'">
 		private <xsl:value-of select="$ApplicationName"/>Common.Customer<xsl:value-of select="' '"/>_Customer;
+</xsl:if>
 		private <xsl:value-of select="$FormularName"/>Service _<xsl:value-of select="$FormularName"/>Service;
 
 		private readonly DXMenuItem popupMenuItem = new DXMenuItem("Say Hello...");
 
 
+<xsl:if test="$FormularName='CustomerAccount'">
 		// The <xsl:value-of select="$FormularName"/> state is stored in our parent work item
 		[State]		<!-- Master Sonderfall -->
 		public <xsl:value-of select="$ApplicationName"/>Common.Customer<xsl:value-of select="' '"/>Customer
 		{
 			set { _Customer = value; }
 		}
+</xsl:if>
 
 <xsl:if test="$FormularName='Customer'">
 		private <xsl:value-of select="$FormularName"/>AccountService accountService;

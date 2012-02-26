@@ -122,7 +122,7 @@
     &lt;value&gt;System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089&lt;/value&gt;
   &lt;/resheader&gt;
   &lt;data name="CustomerMenuExtensionSite" xml:space="preserve"&gt;
-    &lt;value&gt;BankTellerModule.CustomerMenu&lt;/value&gt;
+    &lt;value&gt;<xsl:value-of select="$ApplicationName"/>Module.CustomerMenu&lt;/value&gt;
   &lt;/data&gt;
   &lt;assembly alias="System.Windows.Forms" name="System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" /&gt;
   &lt;data name="customersLarge" type="System.Resources.ResXFileRef, System.Windows.Forms"&gt;

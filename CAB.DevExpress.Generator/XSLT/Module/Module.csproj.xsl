@@ -130,18 +130,21 @@
       &lt;DependentUpon&gt;About<xsl:value-of select="$ApplicationName"/>View.cs&lt;/DependentUpon&gt;
     &lt;/Compile&gt;
     &lt;Compile Include="WorkItems\<xsl:value-of select="$ApplicationName"/>\<xsl:value-of select="$ApplicationName"/>WorkItem.cs" /&gt;
+<xsl:if test="$ApplicationName='BankTeller'">
     &lt;Compile Include="WorkItems\<xsl:value-of select="$ApplicationName"/>\CustomerView.cs"&gt;
       &lt;SubType&gt;UserControl&lt;/SubType&gt;
     &lt;/Compile&gt;
     &lt;Compile Include="WorkItems\<xsl:value-of select="$ApplicationName"/>\CustomerView.Designer.cs"&gt;
       &lt;DependentUpon&gt;CustomerView.cs&lt;/DependentUpon&gt;
     &lt;/Compile&gt;
+</xsl:if>	
     &lt;Compile Include="WorkItems\<xsl:value-of select="$ApplicationName"/>\StatisticsBarView.cs"&gt;
       &lt;SubType&gt;UserControl&lt;/SubType&gt;
     &lt;/Compile&gt;
     &lt;Compile Include="WorkItems\<xsl:value-of select="$ApplicationName"/>\StatisticsBarView.Designer.cs"&gt;
       &lt;DependentUpon&gt;StatisticsBarView.cs&lt;/DependentUpon&gt;
     &lt;/Compile&gt;
+<xsl:if test="$ApplicationName='BankTeller'">
     &lt;Compile Include="WorkItems\Customer\CustomerDetailController.cs" /&gt;
     &lt;Compile Include="WorkItems\Customer\CustomerCommentsView.cs"&gt;
       &lt;SubType&gt;UserControl&lt;/SubType&gt;
@@ -158,6 +161,7 @@
     &lt;/Compile&gt;
     &lt;Compile Include="WorkItems\Customer\CustomerSummaryController.cs" /&gt;
     &lt;Compile Include="WorkItems\Customer\CustomerWorkItem.cs" /&gt;
+</xsl:if>	
 <xsl:for-each select="formulare/formular[@applicationid=$ApplicationID]">
 <xsl:variable name="FormularID" select="@ID"/>
 <xsl:variable name="tempFormularName" select="@name"/>
@@ -209,6 +213,7 @@
       &lt;DependentUpon&gt;<xsl:value-of select="$FormularName"/>LayoutCRUDFormView.cs&lt;/DependentUpon&gt;
     &lt;/Compile&gt;
 </xsl:for-each>
+<xsl:if test="$ApplicationName='BankTeller'">
     &lt;Compile Include="WorkItems\Customer\CustomerHeaderView.cs"&gt;
       &lt;SubType&gt;UserControl&lt;/SubType&gt;
     &lt;/Compile&gt;
@@ -227,6 +232,7 @@
     &lt;Compile Include="WorkItems\<xsl:value-of select="$ApplicationName"/>\CustomerQueueView.Designer.cs"&gt;
       &lt;DependentUpon&gt;CustomerQueueView.cs&lt;/DependentUpon&gt;
     &lt;/Compile&gt;
+</xsl:if>	
     &lt;Compile Include="Properties\AssemblyInfo.cs" /&gt;
     &lt;Compile Include="<xsl:value-of select="$ApplicationName"/>ModuleInit.cs" /&gt;
     &lt;Compile Include="WorkItems\<xsl:value-of select="$ApplicationName"/>\UserInfoView.cs"&gt;
@@ -265,18 +271,22 @@
       &lt;DependentUpon&gt;About<xsl:value-of select="$ApplicationName"/>View.cs&lt;/DependentUpon&gt;
       &lt;SubType&gt;Designer&lt;/SubType&gt;
     &lt;/EmbeddedResource&gt;
+<xsl:if test="$ApplicationName='BankTeller'">
     &lt;EmbeddedResource Include="WorkItems\<xsl:value-of select="$ApplicationName"/>\CustomerView.resx"&gt;
       &lt;SubType&gt;Designer&lt;/SubType&gt;
       &lt;DependentUpon&gt;CustomerView.cs&lt;/DependentUpon&gt;
     &lt;/EmbeddedResource&gt;
+</xsl:if>	
     &lt;EmbeddedResource Include="WorkItems\<xsl:value-of select="$ApplicationName"/>\StatisticsBarView.resx"&gt;
       &lt;SubType&gt;Designer&lt;/SubType&gt;
       &lt;DependentUpon&gt;StatisticsBarView.cs&lt;/DependentUpon&gt;
     &lt;/EmbeddedResource&gt;
+<xsl:if test="$ApplicationName='BankTeller'">
     &lt;EmbeddedResource Include="WorkItems\Customer\CustomerCommentsView.resx"&gt;
       &lt;DependentUpon&gt;CustomerCommentsView.cs&lt;/DependentUpon&gt;
       &lt;SubType&gt;Designer&lt;/SubType&gt;
     &lt;/EmbeddedResource&gt;
+</xsl:if>
 <xsl:for-each select="formulare/formular[@applicationid=$ApplicationID]">
 <xsl:variable name="FormularID" select="@ID"/>
 <xsl:variable name="tempFormularName" select="@name"/>
@@ -318,6 +328,7 @@
       &lt;SubType&gt;Designer&lt;/SubType&gt;
     &lt;/EmbeddedResource&gt;
 </xsl:for-each>	
+<xsl:if test="$ApplicationName='BankTeller'">
     &lt;EmbeddedResource Include="WorkItems\Customer\CustomerHeaderView.resx"&gt;
       &lt;DependentUpon&gt;CustomerHeaderView.cs&lt;/DependentUpon&gt;
       &lt;SubType&gt;Designer&lt;/SubType&gt;
@@ -334,6 +345,7 @@
       &lt;DependentUpon&gt;CustomerQueueView.cs&lt;/DependentUpon&gt;
       &lt;SubType&gt;Designer&lt;/SubType&gt;
     &lt;/EmbeddedResource&gt;
+</xsl:if>
     &lt;EmbeddedResource Include="WorkItems\<xsl:value-of select="$ApplicationName"/>\UserInfoView.resx"&gt;
       &lt;DependentUpon&gt;UserInfoView.cs&lt;/DependentUpon&gt;
       &lt;SubType&gt;Designer&lt;/SubType&gt;
@@ -349,8 +361,10 @@
     &lt;None Include="Resources\customersLarge.png" /&gt;
   &lt;/ItemGroup&gt;
   &lt;ItemGroup&gt;
+<xsl:if test="$ApplicationName='BankTeller'">
     &lt;None Include="Properties\DataSources\<xsl:value-of select="$ApplicationName"/>Common.Customer.datasource" /&gt;
     &lt;None Include="Properties\DataSources\<xsl:value-of select="$ApplicationName"/>Common.CustomerAccount.datasource" /&gt;
+</xsl:if>
     &lt;None Include="Resources\customersSmall.png" /&gt;
   &lt;/ItemGroup&gt;
   &lt;ItemGroup&gt;
