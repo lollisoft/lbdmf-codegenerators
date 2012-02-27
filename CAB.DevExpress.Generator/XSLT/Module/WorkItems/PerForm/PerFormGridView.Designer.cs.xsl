@@ -51,6 +51,14 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 			this.<xsl:value-of select="$FormularName"/>BindingSource = new System.Windows.Forms.BindingSource(this.components);
 			this.grid<xsl:value-of select="$FormularName"/> = new DevExpress.XtraGrid.GridControl();
 			this.grid<xsl:value-of select="$FormularName"/>View = new DevExpress.XtraGrid.Views.Grid.GridView();
+			
+<xsl:for-each select="//lbDMF/formularfields/formular[@formularid=$FormularID]">
+<xsl:variable name="FieldName" select="@name"/> 
+<xsl:variable name="TableName" select="@tablename"/>
+            this.gridColumn<xsl:value-of select="@name"/> = new DevExpress.XtraGrid.Columns.GridColumn();
+</xsl:for-each>
+
+			
 			((System.ComponentModel.ISupportInitialize)(this.<xsl:value-of select="$FormularName"/>BindingSource)).BeginInit();
 			((System.ComponentModel.ISupportInitialize)(this.grid<xsl:value-of select="$FormularName"/>)).BeginInit();
 			((System.ComponentModel.ISupportInitialize)(this.grid<xsl:value-of select="$FormularName"/>View)).BeginInit();
@@ -74,6 +82,27 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 			// 
 			// grid<xsl:value-of select="$FormularName"/>View
 			// 
+
+            this.grid<xsl:value-of select="$FormularName"/>View.Columns.AddRange(new DevExpress.XtraGrid.Columns.GridColumn[] {<xsl:for-each select="//lbDMF/formularfields/formular[@formularid=$FormularID]">
+<xsl:variable name="FieldName" select="@name"/> 
+<xsl:variable name="TableName" select="@tablename"/>
+this.gridColumn<xsl:value-of select="$FieldName"/><xsl:if test="position()!=last()">,</xsl:if></xsl:for-each>
+});
+
+<xsl:for-each select="//lbDMF/formularfields/formular[@formularid=$FormularID]">
+<xsl:variable name="FieldName" select="@name"/> 
+<xsl:variable name="TableName" select="@tablename"/>
+            // 
+            // gridColumn<xsl:value-of select="$FieldName"/>
+            // 
+            this.gridColumn<xsl:value-of select="$FieldName"/>.Caption = "<xsl:value-of select="$FieldName"/>";
+            this.gridColumn<xsl:value-of select="$FieldName"/>.Name = "gridColumn<xsl:value-of select="$FieldName"/>";
+            this.gridColumn<xsl:value-of select="$FieldName"/>.FieldName = "_<xsl:value-of select="$FieldName"/>";
+            this.gridColumn<xsl:value-of select="$FieldName"/>.Visible = true;
+            this.gridColumn<xsl:value-of select="$FieldName"/>.VisibleIndex = <xsl:value-of select="position()-1"/>;
+</xsl:for-each>
+
+			
 			this.grid<xsl:value-of select="$FormularName"/>View.GridControl = this.grid<xsl:value-of select="$FormularName"/>;
 			this.grid<xsl:value-of select="$FormularName"/>View.Name = "grid<xsl:value-of select="$FormularName"/>View";
 			this.grid<xsl:value-of select="$FormularName"/>View.OptionsSelection.EnableAppearanceFocusedCell = false;
@@ -99,6 +128,11 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 		private DevExpress.XtraGrid.GridControl grid<xsl:value-of select="$FormularName"/>;
 		private DevExpress.XtraGrid.Views.Grid.GridView grid<xsl:value-of select="$FormularName"/>View;
 
+<xsl:for-each select="//lbDMF/formularfields/formular[@formularid=$FormularID]">
+<xsl:variable name="FieldName" select="@name"/> 
+<xsl:variable name="TableName" select="@tablename"/>
+        private DevExpress.XtraGrid.Columns.GridColumn gridColumn<xsl:value-of select="$FieldName"/>;
+</xsl:for-each>
 
 
 	}
