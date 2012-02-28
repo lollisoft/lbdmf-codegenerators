@@ -3,7 +3,7 @@
 
 <xsl:template name="PerFormGridView.cs">
 <xsl:param name="ApplicationID"/><xsl:param name="ApplicationName"/>
-<xsl:param name="FormularID"/><xsl:param name="FormularName"/>
+<xsl:param name="FormularID"/><xsl:param name="FormularName"/><xsl:param name="USE_XPO"/>
 //===============================================================================
 // Microsoft patterns &amp; practices
 // CompositeUI Application Block
@@ -34,8 +34,8 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 	public partial class <xsl:value-of select="$FormularName"/>PerFormGridView : XtraUserControl
 	{
 
-		private <xsl:value-of select="$ApplicationName"/>Common.<xsl:value-of select="$FormularName"/><xsl:value-of select="' '"/>_<xsl:value-of select="$FormularName"/>;
-		public <xsl:value-of select="$ApplicationName"/>Common.<xsl:value-of select="$FormularName"/><xsl:value-of select="' '"/><xsl:value-of select="$FormularName"/>
+		private <xsl:value-of select="$ApplicationName"/>Common<xsl:if test="$USE_XPO='yes'">.XPO</xsl:if>.<xsl:value-of select="$FormularName"/><xsl:value-of select="' '"/>_<xsl:value-of select="$FormularName"/>;
+		public <xsl:value-of select="$ApplicationName"/>Common<xsl:if test="$USE_XPO='yes'">.XPO</xsl:if>.<xsl:value-of select="$FormularName"/><xsl:value-of select="' '"/><xsl:value-of select="$FormularName"/>
         {
             get { return _<xsl:value-of select="$FormularName"/>; }
             set { _<xsl:value-of select="$FormularName"/> = value; }
@@ -53,7 +53,7 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 			set { _<xsl:value-of select="$FormularName"/>Service = value; }
 		}
 
-		public void Select<xsl:value-of select="$FormularName"/>(<xsl:value-of select="$ApplicationName"/>Common.<xsl:value-of select="$FormularName"/> _<xsl:value-of select="$FormularName"/>)
+		public void Select<xsl:value-of select="$FormularName"/>(<xsl:value-of select="$ApplicationName"/>Common<xsl:if test="$USE_XPO='yes'">.XPO</xsl:if>.<xsl:value-of select="$FormularName"/> _<xsl:value-of select="$FormularName"/>)
 		{
 		
 		}

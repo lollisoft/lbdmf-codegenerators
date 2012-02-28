@@ -3,7 +3,7 @@
 
 <xsl:template name="Service.cs">
 <xsl:param name="ApplicationID"/><xsl:param name="ApplicationName"/>
-<xsl:param name="FormularID"/><xsl:param name="FormularName"/>
+<xsl:param name="FormularID"/><xsl:param name="FormularName"/><xsl:param name="USE_XPO"/>
 //===============================================================================
 // Microsoft patterns &amp; practices
 // CompositeUI Application Block
@@ -21,7 +21,7 @@
 // person, places, or events is intended or should be inferred.
 
 using System.Collections;
-using <xsl:value-of select="$ApplicationName"/>Common;
+using <xsl:value-of select="$ApplicationName"/>Common<xsl:if test="$USE_XPO='yes'">.XPO</xsl:if>;
 using Microsoft.Practices.CompositeUI;
 using Microsoft.Practices.CompositeUI.Utility;
 using System;

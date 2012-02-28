@@ -34,11 +34,19 @@ namespace <xsl:value-of select="$ApplicationName"/>Module
 
 	public class <xsl:value-of select="$ApplicationName"/>ModuleInit : ModuleInit
 	{
+        private static void InitDAL()
+        {
+            DevExpress.Xpo.XpoDefault.DataLayer = DevExpress.Xpo.XpoDefault.GetDataLayer(
+            DevExpress.Xpo.DB.AccessConnectionProvider.GetConnectionString(@".\<xsl:value-of select="$ApplicationName"/>.mdb"),
+            DevExpress.Xpo.DB.AutoCreateOption.DatabaseAndSchema);
+        }
+
 		private readonly WorkItem workItem;
 		
 		[InjectionConstructor]
 		public <xsl:value-of select="$ApplicationName"/>ModuleInit([ServiceDependency] WorkItem workItem)
 		{
+            InitDAL();
 			this.workItem = workItem;
 		}
 

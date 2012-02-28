@@ -42,6 +42,7 @@
 <xsl:import href="Common/Properties/AssemblyInfo.cs.xsl"/>
 
 <xsl:import href="Common/BusinessEntities/Entity.cs.xsl"/>
+<xsl:import href="Common/BusinessEntities/XPOEntity.cs.xsl"/>
 
 <xsl:import href="Module/Module.csproj.xsl"/>
 <xsl:import href="Module/ModuleInit.cs.xsl"/>
@@ -171,6 +172,7 @@ DBName <xsl:value-of select="$DBName"/>
 InternalDBName <xsl:value-of select="$InternalDBName"/>
 .
 
+<xsl:variable name="USE_XPO" select="'yes'"/>
 
 <exsl:document href="DevExpressSmartClient/{$ApplicationName}/CommonDefinitions/CommonDefinitions.cs" method="text">
 <xsl:call-template name="CommonDefinitions.cs">
@@ -214,6 +216,7 @@ InternalDBName <xsl:value-of select="$InternalDBName"/>
 		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
 		<xsl:with-param name="DevExpressVersion" select="'11.2.8.0'"/>
 		<xsl:with-param name="DevExpressFileVersion" select="'v11.2'"/>
+		<xsl:with-param name="USE_XPO" select="$USE_XPO"/>
 		<xsl:with-param name="ManifestCertificateThumbprint" select="'96E407C2AD66F9ACCEBA3505EEA776B0EDA5BC71'"/>
 		<xsl:with-param name="ManifestKeyFile" select="'Lollisoft_Prototypes.pfx'"/>
 		<xsl:with-param name="PublisherName" select="'Lollisoft Software Entwicklung'"/>
@@ -402,6 +405,7 @@ InternalDBName <xsl:value-of select="$InternalDBName"/>
 		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
 		<xsl:with-param name="DevExpressVersion" select="'11.2.8.0'"/>
 		<xsl:with-param name="DevExpressFileVersion" select="'v11.2'"/>
+		<xsl:with-param name="USE_XPO" select="$USE_XPO"/>
 </xsl:call-template>
 </exsl:document>
 
@@ -418,6 +422,7 @@ InternalDBName <xsl:value-of select="$InternalDBName"/>
 		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
 		<xsl:with-param name="DevExpressVersion" select="'11.2.8.0'"/>
 		<xsl:with-param name="DevExpressFileVersion" select="'v11.2'"/>
+		<xsl:with-param name="USE_XPO" select="$USE_XPO"/>
 </xsl:call-template>
 </exsl:document>
 
@@ -628,12 +633,22 @@ InternalDBName <xsl:value-of select="$InternalDBName"/>
 		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
 		<xsl:with-param name="FormularID" select="$FormularID"/>
 		<xsl:with-param name="FormularName" select="$FormularName"/>
+		<xsl:with-param name="USE_XPO" select="$USE_XPO"/>
 </xsl:call-template>
 </exsl:document>
 
 
 <exsl:document href="DevExpressSmartClient/{$ApplicationName}/Common/BusinessEntities/{$FormularName}.cs" method="text">
 <xsl:call-template name="Entity.cs">
+		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
+		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
+		<xsl:with-param name="FormularID" select="$FormularID"/>
+		<xsl:with-param name="FormularName" select="$FormularName"/>
+</xsl:call-template>
+</exsl:document>
+
+<exsl:document href="DevExpressSmartClient/{$ApplicationName}/Common/BusinessEntities/XPO/{$FormularName}.cs" method="text">
+<xsl:call-template name="XPOEntity.cs">
 		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
 		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
 		<xsl:with-param name="FormularID" select="$FormularID"/>
@@ -656,6 +671,7 @@ InternalDBName <xsl:value-of select="$InternalDBName"/>
 		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
 		<xsl:with-param name="FormularID" select="$FormularID"/>
 		<xsl:with-param name="FormularName" select="$FormularName"/>
+		<xsl:with-param name="USE_XPO" select="$USE_XPO"/>
 </xsl:call-template>
 </exsl:document>
 
@@ -667,6 +683,7 @@ InternalDBName <xsl:value-of select="$InternalDBName"/>
 		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
 		<xsl:with-param name="FormularID" select="$FormularID"/>
 		<xsl:with-param name="FormularName" select="$FormularName"/>
+		<xsl:with-param name="USE_XPO" select="$USE_XPO"/>
 </xsl:call-template>
 </exsl:document>
 
@@ -712,6 +729,7 @@ InternalDBName <xsl:value-of select="$InternalDBName"/>
 		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
 		<xsl:with-param name="FormularID" select="$FormularID"/>
 		<xsl:with-param name="FormularName" select="$FormularName"/>
+		<xsl:with-param name="USE_XPO" select="$USE_XPO"/>
 </xsl:call-template>
 </exsl:document>
 
@@ -795,6 +813,7 @@ InternalDBName <xsl:value-of select="$InternalDBName"/>
 		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
 		<xsl:with-param name="FormularID" select="$FormularID"/>
 		<xsl:with-param name="FormularName" select="$FormularName"/>
+		<xsl:with-param name="USE_XPO" select="$USE_XPO"/>
 </xsl:call-template>
 </exsl:document>
 
@@ -804,6 +823,7 @@ InternalDBName <xsl:value-of select="$InternalDBName"/>
 		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
 		<xsl:with-param name="FormularID" select="$FormularID"/>
 		<xsl:with-param name="FormularName" select="$FormularName"/>
+		<xsl:with-param name="USE_XPO" select="$USE_XPO"/>
 </xsl:call-template>
 </exsl:document>
 
@@ -831,6 +851,7 @@ InternalDBName <xsl:value-of select="$InternalDBName"/>
 		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
 		<xsl:with-param name="FormularID" select="$FormularID"/>
 		<xsl:with-param name="FormularName" select="$FormularName"/>
+		<xsl:with-param name="USE_XPO" select="$USE_XPO"/>
 </xsl:call-template>
 </exsl:document>
 
@@ -957,6 +978,7 @@ InternalDBName <xsl:value-of select="$InternalDBName"/>
 		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
 		<xsl:with-param name="FormularID" select="$FormularID"/>
 		<xsl:with-param name="FormularName" select="$FormularName"/>
+		<xsl:with-param name="USE_XPO" select="$USE_XPO"/>
 </xsl:call-template>
 </exsl:document>
 

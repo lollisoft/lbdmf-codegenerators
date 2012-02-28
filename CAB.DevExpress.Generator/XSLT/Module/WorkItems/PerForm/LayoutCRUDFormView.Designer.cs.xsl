@@ -3,7 +3,7 @@
 
 <xsl:template name="LayoutCRUDFormView.Designer.cs">
 <xsl:param name="ApplicationID"/><xsl:param name="ApplicationName"/>
-<xsl:param name="FormularID"/><xsl:param name="FormularName"/>
+<xsl:param name="FormularID"/><xsl:param name="FormularName"/><xsl:param name="USE_XPO"/>
 //===============================================================================
 // Microsoft patterns &amp; practices
 // CompositeUI Application Block
@@ -95,7 +95,7 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
             // 
             // <xsl:value-of select="$FormularName"/>BindingSource
             // 
-            this.<xsl:value-of select="$FormularName"/>BindingSource.DataSource = typeof(<xsl:value-of select="$ApplicationName"/>Common.<xsl:value-of select="$FormularName"/>);
+            this.<xsl:value-of select="$FormularName"/>BindingSource.DataSource = typeof(<xsl:value-of select="$ApplicationName"/>Common<xsl:if test="$USE_XPO='yes'">.XPO</xsl:if>.<xsl:value-of select="$FormularName"/>);
             // 
             // barManager1
             // 

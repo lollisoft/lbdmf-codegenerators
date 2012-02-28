@@ -3,7 +3,7 @@
 
 <xsl:template name="Module.csproj">
 <xsl:param name="ApplicationID"/><xsl:param name="ApplicationName"/>
-<xsl:param name="DevExpressFileVersion"/><xsl:param name="DevExpressVersion"/>
+<xsl:param name="DevExpressFileVersion"/><xsl:param name="DevExpressVersion"/><xsl:param name="USE_XPO"/>
 &lt;Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003" ToolsVersion="3.5"&gt;
   &lt;PropertyGroup&gt;
     &lt;Configuration Condition=" '$(Configuration)' == '' "&gt;Debug&lt;/Configuration&gt;
@@ -49,7 +49,7 @@
     &lt;DebugType&gt;full&lt;/DebugType&gt;
     &lt;Optimize&gt;false&lt;/Optimize&gt;
     &lt;OutputPath&gt;..\bin\&lt;/OutputPath&gt;
-    &lt;DefineConstants&gt;TRACE;DEBUG;UseRibbonForm&lt;/DefineConstants&gt;
+    &lt;DefineConstants&gt;TRACE;DEBUG;UseRibbonForm<xsl:if test="$USE_XPO='yes'">;USE_XPO</xsl:if>&lt;/DefineConstants&gt;
     &lt;ErrorReport&gt;prompt&lt;/ErrorReport&gt;
     &lt;WarningLevel&gt;4&lt;/WarningLevel&gt;
   &lt;/PropertyGroup&gt;
@@ -57,13 +57,16 @@
     &lt;DebugType&gt;pdbonly&lt;/DebugType&gt;
     &lt;Optimize&gt;true&lt;/Optimize&gt;
     &lt;OutputPath&gt;..\bin\&lt;/OutputPath&gt;
-    &lt;DefineConstants&gt;TRACE;UseRibbonForm&lt;/DefineConstants&gt;
+    &lt;DefineConstants&gt;TRACE;UseRibbonForm<xsl:if test="$USE_XPO='yes'">;USE_XPO</xsl:if>&lt;/DefineConstants&gt;
     &lt;ErrorReport&gt;prompt&lt;/ErrorReport&gt;
     &lt;WarningLevel&gt;4&lt;/WarningLevel&gt;
   &lt;/PropertyGroup&gt;
   &lt;ItemGroup&gt;
     &lt;Reference Include="DevExpress.Printing.<xsl:value-of select="$DevExpressFileVersion"/>.Core, Version=<xsl:value-of select="$DevExpressVersion"/>, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" /&gt;
     &lt;Reference Include="DevExpress.Data.<xsl:value-of select="$DevExpressFileVersion"/>, Version=<xsl:value-of select="$DevExpressVersion"/>, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" /&gt;
+<xsl:if test="$USE_XPO='yes'">
+    &lt;Reference Include="DevExpress.Xpo.<xsl:value-of select="$DevExpressFileVersion"/>, Version=<xsl:value-of select="$DevExpressVersion"/>, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" /&gt;
+</xsl:if>
     &lt;Reference Include="DevExpress.Utils.<xsl:value-of select="$DevExpressFileVersion"/>, Version=<xsl:value-of select="$DevExpressVersion"/>, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" /&gt;
     &lt;Reference Include="DevExpress.XtraBars.<xsl:value-of select="$DevExpressFileVersion"/>, Version=<xsl:value-of select="$DevExpressVersion"/>, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" /&gt;
     &lt;Reference Include="DevExpress.Charts.<xsl:value-of select="$DevExpressFileVersion"/>.Core, Version=<xsl:value-of select="$DevExpressVersion"/>, Culture=neutral, PublicKeyToken=b88d1754d700e49a" /&gt;

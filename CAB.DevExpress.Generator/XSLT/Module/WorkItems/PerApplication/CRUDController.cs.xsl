@@ -3,7 +3,7 @@
 
 <xsl:template name="CRUDController.cs">
 <xsl:param name="ApplicationID"/><xsl:param name="ApplicationName"/>
-<xsl:param name="FormularID"/><xsl:param name="FormularName"/>
+<xsl:param name="FormularID"/><xsl:param name="FormularName"/><xsl:param name="USE_XPO"/>
 
 //===============================================================================
 // Microsoft patterns &amp; practices
@@ -43,7 +43,7 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 			get { return base.WorkItem as <xsl:value-of select="$FormularName"/>.<xsl:value-of select="$FormularName"/>CRUDWorkItem; }
 		}
 
-		public <xsl:value-of select="$ApplicationName"/>Common.<xsl:value-of select="$FormularName"/> GetNext<xsl:value-of select="$FormularName"/>()
+		public <xsl:value-of select="$ApplicationName"/>Common<xsl:if test="$USE_XPO='yes'">.XPO</xsl:if>.<xsl:value-of select="$FormularName"/> GetNext<xsl:value-of select="$FormularName"/>()
 		{
 			if (index &lt; _<xsl:value-of select="$FormularName"/>Service.Count() - 1) 
 				index++;
@@ -52,7 +52,7 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 
 		// A grid directly operates on a list of <xsl:value-of select="$FormularName"/>, thus it does not need to operate with
 		// The navigation buttons. But when a navigarion button is pressed the grid may be notified about the navigation event.
-		public void WorkWith<xsl:value-of select="$FormularName"/>(<xsl:value-of select="$ApplicationName"/>Common.<xsl:value-of select="$FormularName"/> _<xsl:value-of select="$FormularName"/>)
+		public void WorkWith<xsl:value-of select="$FormularName"/>(<xsl:value-of select="$ApplicationName"/>Common<xsl:if test="$USE_XPO='yes'">.XPO</xsl:if>.<xsl:value-of select="$FormularName"/> _<xsl:value-of select="$FormularName"/>)
 		{
 			WorkItem.WorkWith<xsl:value-of select="$FormularName"/>(_<xsl:value-of select="$FormularName"/>);
 		}
