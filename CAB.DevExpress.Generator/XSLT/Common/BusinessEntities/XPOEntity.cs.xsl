@@ -184,6 +184,144 @@ namespace <xsl:value-of select="$ApplicationName"/>Common.XPO
 </xsl:choose>
 </xsl:for-each>
 
+		// Relation definitions
+
+	<xsl:for-each select="//lbDMF/formularactions/action[@formularid=$FormularID]">
+		<xsl:variable name="actionid" select="@actionid"/>
+		<xsl:variable name="event" select="@event"/>
+		<xsl:for-each select="//lbDMF/actionsteps/action[@actionid=$actionid]">
+
+		<xsl:variable name="tempDetailFormularName" select="@what"/>
+		<xsl:variable name="DetailFormularName">
+	<xsl:call-template name="SubstringReplace">
+		<xsl:with-param name="stringIn">
+	<xsl:call-template name="SubstringReplace">
+		<xsl:with-param name="stringIn">
+	<xsl:call-template name="SubstringReplace">
+		<xsl:with-param name="stringIn">
+			<xsl:value-of select="$tempDetailFormularName"/>
+		</xsl:with-param>
+		<xsl:with-param name="substringIn" select="'-'"/>
+		<xsl:with-param name="substringOut" select="''"/>
+	</xsl:call-template>
+		</xsl:with-param>
+		<xsl:with-param name="substringIn" select="'>'"/>
+		<xsl:with-param name="substringOut" select="''"/>
+	</xsl:call-template>
+		</xsl:with-param>
+		<xsl:with-param name="substringIn" select="' '"/>
+		<xsl:with-param name="substringOut" select="''"/>
+	</xsl:call-template>
+		</xsl:variable>		
+	
+	<xsl:choose>
+		<xsl:when test="@steptyp='4'">
+	//<xsl:value-of select="$DetailFormularName"/>* detailForm_<xsl:value-of select="$DetailFormularName"/>;
+	[Association("<xsl:value-of select="$FormularName"/>-<xsl:value-of select="$DetailFormularName"/>")]
+	public XPCollection&lt;<xsl:value-of select="$DetailFormularName"/>&gt; <xsl:value-of select="$DetailFormularName"/> { get { return GetCollection&lt;<xsl:value-of select="$DetailFormularName"/>&gt;("<xsl:value-of select="$DetailFormularName"/>"); } }
+
+		</xsl:when>
+		<xsl:when test="@steptyp='5'">
+	//<xsl:value-of select="$DetailFormularName"/>* masterForm_<xsl:value-of select="$DetailFormularName"/>;
+		</xsl:when>
+	</xsl:choose>
+	</xsl:for-each>
+	
+	<xsl:variable name="EventIdentifer">
+	<xsl:call-template name="SubstringReplace">
+		<xsl:with-param name="stringIn">
+	<xsl:call-template name="SubstringReplace">
+		<xsl:with-param name="stringIn">
+	<xsl:call-template name="SubstringReplace">
+		<xsl:with-param name="stringIn">
+			<xsl:value-of select="$event"/>
+		</xsl:with-param>
+		<xsl:with-param name="substringIn" select="'-'"/>
+		<xsl:with-param name="substringOut" select="''"/>
+	</xsl:call-template>
+		</xsl:with-param>
+		<xsl:with-param name="substringIn" select="'>'"/>
+		<xsl:with-param name="substringOut" select="''"/>
+	</xsl:call-template>
+		</xsl:with-param>
+		<xsl:with-param name="substringIn" select="' '"/>
+		<xsl:with-param name="substringOut" select="''"/>
+	</xsl:call-template>
+		</xsl:variable>
+
+	//lbErrCodes LB_STDCALL OnActionButton_<xsl:value-of select="$EventIdentifer"/>(lb_I_Unknown* uk);
+	</xsl:for-each>
+
+	<xsl:for-each select="//lbDMF/formularactions/action">
+		<xsl:variable name="actionid" select="@actionid"/>
+		<xsl:variable name="formularid" select="@formularid"/>
+		<xsl:variable name="event" select="@event"/>
+		<xsl:variable name="aID" select="//lbDMF/formulare/formular[@ID=$formularid]/@applicationid"/>
+		<xsl:if test="$ApplicationID=$aID">
+		<xsl:for-each select="//lbDMF/actionsteps/action[@actionid=$actionid]">
+		<xsl:variable name="tempDetailFormularName" select="@what"/>
+		<xsl:variable name="DetailFormularName">
+	<xsl:call-template name="SubstringReplace">
+		<xsl:with-param name="stringIn">
+	<xsl:call-template name="SubstringReplace">
+		<xsl:with-param name="stringIn">
+	<xsl:call-template name="SubstringReplace">
+		<xsl:with-param name="stringIn">
+			<xsl:value-of select="$tempDetailFormularName"/>
+		</xsl:with-param>
+		<xsl:with-param name="substringIn" select="'-'"/>
+		<xsl:with-param name="substringOut" select="''"/>
+	</xsl:call-template>
+		</xsl:with-param>
+		<xsl:with-param name="substringIn" select="'>'"/>
+		<xsl:with-param name="substringOut" select="''"/>
+	</xsl:call-template>
+		</xsl:with-param>
+		<xsl:with-param name="substringIn" select="' '"/>
+		<xsl:with-param name="substringOut" select="''"/>
+	</xsl:call-template>
+		</xsl:variable>
+	<xsl:if test="$FormularName=$DetailFormularName">
+	<xsl:variable name="tempRealDetailFormularName" select="//lbDMF/formulare/formular[@ID=$formularid]/@name"/>
+		<xsl:variable name="RealDetailFormularName">
+	<xsl:call-template name="SubstringReplace">
+		<xsl:with-param name="stringIn">
+	<xsl:call-template name="SubstringReplace">
+		<xsl:with-param name="stringIn">
+	<xsl:call-template name="SubstringReplace">
+		<xsl:with-param name="stringIn">
+			<xsl:value-of select="$tempRealDetailFormularName"/>
+		</xsl:with-param>
+		<xsl:with-param name="substringIn" select="'-'"/>
+		<xsl:with-param name="substringOut" select="''"/>
+	</xsl:call-template>
+		</xsl:with-param>
+		<xsl:with-param name="substringIn" select="'>'"/>
+		<xsl:with-param name="substringOut" select="''"/>
+	</xsl:call-template>
+		</xsl:with-param>
+		<xsl:with-param name="substringIn" select="' '"/>
+		<xsl:with-param name="substringOut" select="''"/>
+	</xsl:call-template>
+		</xsl:variable>
+	<xsl:if test="@steptyp='4'">
+	//bool LB_STDCALL updateFromMaster_<xsl:value-of select="$RealDetailFormularName"/>(wxString column, wxString&amp; value);
+	private <xsl:value-of select="$RealDetailFormularName"/> _<xsl:value-of select="$RealDetailFormularName"/>;
+	[Association("<xsl:value-of select="$RealDetailFormularName"/>-<xsl:value-of select="$FormularName"/>")]
+	public <xsl:value-of select="$RealDetailFormularName"/><xsl:value-of select="' '"/><xsl:value-of select="$RealDetailFormularName"/> {
+      get { return _<xsl:value-of select="$RealDetailFormularName"/>; }
+      set { SetPropertyValue("<xsl:value-of select="$RealDetailFormularName"/>", ref _<xsl:value-of select="$RealDetailFormularName"/>, value); }
+    }
+
+	</xsl:if>
+	<xsl:if test="@steptyp='5'">
+	//void LB_STDCALL updateFromDetail_<xsl:value-of select="$RealDetailFormularName"/>(wxString column, wxString&amp; value);
+	</xsl:if>
+	</xsl:if>
+	</xsl:for-each>
+	</xsl:if>
+	</xsl:for-each>
+	
 		public override string ToString()
 		{
 			string FormatStringValue = "";
