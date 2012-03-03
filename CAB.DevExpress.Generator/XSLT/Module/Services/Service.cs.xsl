@@ -43,18 +43,22 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.Services
 	{
 		private ListDictionary&lt;int, <xsl:value-of select="$FormularName"/>&gt; _<xsl:value-of select="$FormularName"/>List;
 
+<xsl:if test="$USE_XPO!='yes'">
         public List&lt;<xsl:value-of select="$FormularName"/>&gt; <xsl:value-of select="$FormularName"/>List
         {
             get { return _<xsl:value-of select="$FormularName"/>List.Values; }
         }
+</xsl:if>
 
-		public List&lt;<xsl:value-of select="$FormularName"/>&gt; Load()
+<xsl:if test="$USE_XPO='yes'">
+		public XPCollection&lt;<xsl:value-of select="$FormularName"/>&gt; Load()
 		{
 			int AccountIDValue = 1;
 
-            XPCollection coll<xsl:value-of select="$FormularName"/> = new XPCollection(typeof(<xsl:value-of select="$FormularName"/>));
+            XPCollection&lt;<xsl:value-of select="$FormularName"/>&gt; coll<xsl:value-of select="$FormularName"/> = new XPCollection&lt;<xsl:value-of select="$FormularName"/>&gt;();
+			coll<xsl:value-of select="$FormularName"/>.DeleteObjectOnRemove = true;
             coll<xsl:value-of select="$FormularName"/>.Load();
-            _<xsl:value-of select="$FormularName"/>List = new ListDictionary&lt;int, <xsl:value-of select="$FormularName"/>&gt;();
+            //_<xsl:value-of select="$FormularName"/>List = new ListDictionary&lt;int, <xsl:value-of select="$FormularName"/>&gt;();
 		
             if (coll<xsl:value-of select="$FormularName"/>.Count == 0)
 			{
@@ -63,14 +67,10 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.Services
                 coll<xsl:value-of select="$FormularName"/>.Load();
 			}
 
-			foreach (<xsl:value-of select="$FormularName"/> a in coll<xsl:value-of select="$FormularName"/>)
-			{
-				_<xsl:value-of select="$FormularName"/>List.Add(AccountIDValue++, a);
-			}
-
-			return _<xsl:value-of select="$FormularName"/>List.Values;
+			return coll<xsl:value-of select="$FormularName"/>;
 		}
-		
+</xsl:if>
+
 		protected void CreateMockData()
 		{
 			int AccountIDValue = 1;
