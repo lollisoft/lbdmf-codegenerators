@@ -121,7 +121,8 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 			//OnStatusTextUpdate(string.Format("Editing {0}", <xsl:value-of select="$FormularName"/>.ToString()));
 			var smartPartInfo = new XtraWindowSmartPartInfo
 			                    	{
-			                    		Title = ""//<xsl:value-of select="$FormularName"/>.ToString()
+			                    		Title = "<xsl:value-of select="$FormularName"/>",
+                                        Icon = Icon.FromHandle(Resources.<xsl:value-of select="$FormularName"/>.GetHicon())
 			                    	};
 									
             if (viewMode == <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-of select="$ApplicationName"/>.ViewMode.ViewDesignableForm)

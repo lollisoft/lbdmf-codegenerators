@@ -187,18 +187,28 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.Services
 
 <xsl:variable name="FieldName" select="@name"/>
 <xsl:variable name="TableName" select="@tablename"/>
-{<xsl:value-of select="$CustomerID"/>, new <xsl:value-of select="$FormularName"/>(AccountIDValue++, <xsl:for-each select="//lbDMF/formularfields/formular[@formularid=$FormularID]">
+{<xsl:value-of select="$CustomerID"/>, new <xsl:value-of select="$FormularName"/>(AccountIDValue++, <xsl:for-each select="//lbDMF/formularfields/formular[@formularid=$FormularID]"><xsl:choose>
+	<xsl:when test="@isfk='1'">
+	</xsl:when>
+	<xsl:otherwise>
 <xsl:variable name="FieldName" select="@name"/>
-<xsl:variable name="TableName" select="@tablename"/>mv.<xsl:value-of select="@dbtype"/>Value<xsl:if test="position()!=last()">, </xsl:if></xsl:for-each>)}<xsl:if test="position()!=last()">
+<xsl:variable name="TableName" select="@tablename"/>mv.<xsl:value-of select="@dbtype"/>Value<xsl:if test="position()!=last()">, </xsl:if></xsl:otherwise>
+</xsl:choose>
+</xsl:for-each>)}<xsl:if test="position()!=last()">
 </xsl:if>
 </xsl:if>
 </xsl:when>
 <xsl:otherwise>
 <xsl:variable name="FieldName" select="@name"/>
 <xsl:variable name="TableName" select="@tablename"/>
-{<xsl:value-of select="$CustomerID"/>, new <xsl:value-of select="$FormularName"/>(AccountIDValue++, <xsl:for-each select="//lbDMF/formularfields/formular[@formularid=$FormularID]">
+{<xsl:value-of select="$CustomerID"/>, new <xsl:value-of select="$FormularName"/>(AccountIDValue++<xsl:for-each select="//lbDMF/formularfields/formular[@formularid=$FormularID]"><xsl:choose>
+	<xsl:when test="@isfk='1'">
+	</xsl:when>
+	<xsl:otherwise>
 <xsl:variable name="FieldName" select="@name"/>
-<xsl:variable name="TableName" select="@tablename"/>mv.<xsl:value-of select="@dbtype"/>Value<xsl:if test="position()!=last()">, </xsl:if></xsl:for-each>)}<xsl:if test="position()!=last()">
+<xsl:variable name="TableName" select="@tablename"/>, mv.<xsl:value-of select="@dbtype"/>Value</xsl:otherwise>
+</xsl:choose>
+</xsl:for-each>)}<xsl:if test="position()!=last()">
 </xsl:if>
 </xsl:otherwise>
 </xsl:choose>

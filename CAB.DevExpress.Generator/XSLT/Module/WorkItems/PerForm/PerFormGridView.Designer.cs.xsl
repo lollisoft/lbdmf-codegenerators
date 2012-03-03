@@ -55,7 +55,13 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 <xsl:for-each select="//lbDMF/formularfields/formular[@formularid=$FormularID]">
 <xsl:variable name="FieldName" select="@name"/> 
 <xsl:variable name="TableName" select="@tablename"/>
+<xsl:choose>
+	<xsl:when test="@isfk='1'">
+	</xsl:when>
+	<xsl:otherwise>
             this.gridColumn<xsl:value-of select="@name"/> = new DevExpress.XtraGrid.Columns.GridColumn();
+	</xsl:otherwise>
+</xsl:choose>
 </xsl:for-each>
 
 		// Relation definitions
@@ -99,7 +105,13 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 <xsl:for-each select="//lbDMF/formularfields/formular[@formularid=$DetailFormularID]">
 <xsl:variable name="FieldName" select="@name"/> 
 <xsl:variable name="TableName" select="@tablename"/>
+<xsl:choose>
+	<xsl:when test="@isfk='1'">
+	</xsl:when>
+	<xsl:otherwise>
             this.gridColumnDetail<xsl:value-of select="$DetailFormularName"/><xsl:value-of select="@name"/> = new DevExpress.XtraGrid.Columns.GridColumn();
+	</xsl:otherwise>
+</xsl:choose>
 </xsl:for-each>
 
 		
@@ -298,11 +310,17 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 			// grid<xsl:value-of select="$FormularName"/>View
 			// 
 
-            this.grid<xsl:value-of select="$FormularName"/>View.Columns.AddRange(new DevExpress.XtraGrid.Columns.GridColumn[] {<xsl:for-each select="//lbDMF/formularfields/formular[@formularid=$FormularID]">
+<xsl:for-each select="//lbDMF/formularfields/formular[@formularid=$FormularID]">
 <xsl:variable name="FieldName" select="@name"/> 
 <xsl:variable name="TableName" select="@tablename"/>
-this.gridColumn<xsl:value-of select="$FieldName"/><xsl:if test="position()!=last()">,</xsl:if></xsl:for-each>
-});
+<xsl:choose>
+	<xsl:when test="@isfk='1'">
+	</xsl:when>
+	<xsl:otherwise>
+this.grid<xsl:value-of select="$FormularName"/>View.Columns.AddRange(new DevExpress.XtraGrid.Columns.GridColumn[] {this.gridColumn<xsl:value-of select="$FieldName"/>});
+	</xsl:otherwise>
+</xsl:choose>
+</xsl:for-each>
 
 		// Relation definitions
 
@@ -339,11 +357,17 @@ this.gridColumn<xsl:value-of select="$FieldName"/><xsl:if test="position()!=last
 <xsl:variable name="DetailFormularID" select="//lbDMF/formulare/formular[@name=$DetailFormularName][@applicationid=$ApplicationID]/@ID"/>
             this.grid<xsl:value-of select="$DetailFormularName"/>View.OptionsView.NewItemRowPosition = DevExpress.XtraGrid.Views.Grid.NewItemRowPosition.Top;
             this.grid<xsl:value-of select="$DetailFormularName"/>View.OptionsView.ShowAutoFilterRow = true;
-			this.grid<xsl:value-of select="$DetailFormularName"/>View.Columns.AddRange(new DevExpress.XtraGrid.Columns.GridColumn[] {<xsl:for-each select="//lbDMF/formularfields/formular[@formularid=$DetailFormularID]">
+<xsl:for-each select="//lbDMF/formularfields/formular[@formularid=$DetailFormularID]">
 <xsl:variable name="FieldName" select="@name"/> 
 <xsl:variable name="TableName" select="@tablename"/>
-this.gridColumnDetail<xsl:value-of select="$DetailFormularName"/><xsl:value-of select="$FieldName"/><xsl:if test="position()!=last()">,</xsl:if></xsl:for-each>
-});
+<xsl:choose>
+	<xsl:when test="@isfk='1'">
+	</xsl:when>
+	<xsl:otherwise>
+            this.grid<xsl:value-of select="$DetailFormularName"/>View.Columns.AddRange(new DevExpress.XtraGrid.Columns.GridColumn[] {this.gridColumnDetail<xsl:value-of select="$DetailFormularName"/><xsl:value-of select="$FieldName"/>});
+	</xsl:otherwise>
+</xsl:choose>
+</xsl:for-each>
 
 		
 		</xsl:when>
@@ -383,6 +407,10 @@ this.gridColumnDetail<xsl:value-of select="$DetailFormularName"/><xsl:value-of s
 <xsl:for-each select="//lbDMF/formularfields/formular[@formularid=$FormularID]">
 <xsl:variable name="FieldName" select="@name"/> 
 <xsl:variable name="TableName" select="@tablename"/>
+<xsl:choose>
+	<xsl:when test="@isfk='1'">
+	</xsl:when>
+	<xsl:otherwise>
             // 
             // gridColumn<xsl:value-of select="$FieldName"/>
             // 
@@ -391,6 +419,8 @@ this.gridColumnDetail<xsl:value-of select="$DetailFormularName"/><xsl:value-of s
             this.gridColumn<xsl:value-of select="$FieldName"/>.FieldName = "_<xsl:value-of select="$FieldName"/>";
             this.gridColumn<xsl:value-of select="$FieldName"/>.Visible = true;
             this.gridColumn<xsl:value-of select="$FieldName"/>.VisibleIndex = <xsl:value-of select="position()-1"/>;
+	</xsl:otherwise>
+</xsl:choose>
 </xsl:for-each>
 
 		// Relation settings for detail grid columns
@@ -429,6 +459,10 @@ this.gridColumnDetail<xsl:value-of select="$DetailFormularName"/><xsl:value-of s
 <xsl:for-each select="//lbDMF/formularfields/formular[@formularid=$DetailFormularID]">
 <xsl:variable name="FieldName" select="@name"/> 
 <xsl:variable name="TableName" select="@tablename"/>
+<xsl:choose>
+	<xsl:when test="@isfk='1'">
+	</xsl:when>
+	<xsl:otherwise>
             // 
             // gridColumnDetail<xsl:value-of select="$DetailFormularName"/><xsl:value-of select="$FieldName"/>
             // 
@@ -437,6 +471,8 @@ this.gridColumnDetail<xsl:value-of select="$DetailFormularName"/><xsl:value-of s
             this.gridColumnDetail<xsl:value-of select="$DetailFormularName"/><xsl:value-of select="$FieldName"/>.FieldName = "_<xsl:value-of select="$FieldName"/>";
             this.gridColumnDetail<xsl:value-of select="$DetailFormularName"/><xsl:value-of select="$FieldName"/>.Visible = true;
             this.gridColumnDetail<xsl:value-of select="$DetailFormularName"/><xsl:value-of select="$FieldName"/>.VisibleIndex = <xsl:value-of select="position()-1"/>;
+	</xsl:otherwise>
+</xsl:choose>
 </xsl:for-each>
 
 		
@@ -539,7 +575,13 @@ this.gridColumnDetail<xsl:value-of select="$DetailFormularName"/><xsl:value-of s
 <xsl:for-each select="//lbDMF/formularfields/formular[@formularid=$DetailFormularID]">
 <xsl:variable name="FieldName" select="@name"/> 
 <xsl:variable name="TableName" select="@tablename"/>
+<xsl:choose>
+	<xsl:when test="@isfk='1'">
+	</xsl:when>
+	<xsl:otherwise>
         private DevExpress.XtraGrid.Columns.GridColumn gridColumnDetail<xsl:value-of select="$DetailFormularName"/><xsl:value-of select="$FieldName"/>;
+	</xsl:otherwise>
+</xsl:choose>
 </xsl:for-each>
 
 		
@@ -580,7 +622,13 @@ this.gridColumnDetail<xsl:value-of select="$DetailFormularName"/><xsl:value-of s
 <xsl:for-each select="//lbDMF/formularfields/formular[@formularid=$FormularID]">
 <xsl:variable name="FieldName" select="@name"/> 
 <xsl:variable name="TableName" select="@tablename"/>
+<xsl:choose>
+	<xsl:when test="@isfk='1'">
+	</xsl:when>
+	<xsl:otherwise>
         private DevExpress.XtraGrid.Columns.GridColumn gridColumn<xsl:value-of select="$FieldName"/>;
+	</xsl:otherwise>
+</xsl:choose>
 </xsl:for-each>
 
 

@@ -10,7 +10,7 @@
 <xsl:param name="ManifestCertificateThumbprint"/>
 <xsl:param name="ManifestKeyFile"/>
 <xsl:param name="DevExpressFileVersion"/>
-<xsl:param name="DevExpressVersion"/>&lt;Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003" ToolsVersion="3.5"&gt;
+<xsl:param name="DevExpressVersion"/><xsl:param name="USE_XPO"/>&lt;Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003" ToolsVersion="3.5"&gt;
   &lt;PropertyGroup&gt;
     &lt;Configuration Condition=" '$(Configuration)' == '' "&gt;Debug&lt;/Configuration&gt;
     &lt;Platform Condition=" '$(Platform)' == '' "&gt;AnyCPU&lt;/Platform&gt;
@@ -77,7 +77,7 @@
     &lt;WarningLevel&gt;4&lt;/WarningLevel&gt;
   &lt;/PropertyGroup&gt;
   &lt;ItemGroup&gt;
-    &lt;Reference Include="DevExpress.BonusSkins.<xsl:value-of select="$DevExpressFileVersion"/>, Version=<xsl:value-of select="$DevExpressVersion"/>, Culture=neutral, PublicKeyToken=95fc6c5621878f0a, processorArchitecture=MSIL" /&gt;
+	&lt;Reference Include="DevExpress.BonusSkins.<xsl:value-of select="$DevExpressFileVersion"/>, Version=<xsl:value-of select="$DevExpressVersion"/>, Culture=neutral, PublicKeyToken=95fc6c5621878f0a, processorArchitecture=MSIL" /&gt;
     &lt;Reference Include="DevExpress.Printing.<xsl:value-of select="$DevExpressFileVersion"/>.Core, Version=<xsl:value-of select="$DevExpressVersion"/>, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" /&gt;
     &lt;Reference Include="DevExpress.Data.<xsl:value-of select="$DevExpressFileVersion"/>, Version=<xsl:value-of select="$DevExpressVersion"/>, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" /&gt;
     &lt;Reference Include="DevExpress.OfficeSkins.<xsl:value-of select="$DevExpressFileVersion"/>, Version=<xsl:value-of select="$DevExpressVersion"/>, Culture=neutral, PublicKeyToken=95fc6c5621878f0a, processorArchitecture=MSIL" /&gt;
@@ -232,6 +232,18 @@
     &lt;/BootstrapperPackage&gt;
   &lt;/ItemGroup&gt;
   &lt;ItemGroup&gt;
+<xsl:if test="$USE_XPO='yes'">
+    &lt;PublishFile Include="DevExpress.XPO.<xsl:value-of select="$DevExpressFileVersion"/>"&gt;
+      &lt;Visible&gt;False&lt;/Visible&gt;
+      &lt;Group&gt;
+      &lt;/Group&gt;
+      &lt;TargetPath&gt;
+      &lt;/TargetPath&gt;
+      &lt;PublishState&gt;Include&lt;/PublishState&gt;
+      &lt;IncludeHash&gt;True&lt;/IncludeHash&gt;
+      &lt;FileType&gt;Assembly&lt;/FileType&gt;
+    &lt;/PublishFile&gt;
+</xsl:if>
     &lt;PublishFile Include="DevExpress.BonusSkins.<xsl:value-of select="$DevExpressFileVersion"/>"&gt;
       &lt;Visible&gt;False&lt;/Visible&gt;
       &lt;Group&gt;

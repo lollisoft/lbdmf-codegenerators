@@ -40,35 +40,35 @@ namespace <xsl:value-of select="$ApplicationName"/>Common.XPO
 			// Place here your initialization code. 
 		}
 	
-		public <xsl:value-of select="$FormularName"/>(int _id, <xsl:for-each select="//lbDMF/formularfields/formular[@formularid=$FormularID]">
+		public <xsl:value-of select="$FormularName"/>(int _id<xsl:for-each select="//lbDMF/formularfields/formular[@formularid=$FormularID]">
 <xsl:variable name="FieldName" select="@name"/> 
 <xsl:variable name="TableName" select="@tablename"/>
 <xsl:choose>
 	<xsl:when test="@isfk='1'">
-			<xsl:if test="position() != 1">,</xsl:if>int _<xsl:value-of select="@name"/>
+			<!--<xsl:if test="position() != 1">,</xsl:if>int _<xsl:value-of select="@name"/>-->
     </xsl:when>
 	<xsl:when test="//lbDMF/columntypes/columntype[@name=$FieldName][@tablename=$TableName][@specialcolumn='1']">
-			<xsl:if test="position() != 1">,</xsl:if>int _<xsl:value-of select="@name"/>
+			, int _<xsl:value-of select="@name"/>
     </xsl:when>
 	<xsl:otherwise>
 		<xsl:choose>
 			<xsl:when test="@dbtype='Bit'">
-			<xsl:if test="position() != 1">,</xsl:if>bool _<xsl:value-of select="@name"/>
+			, bool _<xsl:value-of select="@name"/>
 			</xsl:when>
 			<xsl:when test="@dbtype='Float'">
-			<xsl:if test="position() != 1">,</xsl:if>float _<xsl:value-of select="@name"/>
+			, float _<xsl:value-of select="@name"/>
 			</xsl:when>
 			<xsl:when test="@dbtype='Integer'">
-			<xsl:if test="position() != 1">,</xsl:if>int _<xsl:value-of select="@name"/>
+			, int _<xsl:value-of select="@name"/>
 			</xsl:when>
 			<xsl:when test="@dbtype='String'">
-			<xsl:if test="position() != 1">,</xsl:if>string _<xsl:value-of select="@name"/>
+			, string _<xsl:value-of select="@name"/>
 			</xsl:when>
 			<xsl:when test="@dbtype='Binary'">
-			/*<xsl:if test="position() != 1">,</xsl:if>binary _<xsl:value-of select="@name"/>*/
+			/*, binary _<xsl:value-of select="@name"/>*/
 			</xsl:when>
 			<xsl:otherwise>
-			/*<xsl:if test="position() != 1">,</xsl:if>unknown _<xsl:value-of select="@name"/>*/
+			/*, unknown _<xsl:value-of select="@name"/>*/
 			</xsl:otherwise>
 		</xsl:choose>
 	</xsl:otherwise>
@@ -81,7 +81,7 @@ namespace <xsl:value-of select="$ApplicationName"/>Common.XPO
 <xsl:variable name="TableName" select="@tablename"/>
 <xsl:choose>
 	<xsl:when test="@isfk='1'">
-            this._<xsl:value-of select="@name"/> = _<xsl:value-of select="@name"/>;
+            //this._<xsl:value-of select="@name"/> = _<xsl:value-of select="@name"/>;
     </xsl:when>
 	<xsl:when test="//lbDMF/columntypes/columntype[@name=$FieldName][@tablename=$TableName][@specialcolumn='1']">
 		// Special column <xsl:value-of select="@name"/>
@@ -129,8 +129,8 @@ namespace <xsl:value-of select="$ApplicationName"/>Common.XPO
 		/// &lt;summary&gt;
 		/// <xsl:value-of select="@name"/> of <xsl:value-of select="$FormularName"/>.
 		/// &lt;/summary&gt;
-		[Persistent("<xsl:value-of select="@name"/>")]
-		public int _<xsl:value-of select="@name"/> { get; set; }
+		//[Persistent("<xsl:value-of select="@name"/>")]
+		//public int _<xsl:value-of select="@name"/> { get; set; }
 	</xsl:when>
 	<xsl:when test="//lbDMF/columntypes/columntype[@name=$FieldName][@tablename=$TableName][@specialcolumn='1']">
 		// Special column <xsl:value-of select="@name"/>
@@ -328,15 +328,20 @@ namespace <xsl:value-of select="$ApplicationName"/>Common.XPO
 		<xsl:for-each select="//lbDMF/formularfields/formular[@formularid=$FormularID]">
 <xsl:variable name="FieldName" select="@name"/> 
 <xsl:variable name="TableName" select="@tablename"/>
+<xsl:choose>
+	<xsl:when test="@isfk='1'">
+	</xsl:when>
+	<xsl:otherwise>
 			<xsl:if test="position()!=1">
 			FormatStringValue += ", ";
 			</xsl:if>
 			FormatStringValue += "{<xsl:value-of select="position()-1"/>}";
+</xsl:otherwise>
+</xsl:choose>
 </xsl:for-each>
-			return string.Format(FormatStringValue, <xsl:for-each select="//lbDMF/formularfields/formular[@formularid=$FormularID]">
+			return string.Format(FormatStringValue<xsl:for-each select="//lbDMF/formularfields/formular[@formularid=$FormularID]"><xsl:choose><xsl:when test="@isfk='1'"></xsl:when><xsl:otherwise>
 <xsl:variable name="FieldName" select="@name"/> 
-<xsl:variable name="TableName" select="@tablename"/>
-			<xsl:if test="position()!=1">, </xsl:if>_<xsl:value-of select="@name"/></xsl:for-each>).Substring(0, 20);
+<xsl:variable name="TableName" select="@tablename"/>, _<xsl:value-of select="@name"/></xsl:otherwise></xsl:choose></xsl:for-each>).Substring(0, 20);
 
 		}
 	}

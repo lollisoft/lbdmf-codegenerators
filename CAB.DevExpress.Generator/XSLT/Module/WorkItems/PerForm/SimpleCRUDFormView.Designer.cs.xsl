@@ -59,9 +59,13 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 		<xsl:for-each select="//lbDMF/formularfields/formular[@formularid=$FormularID]">
 <xsl:variable name="FieldName" select="@name"/> 
 <xsl:variable name="TableName" select="@tablename"/>
-
+<xsl:choose>
+	<xsl:when test="@isfk='1'">
+    </xsl:when>
+	<xsl:otherwise>
 			this.lbl<xsl:value-of select="@name"/> = new System.Windows.Forms.Label();
-
+	</xsl:otherwise>
+</xsl:choose>
 </xsl:for-each>
 			this.lbl<xsl:value-of select="$FormularName"/>ID = new System.Windows.Forms.Label();
 			this.txt<xsl:value-of select="$FormularName"/>ID = new DevExpress.XtraEditors.TextEdit();
@@ -69,9 +73,13 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 		<xsl:for-each select="//lbDMF/formularfields/formular[@formularid=$FormularID]">
 <xsl:variable name="FieldName" select="@name"/> 
 <xsl:variable name="TableName" select="@tablename"/>
-
+<xsl:choose>
+	<xsl:when test="@isfk='1'">
+    </xsl:when>
+	<xsl:otherwise>
 			this.txt<xsl:value-of select="@name"/> = new DevExpress.XtraEditors.TextEdit();
-
+	</xsl:otherwise>
+</xsl:choose>
 </xsl:for-each>
 
 			this.<xsl:value-of select="$FormularName"/>BindingSource = new System.Windows.Forms.BindingSource(this.components);
@@ -80,7 +88,10 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 		<xsl:for-each select="//lbDMF/formularfields/formular[@formularid=$FormularID]">
 <xsl:variable name="FieldName" select="@name"/> 
 <xsl:variable name="TableName" select="@tablename"/>
-
+<xsl:choose>
+	<xsl:when test="@isfk='1'">
+    </xsl:when>
+	<xsl:otherwise>
 			// 
 			// lbl<xsl:value-of select="@name"/>
 			// 
@@ -90,7 +101,8 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 			this.lbl<xsl:value-of select="@name"/>.Size = new System.Drawing.Size(56, 13);
 			this.lbl<xsl:value-of select="@name"/>.TabIndex = 0;
 			this.lbl<xsl:value-of select="@name"/>.Text = "<xsl:value-of select="@name"/>:";
-
+	</xsl:otherwise>
+</xsl:choose>
 </xsl:for-each>
 			// 
 			// lbl<xsl:value-of select="$FormularName"/>ID
@@ -115,7 +127,10 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 		<xsl:for-each select="//lbDMF/formularfields/formular[@formularid=$FormularID]">
 <xsl:variable name="FieldName" select="@name"/> 
 <xsl:variable name="TableName" select="@tablename"/>
-
+<xsl:choose>
+	<xsl:when test="@isfk='1'">
+    </xsl:when>
+	<xsl:otherwise>
 			// 
 			// txtFirstName
 			// 
@@ -127,7 +142,8 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 			this.txt<xsl:value-of select="@name"/>.Properties.ReadOnly = true;
 			this.txt<xsl:value-of select="@name"/>.Size = new System.Drawing.Size(176, 20);
 			this.txt<xsl:value-of select="@name"/>.TabIndex = <xsl:value-of select="position()"/>;
-
+	</xsl:otherwise>
+</xsl:choose>
 </xsl:for-each>
 			// 
 			// <xsl:value-of select="$FormularName"/>BindingSource
@@ -143,10 +159,14 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 		<xsl:for-each select="//lbDMF/formularfields/formular[@formularid=$FormularID]">
 <xsl:variable name="FieldName" select="@name"/> 
 <xsl:variable name="TableName" select="@tablename"/>
-
+<xsl:choose>
+	<xsl:when test="@isfk='1'">
+    </xsl:when>
+	<xsl:otherwise>
 			this.Controls.Add(this.lbl<xsl:value-of select="@name"/>);
 			this.Controls.Add(this.txt<xsl:value-of select="@name"/>);
-
+	</xsl:otherwise>
+</xsl:choose>
 </xsl:for-each>
 			this.Name = "<xsl:value-of select="$FormularName"/>SimpleCRUDFormView";
 
@@ -183,7 +203,6 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 
 <xsl:choose>
 	<xsl:when test="@isfk='1'">
-            System.Windows.Forms.Label lbl<xsl:value-of select="@name"/> = new System.Windows.Forms.Label();
     </xsl:when>
 	<xsl:when test="//lbDMF/columntypes/columntype[@name=$FieldName][@tablename=$TableName][@specialcolumn='1']">
 		// Special column <xsl:value-of select="@name"/>
