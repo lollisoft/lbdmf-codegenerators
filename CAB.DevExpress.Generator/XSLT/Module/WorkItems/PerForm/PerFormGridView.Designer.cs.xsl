@@ -237,6 +237,7 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 			this.grid<xsl:value-of select="$FormularName"/>.Name = "grid<xsl:value-of select="$FormularName"/>";
 			this.grid<xsl:value-of select="$FormularName"/>.Size = new System.Drawing.Size(445, 271);
 			this.grid<xsl:value-of select="$FormularName"/>.TabIndex = 2;
+			this.grid<xsl:value-of select="$FormularName"/>.ShowOnlyPredefinedDetails = true;
 			this.grid<xsl:value-of select="$FormularName"/>.ViewCollection.AddRange(new DevExpress.XtraGrid.Views.Base.BaseView[] {
 			                                                                                        	this.grid<xsl:value-of select="$FormularName"/>View});
 
