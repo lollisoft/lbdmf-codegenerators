@@ -10,7 +10,7 @@
 <xsl:param name="ManifestCertificateThumbprint"/>
 <xsl:param name="ManifestKeyFile"/>
 <xsl:param name="DevExpressFileVersion"/>
-<xsl:param name="DevExpressVersion"/><xsl:param name="USE_XPO"/>&lt;Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003" ToolsVersion="3.5"&gt;
+<xsl:param name="DevExpressVersion"/><xsl:param name="USE_XPO"/><xsl:param name="DB_ENGINE"/>&lt;Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003" ToolsVersion="3.5"&gt;
   &lt;PropertyGroup&gt;
     &lt;Configuration Condition=" '$(Configuration)' == '' "&gt;Debug&lt;/Configuration&gt;
     &lt;Platform Condition=" '$(Platform)' == '' "&gt;AnyCPU&lt;/Platform&gt;
@@ -90,6 +90,12 @@
       &lt;SpecificVersion&gt;False&lt;/SpecificVersion&gt;
       &lt;HintPath&gt;..\..\..\Lib\Microsoft.Practices.ObjectBuilder.dll&lt;/HintPath&gt;
     &lt;/Reference&gt;
+<xsl:if test="$DB_ENGINE='postgresql'">
+    &lt;Reference Include="Npgsql, Version=2.0.8.0, Culture=neutral, PublicKeyToken=5d8b90d52f46fda7, processorArchitecture=MSIL"&gt;
+      &lt;SpecificVersion&gt;False&lt;/SpecificVersion&gt;
+      &lt;HintPath&gt;..\..\..\Lib\Npgsql.dll&lt;/HintPath&gt;
+    &lt;/Reference&gt;
+</xsl:if>
     &lt;Reference Include="System" /&gt;
     &lt;Reference Include="System.configuration" /&gt;
     &lt;Reference Include="System.Data" /&gt;

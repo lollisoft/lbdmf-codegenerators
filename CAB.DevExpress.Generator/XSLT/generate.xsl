@@ -173,6 +173,9 @@ InternalDBName <xsl:value-of select="$InternalDBName"/>
 .
 
 <xsl:variable name="USE_XPO" select="'yes'"/>
+<xsl:variable name="DB_ENGINE" select="'postgresql'"/>
+<!--<xsl:variable name="DB_ENGINE" select="'access'"/>-->
+
 
 <exsl:document href="DevExpressSmartClient/{$ApplicationName}/CommonDefinitions/CommonDefinitions.cs" method="text">
 <xsl:call-template name="CommonDefinitions.cs">
@@ -217,6 +220,7 @@ InternalDBName <xsl:value-of select="$InternalDBName"/>
 		<xsl:with-param name="DevExpressVersion" select="'11.2.8.0'"/>
 		<xsl:with-param name="DevExpressFileVersion" select="'v11.2'"/>
 		<xsl:with-param name="USE_XPO" select="$USE_XPO"/>
+		<xsl:with-param name="DB_ENGINE" select="$DB_ENGINE"/>
 		<xsl:with-param name="ManifestCertificateThumbprint" select="'96E407C2AD66F9ACCEBA3505EEA776B0EDA5BC71'"/>
 		<xsl:with-param name="ManifestKeyFile" select="'Lollisoft_Prototypes.pfx'"/>
 		<xsl:with-param name="PublisherName" select="'Lollisoft Software Entwicklung'"/>
@@ -423,6 +427,7 @@ InternalDBName <xsl:value-of select="$InternalDBName"/>
 		<xsl:with-param name="DevExpressVersion" select="'11.2.8.0'"/>
 		<xsl:with-param name="DevExpressFileVersion" select="'v11.2'"/>
 		<xsl:with-param name="USE_XPO" select="$USE_XPO"/>
+		<xsl:with-param name="DB_ENGINE" select="$DB_ENGINE"/>
 </xsl:call-template>
 </exsl:document>
 
@@ -430,6 +435,8 @@ InternalDBName <xsl:value-of select="$InternalDBName"/>
 <xsl:call-template name="ModuleInit.cs">
 		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
 		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
+		<xsl:with-param name="USE_XPO" select="$USE_XPO"/>
+		<xsl:with-param name="DB_ENGINE" select="$DB_ENGINE"/>
 </xsl:call-template>
 </exsl:document>
 

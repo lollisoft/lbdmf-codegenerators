@@ -2,7 +2,7 @@
 <xsl:import href="../exsl.xsl"/>
 
 <xsl:template name="ModuleInit.cs">
-<xsl:param name="ApplicationID"/><xsl:param name="ApplicationName"/>
+<xsl:param name="ApplicationID"/><xsl:param name="ApplicationName"/><xsl:param name="USE_XPO"/><xsl:param name="DB_ENGINE"/>
 //===============================================================================
 // Microsoft patterns &amp; practices
 // CompositeUI Application Block
@@ -37,9 +37,16 @@ namespace <xsl:value-of select="$ApplicationName"/>Module
 	{
         private static void InitDAL()
         {
+<xsl:if test="$USE_XPO='yes'">
             DevExpress.Xpo.XpoDefault.DataLayer = DevExpress.Xpo.XpoDefault.GetDataLayer(
-            DevExpress.Xpo.DB.AccessConnectionProvider.GetConnectionString(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments), @".\<xsl:value-of select="$ApplicationName"/>.mdb")),
+<xsl:if test="$DB_ENGINE='postgresql'">
+            DevExpress.Xpo.DB.PostgreSqlConnectionProvider.GetConnectionString("vmhost.behrens.de", "dba", "trainres", "<xsl:value-of select="$ApplicationName"/>"),
+</xsl:if>
+<xsl:if test="$DB_ENGINE='access'">
+			DevExpress.Xpo.DB.AccessConnectionProvider.GetConnectionString(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments), @".\<xsl:value-of select="$ApplicationName"/>.mdb")),
+</xsl:if>
             DevExpress.Xpo.DB.AutoCreateOption.DatabaseAndSchema);
+</xsl:if>
         }
 
 		private readonly WorkItem workItem;
