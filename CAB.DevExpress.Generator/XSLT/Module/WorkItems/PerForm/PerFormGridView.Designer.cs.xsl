@@ -238,6 +238,8 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 			this.grid<xsl:value-of select="$FormularName"/>.Size = new System.Drawing.Size(445, 271);
 			this.grid<xsl:value-of select="$FormularName"/>.TabIndex = 2;
 			this.grid<xsl:value-of select="$FormularName"/>.ShowOnlyPredefinedDetails = true;
+            this.grid<xsl:value-of select="$FormularName"/>.UseEmbeddedNavigator = true;
+
 			this.grid<xsl:value-of select="$FormularName"/>.ViewCollection.AddRange(new DevExpress.XtraGrid.Views.Base.BaseView[] {
 			                                                                                        	this.grid<xsl:value-of select="$FormularName"/>View});
 
@@ -358,6 +360,8 @@ this.grid<xsl:value-of select="$FormularName"/>View.Columns.AddRange(new DevExpr
 <xsl:variable name="DetailFormularID" select="//lbDMF/formulare/formular[@name=$DetailFormularName][@applicationid=$ApplicationID]/@ID"/>
             this.grid<xsl:value-of select="$DetailFormularName"/>View.OptionsView.NewItemRowPosition = DevExpress.XtraGrid.Views.Grid.NewItemRowPosition.Top;
             this.grid<xsl:value-of select="$DetailFormularName"/>View.OptionsView.ShowAutoFilterRow = true;
+            this.grid<xsl:value-of select="$DetailFormularName"/>View.OptionsBehavior.AllowDeleteRows = DevExpress.Utils.DefaultBoolean.True;
+
 <xsl:for-each select="//lbDMF/formularfields/formular[@formularid=$DetailFormularID]">
 <xsl:variable name="FieldName" select="@name"/> 
 <xsl:variable name="TableName" select="@tablename"/>
@@ -516,6 +520,7 @@ this.grid<xsl:value-of select="$FormularName"/>View.Columns.AddRange(new DevExpr
             this.grid<xsl:value-of select="$FormularName"/>View.OptionsDetail.AllowExpandEmptyDetails = true;
             this.grid<xsl:value-of select="$FormularName"/>View.OptionsView.NewItemRowPosition = DevExpress.XtraGrid.Views.Grid.NewItemRowPosition.Top;
             this.grid<xsl:value-of select="$FormularName"/>View.OptionsView.ShowAutoFilterRow = true;
+            this.grid<xsl:value-of select="$FormularName"/>View.OptionsBehavior.AllowDeleteRows = DevExpress.Utils.DefaultBoolean.True;
 			// 
 			// <xsl:value-of select="$FormularName"/>PerFormGridView
 			// 

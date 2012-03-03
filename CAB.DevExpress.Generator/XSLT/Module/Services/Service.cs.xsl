@@ -26,6 +26,9 @@ using Microsoft.Practices.CompositeUI;
 using Microsoft.Practices.CompositeUI.Utility;
 using System;
 using System.Collections.Generic;
+<xsl:if test="$USE_XPO='yes'">
+using DevExpress.Xpo;
+</xsl:if>
 
 namespace <xsl:value-of select="$ApplicationName"/>Module.Services
 {
@@ -45,7 +48,30 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.Services
             get { return _<xsl:value-of select="$FormularName"/>List.Values; }
         }
 
-		public <xsl:value-of select="$FormularName"/>Service()
+		public List&lt;<xsl:value-of select="$FormularName"/>&gt; Load()
+		{
+			int AccountIDValue = 1;
+
+            XPCollection coll<xsl:value-of select="$FormularName"/> = new XPCollection(typeof(<xsl:value-of select="$FormularName"/>));
+            coll<xsl:value-of select="$FormularName"/>.Load();
+            _<xsl:value-of select="$FormularName"/>List = new ListDictionary&lt;int, <xsl:value-of select="$FormularName"/>&gt;();
+		
+            if (coll<xsl:value-of select="$FormularName"/>.Count == 0)
+			{
+				CreateMockData();
+                coll<xsl:value-of select="$FormularName"/>.Reload();
+                coll<xsl:value-of select="$FormularName"/>.Load();
+			}
+
+			foreach (<xsl:value-of select="$FormularName"/> a in coll<xsl:value-of select="$FormularName"/>)
+			{
+				_<xsl:value-of select="$FormularName"/>List.Add(AccountIDValue++, a);
+			}
+
+			return _<xsl:value-of select="$FormularName"/>List.Values;
+		}
+		
+		protected void CreateMockData()
 		{
 			int AccountIDValue = 1;
 			MockValue<xsl:value-of select="$FormularName"/> mv = new MockValue<xsl:value-of select="$FormularName"/>();
@@ -128,7 +154,34 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.Services
 		<xsl:with-param name="FormularID" select="$FormularID"/>
 		<xsl:with-param name="FormularName" select="$FormularName"/>
 		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
-</xsl:call-template>								};
+</xsl:call-template>
+			};
+            foreach (<xsl:value-of select="$FormularName"/> a in _<xsl:value-of select="$FormularName"/>List.Values) a.Save();
+
+		}
+		
+		public <xsl:value-of select="$FormularName"/>Service()
+		{
+			int AccountIDValue = 1;
+			
+<xsl:if test="$USE_XPO='yes'">
+            XPCollection coll<xsl:value-of select="$FormularName"/> = new XPCollection(typeof(<xsl:value-of select="$FormularName"/>));
+            coll<xsl:value-of select="$FormularName"/>.Load();
+            if (coll<xsl:value-of select="$FormularName"/>.Count > 0)
+            {
+                _<xsl:value-of select="$FormularName"/>List = new ListDictionary&lt;int, <xsl:value-of select="$FormularName"/>&gt;();
+                foreach (<xsl:value-of select="$FormularName"/> a in coll<xsl:value-of select="$FormularName"/>)
+                {
+                    _<xsl:value-of select="$FormularName"/>List.Add(AccountIDValue++, a);
+                }
+            }
+            else
+            {
+</xsl:if>
+				CreateMockData();
+<xsl:if test="$USE_XPO='yes'">
+			}
+</xsl:if>			
 		}
 
 		public void Add(<xsl:value-of select="$FormularName"/> new<xsl:value-of select="$FormularName"/>)

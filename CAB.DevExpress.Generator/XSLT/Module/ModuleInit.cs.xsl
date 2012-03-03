@@ -25,6 +25,7 @@ using DevExpress.XtraBars;
 using DevExpress.XtraBars.Ribbon;
 using <xsl:value-of select="$ApplicationName"/>Module.Properties;
 using System.Drawing;
+using System.IO;
 
 namespace <xsl:value-of select="$ApplicationName"/>Module
 {
@@ -37,7 +38,7 @@ namespace <xsl:value-of select="$ApplicationName"/>Module
         private static void InitDAL()
         {
             DevExpress.Xpo.XpoDefault.DataLayer = DevExpress.Xpo.XpoDefault.GetDataLayer(
-            DevExpress.Xpo.DB.AccessConnectionProvider.GetConnectionString(@".\<xsl:value-of select="$ApplicationName"/>.mdb"),
+            DevExpress.Xpo.DB.AccessConnectionProvider.GetConnectionString(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments), @".\<xsl:value-of select="$ApplicationName"/>.mdb")),
             DevExpress.Xpo.DB.AutoCreateOption.DatabaseAndSchema);
         }
 

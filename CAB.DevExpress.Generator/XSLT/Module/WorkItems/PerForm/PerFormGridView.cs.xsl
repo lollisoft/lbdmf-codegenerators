@@ -98,7 +98,8 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 		private void <xsl:value-of select="$FormularName"/>sView_Load(object sender, EventArgs e)
 		{
 			HookupCabEvents();
-			<xsl:value-of select="$FormularName"/>BindingSource.DataSource = _<xsl:value-of select="$FormularName"/>Service.<xsl:value-of select="$FormularName"/>List;
+			//<xsl:value-of select="$FormularName"/>BindingSource.DataSource = _<xsl:value-of select="$FormularName"/>Service.<xsl:value-of select="$FormularName"/>List;
+			<xsl:value-of select="$FormularName"/>BindingSource.DataSource = _<xsl:value-of select="$FormularName"/>Service.Load();
             grid<xsl:value-of select="$FormularName"/>.DataSource = <xsl:value-of select="$FormularName"/>BindingSource;
 		}
 
