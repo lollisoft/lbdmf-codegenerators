@@ -103,7 +103,7 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
             // 
             // <xsl:value-of select="$FormularName"/>BindingSource
             // 
-            this.<xsl:value-of select="$FormularName"/>BindingSource.DataSource = typeof(<xsl:value-of select="$ApplicationName"/>Common<xsl:if test="$USE_XPO='yes'">.XPO</xsl:if>.<xsl:value-of select="$FormularName"/>);
+            this.<xsl:value-of select="$FormularName"/>BindingSource.DataSource = typeof(DevExpress.Xpo.XPCollection&lt;<xsl:value-of select="$ApplicationName"/>Common<xsl:if test="$USE_XPO='yes'">.XPO</xsl:if>.<xsl:value-of select="$FormularName"/>&gt;);
             // 
             // barManager1
             // 

@@ -849,6 +849,7 @@ InternalDBName <xsl:value-of select="$InternalDBName"/>
 		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
 		<xsl:with-param name="FormularID" select="$FormularID"/>
 		<xsl:with-param name="FormularName" select="$FormularName"/>
+		<xsl:with-param name="USE_XPO" select="$USE_XPO"/>
 </xsl:call-template>
 </exsl:document>
 

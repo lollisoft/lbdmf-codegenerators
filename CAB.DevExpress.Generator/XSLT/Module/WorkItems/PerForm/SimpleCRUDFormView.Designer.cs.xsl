@@ -3,7 +3,7 @@
 
 <xsl:template name="SimpleCRUDFormView.Designer.cs">
 <xsl:param name="ApplicationID"/><xsl:param name="ApplicationName"/>
-<xsl:param name="FormularID"/><xsl:param name="FormularName"/>
+<xsl:param name="FormularID"/><xsl:param name="FormularName"/><xsl:param name="USE_XPO"/>
 //===============================================================================
 // Microsoft patterns &amp; practices
 // CompositeUI Application Block
@@ -45,9 +45,9 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 		/// &lt;/summary&gt;
 		private void InitializeComponent()
 		{
-			int tabIndex = 0;
-			int yPosStart = 40;
-			int yPos = yPosStart;
+			//int tabIndex = 0;
+			//int yPosStart = 40;
+			//int yPos = yPosStart;
 
 <!-- Calculating a sum over a for-each loop:
 <xsl:variable name="temp" select="sum(preceding-sibling::expense/amount) + amount"/> 
@@ -56,7 +56,8 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 
 
 			this.components = new System.ComponentModel.Container();
-		<xsl:for-each select="//lbDMF/formularfields/formular[@formularid=$FormularID]">
+			
+<xsl:for-each select="//lbDMF/formularfields/formular[@formularid=$FormularID]">
 <xsl:variable name="FieldName" select="@name"/> 
 <xsl:variable name="TableName" select="@tablename"/>
 <xsl:choose>
@@ -67,10 +68,8 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 	</xsl:otherwise>
 </xsl:choose>
 </xsl:for-each>
-			this.lbl<xsl:value-of select="$FormularName"/>ID = new System.Windows.Forms.Label();
-			this.txt<xsl:value-of select="$FormularName"/>ID = new DevExpress.XtraEditors.TextEdit();
 
-		<xsl:for-each select="//lbDMF/formularfields/formular[@formularid=$FormularID]">
+<xsl:for-each select="//lbDMF/formularfields/formular[@formularid=$FormularID]">
 <xsl:variable name="FieldName" select="@name"/> 
 <xsl:variable name="TableName" select="@tablename"/>
 <xsl:choose>
@@ -85,7 +84,8 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 			this.<xsl:value-of select="$FormularName"/>BindingSource = new System.Windows.Forms.BindingSource(this.components);
 			((System.ComponentModel.ISupportInitialize)(this.<xsl:value-of select="$FormularName"/>BindingSource)).BeginInit();
 			this.SuspendLayout();
-		<xsl:for-each select="//lbDMF/formularfields/formular[@formularid=$FormularID]">
+
+<xsl:for-each select="//lbDMF/formularfields/formular[@formularid=$FormularID]">
 <xsl:variable name="FieldName" select="@name"/> 
 <xsl:variable name="TableName" select="@tablename"/>
 <xsl:choose>
@@ -96,35 +96,16 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 			// lbl<xsl:value-of select="@name"/>
 			// 
 			this.lbl<xsl:value-of select="@name"/>.AutoSize = true;
-			this.lbl<xsl:value-of select="@name"/>.Location = new System.Drawing.Point(3, <xsl:value-of select="position()*26+6"/>);
+			this.lbl<xsl:value-of select="@name"/>.Location = new System.Drawing.Point(5, <xsl:value-of select="(position()-1)*26+6"/>);
 			this.lbl<xsl:value-of select="@name"/>.Name = "lbl<xsl:value-of select="@name"/>";
-			this.lbl<xsl:value-of select="@name"/>.Size = new System.Drawing.Size(56, 13);
+			this.lbl<xsl:value-of select="@name"/>.Size = new System.Drawing.Size(100, 13);
 			this.lbl<xsl:value-of select="@name"/>.TabIndex = 0;
 			this.lbl<xsl:value-of select="@name"/>.Text = "<xsl:value-of select="@name"/>:";
 	</xsl:otherwise>
 </xsl:choose>
 </xsl:for-each>
-			// 
-			// lbl<xsl:value-of select="$FormularName"/>ID
-			// 
-			this.lbl<xsl:value-of select="$FormularName"/>ID.AutoSize = true;
-			this.lbl<xsl:value-of select="$FormularName"/>ID.Location = new System.Drawing.Point(3, 9);
-			this.lbl<xsl:value-of select="$FormularName"/>ID.Name = "lbl<xsl:value-of select="$FormularName"/>ID";
-			this.lbl<xsl:value-of select="$FormularName"/>ID.Size = new System.Drawing.Size(64, 13);
-			this.lbl<xsl:value-of select="$FormularName"/>ID.TabIndex = 2;
-			this.lbl<xsl:value-of select="$FormularName"/>ID.Text = "<xsl:value-of select="$FormularName"/> ID:";
-			// 
-			// txt<xsl:value-of select="$FormularName"/>ID
-			// 
-			this.txt<xsl:value-of select="$FormularName"/>ID.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
-			                                                                  | System.Windows.Forms.AnchorStyles.Right)));
-			this.txt<xsl:value-of select="$FormularName"/>ID.DataBindings.Add(new System.Windows.Forms.Binding("EditValue", this.<xsl:value-of select="$FormularName"/>BindingSource, "ID", true));
-			this.txt<xsl:value-of select="$FormularName"/>ID.Location = new System.Drawing.Point(73, 6);
-			this.txt<xsl:value-of select="$FormularName"/>ID.Name = "txt<xsl:value-of select="$FormularName"/>ID";
-			this.txt<xsl:value-of select="$FormularName"/>ID.Properties.ReadOnly = true;
-			this.txt<xsl:value-of select="$FormularName"/>ID.Size = new System.Drawing.Size(176, 20);
-			this.txt<xsl:value-of select="$FormularName"/>ID.TabIndex = 0;
-		<xsl:for-each select="//lbDMF/formularfields/formular[@formularid=$FormularID]">
+
+<xsl:for-each select="//lbDMF/formularfields/formular[@formularid=$FormularID]">
 <xsl:variable name="FieldName" select="@name"/> 
 <xsl:variable name="TableName" select="@tablename"/>
 <xsl:choose>
@@ -137,10 +118,9 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 			this.txt<xsl:value-of select="@name"/>.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
 			                                                                 | System.Windows.Forms.AnchorStyles.Right)));
 			this.txt<xsl:value-of select="@name"/>.DataBindings.Add(new System.Windows.Forms.Binding("EditValue", this.<xsl:value-of select="$FormularName"/>BindingSource, "_<xsl:value-of select="@name"/>", true));
-			this.txt<xsl:value-of select="@name"/>.Location = new System.Drawing.Point(73, <xsl:value-of select="position()*26+6"/>);
+			this.txt<xsl:value-of select="@name"/>.Location = new System.Drawing.Point(110, <xsl:value-of select="(position()-1)*26+6"/>);
 			this.txt<xsl:value-of select="@name"/>.Name = "txt<xsl:value-of select="@name"/>";
-			this.txt<xsl:value-of select="@name"/>.Properties.ReadOnly = true;
-			this.txt<xsl:value-of select="@name"/>.Size = new System.Drawing.Size(176, 20);
+			this.txt<xsl:value-of select="@name"/>.Size = new System.Drawing.Size(100, 20);
 			this.txt<xsl:value-of select="@name"/>.TabIndex = <xsl:value-of select="position()"/>;
 	</xsl:otherwise>
 </xsl:choose>
@@ -148,15 +128,13 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 			// 
 			// <xsl:value-of select="$FormularName"/>BindingSource
 			// 
-			this.<xsl:value-of select="$FormularName"/>BindingSource.DataSource = typeof(<xsl:value-of select="$ApplicationName"/>Common.<xsl:value-of select="$FormularName"/>);
+            this.<xsl:value-of select="$FormularName"/>BindingSource.DataSource = typeof(DevExpress.Xpo.XPCollection&lt;<xsl:value-of select="$ApplicationName"/>Common<xsl:if test="$USE_XPO='yes'">.XPO</xsl:if>.<xsl:value-of select="$FormularName"/>&gt;);
 			// 
 			// <xsl:value-of select="$FormularName"/>SimpleCRUDFormView
 			// 
 			this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
 			this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-			this.Controls.Add(this.txt<xsl:value-of select="$FormularName"/>ID);
-			this.Controls.Add(this.lbl<xsl:value-of select="$FormularName"/>ID);
-		<xsl:for-each select="//lbDMF/formularfields/formular[@formularid=$FormularID]">
+<xsl:for-each select="//lbDMF/formularfields/formular[@formularid=$FormularID]">
 <xsl:variable name="FieldName" select="@name"/> 
 <xsl:variable name="TableName" select="@tablename"/>
 <xsl:choose>
@@ -181,26 +159,20 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 </xsl:for-each>
 </xsl:variable>			
 			
-			this.Size = new System.Drawing.Size(256, <xsl:value-of select="$fields"/>);
-			// Not calculated
-			//this.Size = new System.Drawing.Size(256, 85);
-
+			this.Size = new System.Drawing.Size(215, <xsl:value-of select="$fields"/>);
 			
-			this.Load += new System.EventHandler(this.<xsl:value-of select="$FormularName"/>SimpleCRUDFormView_Load);
 			((System.ComponentModel.ISupportInitialize)(this.<xsl:value-of select="$FormularName"/>BindingSource)).EndInit();
 			this.ResumeLayout(false);
 			this.PerformLayout();
-
 		}
 
 		#endregion
 
-		<xsl:for-each select="//lbDMF/formularfields/formular[@formularid=$FormularID]">
+<xsl:for-each select="//lbDMF/formularfields/formular[@formularid=$FormularID]">
 <xsl:variable name="FieldName" select="@name"/> 
 <xsl:variable name="TableName" select="@tablename"/>
 
 <xsl:variable name="ViewIn" select="//lbDMF/formularparameter/parameter[@formularid=$FormularID][@name=$FieldName]/@value"/>
-
 <xsl:choose>
 	<xsl:when test="@isfk='1'">
     </xsl:when>
@@ -231,13 +203,9 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 		</xsl:choose>
 	</xsl:otherwise>
 </xsl:choose>
-
-
-
-
 </xsl:for-each>
 
-		<xsl:for-each select="//lbDMF/formularfields/formular[@formularid=$FormularID]">
+<xsl:for-each select="//lbDMF/formularfields/formular[@formularid=$FormularID]">
 <xsl:variable name="FieldName" select="@name"/> 
 <xsl:variable name="TableName" select="@tablename"/>
 
@@ -277,8 +245,6 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 
 </xsl:for-each>
 		
-		private System.Windows.Forms.Label lbl<xsl:value-of select="$FormularName"/>ID;
-		private DevExpress.XtraEditors.TextEdit txt<xsl:value-of select="$FormularName"/>ID;
 		private System.Windows.Forms.BindingSource <xsl:value-of select="$FormularName"/>BindingSource;
 	}
 }

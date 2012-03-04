@@ -26,26 +26,51 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 	public partial class <xsl:value-of select="$FormularName"/>SimpleCRUDFormView : XtraUserControl
 	{
 		// The <xsl:value-of select="$FormularName"/> state is stored in our parent work item
+		private <xsl:value-of select="$ApplicationName"/>Common<xsl:if test="$USE_XPO='yes'">.XPO</xsl:if>.<xsl:value-of select="$FormularName"/><xsl:value-of select="' '"/>_<xsl:value-of select="$FormularName"/>;
 
 		[State]
 		public <xsl:value-of select="$ApplicationName"/>Common<xsl:if test="$USE_XPO='yes'">.XPO</xsl:if>.<xsl:value-of select="$FormularName"/><xsl:value-of select="' '"/><xsl:value-of select="$FormularName"/>
 		{
-			set { _<xsl:value-of select="$FormularName"/> = value; }
-			get { return _<xsl:value-of select="$FormularName"/>; }
-		}
+			set 
+            {
+                if (_<xsl:value-of select="$FormularName"/> != null)
+                {
+                    _<xsl:value-of select="$FormularName"/>.Save();
+                }
 
-		private <xsl:value-of select="$ApplicationName"/>Common<xsl:if test="$USE_XPO='yes'">.XPO</xsl:if>.<xsl:value-of select="$FormularName"/><xsl:value-of select="' '"/>_<xsl:value-of select="$FormularName"/>;
+                _<xsl:value-of select="$FormularName"/> = value;
+            }
+			get 
+            { 
+                return _<xsl:value-of select="$FormularName"/>; 
+            }
+		}
 
 		public <xsl:value-of select="$FormularName"/>SimpleCRUDFormView()
 		{
 			InitializeComponent();
 		}
 
+		protected override void OnLoad(EventArgs e)
+		{
+			base.OnLoad(e);
+
+			Refresh();
+		}
+		
+		public void Refresh()
+		{
+			if (_<xsl:value-of select="$FormularName"/> != null)
+			{
+				<xsl:value-of select="$FormularName"/>BindingSource.DataSource = _<xsl:value-of select="$FormularName"/>;
+			}
+		}
+
 		private void <xsl:value-of select="$FormularName"/>SimpleCRUDFormView_Load(object sender, EventArgs e)
 		{
 			if (!DesignMode)
 			{
-				<xsl:value-of select="$FormularName"/>BindingSource.Add(_<xsl:value-of select="$FormularName"/>);
+				<xsl:value-of select="$FormularName"/>BindingSource.DataSource = _<xsl:value-of select="$FormularName"/>;
 			}
 		}
 	}

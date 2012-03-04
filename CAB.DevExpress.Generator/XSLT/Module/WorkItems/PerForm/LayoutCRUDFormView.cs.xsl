@@ -29,6 +29,26 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 	public partial class <xsl:value-of select="$FormularName"/>LayoutCRUDFormView : XtraUserControl
 	{
 		private <xsl:value-of select="$ApplicationName"/>Common<xsl:if test="$USE_XPO='yes'">.XPO</xsl:if>.<xsl:value-of select="$FormularName"/><xsl:value-of select="' '"/>_<xsl:value-of select="$FormularName"/>;
+
+		// The <xsl:value-of select="$FormularName"/> state is stored in our parent work item
+		[State]
+		public <xsl:value-of select="$ApplicationName"/>Common<xsl:if test="$USE_XPO='yes'">.XPO</xsl:if>.<xsl:value-of select="$FormularName"/><xsl:value-of select="' '"/><xsl:value-of select="$FormularName"/>
+		{
+			set 
+            {
+                if (_<xsl:value-of select="$FormularName"/> != null)
+                {
+                    _<xsl:value-of select="$FormularName"/>.Save();
+                }
+
+                _<xsl:value-of select="$FormularName"/> = value;
+            }
+			get 
+            { 
+                return _<xsl:value-of select="$FormularName"/>; 
+            }
+		}
+
 		private WorkItem parentWorkItem;
 		//private <xsl:value-of select="$FormularName"/>DetailController controller;
 
@@ -41,14 +61,6 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 		public WorkItem ParentWorkItem
 		{
 			set { parentWorkItem = value; }
-		}
-
-		// The <xsl:value-of select="$FormularName"/> state is stored in our parent work item
-		[State]
-		public <xsl:value-of select="$ApplicationName"/>Common<xsl:if test="$USE_XPO='yes'">.XPO</xsl:if>.<xsl:value-of select="$FormularName"/><xsl:value-of select="' '"/><xsl:value-of select="$FormularName"/>
-		{
-			set { _<xsl:value-of select="$FormularName"/> = value; }
-			get { return _<xsl:value-of select="$FormularName"/>; }
 		}
 
 		//// We use our controller so we can show the comments page
@@ -79,8 +91,7 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 		{
 			if (_<xsl:value-of select="$FormularName"/> != null)
 			{
-				<xsl:value-of select="$FormularName"/>BindingSource.Clear();
-				<xsl:value-of select="$FormularName"/>BindingSource.Add(_<xsl:value-of select="$FormularName"/>);
+				<xsl:value-of select="$FormularName"/>BindingSource.DataSource = _<xsl:value-of select="$FormularName"/>;
 			}
 		}
 		

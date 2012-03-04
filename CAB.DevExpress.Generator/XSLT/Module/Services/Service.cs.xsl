@@ -41,9 +41,8 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.Services
 	[Service]
 	public class <xsl:value-of select="$FormularName"/>Service
 	{
-		private ListDictionary&lt;int, <xsl:value-of select="$FormularName"/>&gt; _<xsl:value-of select="$FormularName"/>List;
-
 <xsl:if test="$USE_XPO!='yes'">
+		private ListDictionary&lt;int, <xsl:value-of select="$FormularName"/>&gt; _<xsl:value-of select="$FormularName"/>List;
         public List&lt;<xsl:value-of select="$FormularName"/>&gt; <xsl:value-of select="$FormularName"/>List
         {
             get { return _<xsl:value-of select="$FormularName"/>List.Values; }
@@ -51,14 +50,13 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.Services
 </xsl:if>
 
 <xsl:if test="$USE_XPO='yes'">
+		XPCollection&lt;<xsl:value-of select="$FormularName"/>&gt; coll<xsl:value-of select="$FormularName"/> = new XPCollection&lt;<xsl:value-of select="$FormularName"/>&gt;();
 		public XPCollection&lt;<xsl:value-of select="$FormularName"/>&gt; Load()
 		{
 			int AccountIDValue = 1;
 
-            XPCollection&lt;<xsl:value-of select="$FormularName"/>&gt; coll<xsl:value-of select="$FormularName"/> = new XPCollection&lt;<xsl:value-of select="$FormularName"/>&gt;();
 			coll<xsl:value-of select="$FormularName"/>.DeleteObjectOnRemove = true;
             coll<xsl:value-of select="$FormularName"/>.Load();
-            //_<xsl:value-of select="$FormularName"/>List = new ListDictionary&lt;int, <xsl:value-of select="$FormularName"/>&gt;();
 		
             if (coll<xsl:value-of select="$FormularName"/>.Count == 0)
 			{
@@ -75,6 +73,9 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.Services
 		{
 			int AccountIDValue = 1;
 			MockValue<xsl:value-of select="$FormularName"/> mv = new MockValue<xsl:value-of select="$FormularName"/>();
+<xsl:if test="$USE_XPO='yes'">
+			ListDictionary&lt;int, <xsl:value-of select="$FormularName"/>&gt; _<xsl:value-of select="$FormularName"/>List;
+</xsl:if>
 			_<xsl:value-of select="$FormularName"/>List = new ListDictionary&lt;int, <xsl:value-of select="$FormularName"/>&gt;
 			                   	{
 <xsl:call-template name="MockData">
@@ -165,17 +166,8 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.Services
 			int AccountIDValue = 1;
 			
 <xsl:if test="$USE_XPO='yes'">
-            XPCollection coll<xsl:value-of select="$FormularName"/> = new XPCollection(typeof(<xsl:value-of select="$FormularName"/>));
             coll<xsl:value-of select="$FormularName"/>.Load();
-            if (coll<xsl:value-of select="$FormularName"/>.Count > 0)
-            {
-                _<xsl:value-of select="$FormularName"/>List = new ListDictionary&lt;int, <xsl:value-of select="$FormularName"/>&gt;();
-                foreach (<xsl:value-of select="$FormularName"/> a in coll<xsl:value-of select="$FormularName"/>)
-                {
-                    _<xsl:value-of select="$FormularName"/>List.Add(AccountIDValue++, a);
-                }
-            }
-            else
+            if (coll<xsl:value-of select="$FormularName"/>.Count == 0)
             {
 </xsl:if>
 				CreateMockData();
@@ -201,12 +193,22 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.Services
 		
 		public int Count()
 		{
+<xsl:if test="$USE_XPO='yes'">
+            return coll<xsl:value-of select="$FormularName"/>.Count;
+</xsl:if>			
+<xsl:if test="$USE_XPO!='yes'">
 			return _<xsl:value-of select="$FormularName"/>List.Count;
+</xsl:if>			
 		}
 		
 		public <xsl:value-of select="$FormularName"/> GetByIndex(int index)
 		{
+<xsl:if test="$USE_XPO='yes'">
+            return coll<xsl:value-of select="$FormularName"/>[index];;
+</xsl:if>			
+<xsl:if test="$USE_XPO!='yes'">
 			return _<xsl:value-of select="$FormularName"/>List.Values[index];
+</xsl:if>
 		}
 		
 <xsl:if test="$FormularName='CustomerAccount'">
