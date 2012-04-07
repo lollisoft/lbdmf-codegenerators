@@ -47,6 +47,12 @@
 <xsl:import href="Module/Module.csproj.xsl"/>
 <xsl:import href="Module/ModuleInit.cs.xsl"/>
 
+<xsl:import href="Module/Reports/IReport.cs.xsl"/>
+<xsl:import href="Module/Reports/ReportService.cs.xsl"/>
+<xsl:import href="Module/Reports/Report.cs.xsl"/>
+<xsl:import href="Module/Reports/Report.resx.xsl"/>
+<xsl:import href="Module/Reports/Report.Designer.cs.xsl"/>
+
 <xsl:import href="Module/Constants/CommandNames.cs.xsl"/>
 <xsl:import href="Module/Constants/EventNames.cs.xsl"/>
 <xsl:import href="Module/Constants/ExtensionSiteNames.cs.xsl"/>
@@ -431,6 +437,17 @@ InternalDBName <xsl:value-of select="$InternalDBName"/>
 </xsl:call-template>
 </exsl:document>
 
+<exsl:document href="DevExpressSmartClient/{$ApplicationName}/Module/Reports/IReport.cs" method="text">
+<xsl:call-template name="IReport.cs">
+		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
+		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
+		<xsl:with-param name="DevExpressVersion" select="'11.2.8.0'"/>
+		<xsl:with-param name="DevExpressFileVersion" select="'v11.2'"/>
+		<xsl:with-param name="USE_XPO" select="$USE_XPO"/>
+		<xsl:with-param name="DB_ENGINE" select="$DB_ENGINE"/>
+</xsl:call-template>
+</exsl:document>
+
 <exsl:document href="DevExpressSmartClient/{$ApplicationName}/Module/{$ApplicationName}ModuleInit.cs" method="text">
 <xsl:call-template name="ModuleInit.cs">
 		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
@@ -679,6 +696,58 @@ InternalDBName <xsl:value-of select="$InternalDBName"/>
 		<xsl:with-param name="FormularID" select="$FormularID"/>
 		<xsl:with-param name="FormularName" select="$FormularName"/>
 		<xsl:with-param name="USE_XPO" select="$USE_XPO"/>
+</xsl:call-template>
+</exsl:document>
+
+<exsl:document href="DevExpressSmartClient/{$ApplicationName}/Module/Reports/{$FormularName}Report.cs" method="text">
+<xsl:call-template name="Report.cs">
+		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
+		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
+		<xsl:with-param name="FormularID" select="$FormularID"/>
+		<xsl:with-param name="FormularName" select="$FormularName"/>
+		<xsl:with-param name="DevExpressVersion" select="'11.2.8.0'"/>
+		<xsl:with-param name="DevExpressFileVersion" select="'v11.2'"/>
+		<xsl:with-param name="USE_XPO" select="$USE_XPO"/>
+		<xsl:with-param name="DB_ENGINE" select="$DB_ENGINE"/>
+</xsl:call-template>
+</exsl:document>
+
+<exsl:document href="DevExpressSmartClient/{$ApplicationName}/Module/Reports/{$FormularName}ReportService.cs" method="text">
+<xsl:call-template name="ReportService.cs">
+		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
+		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
+		<xsl:with-param name="FormularID" select="$FormularID"/>
+		<xsl:with-param name="FormularName" select="$FormularName"/>
+		<xsl:with-param name="DevExpressVersion" select="'11.2.8.0'"/>
+		<xsl:with-param name="DevExpressFileVersion" select="'v11.2'"/>
+		<xsl:with-param name="USE_XPO" select="$USE_XPO"/>
+		<xsl:with-param name="DB_ENGINE" select="$DB_ENGINE"/>
+</xsl:call-template>
+</exsl:document>
+
+<exsl:document href="DevExpressSmartClient/{$ApplicationName}/Module/Reports/{$FormularName}Report.Designer.cs" method="text">
+<xsl:call-template name="Report.Designer.cs">
+		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
+		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
+		<xsl:with-param name="FormularID" select="$FormularID"/>
+		<xsl:with-param name="FormularName" select="$FormularName"/>
+		<xsl:with-param name="DevExpressVersion" select="'11.2.8.0'"/>
+		<xsl:with-param name="DevExpressFileVersion" select="'v11.2'"/>
+		<xsl:with-param name="USE_XPO" select="$USE_XPO"/>
+		<xsl:with-param name="DB_ENGINE" select="$DB_ENGINE"/>
+</xsl:call-template>
+</exsl:document>
+
+<exsl:document href="DevExpressSmartClient/{$ApplicationName}/Module/Reports/{$FormularName}Report.resx" method="text">
+<xsl:call-template name="Report.resx">
+		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
+		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
+		<xsl:with-param name="FormularID" select="$FormularID"/>
+		<xsl:with-param name="FormularName" select="$FormularName"/>
+		<xsl:with-param name="DevExpressVersion" select="'11.2.8.0'"/>
+		<xsl:with-param name="DevExpressFileVersion" select="'v11.2'"/>
+		<xsl:with-param name="USE_XPO" select="$USE_XPO"/>
+		<xsl:with-param name="DB_ENGINE" select="$DB_ENGINE"/>
 </xsl:call-template>
 </exsl:document>
 

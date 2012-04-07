@@ -49,15 +49,49 @@ using CABDevExpress.SmartPartInfos;
 using CABDevExpress.Workspaces;
 using DevExpress.XtraBars;
 using DevExpress.XtraBars.Docking;
+using DevExpress.XtraReports.UserDesigner;
 using Microsoft.Practices.CompositeUI;
 using Microsoft.Practices.CompositeUI.Commands;
 using Microsoft.Practices.CompositeUI.EventBroker;
 using Microsoft.Practices.CompositeUI.Services;
 using Microsoft.Practices.CompositeUI.SmartParts;
 using DevExpress.XtraEditors;
+using CRMModule.Reports;
+using DevExpress.XtraReports.UI;
 
 namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-of select="$ApplicationName"/>
 {
+    public enum ReportType
+    {
+<xsl:for-each select="formulare/formular[@applicationid=$ApplicationID]">
+<xsl:variable name="FormularID" select="@ID"/>
+<xsl:variable name="tempFormularName" select="@name"/>
+<xsl:variable name="FormularName">
+	<xsl:call-template name="SubstringReplace">
+		<xsl:with-param name="stringIn">
+	<xsl:call-template name="SubstringReplace">
+		<xsl:with-param name="stringIn">
+	<xsl:call-template name="SubstringReplace">
+		<xsl:with-param name="stringIn">
+			<xsl:value-of select="$tempFormularName"/>
+		</xsl:with-param>
+		<xsl:with-param name="substringIn" select="'-'"/>
+		<xsl:with-param name="substringOut" select="''"/>
+	</xsl:call-template>
+		</xsl:with-param>
+		<xsl:with-param name="substringIn" select="'>'"/>
+		<xsl:with-param name="substringOut" select="''"/>
+	</xsl:call-template>
+		</xsl:with-param>
+		<xsl:with-param name="substringIn" select="' '"/>
+		<xsl:with-param name="substringOut" select="''"/>
+	</xsl:call-template>
+</xsl:variable>
+        <xsl:value-of select="$FormularName"/>,
+</xsl:for-each>
+		UnknownType
+    }
+
 	public class <xsl:value-of select="$ApplicationName"/>WorkItem : WorkItem, IShowInShell
 	{
         private ViewMode viewMode = ViewMode.ViewFixedForm;
@@ -252,6 +286,29 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 			viewMode = ViewMode.ViewDesignableForm;
         }
 
+		private void LoadPreview(string url)
+		{
+			XtraReport r = XtraReport.FromFile(url, true);
+			
+			if (r is IReport)
+				(r as IReport).LoadDataSource();
+			r.ShowPreview();
+		}
+		
+        [CommandHandler("Preview Report")]
+        public void OnPreviewReport(object sender, EventArgs e)
+        {
+            string tag = RootWorkItem.State["Preview Report Tag"] as string;
+
+			if (tag != null)
+                LoadPreview(tag);
+		}
+
+		private void LoadDesigner(ReportType type)
+		{
+            XRDesignRibbonForm form = new XRDesignRibbonForm();
+			var controller = form.DesignMdiController;
+			
 <xsl:for-each select="formulare/formular[@applicationid=$ApplicationID]">
 <xsl:variable name="FormularID" select="@ID"/>
 <xsl:variable name="tempFormularName" select="@name"/>
@@ -276,6 +333,47 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 		<xsl:with-param name="substringOut" select="''"/>
 	</xsl:call-template>
 </xsl:variable>
+			if (type == ReportType.<xsl:value-of select="$FormularName"/>)
+			{
+				controller.AddService(typeof(ReportTypeService), new <xsl:value-of select="$FormularName"/>ReportService());
+			}
+</xsl:for-each>
+			
+			controller.CreateNewReport();
+			form.DesignDockManager[DesignDockPanelType.FieldList].Show();
+			form.ShowDialog();
+		}
+
+<xsl:for-each select="formulare/formular[@applicationid=$ApplicationID]">
+<xsl:variable name="FormularID" select="@ID"/>
+<xsl:variable name="tempFormularName" select="@name"/>
+<xsl:variable name="FormularName">
+	<xsl:call-template name="SubstringReplace">
+		<xsl:with-param name="stringIn">
+	<xsl:call-template name="SubstringReplace">
+		<xsl:with-param name="stringIn">
+	<xsl:call-template name="SubstringReplace">
+		<xsl:with-param name="stringIn">
+			<xsl:value-of select="$tempFormularName"/>
+		</xsl:with-param>
+		<xsl:with-param name="substringIn" select="'-'"/>
+		<xsl:with-param name="substringOut" select="''"/>
+	</xsl:call-template>
+		</xsl:with-param>
+		<xsl:with-param name="substringIn" select="'>'"/>
+		<xsl:with-param name="substringOut" select="''"/>
+	</xsl:call-template>
+		</xsl:with-param>
+		<xsl:with-param name="substringIn" select="' '"/>
+		<xsl:with-param name="substringOut" select="''"/>
+	</xsl:call-template>
+</xsl:variable>
+        [CommandHandler("Create Report For <xsl:value-of select="$FormularName"/>")]
+        public void OnCreateReport<xsl:value-of select="$FormularName"/>(object sender, EventArgs e)
+        {
+			LoadDesigner(ReportType.<xsl:value-of select="$FormularName"/>);
+		}
+		
         [CommandHandler("<xsl:value-of select="@menuname"/>")]
         public void On<xsl:value-of select="$FormularName"/>(object sender, EventArgs e)
         {

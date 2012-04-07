@@ -70,6 +70,40 @@ namespace <xsl:value-of select="$ApplicationName"/>Module
         private BarButtonItem editMenuItemDesignableMode;
         private BarButtonItem editMenuItemGridMode;
 		
+		// Create report
+        private BarSubItem editMenuItemCreateReport;
+
+		// Preview report
+        private BarSubItem editMenuItemPreviewReport;
+		
+<xsl:for-each select="formulare/formular[@applicationid=$ApplicationID]">
+<xsl:variable name="FormularID" select="@ID"/>
+<xsl:variable name="tempFormularName" select="@name"/>
+<xsl:variable name="FormularName">
+	<xsl:call-template name="SubstringReplace">
+		<xsl:with-param name="stringIn">
+	<xsl:call-template name="SubstringReplace">
+		<xsl:with-param name="stringIn">
+	<xsl:call-template name="SubstringReplace">
+		<xsl:with-param name="stringIn">
+			<xsl:value-of select="$tempFormularName"/>
+		</xsl:with-param>
+		<xsl:with-param name="substringIn" select="'-'"/>
+		<xsl:with-param name="substringOut" select="''"/>
+	</xsl:call-template>
+		</xsl:with-param>
+		<xsl:with-param name="substringIn" select="'>'"/>
+		<xsl:with-param name="substringOut" select="''"/>
+	</xsl:call-template>
+		</xsl:with-param>
+		<xsl:with-param name="substringIn" select="' '"/>
+		<xsl:with-param name="substringOut" select="''"/>
+	</xsl:call-template>
+</xsl:variable>
+		private BarButtonItem createReport<xsl:value-of select="$FormularName"/>;
+</xsl:for-each>
+
+		
 		public override void Load()
 		{
 			AddCustomerMenuItem();
@@ -94,6 +128,7 @@ namespace <xsl:value-of select="$ApplicationName"/>Module
             string <xsl:value-of select="$ApplicationName"/>RibbonGroup = "<xsl:value-of select="$ApplicationName"/> Group";
             string <xsl:value-of select="$ApplicationName"/>RibbonCRUDGroup = "<xsl:value-of select="$ApplicationName"/> CRUD Group";
             string <xsl:value-of select="$ApplicationName"/>RibbonCRUDWindowGroup = "<xsl:value-of select="$ApplicationName"/> Window Group";
+            string <xsl:value-of select="$ApplicationName"/>RibbonCRUDReportGroup = "<xsl:value-of select="$ApplicationName"/> Report Group";
 
             try
             {
@@ -112,6 +147,10 @@ namespace <xsl:value-of select="$ApplicationName"/>Module
                 RibbonPageGroup ribbonCRUDWindowGroup = new RibbonPageGroup(<xsl:value-of select="$ApplicationName"/>RibbonCRUDWindowGroup);
                 workItem.UIExtensionSites[<xsl:value-of select="$ApplicationName"/>Ribbon].Add&lt;RibbonPageGroup&gt;(ribbonCRUDWindowGroup);
                 workItem.UIExtensionSites.RegisterSite(<xsl:value-of select="$ApplicationName"/>RibbonCRUDWindowGroup, ribbonCRUDWindowGroup);
+
+                RibbonPageGroup ribbonCRUDReportGroup = new RibbonPageGroup(<xsl:value-of select="$ApplicationName"/>RibbonCRUDReportGroup);
+                workItem.UIExtensionSites[<xsl:value-of select="$ApplicationName"/>Ribbon].Add&lt;RibbonPageGroup&gt;(ribbonCRUDReportGroup);
+                workItem.UIExtensionSites.RegisterSite(<xsl:value-of select="$ApplicationName"/>RibbonCRUDReportGroup, ribbonCRUDReportGroup);
 
 <xsl:for-each select="formulare/formular[@applicationid=$ApplicationID]">
 <xsl:variable name="FormularID" select="@ID"/>
@@ -161,11 +200,128 @@ namespace <xsl:value-of select="$ApplicationName"/>Module
             CreateBarButtonItem(<xsl:value-of select="$ApplicationName"/>RibbonCRUDWindowGroup, "ViewGrid", Resources.ViewGrid, ref editMenuItemGridMode);
             CreateBarButtonItem(<xsl:value-of select="$ApplicationName"/>RibbonCRUDWindowGroup, "ViewFixedForm", Resources.ViewFixedForm, ref editMenuItemSimpleMode);
             CreateBarButtonItem(<xsl:value-of select="$ApplicationName"/>RibbonCRUDWindowGroup, "ViewDesignableForm", Resources.ViewDesignableForm, ref editMenuItemDesignableMode);
+
+            CreateBarMenuItem(<xsl:value-of select="$ApplicationName"/>RibbonCRUDReportGroup, "Create report", Resources.ViewGrid, ref editMenuItemCreateReport);
+
+            CreateBarMenuItem(<xsl:value-of select="$ApplicationName"/>RibbonCRUDReportGroup, "Preview report", Resources.ViewGrid, ref editMenuItemPreviewReport);
+			
+<xsl:for-each select="formulare/formular[@applicationid=$ApplicationID]">
+<xsl:variable name="FormularID" select="@ID"/>
+<xsl:variable name="tempFormularName" select="@name"/>
+<xsl:variable name="FormularName">
+	<xsl:call-template name="SubstringReplace">
+		<xsl:with-param name="stringIn">
+	<xsl:call-template name="SubstringReplace">
+		<xsl:with-param name="stringIn">
+	<xsl:call-template name="SubstringReplace">
+		<xsl:with-param name="stringIn">
+			<xsl:value-of select="$tempFormularName"/>
+		</xsl:with-param>
+		<xsl:with-param name="substringIn" select="'-'"/>
+		<xsl:with-param name="substringOut" select="''"/>
+	</xsl:call-template>
+		</xsl:with-param>
+		<xsl:with-param name="substringIn" select="'>'"/>
+		<xsl:with-param name="substringOut" select="''"/>
+	</xsl:call-template>
+		</xsl:with-param>
+		<xsl:with-param name="substringIn" select="' '"/>
+		<xsl:with-param name="substringOut" select="''"/>
+	</xsl:call-template>
+</xsl:variable>
+                //<xsl:value-of select="$FormularName"/>
+                const string txtcreateReport<xsl:value-of select="$FormularName"/> = "For <xsl:value-of select="$FormularName"/>";
+                var createReport<xsl:value-of select="$FormularName"/> = new BarButtonItem
+                {
+                    Caption = txtcreateReport<xsl:value-of select="$FormularName"/>,
+                    Hint = "Report erstellen fuer <xsl:value-of select="$FormularName"/>",
+                    Glyph = Resources.<xsl:value-of select="$FormularName"/>,
+                    LargeGlyph = Resources.<xsl:value-of select="$FormularName"/>,
+                    //ItemShortcut = new BarShortcut(Keys.Control | Keys.A)
+                };
+				editMenuItemCreateReport.AddItem(createReport<xsl:value-of select="$FormularName"/>);
+				createBarSubButtonItem(<xsl:value-of select="$ApplicationName"/>RibbonCRUDReportGroup, "Create Report For <xsl:value-of select="$FormularName"/>", createReport<xsl:value-of select="$FormularName"/>);
+</xsl:for-each>
+				LoadReportMenu(<xsl:value-of select="$ApplicationName"/>RibbonCRUDReportGroup);
             }
             catch (Exception e)
             {
                 XtraMessageBox.Show("Failed to init module ribbon page: " + e.Message, "Error");
             }
+        }
+
+		private void LoadReportMenu(string ribbongroup)
+		{
+            editMenuItemPreviewReport.ClearLinks();
+			string path = Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments);
+			
+			foreach(string f in Directory.GetFiles(path, "*.repx"))
+			{
+                string txtcreateReport = "For " + f;
+                var createReport = new BarButtonItem
+                {
+                    Caption = txtcreateReport,
+                    Hint = "Report erstellen fuer " + f,
+                    Glyph = null,
+                    LargeGlyph = null,
+					Tag = f
+                };
+				editMenuItemPreviewReport.AddItem(createReport);
+                createBarSubButtonItem(ribbongroup, "Preview Report", createReport);
+
+                createReport.ItemClick += new ItemClickEventHandler(createReport_ItemClick);
+			}
+		}
+
+        void createReport_ItemClick(object sender, ItemClickEventArgs e)
+        {
+            BarButtonItem item = e.Item as BarButtonItem;
+
+            if (item != null)
+            {
+                workItem.RootWorkItem.State["Preview Report Tag"] = item.Tag;
+                workItem.Commands["Preview Report"].Execute();
+            }
+
+        }
+		
+        private void CreateBarMenuItem(string CRMRibbonGroup, string Caption, Bitmap icon, ref BarSubItem item)
+        {
+            if (item == null)
+            {
+                item = new BarSubItem
+                {
+                    Caption = Caption,
+                    Hint = Caption,
+                    Glyph = icon,
+                    LargeGlyph = icon
+                };
+                createBarSubItem(CRMRibbonGroup, Caption, item);
+            }
+        }
+
+        private void createBarSubButtonItem(string CRMRibbonGroup, string acceptCustomerCaption, BarButtonItem command1)
+        {
+            workItem.Commands[acceptCustomerCaption].AddInvoker(command1, "ItemClick");
+        }
+
+        private void createBarSubItem(string CRMRibbonGroup, string acceptCustomerCaption, BarSubItem command1)
+        {
+            string extensionSite;
+#if UseRibbonForm
+            extensionSite = ExtensionSiteNames.File;
+            // add also the the Quick Access Toolbar and to the ApplicationMenu
+            workItem.UIExtensionSites[ExtensionSiteNames.RibbonQuickAccessToolbar].Add(command1);
+            workItem.UIExtensionSites[CRMRibbonGroup].Add(command1);
+#else
+                queueItem = new BarSubItem { Caption = "Queue" };
+
+                workItem.UIExtensionSites[ExtensionSiteNames.File].Add(queueItem);
+                workItem.UIExtensionSites.RegisterSite(ExtensionSiteNames.Queue, queueItem);
+                extensionSite = ExtensionSiteNames.Queue;
+                workItem.UIExtensionSites[ExtensionSiteNames.ToolBar].Add(command1);
+#endif
+            workItem.Commands[acceptCustomerCaption].AddInvoker(command1, "ItemClick");
         }
 
         private void createCommandButton(string <xsl:value-of select="$ApplicationName"/>RibbonGroup, string acceptCustomerCaption, BarButtonItem command1)

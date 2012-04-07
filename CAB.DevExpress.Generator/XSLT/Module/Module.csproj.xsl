@@ -73,6 +73,8 @@
     &lt;/Reference&gt;
 </xsl:if>
 </xsl:if>
+    &lt;Reference Include="DevExpress.XtraReports.<xsl:value-of select="$DevExpressFileVersion"/>, Version=<xsl:value-of select="$DevExpressVersion"/>, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" /&gt;
+    &lt;Reference Include="DevExpress.XtraReports.<xsl:value-of select="$DevExpressFileVersion"/>.Extensions, Version=<xsl:value-of select="$DevExpressVersion"/>, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" /&gt;
     &lt;Reference Include="DevExpress.Utils.<xsl:value-of select="$DevExpressFileVersion"/>, Version=<xsl:value-of select="$DevExpressVersion"/>, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" /&gt;
     &lt;Reference Include="DevExpress.XtraBars.<xsl:value-of select="$DevExpressFileVersion"/>, Version=<xsl:value-of select="$DevExpressVersion"/>, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" /&gt;
     &lt;Reference Include="DevExpress.Charts.<xsl:value-of select="$DevExpressFileVersion"/>.Core, Version=<xsl:value-of select="$DevExpressVersion"/>, Culture=neutral, PublicKeyToken=b88d1754d700e49a" /&gt;
@@ -171,6 +173,7 @@
     &lt;Compile Include="WorkItems\Customer\CustomerSummaryController.cs" /&gt;
     &lt;Compile Include="WorkItems\Customer\CustomerWorkItem.cs" /&gt;
 </xsl:if>	
+    &lt;Compile Include="Reports\IReport.cs"/&gt;
 <xsl:for-each select="formulare/formular[@applicationid=$ApplicationID]">
 <xsl:variable name="FormularID" select="@ID"/>
 <xsl:variable name="tempFormularName" select="@name"/>
@@ -195,6 +198,15 @@
 		<xsl:with-param name="substringOut" select="''"/>
 	</xsl:call-template>
 </xsl:variable>
+    &lt;Compile Include="Reports\<xsl:value-of select="$FormularName"/>ReportService.cs"&gt;
+      &lt;SubType&gt;Component&lt;/SubType&gt;
+    &lt;/Compile&gt;
+    &lt;Compile Include="Reports\<xsl:value-of select="$FormularName"/>Report.cs"&gt;
+      &lt;SubType&gt;Component&lt;/SubType&gt;
+    &lt;/Compile&gt;
+    &lt;Compile Include="Reports\<xsl:value-of select="$FormularName"/>Report.Designer.cs"&gt;
+      &lt;DependentUpon&gt;<xsl:value-of select="$FormularName"/>Report.cs&lt;/DependentUpon&gt;
+    &lt;/Compile&gt;
     &lt;Compile Include="WorkItems\<xsl:value-of select="$FormularName"/>\<xsl:value-of select="$FormularName"/>sView.cs"&gt;
       &lt;SubType&gt;UserControl&lt;/SubType&gt;
     &lt;/Compile&gt;
@@ -320,6 +332,10 @@
 		<xsl:with-param name="substringOut" select="''"/>
 	</xsl:call-template>
 </xsl:variable>
+    &lt;EmbeddedResource Include="Reports\<xsl:value-of select="$FormularName"/>Report.resx"&gt;
+      &lt;SubType&gt;Designer&lt;/SubType&gt;
+      &lt;DependentUpon&gt;<xsl:value-of select="$FormularName"/>Report.cs&lt;/DependentUpon&gt;
+    &lt;/EmbeddedResource&gt;
     &lt;EmbeddedResource Include="WorkItems\<xsl:value-of select="$FormularName"/>\<xsl:value-of select="$FormularName"/>sView.resx"&gt;
       &lt;DependentUpon&gt;<xsl:value-of select="$FormularName"/>sView.cs&lt;/DependentUpon&gt;
       &lt;SubType&gt;Designer&lt;/SubType&gt;
