@@ -26,6 +26,7 @@ using DevExpress.XtraBars.Ribbon;
 using <xsl:value-of select="$ApplicationName"/>Module.Properties;
 using System.Drawing;
 using System.IO;
+using Microsoft.Practices.CompositeUI.Commands;
 
 namespace <xsl:value-of select="$ApplicationName"/>Module
 {
@@ -69,6 +70,7 @@ namespace <xsl:value-of select="$ApplicationName"/>Module
         private BarButtonItem editMenuItemSimpleMode;
         private BarButtonItem editMenuItemDesignableMode;
         private BarButtonItem editMenuItemGridMode;
+        private BarButtonItem editMenuItemRefreshReportList;
 		
 		// Create report
         private BarSubItem editMenuItemCreateReport;
@@ -76,6 +78,8 @@ namespace <xsl:value-of select="$ApplicationName"/>Module
 		// Preview report
         private BarSubItem editMenuItemPreviewReport;
 		
+        private string <xsl:value-of select="$ApplicationName"/>RibbonCRUDReportGroup;
+
 <xsl:for-each select="formulare/formular[@applicationid=$ApplicationID]">
 <xsl:variable name="FormularID" select="@ID"/>
 <xsl:variable name="tempFormularName" select="@name"/>
@@ -128,7 +132,7 @@ namespace <xsl:value-of select="$ApplicationName"/>Module
             string <xsl:value-of select="$ApplicationName"/>RibbonGroup = "<xsl:value-of select="$ApplicationName"/> Group";
             string <xsl:value-of select="$ApplicationName"/>RibbonCRUDGroup = "<xsl:value-of select="$ApplicationName"/> CRUD Group";
             string <xsl:value-of select="$ApplicationName"/>RibbonCRUDWindowGroup = "<xsl:value-of select="$ApplicationName"/> Window Group";
-            string <xsl:value-of select="$ApplicationName"/>RibbonCRUDReportGroup = "<xsl:value-of select="$ApplicationName"/> Report Group";
+            <xsl:value-of select="$ApplicationName"/>RibbonCRUDReportGroup = "<xsl:value-of select="$ApplicationName"/> Report Group";
 
             try
             {
@@ -204,6 +208,10 @@ namespace <xsl:value-of select="$ApplicationName"/>Module
             CreateBarMenuItem(<xsl:value-of select="$ApplicationName"/>RibbonCRUDReportGroup, "Create report", Resources.ViewGrid, ref editMenuItemCreateReport);
 
             CreateBarMenuItem(<xsl:value-of select="$ApplicationName"/>RibbonCRUDReportGroup, "Preview report", Resources.ViewGrid, ref editMenuItemPreviewReport);
+
+            CreateBarButtonItem(<xsl:value-of select="$ApplicationName"/>RibbonCRUDReportGroup, "Refresh report menu", Resources.ViewDesignableForm, ref editMenuItemRefreshReportList);
+			
+			
 			
 <xsl:for-each select="formulare/formular[@applicationid=$ApplicationID]">
 <xsl:variable name="FormularID" select="@ID"/>
@@ -250,20 +258,66 @@ namespace <xsl:value-of select="$ApplicationName"/>Module
             }
         }
 
+        [CommandHandler("Refresh report menu")]
+        public void OnPreviewReport(object sender, EventArgs e)
+        {
+			LoadReportMenu(<xsl:value-of select="$ApplicationName"/>RibbonCRUDReportGroup);
+		}
+		
+        Image MapToolBarImage(string name)
+        {
+            switch (name)
+            {
+<xsl:for-each select="formulare/formular[@applicationid=$ApplicationID]">
+<xsl:variable name="FormularID" select="@ID"/>
+<xsl:variable name="tempFormularName" select="@name"/>
+<xsl:variable name="FormularName">
+	<xsl:call-template name="SubstringReplace">
+		<xsl:with-param name="stringIn">
+	<xsl:call-template name="SubstringReplace">
+		<xsl:with-param name="stringIn">
+	<xsl:call-template name="SubstringReplace">
+		<xsl:with-param name="stringIn">
+			<xsl:value-of select="$tempFormularName"/>
+		</xsl:with-param>
+		<xsl:with-param name="substringIn" select="'-'"/>
+		<xsl:with-param name="substringOut" select="''"/>
+	</xsl:call-template>
+		</xsl:with-param>
+		<xsl:with-param name="substringIn" select="'>'"/>
+		<xsl:with-param name="substringOut" select="''"/>
+	</xsl:call-template>
+		</xsl:with-param>
+		<xsl:with-param name="substringIn" select="' '"/>
+		<xsl:with-param name="substringOut" select="''"/>
+	</xsl:call-template>
+</xsl:variable>
+                case "<xsl:value-of select="$FormularName"/>":
+                    return Resources.<xsl:value-of select="$FormularName"/>;
+                    break;
+</xsl:for-each>            
+			}
+            return null;
+        }
+		
 		private void LoadReportMenu(string ribbongroup)
 		{
             editMenuItemPreviewReport.ClearLinks();
-			string path = Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments);
+            string path = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments), "<xsl:value-of select="$ApplicationName"/>");
 			
+            if (!Directory.Exists(path))
+                Directory.CreateDirectory(path);
+
 			foreach(string f in Directory.GetFiles(path, "*.repx"))
 			{
-                string txtcreateReport = "For " + f;
+				FileInfo fi = new FileInfo(f);
+                string txtcreateReport = "For " + fi.Name.Replace(fi.Extension, "");
                 var createReport = new BarButtonItem
                 {
                     Caption = txtcreateReport,
                     Hint = "Report erstellen fuer " + f,
-                    Glyph = null,
-                    LargeGlyph = null,
+                    Glyph = MapToolBarImage(fi.Name.Replace(fi.Extension, "")),
+                    LargeGlyph = MapToolBarImage(fi.Name.Replace(fi.Extension, "")),
 					Tag = f
                 };
 				editMenuItemPreviewReport.AddItem(createReport);

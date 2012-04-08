@@ -43,6 +43,7 @@
 
 <xsl:import href="Common/BusinessEntities/Entity.cs.xsl"/>
 <xsl:import href="Common/BusinessEntities/XPOEntity.cs.xsl"/>
+<xsl:import href="Common/BusinessEntities/XPOLightEntity.cs.xsl"/>
 
 <xsl:import href="Module/Module.csproj.xsl"/>
 <xsl:import href="Module/ModuleInit.cs.xsl"/>
@@ -179,6 +180,7 @@ InternalDBName <xsl:value-of select="$InternalDBName"/>
 .
 
 <xsl:variable name="USE_XPO" select="'yes'"/>
+<xsl:variable name="USE_XPOLight" select="'yes'"/>
 <xsl:variable name="DB_ENGINE" select="'postgresql'"/>
 <!--<xsl:variable name="DB_ENGINE" select="'access'"/>-->
 
@@ -670,7 +672,17 @@ InternalDBName <xsl:value-of select="$InternalDBName"/>
 		<xsl:with-param name="FormularName" select="$FormularName"/>
 </xsl:call-template>
 </exsl:document>
-
+<xsl:if test="$USE_XPOLight='yes'">
+<exsl:document href="DevExpressSmartClient/{$ApplicationName}/Common/BusinessEntities/XPO/{$FormularName}.cs" method="text">
+<xsl:call-template name="XPOLightEntity.cs">
+		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
+		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
+		<xsl:with-param name="FormularID" select="$FormularID"/>
+		<xsl:with-param name="FormularName" select="$FormularName"/>
+</xsl:call-template>
+</exsl:document>
+</xsl:if>
+<xsl:if test="$USE_XPOLight='no'">
 <exsl:document href="DevExpressSmartClient/{$ApplicationName}/Common/BusinessEntities/XPO/{$FormularName}.cs" method="text">
 <xsl:call-template name="XPOEntity.cs">
 		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
@@ -679,6 +691,7 @@ InternalDBName <xsl:value-of select="$InternalDBName"/>
 		<xsl:with-param name="FormularName" select="$FormularName"/>
 </xsl:call-template>
 </exsl:document>
+</xsl:if>
 
 <exsl:document href="DevExpressSmartClient/{$ApplicationName}/Module/Properties/DataSources/{$ApplicationName}Common.{$FormularName}.datasource" method="text">
 <xsl:call-template name="Common.X.datasource">

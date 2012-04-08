@@ -56,7 +56,7 @@ using Microsoft.Practices.CompositeUI.EventBroker;
 using Microsoft.Practices.CompositeUI.Services;
 using Microsoft.Practices.CompositeUI.SmartParts;
 using DevExpress.XtraEditors;
-using CRMModule.Reports;
+using <xsl:value-of select="$ApplicationName"/>Module.Reports;
 using DevExpress.XtraReports.UI;
 
 namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-of select="$ApplicationName"/>
@@ -300,8 +300,11 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
         {
             string tag = RootWorkItem.State["Preview Report Tag"] as string;
 
-			if (tag != null)
+            if (tag != null)
+            {
+                RootWorkItem.State["Preview Report Tag"] = null;
                 LoadPreview(tag);
+            }
 		}
 
 		private void LoadDesigner(ReportType type)
