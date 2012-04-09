@@ -180,7 +180,20 @@ InternalDBName <xsl:value-of select="$InternalDBName"/>
 .
 
 <xsl:variable name="USE_XPO" select="'yes'"/>
-<xsl:variable name="USE_XPOLight" select="'yes'"/>
+
+<!-- 
+	Using XPOLight means that the backend will expect an existing database. 
+	Not using it means an optional schema creation. The schema creation must
+	be used with caution and should not be used in production automatically.
+	Instead, warn, request for an administrator to backup the database and exit.
+-->
+<xsl:variable name="USE_XPOLight" select="'no'"/>
+<!--<xsl:variable name="USE_XPOLight" select="'yes'"/>-->
+
+<!-- 
+	Using postgresql means that the prototyper also should use it when using XPOLight.
+	This is because the prototyper will create the database schema.
+-->
 <xsl:variable name="DB_ENGINE" select="'postgresql'"/>
 <!--<xsl:variable name="DB_ENGINE" select="'access'"/>-->
 
