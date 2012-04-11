@@ -38,16 +38,23 @@ namespace <xsl:value-of select="$ApplicationName"/>Module
 	{
         private static void InitDAL()
         {
+			try 
+			{
 <xsl:if test="$USE_XPO='yes'">
-            DevExpress.Xpo.XpoDefault.DataLayer = DevExpress.Xpo.XpoDefault.GetDataLayer(
+				DevExpress.Xpo.XpoDefault.DataLayer = DevExpress.Xpo.XpoDefault.GetDataLayer(
 <xsl:if test="$DB_ENGINE='postgresql'">
-            DevExpress.Xpo.DB.PostgreSqlConnectionProvider.GetConnectionString("vmhost.behrens.de", "dba", "trainres", "<xsl:value-of select="$ApplicationName"/>"),
+				DevExpress.Xpo.DB.PostgreSqlConnectionProvider.GetConnectionString("vmhost.behrens.de", "dba", "trainres", "<xsl:value-of select="$ApplicationName"/>DevExpress"),
 </xsl:if>
 <xsl:if test="$DB_ENGINE='access'">
-			DevExpress.Xpo.DB.AccessConnectionProvider.GetConnectionString(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments), @".\<xsl:value-of select="$ApplicationName"/>.mdb")),
+				DevExpress.Xpo.DB.AccessConnectionProvider.GetConnectionString(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments), @".\<xsl:value-of select="$ApplicationName"/>.mdb")),
 </xsl:if>
-            DevExpress.Xpo.DB.AutoCreateOption.DatabaseAndSchema);
+				DevExpress.Xpo.DB.AutoCreateOption.DatabaseAndSchema);
 </xsl:if>
+			}
+			catch (Exception e)
+			{
+				XtraMessageBox.Show("Something went wrong while connecting to the database '<xsl:value-of select="$ApplicationName"/>DevExpress': " + e.Message, "Error");
+			}
         }
 
 		private readonly WorkItem workItem;

@@ -185,7 +185,7 @@ namespace <xsl:value-of select="$ApplicationName"/>Common.XPO
 </xsl:for-each>
 
 		// Relation definitions
-
+<!-- The collection side. -->
 	<xsl:for-each select="//lbDMF/formularactions/action[@formularid=$FormularID]">
 		<xsl:variable name="actionid" select="@actionid"/>
 		<xsl:variable name="event" select="@event"/>
@@ -251,7 +251,7 @@ namespace <xsl:value-of select="$ApplicationName"/>Common.XPO
 
 	//lbErrCodes LB_STDCALL OnActionButton_<xsl:value-of select="$EventIdentifer"/>(lb_I_Unknown* uk);
 	</xsl:for-each>
-
+<!-- The single side. -->
 	<xsl:for-each select="//lbDMF/formularactions/action">
 		<xsl:variable name="actionid" select="@actionid"/>
 		<xsl:variable name="formularid" select="@formularid"/>
