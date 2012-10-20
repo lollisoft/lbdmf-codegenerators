@@ -2,7 +2,7 @@
 <xsl:import href="../../exsl.xsl"/>
 
 <xsl:template name="Report.cs">
-<xsl:param name="ApplicationID"/><xsl:param name="ApplicationName"/><xsl:param name="FormularName"/><xsl:param name="FormularID"/>
+<xsl:param name="ApplicationID"/><xsl:param name="ApplicationName"/><xsl:param name="FormularName"/><xsl:param name="FormularID"/><xsl:param name="USE_XPO"/>
 //===============================================================================
 // Microsoft patterns &amp; practices
 // CompositeUI Application Block
@@ -34,7 +34,7 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.Reports
 		
 		public void LoadDataSource()
 		{
-            DataSource = new XPCollection&lt;<xsl:value-of select="$FormularName"/>&gt;();
+            DataSource = new XPCollection&lt;<xsl:value-of select="$ApplicationName"/>Common<xsl:if test="$USE_XPO='yes'">.XPO.</xsl:if><xsl:value-of select="$FormularName"/>&gt;();
 		}
 	}
 }

@@ -67,6 +67,14 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 <xsl:choose>
 	<xsl:when test="@isfk='1'">
 	</xsl:when>
+			<xsl:when test="@dbtype='Bit'">
+            this.text<xsl:value-of select="@name"/> = new DevExpress.XtraEditors.CheckEdit();
+            this.layoutControlItem<xsl:value-of select="@name"/> = new DevExpress.XtraLayout.LayoutControlItem();
+			</xsl:when>
+	<xsl:when test="@dbtype='Binary'">
+            this.text<xsl:value-of select="@name"/> = new DevExpress.XtraEditors.MemoEdit();
+            this.layoutControlItem<xsl:value-of select="@name"/> = new DevExpress.XtraLayout.LayoutControlItem();
+	</xsl:when>
 	<xsl:otherwise>
             this.text<xsl:value-of select="@name"/> = new DevExpress.XtraEditors.TextEdit();
             this.layoutControlItem<xsl:value-of select="@name"/> = new DevExpress.XtraLayout.LayoutControlItem();
@@ -348,7 +356,7 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 	<xsl:otherwise>
 		<xsl:choose>
 			<xsl:when test="@dbtype='Bit'">
-            private DevExpress.XtraEditors.TextEdit text<xsl:value-of select="@name"/>;
+            private DevExpress.XtraEditors.CheckEdit text<xsl:value-of select="@name"/>;
 			private DevExpress.XtraLayout.LayoutControlItem layoutControlItem<xsl:value-of select="@name"/>;
 			</xsl:when>
 			<xsl:when test="@dbtype='Float'">
@@ -364,8 +372,8 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 			private DevExpress.XtraLayout.LayoutControlItem layoutControlItem<xsl:value-of select="@name"/>;
 			</xsl:when>
 			<xsl:when test="@dbtype='Binary'">
-            //private DevExpress.XtraEditors.TextEdit text<xsl:value-of select="@name"/>;
-			//private DevExpress.XtraLayout.LayoutControlItem layoutControlItem<xsl:value-of select="@name"/>;
+            private DevExpress.XtraEditors.MemoEdit text<xsl:value-of select="@name"/>;
+			private DevExpress.XtraLayout.LayoutControlItem layoutControlItem<xsl:value-of select="@name"/>;
 			</xsl:when>
 			<xsl:otherwise>
 			// Unknown typ <xsl:value-of select="@dbtype"/>

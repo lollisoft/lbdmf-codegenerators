@@ -75,6 +75,9 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 <xsl:choose>
 	<xsl:when test="@isfk='1'">
     </xsl:when>
+	<xsl:when test="@dbtype='Binary'">
+			this.txt<xsl:value-of select="@name"/> = new DevExpress.XtraEditors.MemoEdit();
+	</xsl:when>
 	<xsl:otherwise>
 			this.txt<xsl:value-of select="@name"/> = new DevExpress.XtraEditors.TextEdit();
 	</xsl:otherwise>
@@ -159,7 +162,7 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 </xsl:for-each>
 </xsl:variable>			
 			
-			this.Size = new System.Drawing.Size(215, <xsl:value-of select="$fields"/>);
+			this.Size = new System.Drawing.Size(215, <xsl:if test="$fields=''">200</xsl:if><xsl:value-of select="$fields"/>);
 			
 			((System.ComponentModel.ISupportInitialize)(this.<xsl:value-of select="$FormularName"/>BindingSource)).EndInit();
 			this.ResumeLayout(false);
@@ -194,7 +197,7 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
             System.Windows.Forms.Label lbl<xsl:value-of select="@name"/>;
 			</xsl:when>
 			<xsl:when test="@dbtype='Binary'">
-            //System.Windows.Forms.Label lbl<xsl:value-of select="@name"/>;
+            System.Windows.Forms.Label lbl<xsl:value-of select="@name"/>;
 			</xsl:when>
 			<xsl:otherwise>
 			// Unknown typ <xsl:value-of select="@dbtype"/>
@@ -233,7 +236,7 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
             private DevExpress.XtraEditors.TextEdit txt<xsl:value-of select="@name"/>;
 			</xsl:when>
 			<xsl:when test="@dbtype='Binary'">
-            //private DevExpress.XtraEditors.TextEdit txt<xsl:value-of select="@name"/>;
+            private DevExpress.XtraEditors.MemoEdit txt<xsl:value-of select="@name"/>;
 			</xsl:when>
 			<xsl:otherwise>
 			// Unknown typ <xsl:value-of select="@dbtype"/>

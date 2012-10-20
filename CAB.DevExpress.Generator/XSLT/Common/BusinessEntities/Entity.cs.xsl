@@ -27,33 +27,32 @@ namespace <xsl:value-of select="$ApplicationName"/>Common
 		{
 			id = -1;
 		}
-		
-		public <xsl:value-of select="$FormularName"/>(int _id, <xsl:for-each select="//lbDMF/formularfields/formular[@formularid=$FormularID]">
+		public <xsl:value-of select="$FormularName"/>(int _id<xsl:for-each select="//lbDMF/formularfields/formular[@formularid=$FormularID]">
 <xsl:variable name="FieldName" select="@name"/> 
 <xsl:variable name="TableName" select="@tablename"/>
 <xsl:choose>
 	<xsl:when test="@isfk='1'">
-			<xsl:if test="position() != 1">,</xsl:if>int _<xsl:value-of select="@name"/>
+			, int _<xsl:value-of select="@name"/>
     </xsl:when>
 	<xsl:when test="//lbDMF/columntypes/columntype[@name=$FieldName][@tablename=$TableName][@specialcolumn='1']">
-			<xsl:if test="position() != 1">,</xsl:if>int _<xsl:value-of select="@name"/>
+			, int _<xsl:value-of select="@name"/>
     </xsl:when>
 	<xsl:otherwise>
 		<xsl:choose>
 			<xsl:when test="@dbtype='Bit'">
-			<xsl:if test="position() != 1">,</xsl:if>bool _<xsl:value-of select="@name"/>
+			, bool _<xsl:value-of select="@name"/>
 			</xsl:when>
 			<xsl:when test="@dbtype='Float'">
-			<xsl:if test="position() != 1">,</xsl:if>float _<xsl:value-of select="@name"/>
+			, float _<xsl:value-of select="@name"/>
 			</xsl:when>
 			<xsl:when test="@dbtype='Integer'">
-			<xsl:if test="position() != 1">,</xsl:if>int _<xsl:value-of select="@name"/>
+			, int _<xsl:value-of select="@name"/>
 			</xsl:when>
 			<xsl:when test="@dbtype='String'">
-			<xsl:if test="position() != 1">,</xsl:if>string _<xsl:value-of select="@name"/>
+			, string _<xsl:value-of select="@name"/>
 			</xsl:when>
 			<xsl:when test="@dbtype='Binary'">
-			/*<xsl:if test="position() != 1">,</xsl:if>binary _<xsl:value-of select="@name"/>*/
+			, string _<xsl:value-of select="@name"/>
 			</xsl:when>
 			<xsl:otherwise>
 			/*<xsl:if test="position() != 1">,</xsl:if>unknown _<xsl:value-of select="@name"/>*/
@@ -89,7 +88,7 @@ namespace <xsl:value-of select="$ApplicationName"/>Common
             this._<xsl:value-of select="@name"/> = _<xsl:value-of select="@name"/>;
 			</xsl:when>
 			<xsl:when test="@dbtype='Binary'">
-            //this._<xsl:value-of select="@name"/> = _<xsl:value-of select="@name"/>;
+            this._<xsl:value-of select="@name"/> = _<xsl:value-of select="@name"/>;
 			</xsl:when>
 			<xsl:otherwise>
             //this._<xsl:value-of select="@name"/> = _<xsl:value-of select="@name"/>;
@@ -151,7 +150,7 @@ namespace <xsl:value-of select="$ApplicationName"/>Common
 		/// &lt;summary&gt;
 		/// <xsl:value-of select="@name"/> of <xsl:value-of select="$FormularName"/>.
 		/// &lt;/summary&gt;
-		//public binary _<xsl:value-of select="@name"/> { get; set; }
+		public string _<xsl:value-of select="@name"/> { get; set; }
 			</xsl:when>
 			<xsl:otherwise>
 		/// &lt;summary&gt;
@@ -175,10 +174,10 @@ namespace <xsl:value-of select="$ApplicationName"/>Common
 			</xsl:if>
 			FormatStringValue += "{<xsl:value-of select="position()-1"/>}";
 </xsl:for-each>
-			return string.Format(FormatStringValue, <xsl:for-each select="//lbDMF/formularfields/formular[@formularid=$FormularID]">
+			return string.Format(FormatStringValue<xsl:for-each select="//lbDMF/formularfields/formular[@formularid=$FormularID]">
 <xsl:variable name="FieldName" select="@name"/> 
 <xsl:variable name="TableName" select="@tablename"/>
-			<xsl:if test="position()!=1">, </xsl:if>_<xsl:value-of select="@name"/></xsl:for-each>).Substring(0, 20);
+			, _<xsl:value-of select="@name"/></xsl:for-each>).Substring(0, 20);
 
 		}
 	}

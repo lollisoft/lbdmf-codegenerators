@@ -36,6 +36,8 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.Services
 		static Random r = new Random();
 		
 		public string StringValue { get { return "Mock value " + r.Next(10); } }
+		public string BinaryValue { get { return "Mock value " + r.Next(10); } }
+		public bool BitValue { get { return false; } }
 		public int IntegerValue { get { return r.Next(10000); } }
 	}
 	[Service]

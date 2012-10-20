@@ -194,8 +194,8 @@ InternalDBName <xsl:value-of select="$InternalDBName"/>
 	Using postgresql means that the prototyper also should use it when using XPOLight.
 	This is because the prototyper will create the database schema.
 -->
-<xsl:variable name="DB_ENGINE" select="'postgresql'"/>
-<!--<xsl:variable name="DB_ENGINE" select="'access'"/>-->
+<!--<xsl:variable name="DB_ENGINE" select="'postgresql'"/>-->
+<xsl:variable name="DB_ENGINE" select="'access'"/>
 
 
 <exsl:document href="DevExpressSmartClient/{$ApplicationName}/CommonDefinitions/CommonDefinitions.cs" method="text">

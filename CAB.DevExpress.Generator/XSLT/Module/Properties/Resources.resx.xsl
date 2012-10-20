@@ -210,7 +210,7 @@
 	</xsl:call-template>
 </xsl:variable>
   &lt;data name="<xsl:value-of select="$FormularName"/>" type="System.Resources.ResXFileRef, System.Windows.Forms"&gt;
-    &lt;value&gt;..\Resources\<xsl:value-of select="@toolbarimage"/>;System.Drawing.Bitmap, System.Drawing, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a&lt;/value&gt;
+    &lt;value&gt;..\Resources\<xsl:if test="@toolbarimage=''">window_new.png</xsl:if><xsl:if test="@toolbarimage=' '">window_new.png</xsl:if><xsl:value-of select="@toolbarimage"/>;System.Drawing.Bitmap, System.Drawing, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a&lt;/value&gt;
   &lt;/data&gt;
 </xsl:for-each>
 &lt;/root&gt;

@@ -39,7 +39,7 @@ namespace <xsl:value-of select="$ApplicationName"/>Common.XPO
 			base.AfterConstruction();
 			// Place here your initialization code. 
 		}
-	
+
 		public <xsl:value-of select="$FormularName"/>(int _id<xsl:for-each select="//lbDMF/formularfields/formular[@formularid=$FormularID]">
 <xsl:variable name="FieldName" select="@name"/> 
 <xsl:variable name="TableName" select="@tablename"/>
@@ -65,7 +65,7 @@ namespace <xsl:value-of select="$ApplicationName"/>Common.XPO
 			, string _<xsl:value-of select="@name"/>
 			</xsl:when>
 			<xsl:when test="@dbtype='Binary'">
-			/*, binary _<xsl:value-of select="@name"/>*/
+			, string _<xsl:value-of select="@name"/>
 			</xsl:when>
 			<xsl:otherwise>
 			/*, unknown _<xsl:value-of select="@name"/>*/
@@ -101,7 +101,7 @@ namespace <xsl:value-of select="$ApplicationName"/>Common.XPO
             this._<xsl:value-of select="@name"/> = _<xsl:value-of select="@name"/>;
 			</xsl:when>
 			<xsl:when test="@dbtype='Binary'">
-            //this._<xsl:value-of select="@name"/> = _<xsl:value-of select="@name"/>;
+            this._<xsl:value-of select="@name"/> = _<xsl:value-of select="@name"/>;
 			</xsl:when>
 			<xsl:otherwise>
             //this._<xsl:value-of select="@name"/> = _<xsl:value-of select="@name"/>;
@@ -126,11 +126,12 @@ namespace <xsl:value-of select="$ApplicationName"/>Common.XPO
 <xsl:variable name="TableName" select="@tablename"/>
 <xsl:choose>
 	<xsl:when test="@isfk='1'">
+	<!-- Als Aktion erzeugt in relationen -->
 		/// &lt;summary&gt;
 		/// <xsl:value-of select="@name"/> of <xsl:value-of select="$FormularName"/>.
 		/// &lt;/summary&gt;
 		//[Persistent("<xsl:value-of select="@name"/>")]
-		//public int _<xsl:value-of select="@name"/> { get; set; }
+		//public <xsl:value-of select="@name"/> _<xsl:value-of select="@name"/> { get; set; }
 	</xsl:when>
 	<xsl:when test="//lbDMF/columntypes/columntype[@name=$FieldName][@tablename=$TableName][@specialcolumn='1']">
 		// Special column <xsl:value-of select="@name"/>
@@ -169,8 +170,8 @@ namespace <xsl:value-of select="$ApplicationName"/>Common.XPO
 		/// &lt;summary&gt;
 		/// <xsl:value-of select="@name"/> of <xsl:value-of select="$FormularName"/>.
 		/// &lt;/summary&gt;
-		//[Persistent("<xsl:value-of select="@name"/>")]
-		//public binary _<xsl:value-of select="@name"/> { get; set; }
+		[Persistent("<xsl:value-of select="@name"/>")]
+		public string _<xsl:value-of select="@name"/> { get; set; }
 			</xsl:when>
 			<xsl:otherwise>
 		/// &lt;summary&gt;
@@ -184,9 +185,10 @@ namespace <xsl:value-of select="$ApplicationName"/>Common.XPO
 </xsl:choose>
 </xsl:for-each>
 
-		// Relation definitions
+		// Relation definitions (collection side) <xsl:value-of select="$FormularID"/>
 <!-- The collection side. -->
 	<xsl:for-each select="//lbDMF/formularactions/action[@formularid=$FormularID]">
+		// Action event <xsl:value-of select="@event"/> actionid <xsl:value-of select="@actionid"/>
 		<xsl:variable name="actionid" select="@actionid"/>
 		<xsl:variable name="event" select="@event"/>
 		<xsl:for-each select="//lbDMF/actionsteps/action[@actionid=$actionid]">
@@ -251,6 +253,8 @@ namespace <xsl:value-of select="$ApplicationName"/>Common.XPO
 
 	//lbErrCodes LB_STDCALL OnActionButton_<xsl:value-of select="$EventIdentifer"/>(lb_I_Unknown* uk);
 	</xsl:for-each>
+
+		// Relation definitions (single side)
 <!-- The single side. -->
 	<xsl:for-each select="//lbDMF/formularactions/action">
 		<xsl:variable name="actionid" select="@actionid"/>
