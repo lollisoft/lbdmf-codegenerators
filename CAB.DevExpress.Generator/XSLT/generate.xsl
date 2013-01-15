@@ -3,8 +3,6 @@
 
 <xsl:import href="CommonDefinitions/CommonDefinitions.cs.xsl"/>
 
-
-
 <xsl:import href="DevExpressSmartClient.sln.xsl"/>
 <xsl:import href="release.bat.xsl"/>
 <xsl:import href="Build.bat.xsl"/>
@@ -145,6 +143,28 @@
 
 <xsl:output method="text" indent="no"/>
 
+
+<xsl:variable name="USE_XPO" select="'yes'"/>
+
+<!-- 
+	Using XPOLight means that the backend will expect an existing database. 
+	Not using it means an optional schema creation. The schema creation must
+	be used with caution and should not be used in production automatically.
+	Instead, warn, request for an administrator to backup the database and exit.
+-->
+<xsl:variable name="USE_XPOLight" select="'no'"/>
+<!--<xsl:variable name="USE_XPOLight" select="'yes'"/>-->
+
+<!-- 
+	Using postgresql means that the prototyper also should use it when using XPOLight.
+	This is because the prototyper will create the database schema.
+-->
+<!--<xsl:variable name="DB_ENGINE" select="'postgresql'"/>-->
+<xsl:variable name="DB_ENGINE" select="'access'"/>
+
+<xsl:variable name="DEVExpressVersion" select="'12.2.5.0'"/>
+<xsl:variable name="DEVExpressFileVersion" select="'v12.2'"/>
+
 <xsl:template match="lbDMF">
 <xsl:variable name="ApplicationID" select="//lbDMF/@applicationid"/>
 <xsl:variable name="DBName" select="//lbDMF/applicationparameter/parameter[@name='DBName'][@applicationid=$ApplicationID]/@value"/>
@@ -177,26 +197,6 @@ Have application ID = <xsl:value-of select="$ApplicationID"/>
 Create <xsl:value-of select="$OrginalApplicationName"/>
 DBName <xsl:value-of select="$DBName"/>
 InternalDBName <xsl:value-of select="$InternalDBName"/>
-.
-
-<xsl:variable name="USE_XPO" select="'yes'"/>
-
-<!-- 
-	Using XPOLight means that the backend will expect an existing database. 
-	Not using it means an optional schema creation. The schema creation must
-	be used with caution and should not be used in production automatically.
-	Instead, warn, request for an administrator to backup the database and exit.
--->
-<xsl:variable name="USE_XPOLight" select="'no'"/>
-<!--<xsl:variable name="USE_XPOLight" select="'yes'"/>-->
-
-<!-- 
-	Using postgresql means that the prototyper also should use it when using XPOLight.
-	This is because the prototyper will create the database schema.
--->
-<!--<xsl:variable name="DB_ENGINE" select="'postgresql'"/>-->
-<xsl:variable name="DB_ENGINE" select="'access'"/>
-
 
 <exsl:document href="DevExpressSmartClient/{$ApplicationName}/CommonDefinitions/CommonDefinitions.cs" method="text">
 <xsl:call-template name="CommonDefinitions.cs">
@@ -238,8 +238,8 @@ InternalDBName <xsl:value-of select="$InternalDBName"/>
 <xsl:call-template name="Shell.csproj">
 		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
 		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
-		<xsl:with-param name="DevExpressVersion" select="'11.2.8.0'"/>
-		<xsl:with-param name="DevExpressFileVersion" select="'v11.2'"/>
+		<xsl:with-param name="DevExpressVersion" select="$DEVExpressVersion"/>
+		<xsl:with-param name="DevExpressFileVersion" select="$DEVExpressFileVersion"/>
 		<xsl:with-param name="USE_XPO" select="$USE_XPO"/>
 		<xsl:with-param name="DB_ENGINE" select="$DB_ENGINE"/>
 		<xsl:with-param name="ManifestCertificateThumbprint" select="'96E407C2AD66F9ACCEBA3505EEA776B0EDA5BC71'"/>
@@ -428,8 +428,8 @@ InternalDBName <xsl:value-of select="$InternalDBName"/>
 <xsl:call-template name="Common.csproj">
 		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
 		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
-		<xsl:with-param name="DevExpressVersion" select="'11.2.8.0'"/>
-		<xsl:with-param name="DevExpressFileVersion" select="'v11.2'"/>
+		<xsl:with-param name="DevExpressVersion" select="$DEVExpressVersion"/>
+		<xsl:with-param name="DevExpressFileVersion" select="$DEVExpressFileVersion"/>
 		<xsl:with-param name="USE_XPO" select="$USE_XPO"/>
 </xsl:call-template>
 </exsl:document>
@@ -445,8 +445,8 @@ InternalDBName <xsl:value-of select="$InternalDBName"/>
 <xsl:call-template name="Module.csproj">
 		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
 		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
-		<xsl:with-param name="DevExpressVersion" select="'11.2.8.0'"/>
-		<xsl:with-param name="DevExpressFileVersion" select="'v11.2'"/>
+		<xsl:with-param name="DevExpressVersion" select="$DEVExpressVersion"/>
+		<xsl:with-param name="DevExpressFileVersion" select="$DEVExpressFileVersion"/>
 		<xsl:with-param name="USE_XPO" select="$USE_XPO"/>
 		<xsl:with-param name="DB_ENGINE" select="$DB_ENGINE"/>
 </xsl:call-template>
@@ -456,8 +456,8 @@ InternalDBName <xsl:value-of select="$InternalDBName"/>
 <xsl:call-template name="IReport.cs">
 		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
 		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
-		<xsl:with-param name="DevExpressVersion" select="'11.2.8.0'"/>
-		<xsl:with-param name="DevExpressFileVersion" select="'v11.2'"/>
+		<xsl:with-param name="DevExpressVersion" select="$DEVExpressVersion"/>
+		<xsl:with-param name="DevExpressFileVersion" select="$DEVExpressFileVersion"/>
 		<xsl:with-param name="USE_XPO" select="$USE_XPO"/>
 		<xsl:with-param name="DB_ENGINE" select="$DB_ENGINE"/>
 </xsl:call-template>
@@ -731,8 +731,8 @@ InternalDBName <xsl:value-of select="$InternalDBName"/>
 		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
 		<xsl:with-param name="FormularID" select="$FormularID"/>
 		<xsl:with-param name="FormularName" select="$FormularName"/>
-		<xsl:with-param name="DevExpressVersion" select="'11.2.8.0'"/>
-		<xsl:with-param name="DevExpressFileVersion" select="'v11.2'"/>
+		<xsl:with-param name="DevExpressVersion" select="$DEVExpressVersion"/>
+		<xsl:with-param name="DevExpressFileVersion" select="$DEVExpressFileVersion"/>
 		<xsl:with-param name="USE_XPO" select="$USE_XPO"/>
 		<xsl:with-param name="DB_ENGINE" select="$DB_ENGINE"/>
 </xsl:call-template>
@@ -744,8 +744,8 @@ InternalDBName <xsl:value-of select="$InternalDBName"/>
 		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
 		<xsl:with-param name="FormularID" select="$FormularID"/>
 		<xsl:with-param name="FormularName" select="$FormularName"/>
-		<xsl:with-param name="DevExpressVersion" select="'11.2.8.0'"/>
-		<xsl:with-param name="DevExpressFileVersion" select="'v11.2'"/>
+		<xsl:with-param name="DevExpressVersion" select="$DEVExpressVersion"/>
+		<xsl:with-param name="DevExpressFileVersion" select="$DEVExpressFileVersion"/>
 		<xsl:with-param name="USE_XPO" select="$USE_XPO"/>
 		<xsl:with-param name="DB_ENGINE" select="$DB_ENGINE"/>
 </xsl:call-template>
@@ -757,8 +757,8 @@ InternalDBName <xsl:value-of select="$InternalDBName"/>
 		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
 		<xsl:with-param name="FormularID" select="$FormularID"/>
 		<xsl:with-param name="FormularName" select="$FormularName"/>
-		<xsl:with-param name="DevExpressVersion" select="'11.2.8.0'"/>
-		<xsl:with-param name="DevExpressFileVersion" select="'v11.2'"/>
+		<xsl:with-param name="DevExpressVersion" select="$DEVExpressVersion"/>
+		<xsl:with-param name="DevExpressFileVersion" select="$DEVExpressFileVersion"/>
 		<xsl:with-param name="USE_XPO" select="$USE_XPO"/>
 		<xsl:with-param name="DB_ENGINE" select="$DB_ENGINE"/>
 </xsl:call-template>
@@ -770,8 +770,8 @@ InternalDBName <xsl:value-of select="$InternalDBName"/>
 		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
 		<xsl:with-param name="FormularID" select="$FormularID"/>
 		<xsl:with-param name="FormularName" select="$FormularName"/>
-		<xsl:with-param name="DevExpressVersion" select="'11.2.8.0'"/>
-		<xsl:with-param name="DevExpressFileVersion" select="'v11.2'"/>
+		<xsl:with-param name="DevExpressVersion" select="$DEVExpressVersion"/>
+		<xsl:with-param name="DevExpressFileVersion" select="$DEVExpressFileVersion"/>
 		<xsl:with-param name="USE_XPO" select="$USE_XPO"/>
 		<xsl:with-param name="DB_ENGINE" select="$DB_ENGINE"/>
 </xsl:call-template>
