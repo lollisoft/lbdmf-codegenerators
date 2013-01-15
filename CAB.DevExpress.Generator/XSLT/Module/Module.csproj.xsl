@@ -73,6 +73,7 @@
     &lt;/Reference&gt;
 </xsl:if>
 </xsl:if>
+    &lt;Reference Include="DevExpress.XtraPrinting.<xsl:value-of select="$DevExpressFileVersion"/>, Version=<xsl:value-of select="$DevExpressVersion"/>, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" /&gt;
     &lt;Reference Include="DevExpress.XtraReports.<xsl:value-of select="$DevExpressFileVersion"/>, Version=<xsl:value-of select="$DevExpressVersion"/>, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" /&gt;
     &lt;Reference Include="DevExpress.XtraReports.<xsl:value-of select="$DevExpressFileVersion"/>.Extensions, Version=<xsl:value-of select="$DevExpressVersion"/>, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" /&gt;
     &lt;Reference Include="DevExpress.Utils.<xsl:value-of select="$DevExpressFileVersion"/>, Version=<xsl:value-of select="$DevExpressVersion"/>, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" /&gt;
