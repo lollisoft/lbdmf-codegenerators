@@ -1,0 +1,1 @@
+"Q:\develop\Tools\Inno Setup 3\iscc" CABDevExpressGenerator.iss

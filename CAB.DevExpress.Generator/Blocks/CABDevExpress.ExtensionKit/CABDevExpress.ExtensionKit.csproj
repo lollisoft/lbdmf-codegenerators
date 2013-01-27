@@ -1,0 +1,202 @@
+﻿<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003" ToolsVersion="3.5">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>9.0.30729</ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{811DD8C8-6696-4566-A142-8ED28759D7A5}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>CABDevExpress</RootNamespace>
+    <AssemblyName>CABDevExpress.ExtensionKit</AssemblyName>
+    <SccProjectName>
+    </SccProjectName>
+    <SccLocalPath>
+    </SccLocalPath>
+    <SccAuxPath>
+    </SccAuxPath>
+    <SccProvider>
+    </SccProvider>
+    <FileUpgradeFlags>
+    </FileUpgradeFlags>
+    <OldToolsVersion>2.0</OldToolsVersion>
+    <UpgradeBackupLocation>
+    </UpgradeBackupLocation>
+    <IsWebBootstrapper>false</IsWebBootstrapper>
+    <TargetFrameworkVersion>v3.5</TargetFrameworkVersion>
+    <TargetFrameworkSubset>
+    </TargetFrameworkSubset>
+    <PublishUrl>publish\</PublishUrl>
+    <Install>true</Install>
+    <InstallFrom>Disk</InstallFrom>
+    <UpdateEnabled>false</UpdateEnabled>
+    <UpdateMode>Foreground</UpdateMode>
+    <UpdateInterval>7</UpdateInterval>
+    <UpdateIntervalUnits>Days</UpdateIntervalUnits>
+    <UpdatePeriodically>false</UpdatePeriodically>
+    <UpdateRequired>false</UpdateRequired>
+    <MapFileExtensions>true</MapFileExtensions>
+    <ApplicationRevision>0</ApplicationRevision>
+    <ApplicationVersion>1.0.0.%2a</ApplicationVersion>
+    <UseApplicationTrust>false</UseApplicationTrust>
+    <BootstrapperEnabled>true</BootstrapperEnabled>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>..\bin\</OutputPath>
+    <DefineConstants>
+    </DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <DocumentationFile>
+    </DocumentationFile>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Accessibility" />
+    <Reference Include="DevExpress.Printing.v12.2.Core, Version=12.2.5.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.Data.v12.2, Version=12.2.5.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.Utils.v12.2, Version=12.2.5.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.XtraBars.v12.2, Version=12.2.5.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.XtraEditors.v12.2, Version=12.2.5.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.XtraNavBar.v12.2, Version=12.2.5.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="Microsoft.Practices.ObjectBuilder, Version=1.0.51206.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\Lib\Microsoft.Practices.ObjectBuilder.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Core">
+      <RequiredTargetFramework>3.5</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="UIElementsDynamic\BarLinksCollectionDynamicUIAdapter.cs" />
+    <Compile Include="UIElementsDynamic\DynamicCommandEventLink.cs" />
+    <Compile Include="UIElementsDynamic\RibbonGalleryDynamicUIAdapter.cs" />
+    <Compile Include="UIElementsDynamic\RibbonGalleryGroupDynamicUIAdapter.cs" />
+    <Compile Include="UIElements\RibbonAppMenuBottomPaneSimpleButtonUIAdapter.cs" />
+    <Compile Include="UIElements\RibbonGalleryGroupUIAdapter.cs" />
+    <Compile Include="UIElements\RibbonGalleryUIAdapter.cs" />
+    <Compile Include="Workspaces\XtraTabbedMdiWorkspace.cs">
+    </Compile>
+    <Compile Include="XtraFormApplication.cs" />
+    <Compile Include="Commands\BarItemCommandAdapter.cs" />
+    <Compile Include="Commands\DXMenuItemCommandAdapter.cs" />
+    <Compile Include="Commands\NavBarItemCommandAdapter.cs" />
+    <Compile Include="Commands\RepositoryItemHyperLinkEditCommandAdapter.cs" />
+    <Compile Include="Commands\RibbonPageGroupCommandAdapter.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="XtraFormApplicationBase.cs" />
+    <Compile Include="SmartPartInfos\DockManagerSmartPartInfo.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="SmartPartInfos\XtraNavBarGroupSmartPartInfo.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="SmartPartInfos\XtraTabSmartPartInfo.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="SmartPartInfos\XtraWindowSmartPartInfo.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="UIElements\BarItemWrapper.cs" />
+    <Compile Include="UIElements\BarLinksCollectionUIAdapter.cs" />
+    <Compile Include="UIElements\BarsUIAdapter.cs" />
+    <Compile Include="UIElements\BarLinksOwnerCollectionUIAdapter.cs" />
+    <Compile Include="UIElements\EditorButtonCollectionUIAdapter.cs" />
+    <Compile Include="UIElements\NavigatorCustomButtonsUIAdapter.cs" />
+    <Compile Include="UIElements\NavigatorCustomButtonsUIAdapterFactory.cs" />
+    <Compile Include="UIElements\EditorButtonCollectionUIAdapterFactory.cs" />
+    <Compile Include="UIElements\NavBarGroupCollectionUIAdapter.cs" />
+    <Compile Include="UIElements\NavBarItemCollectionUIAdapter.cs" />
+    <Compile Include="UIElements\RibbonApplicationMenuUIAdapter.cs" />
+    <Compile Include="UIElements\RibbonGroupUI.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="UIElements\RibbonPageCollectionUIAdapter.cs" />
+    <Compile Include="UIElements\RibbonPageGroupCollectionUIAdapter.cs" />
+    <Compile Include="UIElements\RibbonPageHeaderUIAdapter.cs" />
+    <Compile Include="UIElements\RibbonQuickAccessToolbarUIAdapter.cs" />
+    <Compile Include="UIElements\RibbonStatusBarUIAdapter.cs" />
+    <Compile Include="UIElements\XtraBarUIAdapterFactory.cs" />
+    <Compile Include="UIElements\XtraNavBarUIAdapterFactory.cs" />
+    <Compile Include="ExceptionFactory.cs" />
+    <Compile Include="UIElements\RibbonUIAdapterFactory.cs" />
+    <Compile Include="Workspaces\DockManagerWorkspace.cs">
+    </Compile>
+    <Compile Include="Workspaces\XtraNavBarWorkspace.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="SmartPartInfos\XtraImageSmartPartInfo.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Workspaces\XtraTabWorkspace.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Workspaces\XtraWindowWorkspace.cs" />
+    <Compile Include="Workspaces\XtraWorkspaceComposer.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <BootstrapperPackage Include="Microsoft.Net.Client.3.5">
+      <Visible>False</Visible>
+      <ProductName>.NET Framework Client Profile</ProductName>
+      <Install>false</Install>
+    </BootstrapperPackage>
+    <BootstrapperPackage Include="Microsoft.Net.Framework.2.0">
+      <Visible>False</Visible>
+      <ProductName>.NET Framework 2.0 %28x86%29</ProductName>
+      <Install>true</Install>
+    </BootstrapperPackage>
+    <BootstrapperPackage Include="Microsoft.Net.Framework.3.0">
+      <Visible>False</Visible>
+      <ProductName>.NET Framework 3.0 %28x86%29</ProductName>
+      <Install>false</Install>
+    </BootstrapperPackage>
+    <BootstrapperPackage Include="Microsoft.Net.Framework.3.5">
+      <Visible>False</Visible>
+      <ProductName>.NET Framework 3.5</ProductName>
+      <Install>false</Install>
+    </BootstrapperPackage>
+    <BootstrapperPackage Include="Microsoft.Net.Framework.3.5.SP1">
+      <Visible>False</Visible>
+      <ProductName>.NET Framework 3.5 SP1</ProductName>
+      <Install>false</Install>
+    </BootstrapperPackage>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="app.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Properties\licenses.licx" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\CAB\CS\Source\CompositeUI.WinForms\CompositeUI.WinForms.csproj">
+      <Project>{073BCD60-F2FB-4DB9-92FB-403C8F9E8DD0}</Project>
+      <Name>CompositeUI.WinForms</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\CAB\CS\Source\CompositeUI\CompositeUI.csproj">
+      <Project>{C478E40B-A05E-4C69-9AB3-7A3BB374243F}</Project>
+      <Name>CompositeUI</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>
