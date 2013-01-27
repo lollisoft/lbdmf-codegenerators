@@ -5,6 +5,8 @@ This is a XSLT template to create a composite application aimed for prototyping 
 The work for this template is about 85 hours of development based on the work of CAB DevExpress Extension Kit.
 Please honor this effort as I decided to make it available within this package.
 
+Note: The template creates a ClickOnce enabled application. You have to provide your own signature file to create the package.
+
 If you modify existing templates that create code, you need to send back that changes. This is not the case for those templates
 that are required to put things together, such as the main template or those creating project files. You should be able to integrate
 your own projects. You will be wellcome to contribute as well :-)

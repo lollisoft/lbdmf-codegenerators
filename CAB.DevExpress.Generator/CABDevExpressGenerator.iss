@@ -21,6 +21,7 @@ LicenseFile=license-bindist.txt
 [Files]
 Source: "Blocks\*.*"; DestDir: "{app}\Blocks"; CopyMode: alwaysoverwrite; Flags: recursesubdirs;
 Source: "Lib\*.*"; DestDir: "{app}\Lib"; CopyMode: alwaysoverwrite; Flags: recursesubdirs;
+Source: "Images\*.*"; DestDir: "{app}\Images"; CopyMode: alwaysoverwrite; Flags: recursesubdirs;
 Source: "..\..\ReferenzProjekte\CSharp\SmartClientSoftwareFactory\DevExpress\XSLT\*.*"; DestDir: "{app}\XSLT\CAB.DevExpress.Generator"; CopyMode: alwaysoverwrite; Flags: recursesubdirs;
 
 [Icons]
