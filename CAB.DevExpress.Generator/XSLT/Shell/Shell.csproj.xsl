@@ -65,18 +65,22 @@ lbDMF - Distributed Multiplatform Framework
     &lt;UpgradeBackupLocation&gt;
     &lt;/UpgradeBackupLocation&gt;
     &lt;IsWebBootstrapper&gt;false&lt;/IsWebBootstrapper&gt;
+<xsl:if test="$ManifestKeyFile!=''">
     &lt;ManifestCertificateThumbprint&gt;<xsl:value-of select="$ManifestCertificateThumbprint"/>&lt;/ManifestCertificateThumbprint&gt;
     &lt;ManifestKeyFile&gt;<xsl:value-of select="$ManifestKeyFile"/>&lt;/ManifestKeyFile&gt;
     &lt;GenerateManifests&gt;true&lt;/GenerateManifests&gt;
     &lt;SignManifests&gt;true&lt;/SignManifests&gt;
+</xsl:if>
+<xsl:if test="$PublisherName!=''">
     &lt;PublishUrl&gt;\\Vmhost.behrens.de\lothar\ClickOncePublish\<xsl:value-of select="$ApplicationName"/>\&lt;/PublishUrl&gt;
     &lt;Install&gt;true&lt;/Install&gt;
     &lt;InstallFrom&gt;Unc&lt;/InstallFrom&gt;
     &lt;UpdateEnabled&gt;true&lt;/UpdateEnabled&gt;
     &lt;UpdateMode&gt;Foreground&lt;/UpdateMode&gt;
-    &lt;SupportUrl&gt;<xsl:value-of select="$SupportUrl"/>&lt;/SupportUrl&gt;
-    &lt;ProductName&gt;<xsl:value-of select="$ApplicationName"/> Prototyp&lt;/ProductName&gt;
     &lt;PublisherName&gt;<xsl:value-of select="$PublisherName"/>&lt;/PublisherName&gt;
+    &lt;SupportUrl&gt;<xsl:value-of select="$SupportUrl"/>&lt;/SupportUrl&gt;
+</xsl:if>
+    &lt;ProductName&gt;<xsl:value-of select="$ApplicationName"/> Prototyp&lt;/ProductName&gt;
     &lt;UpdateInterval&gt;7&lt;/UpdateInterval&gt;
     &lt;UpdateIntervalUnits&gt;Days&lt;/UpdateIntervalUnits&gt;
     &lt;UpdatePeriodically&gt;false&lt;/UpdatePeriodically&gt;
