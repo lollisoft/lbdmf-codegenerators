@@ -33,7 +33,11 @@ lbDMF - Distributed Multiplatform Framework
 
 <xsl:template name="Common.csproj">
 <xsl:param name="ApplicationID"/><xsl:param name="ApplicationName"/>
-<xsl:param name="DevExpressFileVersion"/><xsl:param name="DevExpressVersion"/><xsl:param name="USE_XPO"/>&lt;Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003" ToolsVersion="3.5"&gt;
+<xsl:param name="OldToolsVersion"/>
+<xsl:param name="TargetFrameworkVersion"/>
+<xsl:param name="DevExpressFileVersion"/>
+<xsl:param name="DevExpressVersion"/>
+<xsl:param name="USE_XPO"/>&lt;Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003" ToolsVersion="3.5"&gt;
   &lt;PropertyGroup&gt;
     &lt;Configuration Condition=" '$(Configuration)' == '' "&gt;Debug&lt;/Configuration&gt;
     &lt;Platform Condition=" '$(Platform)' == '' "&gt;AnyCPU&lt;/Platform&gt;
@@ -54,7 +58,9 @@ lbDMF - Distributed Multiplatform Framework
     &lt;/SccProvider&gt;
     &lt;FileUpgradeFlags&gt;
     &lt;/FileUpgradeFlags&gt;
-    &lt;OldToolsVersion&gt;2.0&lt;/OldToolsVersion&gt;
+    &lt;OldToolsVersion&gt;<xsl:value-of select="$OldToolsVersion"/>&lt;/OldToolsVersion&gt;
+    &lt;TargetFrameworkVersion&gt;<xsl:value-of select="$TargetFrameworkVersion"/>&lt;/TargetFrameworkVersion&gt;
+    &lt;TargetFrameworkProfile /&gt;
     &lt;UpgradeBackupLocation&gt;
     &lt;/UpgradeBackupLocation&gt;
   &lt;/PropertyGroup&gt;

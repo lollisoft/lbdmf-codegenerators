@@ -192,6 +192,12 @@ lbDMF - Distributed Multiplatform Framework
 <!--<xsl:variable name="DB_ENGINE" select="'postgresql'"/>-->
 <xsl:variable name="DB_ENGINE" select="'access'"/>
 
+<!-- OldToolsVersion for .Net framework selection (probably) -->
+<xsl:variable name="OldToolsVersion" select="'3.5'"/>
+<!-- TargetFrameworkVersion for .Net framework selection -->
+<xsl:variable name="TargetFrameworkVersion" select="'v3.5'"/>
+
+
 <xsl:variable name="DEVExpressVersion" select="'12.2.5.0'"/>
 <xsl:variable name="DEVExpressFileVersion" select="'v12.2'"/>
 
@@ -272,6 +278,8 @@ InternalDBName <xsl:value-of select="$InternalDBName"/>
 		<xsl:with-param name="DevExpressFileVersion" select="$DEVExpressFileVersion"/>
 		<xsl:with-param name="USE_XPO" select="$USE_XPO"/>
 		<xsl:with-param name="DB_ENGINE" select="$DB_ENGINE"/>
+		<xsl:with-param name="OldToolsVersion" select="$OldToolsVersion"/>
+		<xsl:with-param name="TargetFrameworkVersion" select="$TargetFrameworkVersion"/>
 		<!--
 		<xsl:with-param name="ManifestCertificateThumbprint" select="'96E407C2AD66F9ACCEBA3505EEA776B0EDA5BC71'"/>
 		<xsl:with-param name="ManifestKeyFile" select="'..\..\..\Lollisoft_Prototypes.pfx'"/>
@@ -463,6 +471,8 @@ InternalDBName <xsl:value-of select="$InternalDBName"/>
 		<xsl:with-param name="DevExpressVersion" select="$DEVExpressVersion"/>
 		<xsl:with-param name="DevExpressFileVersion" select="$DEVExpressFileVersion"/>
 		<xsl:with-param name="USE_XPO" select="$USE_XPO"/>
+		<xsl:with-param name="OldToolsVersion" select="$OldToolsVersion"/>
+		<xsl:with-param name="TargetFrameworkVersion" select="$TargetFrameworkVersion"/>
 </xsl:call-template>
 </exsl:document>
 
@@ -481,6 +491,8 @@ InternalDBName <xsl:value-of select="$InternalDBName"/>
 		<xsl:with-param name="DevExpressFileVersion" select="$DEVExpressFileVersion"/>
 		<xsl:with-param name="USE_XPO" select="$USE_XPO"/>
 		<xsl:with-param name="DB_ENGINE" select="$DB_ENGINE"/>
+		<xsl:with-param name="OldToolsVersion" select="$OldToolsVersion"/>
+		<xsl:with-param name="TargetFrameworkVersion" select="$TargetFrameworkVersion"/>
 </xsl:call-template>
 </exsl:document>
 

@@ -34,6 +34,8 @@ lbDMF - Distributed Multiplatform Framework
 <xsl:template name="Shell.csproj">
 <xsl:param name="ApplicationID"/>
 <xsl:param name="ApplicationName"/>
+<xsl:param name="OldToolsVersion"/>
+<xsl:param name="TargetFrameworkVersion"/>
 <xsl:param name="LastPublishVersion"/>
 <xsl:param name="PublisherName"/>
 <xsl:param name="SupportUrl"/>
@@ -61,7 +63,9 @@ lbDMF - Distributed Multiplatform Framework
     &lt;/SccProvider&gt;
     &lt;FileUpgradeFlags&gt;
     &lt;/FileUpgradeFlags&gt;
-    &lt;OldToolsVersion&gt;2.0&lt;/OldToolsVersion&gt;
+    &lt;OldToolsVersion&gt;<xsl:value-of select="$OldToolsVersion"/>&lt;/OldToolsVersion&gt;
+    &lt;TargetFrameworkVersion&gt;<xsl:value-of select="$TargetFrameworkVersion"/>&lt;/TargetFrameworkVersion&gt;
+    &lt;TargetFrameworkProfile /&gt;
     &lt;UpgradeBackupLocation&gt;
     &lt;/UpgradeBackupLocation&gt;
     &lt;IsWebBootstrapper&gt;false&lt;/IsWebBootstrapper&gt;
@@ -242,7 +246,9 @@ lbDMF - Distributed Multiplatform Framework
     &lt;None Include="..\..\..\Images\WindowCascade16.png" /&gt;
     &lt;None Include="..\..\..\Images\WindowsTileVert.ico" /&gt;
     &lt;None Include="..\..\..\Images\WindowsTileHoriz.ico" /&gt;
+<xsl:if test="$ManifestKeyFile!=''">
     &lt;None Include="<xsl:value-of select="$ManifestKeyFile"/>" /&gt;
+</xsl:if>
   &lt;/ItemGroup&gt;
   &lt;ItemGroup&gt;
     &lt;BootstrapperPackage Include="Microsoft.Net.Client.3.5"&gt;
