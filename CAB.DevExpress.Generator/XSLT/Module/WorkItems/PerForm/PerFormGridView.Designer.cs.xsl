@@ -79,6 +79,17 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 		{
 			this.components = new System.ComponentModel.Container();
 			this.<xsl:value-of select="$FormularName"/>BindingSource = new System.Windows.Forms.BindingSource(this.components);
+<xsl:for-each select="//lbDMF/formularfields/formular[@formularid=$FormularID]">
+<xsl:variable name="FieldName" select="@name"/> 
+<xsl:variable name="TableName" select="@tablename"/>
+<xsl:choose>
+	<xsl:when test="@isfk='1'">
+			this.<xsl:value-of select="@name"/>BindingSource = new System.Windows.Forms.BindingSource(this.components);
+	</xsl:when>
+	<xsl:otherwise>
+	</xsl:otherwise>
+</xsl:choose>
+</xsl:for-each>
 			this.grid<xsl:value-of select="$FormularName"/> = new DevExpress.XtraGrid.GridControl();
 			this.grid<xsl:value-of select="$FormularName"/>View = new DevExpress.XtraGrid.Views.Grid.GridView();
 			
@@ -87,78 +98,14 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 <xsl:variable name="TableName" select="@tablename"/>
 <xsl:choose>
 	<xsl:when test="@isfk='1'">
+            this.repositotyItemLookupEdit<xsl:value-of select="@name"/> = new DevExpress.XtraEditors.Repository.RepositoryItemLookUpEdit();
+            this.gridColumn<xsl:value-of select="@name"/> = new DevExpress.XtraGrid.Columns.GridColumn();
 	</xsl:when>
 	<xsl:otherwise>
             this.gridColumn<xsl:value-of select="@name"/> = new DevExpress.XtraGrid.Columns.GridColumn();
 	</xsl:otherwise>
 </xsl:choose>
 </xsl:for-each>
-
-<!-- Instantiate the foreign key column. -->
-	<xsl:for-each select="//lbDMF/formularactions/action">
-		<xsl:variable name="actionid" select="@actionid"/>
-		<xsl:variable name="formularid" select="@formularid"/>
-		<xsl:variable name="event" select="@event"/>
-		<xsl:variable name="aID" select="//lbDMF/formulare/formular[@ID=$formularid]/@applicationid"/>
-		<xsl:if test="$ApplicationID=$aID">
-		<xsl:for-each select="//lbDMF/actionsteps/action[@actionid=$actionid]">
-		<xsl:variable name="tempDetailFormularName" select="@what"/>
-		<xsl:variable name="DetailFormularName">
-	<xsl:call-template name="SubstringReplace">
-		<xsl:with-param name="stringIn">
-	<xsl:call-template name="SubstringReplace">
-		<xsl:with-param name="stringIn">
-	<xsl:call-template name="SubstringReplace">
-		<xsl:with-param name="stringIn">
-			<xsl:value-of select="$tempDetailFormularName"/>
-		</xsl:with-param>
-		<xsl:with-param name="substringIn" select="'-'"/>
-		<xsl:with-param name="substringOut" select="''"/>
-	</xsl:call-template>
-		</xsl:with-param>
-		<xsl:with-param name="substringIn" select="'>'"/>
-		<xsl:with-param name="substringOut" select="''"/>
-	</xsl:call-template>
-		</xsl:with-param>
-		<xsl:with-param name="substringIn" select="' '"/>
-		<xsl:with-param name="substringOut" select="''"/>
-	</xsl:call-template>
-		</xsl:variable>
-	<xsl:if test="$FormularName=$DetailFormularName">
-	<xsl:variable name="tempRealDetailFormularName" select="//lbDMF/formulare/formular[@ID=$formularid]/@name"/>
-		<xsl:variable name="RealDetailFormularName">
-	<xsl:call-template name="SubstringReplace">
-		<xsl:with-param name="stringIn">
-	<xsl:call-template name="SubstringReplace">
-		<xsl:with-param name="stringIn">
-	<xsl:call-template name="SubstringReplace">
-		<xsl:with-param name="stringIn">
-			<xsl:value-of select="$tempRealDetailFormularName"/>
-		</xsl:with-param>
-		<xsl:with-param name="substringIn" select="'-'"/>
-		<xsl:with-param name="substringOut" select="''"/>
-	</xsl:call-template>
-		</xsl:with-param>
-		<xsl:with-param name="substringIn" select="'>'"/>
-		<xsl:with-param name="substringOut" select="''"/>
-	</xsl:call-template>
-		</xsl:with-param>
-		<xsl:with-param name="substringIn" select="' '"/>
-		<xsl:with-param name="substringOut" select="''"/>
-	</xsl:call-template>
-		</xsl:variable>
-	<xsl:if test="@steptyp='4'">
-	this.gridColumn<xsl:value-of select="$RealDetailFormularName"/> = new DevExpress.XtraGrid.Columns.GridColumn();
-
-	</xsl:if>
-	<xsl:if test="@steptyp='5'">
-	//void LB_STDCALL updateFromDetail_<xsl:value-of select="$RealDetailFormularName"/>(wxString column, wxString&amp; value);
-	</xsl:if>
-	</xsl:if>
-	</xsl:for-each>
-	</xsl:if>
-	</xsl:for-each>
-
 
 		// Relation definitions
 <!-- Creates a detail view (level in devexpress) -->
@@ -243,7 +190,18 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 	//lbErrCodes LB_STDCALL OnActionButton_<xsl:value-of select="$EventIdentifer"/>(lb_I_Unknown* uk);
 	</xsl:for-each>
 
-			
+			<xsl:for-each select="//lbDMF/formularfields/formular[@formularid=$FormularID]">
+<xsl:variable name="FieldName" select="@name"/> 
+<xsl:variable name="TableName" select="@tablename"/>
+<xsl:choose>
+	<xsl:when test="@isfk='1'">
+			((System.ComponentModel.ISupportInitialize)(this.repositotyItemLookupEdit<xsl:value-of select="@name"/>)).BeginInit();
+	</xsl:when>
+	<xsl:otherwise>
+	</xsl:otherwise>
+</xsl:choose>
+</xsl:for-each>
+
 			((System.ComponentModel.ISupportInitialize)(this.<xsl:value-of select="$FormularName"/>BindingSource)).BeginInit();
 			((System.ComponentModel.ISupportInitialize)(this.grid<xsl:value-of select="$FormularName"/>)).BeginInit();
 			((System.ComponentModel.ISupportInitialize)(this.grid<xsl:value-of select="$FormularName"/>View)).BeginInit();
@@ -339,6 +297,20 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 			this.grid<xsl:value-of select="$FormularName"/>.ViewCollection.AddRange(new DevExpress.XtraGrid.Views.Base.BaseView[] {
 			                                                                                        	this.grid<xsl:value-of select="$FormularName"/>View});
 
+																										
+<xsl:for-each select="//lbDMF/formularfields/formular[@formularid=$FormularID]">
+<xsl:variable name="FieldName" select="@name"/> 
+<xsl:variable name="TableName" select="@tablename"/>
+<xsl:choose>
+	<xsl:when test="@isfk='1'">
+            this.grid<xsl:value-of select="$FormularName"/>.RepositoryItems.AddRange(new DevExpress.XtraEditors.Repository.RepositoryItem[] {
+            this.repositotyItemLookupEdit<xsl:value-of select="$FieldName"/>});
+	</xsl:when>
+	<xsl:otherwise>
+	</xsl:otherwise>
+</xsl:choose>
+</xsl:for-each>
+
 		// Relation definitions
 <!-- Add the detail views to the view collection -->
 	<xsl:for-each select="//lbDMF/formularactions/action[@formularid=$FormularID]">
@@ -414,77 +386,13 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 <xsl:variable name="TableName" select="@tablename"/>
 <xsl:choose>
 	<xsl:when test="@isfk='1'">
+this.grid<xsl:value-of select="$FormularName"/>View.Columns.AddRange(new DevExpress.XtraGrid.Columns.GridColumn[] {this.gridColumn<xsl:value-of select="$FieldName"/>});
 	</xsl:when>
 	<xsl:otherwise>
 this.grid<xsl:value-of select="$FormularName"/>View.Columns.AddRange(new DevExpress.XtraGrid.Columns.GridColumn[] {this.gridColumn<xsl:value-of select="$FieldName"/>});
 	</xsl:otherwise>
 </xsl:choose>
 </xsl:for-each>
-
-<!-- Add the foreign key column to the main view column collection -->
-	<xsl:for-each select="//lbDMF/formularactions/action">
-		<xsl:variable name="actionid" select="@actionid"/>
-		<xsl:variable name="formularid" select="@formularid"/>
-		<xsl:variable name="event" select="@event"/>
-		<xsl:variable name="aID" select="//lbDMF/formulare/formular[@ID=$formularid]/@applicationid"/>
-		<xsl:if test="$ApplicationID=$aID">
-		<xsl:for-each select="//lbDMF/actionsteps/action[@actionid=$actionid]">
-		<xsl:variable name="tempDetailFormularName" select="@what"/>
-		<xsl:variable name="DetailFormularName">
-	<xsl:call-template name="SubstringReplace">
-		<xsl:with-param name="stringIn">
-	<xsl:call-template name="SubstringReplace">
-		<xsl:with-param name="stringIn">
-	<xsl:call-template name="SubstringReplace">
-		<xsl:with-param name="stringIn">
-			<xsl:value-of select="$tempDetailFormularName"/>
-		</xsl:with-param>
-		<xsl:with-param name="substringIn" select="'-'"/>
-		<xsl:with-param name="substringOut" select="''"/>
-	</xsl:call-template>
-		</xsl:with-param>
-		<xsl:with-param name="substringIn" select="'>'"/>
-		<xsl:with-param name="substringOut" select="''"/>
-	</xsl:call-template>
-		</xsl:with-param>
-		<xsl:with-param name="substringIn" select="' '"/>
-		<xsl:with-param name="substringOut" select="''"/>
-	</xsl:call-template>
-		</xsl:variable>
-	<xsl:if test="$FormularName=$DetailFormularName">
-	<xsl:variable name="tempRealDetailFormularName" select="//lbDMF/formulare/formular[@ID=$formularid]/@name"/>
-		<xsl:variable name="RealDetailFormularName">
-	<xsl:call-template name="SubstringReplace">
-		<xsl:with-param name="stringIn">
-	<xsl:call-template name="SubstringReplace">
-		<xsl:with-param name="stringIn">
-	<xsl:call-template name="SubstringReplace">
-		<xsl:with-param name="stringIn">
-			<xsl:value-of select="$tempRealDetailFormularName"/>
-		</xsl:with-param>
-		<xsl:with-param name="substringIn" select="'-'"/>
-		<xsl:with-param name="substringOut" select="''"/>
-	</xsl:call-template>
-		</xsl:with-param>
-		<xsl:with-param name="substringIn" select="'>'"/>
-		<xsl:with-param name="substringOut" select="''"/>
-	</xsl:call-template>
-		</xsl:with-param>
-		<xsl:with-param name="substringIn" select="' '"/>
-		<xsl:with-param name="substringOut" select="''"/>
-	</xsl:call-template>
-		</xsl:variable>
-	<xsl:if test="@steptyp='4'">
-	this.grid<xsl:value-of select="$FormularName"/>View.Columns.AddRange(new DevExpress.XtraGrid.Columns.GridColumn[] {this.gridColumn<xsl:value-of select="$RealDetailFormularName"/>});
-
-	</xsl:if>
-	<xsl:if test="@steptyp='5'">
-	//void LB_STDCALL updateFromDetail_<xsl:value-of select="$RealDetailFormularName"/>(wxString column, wxString&amp; value);
-	</xsl:if>
-	</xsl:if>
-	</xsl:for-each>
-	</xsl:if>
-	</xsl:for-each>
 
 		// Relation definitions
 <!-- Configure the detail grid and it's column collection. -->
@@ -572,9 +480,38 @@ this.grid<xsl:value-of select="$FormularName"/>View.Columns.AddRange(new DevExpr
 
 <xsl:for-each select="//lbDMF/formularfields/formular[@formularid=$FormularID]">
 <xsl:variable name="FieldName" select="@name"/> 
+<xsl:variable name="DisplayField" select="@fkname"/> 
 <xsl:variable name="TableName" select="@tablename"/>
+<xsl:variable name="DisplayTable" select="@fktable"/>
 <xsl:choose>
 	<xsl:when test="@isfk='1'">
+<xsl:variable name="targetformularid" select="//lbDMF/formularfields/formular[@tablename=$DisplayTable][@name=$DisplayField]/@formularid"/>
+<xsl:variable name="EntityName" select="//lbDMF/formulare/formular[@ID=$targetformularid]/@name"/>
+
+            // 
+            // gridColumn<xsl:value-of select="$FieldName"/>
+            // 
+            this.gridColumn<xsl:value-of select="$FieldName"/>.Caption = "<xsl:value-of select="$FieldName"/>";
+            this.gridColumn<xsl:value-of select="$FieldName"/>.ColumnEdit = this.repositotyItemLookupEdit<xsl:value-of select="$FieldName"/>;
+            this.gridColumn<xsl:value-of select="$FieldName"/>.Name = "gridColumn<xsl:value-of select="$FieldName"/>";
+<xsl:if test="$EntityName!=''">
+            this.gridColumn<xsl:value-of select="$FieldName"/>.FieldName = "<xsl:value-of select="$EntityName"/>!";
+</xsl:if>
+            this.gridColumn<xsl:value-of select="$FieldName"/>.Visible = true;
+            this.gridColumn<xsl:value-of select="$FieldName"/>.VisibleIndex = <xsl:value-of select="position()-1"/>;
+
+            // 
+            // repositotyItemLookupEdit<xsl:value-of select="$FieldName"/>
+            // 
+            this.repositotyItemLookupEdit<xsl:value-of select="$FieldName"/>.AutoHeight = false;
+            this.repositotyItemLookupEdit<xsl:value-of select="$FieldName"/>.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] {
+            new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)});
+            this.repositotyItemLookupEdit<xsl:value-of select="$FieldName"/>.Columns.AddRange(new DevExpress.XtraEditors.Controls.LookUpColumnInfo[] {
+            new DevExpress.XtraEditors.Controls.LookUpColumnInfo("_<xsl:value-of select="$DisplayField"/>")});
+            this.repositotyItemLookupEdit<xsl:value-of select="$FieldName"/>.DataSource = this.<xsl:value-of select="$FieldName"/>BindingSource;
+            this.repositotyItemLookupEdit<xsl:value-of select="$FieldName"/>.DisplayMember = "_<xsl:value-of select="$DisplayField"/>";
+            this.repositotyItemLookupEdit<xsl:value-of select="$FieldName"/>.Name = "repositotyItemLookupEdit<xsl:value-of select="$FieldName"/>";
+            this.repositotyItemLookupEdit<xsl:value-of select="$FieldName"/>.ValueMember = "This";
 	</xsl:when>
 	<xsl:otherwise>
             // 
@@ -588,79 +525,6 @@ this.grid<xsl:value-of select="$FormularName"/>View.Columns.AddRange(new DevExpr
 	</xsl:otherwise>
 </xsl:choose>
 </xsl:for-each>
-
-<!-- The single side. -->
-	<xsl:for-each select="//lbDMF/formularactions/action">
-		<xsl:variable name="actionid" select="@actionid"/>
-		<xsl:variable name="formularid" select="@formularid"/>
-		<xsl:variable name="event" select="@event"/>
-		<xsl:variable name="aID" select="//lbDMF/formulare/formular[@ID=$formularid]/@applicationid"/>
-		<xsl:if test="$ApplicationID=$aID">
-		<xsl:for-each select="//lbDMF/actionsteps/action[@actionid=$actionid]">
-		<xsl:variable name="tempDetailFormularName" select="@what"/>
-		<xsl:variable name="DetailFormularName">
-	<xsl:call-template name="SubstringReplace">
-		<xsl:with-param name="stringIn">
-	<xsl:call-template name="SubstringReplace">
-		<xsl:with-param name="stringIn">
-	<xsl:call-template name="SubstringReplace">
-		<xsl:with-param name="stringIn">
-			<xsl:value-of select="$tempDetailFormularName"/>
-		</xsl:with-param>
-		<xsl:with-param name="substringIn" select="'-'"/>
-		<xsl:with-param name="substringOut" select="''"/>
-	</xsl:call-template>
-		</xsl:with-param>
-		<xsl:with-param name="substringIn" select="'>'"/>
-		<xsl:with-param name="substringOut" select="''"/>
-	</xsl:call-template>
-		</xsl:with-param>
-		<xsl:with-param name="substringIn" select="' '"/>
-		<xsl:with-param name="substringOut" select="''"/>
-	</xsl:call-template>
-		</xsl:variable>
-	<xsl:if test="$FormularName=$DetailFormularName">
-	<xsl:variable name="DetailFormularID" select="//lbDMF/formulare/formular[@name=$tempDetailFormularName][@applicationid=$aID]/@ID"/>
-	<xsl:variable name="tempRealDetailFormularName" select="//lbDMF/formulare/formular[@ID=$formularid]/@name"/>
-		<xsl:variable name="RealDetailFormularName">
-	<xsl:call-template name="SubstringReplace">
-		<xsl:with-param name="stringIn">
-	<xsl:call-template name="SubstringReplace">
-		<xsl:with-param name="stringIn">
-	<xsl:call-template name="SubstringReplace">
-		<xsl:with-param name="stringIn">
-			<xsl:value-of select="$tempRealDetailFormularName"/>
-		</xsl:with-param>
-		<xsl:with-param name="substringIn" select="'-'"/>
-		<xsl:with-param name="substringOut" select="''"/>
-	</xsl:call-template>
-		</xsl:with-param>
-		<xsl:with-param name="substringIn" select="'>'"/>
-		<xsl:with-param name="substringOut" select="''"/>
-	</xsl:call-template>
-		</xsl:with-param>
-		<xsl:with-param name="substringIn" select="' '"/>
-		<xsl:with-param name="substringOut" select="''"/>
-	</xsl:call-template>
-		</xsl:variable>
-	<xsl:if test="@steptyp='4'">
-            // 
-            // gridColumn<xsl:value-of select="$RealDetailFormularName"/>
-            // 
-            this.gridColumn<xsl:value-of select="$RealDetailFormularName"/>.Caption = "<xsl:value-of select="$RealDetailFormularName"/>";
-            this.gridColumn<xsl:value-of select="$RealDetailFormularName"/>.Name = "gridColumn<xsl:value-of select="$RealDetailFormularName"/>";
-            this.gridColumn<xsl:value-of select="$RealDetailFormularName"/>.FieldName = "<xsl:value-of select="$RealDetailFormularName"/>._<xsl:value-of select="//lbDMF/formularfields/formular[@formularid=$DetailFormularID][@name=$RealDetailFormularName]/@fkname"/>";
-            this.gridColumn<xsl:value-of select="$RealDetailFormularName"/>.Visible = true;
-            this.gridColumn<xsl:value-of select="$RealDetailFormularName"/>.VisibleIndex = <xsl:value-of select="position()-1"/>;
-
-	</xsl:if>
-	<xsl:if test="@steptyp='5'">
-	//void LB_STDCALL updateFromDetail_<xsl:value-of select="$RealDetailFormularName"/>(wxString column, wxString&amp; value);
-	</xsl:if>
-	</xsl:if>
-	</xsl:for-each>
-	</xsl:if>
-	</xsl:for-each>
 
 		// Relation settings for detail grid columns
 
@@ -764,6 +628,18 @@ this.grid<xsl:value-of select="$FormularName"/>View.Columns.AddRange(new DevExpr
 			this.Name = "<xsl:value-of select="$FormularName"/>PerFormGridView";
 			this.Size = new System.Drawing.Size(445, 271);
 			this.Load += new System.EventHandler(this.<xsl:value-of select="$FormularName"/>sView_Load);
+			<xsl:for-each select="//lbDMF/formularfields/formular[@formularid=$FormularID]">
+<xsl:variable name="FieldName" select="@name"/> 
+<xsl:variable name="TableName" select="@tablename"/>
+<xsl:choose>
+	<xsl:when test="@isfk='1'">
+			((System.ComponentModel.ISupportInitialize)(this.repositotyItemLookupEdit<xsl:value-of select="@name"/>)).EndInit();
+			((System.ComponentModel.ISupportInitialize)(this.<xsl:value-of select="@name"/>BindingSource)).EndInit();
+	</xsl:when>
+	<xsl:otherwise>
+	</xsl:otherwise>
+</xsl:choose>
+</xsl:for-each>
 			((System.ComponentModel.ISupportInitialize)(this.<xsl:value-of select="$FormularName"/>BindingSource)).EndInit();
 			((System.ComponentModel.ISupportInitialize)(this.grid<xsl:value-of select="$FormularName"/>)).EndInit();
 			((System.ComponentModel.ISupportInitialize)(this.grid<xsl:value-of select="$FormularName"/>View)).EndInit();
@@ -864,88 +740,15 @@ this.grid<xsl:value-of select="$FormularName"/>View.Columns.AddRange(new DevExpr
 <xsl:variable name="TableName" select="@tablename"/>
 <xsl:choose>
 	<xsl:when test="@isfk='1'">
+        private DevExpress.XtraGrid.Columns.GridColumn gridColumn<xsl:value-of select="$FieldName"/>;
+		private DevExpress.XtraEditors.Repository.RepositoryItemLookUpEdit repositotyItemLookupEdit<xsl:value-of select="$FieldName"/>;
+		private System.Windows.Forms.BindingSource <xsl:value-of select="$FieldName"/>BindingSource;
 	</xsl:when>
 	<xsl:otherwise>
         private DevExpress.XtraGrid.Columns.GridColumn gridColumn<xsl:value-of select="$FieldName"/>;
 	</xsl:otherwise>
 </xsl:choose>
 </xsl:for-each>
-
-<!-- The single side. -->
-	<xsl:for-each select="//lbDMF/formularactions/action">
-		<xsl:variable name="actionid" select="@actionid"/>
-		<xsl:variable name="formularid" select="@formularid"/>
-		<xsl:variable name="event" select="@event"/>
-		<xsl:variable name="aID" select="//lbDMF/formulare/formular[@ID=$formularid]/@applicationid"/>
-		<xsl:if test="$ApplicationID=$aID">
-		<xsl:for-each select="//lbDMF/actionsteps/action[@actionid=$actionid]">
-		<xsl:variable name="tempDetailFormularName" select="@what"/>
-		<xsl:variable name="DetailFormularName">
-	<xsl:call-template name="SubstringReplace">
-		<xsl:with-param name="stringIn">
-	<xsl:call-template name="SubstringReplace">
-		<xsl:with-param name="stringIn">
-	<xsl:call-template name="SubstringReplace">
-		<xsl:with-param name="stringIn">
-			<xsl:value-of select="$tempDetailFormularName"/>
-		</xsl:with-param>
-		<xsl:with-param name="substringIn" select="'-'"/>
-		<xsl:with-param name="substringOut" select="''"/>
-	</xsl:call-template>
-		</xsl:with-param>
-		<xsl:with-param name="substringIn" select="'>'"/>
-		<xsl:with-param name="substringOut" select="''"/>
-	</xsl:call-template>
-		</xsl:with-param>
-		<xsl:with-param name="substringIn" select="' '"/>
-		<xsl:with-param name="substringOut" select="''"/>
-	</xsl:call-template>
-		</xsl:variable>
-	<xsl:if test="$FormularName=$DetailFormularName">
-	<xsl:variable name="tempRealDetailFormularName" select="//lbDMF/formulare/formular[@ID=$formularid]/@name"/>
-		<xsl:variable name="RealDetailFormularName">
-	<xsl:call-template name="SubstringReplace">
-		<xsl:with-param name="stringIn">
-	<xsl:call-template name="SubstringReplace">
-		<xsl:with-param name="stringIn">
-	<xsl:call-template name="SubstringReplace">
-		<xsl:with-param name="stringIn">
-			<xsl:value-of select="$tempRealDetailFormularName"/>
-		</xsl:with-param>
-		<xsl:with-param name="substringIn" select="'-'"/>
-		<xsl:with-param name="substringOut" select="''"/>
-	</xsl:call-template>
-		</xsl:with-param>
-		<xsl:with-param name="substringIn" select="'>'"/>
-		<xsl:with-param name="substringOut" select="''"/>
-	</xsl:call-template>
-		</xsl:with-param>
-		<xsl:with-param name="substringIn" select="' '"/>
-		<xsl:with-param name="substringOut" select="''"/>
-	</xsl:call-template>
-		</xsl:variable>
-	<xsl:if test="@steptyp='4'">
-	//bool LB_STDCALL updateFromMaster_<xsl:value-of select="$RealDetailFormularName"/>(wxString column, wxString&amp; value);
-/*
-	private <xsl:value-of select="$RealDetailFormularName"/> _<xsl:value-of select="$RealDetailFormularName"/>;
-	[Association("<xsl:value-of select="$RealDetailFormularName"/>-<xsl:value-of select="$FormularName"/>")]
-	public <xsl:value-of select="$RealDetailFormularName"/><xsl:value-of select="' '"/><xsl:value-of select="$RealDetailFormularName"/> {
-      get { return _<xsl:value-of select="$RealDetailFormularName"/>; }
-      set { SetPropertyValue("<xsl:value-of select="$RealDetailFormularName"/>", ref _<xsl:value-of select="$RealDetailFormularName"/>, value); }
-    }
-*/
-	private DevExpress.XtraGrid.Columns.GridColumn gridColumn<xsl:value-of select="$RealDetailFormularName"/>;
-
-	</xsl:if>
-	<xsl:if test="@steptyp='5'">
-	//void LB_STDCALL updateFromDetail_<xsl:value-of select="$RealDetailFormularName"/>(wxString column, wxString&amp; value);
-	</xsl:if>
-	</xsl:if>
-	</xsl:for-each>
-	</xsl:if>
-	</xsl:for-each>
-
-
 	}
 }
 </xsl:template>
