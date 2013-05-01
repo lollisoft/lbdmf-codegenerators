@@ -52,6 +52,13 @@ using DevExpress.XtraReports.UI;
 using <xsl:value-of select="$ApplicationName"/>Common.XPO;
 using DevExpress.Xpo;
 
+<xsl:variable name="TableName">
+<xsl:for-each select="//lbDMF/formularfields/formular[@formularid=$FormularID]">
+<xsl:if test="position()=1">
+<xsl:value-of select="@tablename"/>
+</xsl:if>
+</xsl:for-each>
+</xsl:variable>
 
 namespace <xsl:value-of select="$ApplicationName"/>Module.Reports
 {
@@ -64,7 +71,7 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.Reports
 		
 		public void LoadDataSource()
 		{
-            DataSource = new XPCollection&lt;<xsl:value-of select="$ApplicationName"/>Common<xsl:if test="$USE_XPO='yes'">.XPO.</xsl:if><xsl:value-of select="$FormularName"/>&gt;();
+            DataSource = new XPCollection&lt;<xsl:value-of select="$ApplicationName"/>Common<xsl:if test="$USE_XPO='yes'">.XPO.</xsl:if><xsl:value-of select="$TableName"/>&gt;();
 		}
 	}
 }

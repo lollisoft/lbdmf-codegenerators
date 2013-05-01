@@ -57,6 +57,14 @@ using DevExpress.XtraGrid.Views.Grid;
 using DevExpress.XtraGrid.Views.Grid.ViewInfo;
 using Microsoft.Practices.CompositeUI;
 using Microsoft.Practices.CompositeUI.SmartParts;
+
+<xsl:variable name="TableName">
+<xsl:for-each select="//lbDMF/formularfields/formular[@formularid=$FormularID]">
+<xsl:if test="position()=1">
+<xsl:value-of select="@tablename"/>
+</xsl:if>
+</xsl:for-each>
+</xsl:variable>
                                                                     <!-- Master Sonderfall -->
 namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-of select="$FormularName"/>
 {
@@ -67,7 +75,7 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 <xsl:if test="$FormularName='CustomerAccount'">
 		private <xsl:value-of select="$ApplicationName"/>Common.Customer<xsl:value-of select="' '"/>_Customer;
 </xsl:if>
-		private <xsl:value-of select="$FormularName"/>Service _<xsl:value-of select="$FormularName"/>Service;
+		private <xsl:value-of select="$TableName"/>Service _<xsl:value-of select="$FormularName"/>Service;
 
 		private readonly DXMenuItem popupMenuItem = new DXMenuItem("Say Hello...");
 
@@ -93,7 +101,7 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 
 		// Make sure our required <xsl:value-of select="$FormularName"/>Service is available
 		[ServiceDependency]
-		public <xsl:value-of select="$FormularName"/>Service <xsl:value-of select="$FormularName"/>Service
+		public <xsl:value-of select="$TableName"/>Service <xsl:value-of select="$FormularName"/>Service
 		{
 			set { _<xsl:value-of select="$FormularName"/>Service = value; }
 		}

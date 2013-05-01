@@ -1,0 +1,213 @@
+<xsl:stylesheet version="1.1" xmlns:xsl="http://www.w3.org/1999/XSL/Transform" xmlns:exsl="http://exslt.org/common" extension-element-prefixes="exsl">
+<!--
+lbDMF - Distributed Multiplatform Framework
+*******************************************
+
+    DMF Distributed Multiplatform Framework (the initial goal of this library)
+    This file is part of lbDMF.
+    Copyright (C) 2000-2013  Lothar Behrens (lothar.behrens@lollisoft.de)
+
+    This library is free software; you can redistribute it and/or
+    modify it under the terms of the GNU Lesser General Public
+    License as published by the Free Software Foundation; either
+    version 2.1 of the License, or (at your option) any later version.
+
+    This library is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+    Lesser General Public License for more details.
+
+    You should have received a copy of the GNU Lesser General Public
+    License along with this library; if not, write to the Free Software
+    Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
+
+
+    The author of this work will be reached by e-Mail or paper mail.
+    e-Mail: lothar.behrens@lollisoft.de
+    p-Mail: Lothar Behrens
+            Ginsterweg 4
+            
+            65760 Eschborn (germany)
+-->
+<xsl:import href="../../exsl.xsl"/>
+
+<xsl:template name="TableService.cs">
+<xsl:param name="ApplicationID"/><xsl:param name="ApplicationName"/>
+<xsl:param name="TableID"/><xsl:param name="TableName"/><xsl:param name="USE_XPO"/>
+//===============================================================================
+// Microsoft patterns &amp; practices
+// CompositeUI Application Block
+//===============================================================================
+// Copyright (c) Microsoft Corporation.  All rights reserved.
+// THIS CODE AND INFORMATION IS PROVIDED "AS IS" WITHOUT WARRANTY
+// OF ANY KIND, EITHER EXPRESSED OR IMPLIED, INCLUDING BUT NOT
+// LIMITED TO THE IMPLIED WARRANTIES OF MERCHANTABILITY AND
+// FITNESS FOR A PARTICULAR PURPOSE.
+//===============================================================================
+
+// The example companies, organizations, products, domain names, e-mail addresses,
+// logos, people, places, and events depicted herein are fictitious.  No association
+// with any real company, organization, product, domain name, email address, logo,
+// person, places, or events is intended or should be inferred.
+
+using System.Collections;
+using <xsl:value-of select="$ApplicationName"/>Common<xsl:if test="$USE_XPO='yes'">.XPO</xsl:if>;
+using Microsoft.Practices.CompositeUI;
+using Microsoft.Practices.CompositeUI.Utility;
+using System;
+using System.Collections.Generic;
+<xsl:if test="$USE_XPO='yes'">
+using DevExpress.Xpo;
+</xsl:if>
+
+namespace <xsl:value-of select="$ApplicationName"/>Module.Services
+{
+	public class MockValue<xsl:value-of select="$TableName"/> {
+		static Random r = new Random();
+		
+		public string StringValue { get { return "Mock value " + r.Next(10); } }
+		public string BinaryValue { get { return "Mock value " + r.Next(10); } }
+		public bool BitValue { get { return false; } }
+		public int IntegerValue { get { return r.Next(10000); } }
+	}
+	[Service]
+	public class <xsl:value-of select="$TableName"/>Service
+	{
+<xsl:if test="$USE_XPO!='yes'">
+		private ListDictionary&lt;int, <xsl:value-of select="$TableName"/>&gt; _<xsl:value-of select="$TableName"/>List;
+        public List&lt;<xsl:value-of select="$TableName"/>&gt; <xsl:value-of select="$TableName"/>List
+        {
+            get { return _<xsl:value-of select="$TableName"/>List.Values; }
+        }
+</xsl:if>
+
+<xsl:if test="$USE_XPO='yes'">
+		XPCollection&lt;<xsl:value-of select="$TableName"/>&gt; coll<xsl:value-of select="$TableName"/> = new XPCollection&lt;<xsl:value-of select="$TableName"/>&gt;();
+		public XPCollection&lt;<xsl:value-of select="$TableName"/>&gt; Load()
+		{
+			int AccountIDValue = 1;
+
+			coll<xsl:value-of select="$TableName"/>.DeleteObjectOnRemove = true;
+            coll<xsl:value-of select="$TableName"/>.Load();
+		
+            if (coll<xsl:value-of select="$TableName"/>.Count == 0)
+			{
+				//CreateMockData();
+                coll<xsl:value-of select="$TableName"/>.Reload();
+                coll<xsl:value-of select="$TableName"/>.Load();
+			}
+
+			return coll<xsl:value-of select="$TableName"/>;
+		}
+</xsl:if>
+
+
+		public <xsl:value-of select="$TableName"/>Service()
+		{
+			int AccountIDValue = 1;
+			
+<xsl:if test="$USE_XPO='yes'">
+            coll<xsl:value-of select="$TableName"/>.Load();
+            if (coll<xsl:value-of select="$TableName"/>.Count == 0)
+            {
+</xsl:if>
+				//CreateMockData();
+<xsl:if test="$USE_XPO='yes'">
+			}
+</xsl:if>			
+		}
+
+		public void Add(<xsl:value-of select="$TableName"/> new<xsl:value-of select="$TableName"/>)
+		{
+		
+		}
+
+		public void Delete(<xsl:value-of select="$TableName"/> new<xsl:value-of select="$TableName"/>)
+		{
+		
+		}
+
+		public void Save(<xsl:value-of select="$TableName"/> new<xsl:value-of select="$TableName"/>)
+		{
+		
+		}
+		
+		public int Count()
+		{
+<xsl:if test="$USE_XPO='yes'">
+            return coll<xsl:value-of select="$TableName"/>.Count;
+</xsl:if>			
+<xsl:if test="$USE_XPO!='yes'">
+			return _<xsl:value-of select="$TableName"/>List.Count;
+</xsl:if>			
+		}
+		
+		public <xsl:value-of select="$TableName"/> GetByIndex(int index)
+		{
+<xsl:if test="$USE_XPO='yes'">
+            return coll<xsl:value-of select="$TableName"/>[index];;
+</xsl:if>			
+<xsl:if test="$USE_XPO!='yes'">
+			return _<xsl:value-of select="$TableName"/>List.Values[index];
+</xsl:if>
+		}
+		
+<xsl:if test="$TableName='CustomerAccount'">
+		public IEnumerable GetByCustomerID(int customerID)
+		{
+			return _<xsl:value-of select="$TableName"/>List[customerID];
+		}
+</xsl:if>
+	}
+}
+</xsl:template>
+
+<xsl:template name="MockData">
+<xsl:param name="CustomerID"/>
+<xsl:param name="FormularID"/>
+<xsl:param name="TableName"/>
+<xsl:param name="ApplicationName"/>
+<xsl:choose>
+<xsl:when test="$ApplicationName='BankTeller'">
+<xsl:if test="$TableName='CustomerAccount'">
+<xsl:for-each select="//lbDMF/formularfields/formular[@formularid=$FormularID]">
+<xsl:variable name="FieldName" select="@name"/>
+<xsl:variable name="TableName" select="@tablename"/>
+{<xsl:value-of select="$CustomerID"/>, new <xsl:value-of select="$TableName"/>(AccountIDValue++, <xsl:for-each select="//lbDMF/formularfields/formular[@formularid=$FormularID]">
+<xsl:variable name="FieldName" select="@name"/>
+<xsl:variable name="TableName" select="@tablename"/>mv.<xsl:value-of select="@dbtype"/>Value<xsl:if test="position()!=last()">, </xsl:if></xsl:for-each>)}<xsl:if test="position()!=last()">,
+</xsl:if></xsl:for-each>
+</xsl:if>
+
+<xsl:if test="$TableName='Customer'">
+
+<xsl:variable name="FieldName" select="@name"/>
+<xsl:variable name="TableName" select="@tablename"/>
+{<xsl:value-of select="$CustomerID"/>, new <xsl:value-of select="$TableName"/>(AccountIDValue++, <xsl:for-each select="//lbDMF/formularfields/formular[@formularid=$FormularID]"><xsl:choose>
+	<xsl:when test="@isfk='1'">
+	</xsl:when>
+	<xsl:otherwise>
+<xsl:variable name="FieldName" select="@name"/>
+<xsl:variable name="TableName" select="@tablename"/>mv.<xsl:value-of select="@dbtype"/>Value<xsl:if test="position()!=last()">, </xsl:if></xsl:otherwise>
+</xsl:choose>
+</xsl:for-each>)}<xsl:if test="position()!=last()">
+</xsl:if>
+</xsl:if>
+</xsl:when>
+<xsl:otherwise>
+<xsl:variable name="FieldName" select="@name"/>
+<xsl:variable name="TableName" select="@tablename"/>
+{<xsl:value-of select="$CustomerID"/>, new <xsl:value-of select="$TableName"/>(AccountIDValue++<xsl:for-each select="//lbDMF/formularfields/formular[@formularid=$FormularID]"><xsl:choose>
+	<xsl:when test="@isfk='1'">
+	</xsl:when>
+	<xsl:otherwise>
+<xsl:variable name="FieldName" select="@name"/>
+<xsl:variable name="TableName" select="@tablename"/>, mv.<xsl:value-of select="@dbtype"/>Value</xsl:otherwise>
+</xsl:choose>
+</xsl:for-each>)}<xsl:if test="position()!=last()">
+</xsl:if>
+</xsl:otherwise>
+</xsl:choose>
+</xsl:template>
+
+</xsl:stylesheet>

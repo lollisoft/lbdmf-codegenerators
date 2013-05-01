@@ -91,6 +91,7 @@ lbDMF - Distributed Multiplatform Framework
     &lt;Reference Include="System.Xml" /&gt;
   &lt;/ItemGroup&gt;
   &lt;ItemGroup&gt;
+<!--
 <xsl:for-each select="formulare/formular[@applicationid=$ApplicationID]">
 <xsl:variable name="FormularID" select="@ID"/>
 <xsl:variable name="tempFormularName" select="@name"/>
@@ -117,6 +118,11 @@ lbDMF - Distributed Multiplatform Framework
 </xsl:variable>
     &lt;Compile Include="BusinessEntities\<xsl:value-of select="$FormularName"/>.cs" /&gt;
 </xsl:for-each>
+-->
+<xsl:for-each select="dbtables/table">
+    &lt;Compile Include="BusinessTableEntities\<xsl:value-of select="@name"/>.cs" /&gt;
+</xsl:for-each>
+<!--
 <xsl:if test="$USE_XPO='yes'">
 <xsl:for-each select="formulare/formular[@applicationid=$ApplicationID]">
 <xsl:variable name="FormularID" select="@ID"/>
@@ -143,6 +149,12 @@ lbDMF - Distributed Multiplatform Framework
 	</xsl:call-template>
 </xsl:variable>
     &lt;Compile Include="BusinessEntities\XPO\<xsl:value-of select="$FormularName"/>.cs" /&gt;
+</xsl:for-each>
+</xsl:if>
+-->
+<xsl:if test="$USE_XPO='yes'">
+<xsl:for-each select="dbtables/table">
+    &lt;Compile Include="BusinessTableEntities\XPO\<xsl:value-of select="@name"/>.cs" /&gt;
 </xsl:for-each>
 </xsl:if>
     &lt;Compile Include="IShowInShell.cs" /&gt;

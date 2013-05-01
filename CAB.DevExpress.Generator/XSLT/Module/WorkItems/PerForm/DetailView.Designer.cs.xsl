@@ -129,7 +129,14 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
             // 
             // <xsl:value-of select="$FormularName"/>BindingSource
             // 
-            this.<xsl:value-of select="$FormularName"/>BindingSource.DataSource = typeof(<xsl:value-of select="$ApplicationName"/>Common.<xsl:value-of select="$FormularName"/>);
+<xsl:variable name="TableName">
+<xsl:for-each select="//lbDMF/formularfields/formular[@formularid=$FormularID]">
+<xsl:if test="position()=1">
+<xsl:value-of select="@tablename"/>
+</xsl:if>
+</xsl:for-each>
+</xsl:variable>
+            this.<xsl:value-of select="$FormularName"/>BindingSource.DataSource = typeof(<xsl:value-of select="$ApplicationName"/>Common.<xsl:value-of select="$TableName"/>);
             // 
             // barManager1
             // 

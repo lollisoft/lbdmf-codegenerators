@@ -61,6 +61,15 @@ using Microsoft.Practices.CompositeUI.WinForms;
 using DevExpress.XtraEditors;
 using <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-of select="$ApplicationName"/>;
 
+
+<xsl:variable name="TableName">
+<xsl:for-each select="//lbDMF/formularfields/formular[@formularid=$FormularID]">
+<xsl:if test="position()=1">
+<xsl:value-of select="@tablename"/>
+</xsl:if>
+</xsl:for-each>
+</xsl:variable>
+
 namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-of select="$FormularName"/>
 {
 	public class <xsl:value-of select="$FormularName"/>CRUDWorkItem : WorkItem
@@ -77,15 +86,15 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
         }
 
 		private WorkItem parentWorkItem;
-        private Services.<xsl:value-of select="$FormularName"/>Service _<xsl:value-of select="$FormularName"/>Service;
-        private <xsl:value-of select="$ApplicationName"/>Common<xsl:if test="$USE_XPO='yes'">.XPO</xsl:if>.<xsl:value-of select="$FormularName"/> current<xsl:value-of select="$FormularName"/>;
+        private Services.<xsl:value-of select="$TableName"/>Service _<xsl:value-of select="$FormularName"/>Service;
+        private <xsl:value-of select="$ApplicationName"/>Common<xsl:if test="$USE_XPO='yes'">.XPO</xsl:if>.<xsl:value-of select="$TableName"/> current<xsl:value-of select="$FormularName"/>;
 		private int index;
 
 		// React upon CRUD events only when active
 		bool EnableSharedCRUDEvents;
 
         [ServiceDependency]
-        public Services.<xsl:value-of select="$FormularName"/>Service <xsl:value-of select="$FormularName"/>Service
+        public Services.<xsl:value-of select="$TableName"/>Service <xsl:value-of select="$FormularName"/>Service
         {
             set { _<xsl:value-of select="$FormularName"/>Service = value; index = 0;}
         }
@@ -146,7 +155,7 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 			
 			AddMenuItems();
 
-			var <xsl:value-of select="$FormularName"/> = (<xsl:value-of select="$ApplicationName"/>Common<xsl:if test="$USE_XPO='yes'">.XPO</xsl:if>.<xsl:value-of select="$FormularName"/>)State[WorkItemStates.<xsl:value-of select="$FormularName"/>];
+			var <xsl:value-of select="$FormularName"/> = (<xsl:value-of select="$ApplicationName"/>Common<xsl:if test="$USE_XPO='yes'">.XPO</xsl:if>.<xsl:value-of select="$TableName"/>)State[WorkItemStates.<xsl:value-of select="$FormularName"/>];
 
 			//OnStatusTextUpdate(string.Format("Editing {0}", <xsl:value-of select="$FormularName"/>.ToString()));
 			var smartPartInfo = new XtraWindowSmartPartInfo
@@ -212,7 +221,7 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 			if (viewMode == <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-of select="$ApplicationName"/>.ViewMode.ViewGrid) <xsl:value-of select="$FormularName"/>GridCRUDFormView.Refresh();
 		}
 		
-		public void WorkWith<xsl:value-of select="$FormularName"/>(<xsl:value-of select="$ApplicationName"/>Common<xsl:if test="$USE_XPO='yes'">.XPO</xsl:if>.<xsl:value-of select="$FormularName"/> _<xsl:value-of select="$FormularName"/>) {
+		public void WorkWith<xsl:value-of select="$FormularName"/>(<xsl:value-of select="$ApplicationName"/>Common<xsl:if test="$USE_XPO='yes'">.XPO</xsl:if>.<xsl:value-of select="$TableName"/> _<xsl:value-of select="$FormularName"/>) {
 		
 		}
 		
@@ -224,7 +233,7 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 			Refresh();
 		}
 
-		protected <xsl:value-of select="$ApplicationName"/>Common<xsl:if test="$USE_XPO='yes'">.XPO</xsl:if>.<xsl:value-of select="$FormularName"/> GetViewEntity()
+		protected <xsl:value-of select="$ApplicationName"/>Common<xsl:if test="$USE_XPO='yes'">.XPO</xsl:if>.<xsl:value-of select="$TableName"/> GetViewEntity()
 		{
 			if (viewMode == <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-of select="$ApplicationName"/>.ViewMode.ViewDesignableForm) return <xsl:value-of select="$FormularName"/>LayoutCRUDFormView.<xsl:value-of select="$FormularName"/>;
 			if (viewMode == <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-of select="$ApplicationName"/>.ViewMode.ViewFixedForm) return <xsl:value-of select="$FormularName"/>SimpleCRUDFormView.<xsl:value-of select="$FormularName"/>;
@@ -267,7 +276,7 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 			if (!EnableSharedCRUDEvents) return;
 			if (IsViewDisposed()) return;
             _<xsl:value-of select="$FormularName"/>Service.Save(current<xsl:value-of select="$FormularName"/>);
-            current<xsl:value-of select="$FormularName"/> = new <xsl:value-of select="$ApplicationName"/>Common<xsl:if test="$USE_XPO='yes'">.XPO</xsl:if>.<xsl:value-of select="$FormularName"/>();
+            current<xsl:value-of select="$FormularName"/> = new <xsl:value-of select="$ApplicationName"/>Common<xsl:if test="$USE_XPO='yes'">.XPO</xsl:if>.<xsl:value-of select="$TableName"/>();
             _<xsl:value-of select="$FormularName"/>Service.Add(current<xsl:value-of select="$FormularName"/>);
 			SetViewEntity();
         }
@@ -316,7 +325,7 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 			SetViewEntity();
         }
 		
-		private void UpdateUserAddressLabel(<xsl:value-of select="$ApplicationName"/>Common<xsl:if test="$USE_XPO='yes'">.XPO</xsl:if>.<xsl:value-of select="$FormularName"/><xsl:value-of select="' '"/><xsl:value-of select="$FormularName"/>)
+		private void UpdateUserAddressLabel(<xsl:value-of select="$ApplicationName"/>Common<xsl:if test="$USE_XPO='yes'">.XPO</xsl:if>.<xsl:value-of select="$TableName"/><xsl:value-of select="' '"/><xsl:value-of select="$FormularName"/>)
 		{
 			if (addressLabel != null) return;
 

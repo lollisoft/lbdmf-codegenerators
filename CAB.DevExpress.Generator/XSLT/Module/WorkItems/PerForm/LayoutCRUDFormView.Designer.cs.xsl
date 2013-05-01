@@ -45,6 +45,14 @@ lbDMF - Distributed Multiplatform Framework
 // FITNESS FOR A PARTICULAR PURPOSE.
 //===============================================================================
 
+<xsl:variable name="TableName">
+<xsl:for-each select="//lbDMF/formularfields/formular[@formularid=$FormularID]">
+<xsl:if test="position()=1">
+<xsl:value-of select="@tablename"/>
+</xsl:if>
+</xsl:for-each>
+</xsl:variable>
+
 namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-of select="$FormularName"/>
 {
 	partial class <xsl:value-of select="$FormularName"/>LayoutCRUDFormView
@@ -141,7 +149,14 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
             // 
             // <xsl:value-of select="$FormularName"/>BindingSource
             // 
-            this.<xsl:value-of select="$FormularName"/>BindingSource.DataSource = typeof(DevExpress.Xpo.XPCollection&lt;<xsl:value-of select="$ApplicationName"/>Common<xsl:if test="$USE_XPO='yes'">.XPO</xsl:if>.<xsl:value-of select="$FormularName"/>&gt;);
+<xsl:variable name="TableName">
+<xsl:for-each select="//lbDMF/formularfields/formular[@formularid=$FormularID]">
+<xsl:if test="position()=1">
+<xsl:value-of select="@tablename"/>
+</xsl:if>
+</xsl:for-each>
+</xsl:variable>
+            this.<xsl:value-of select="$FormularName"/>BindingSource.DataSource = typeof(DevExpress.Xpo.XPCollection&lt;<xsl:value-of select="$ApplicationName"/>Common<xsl:if test="$USE_XPO='yes'">.XPO</xsl:if>.<xsl:value-of select="$TableName"/>&gt;);
             // 
             // barManager1
             // 

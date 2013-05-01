@@ -35,6 +35,15 @@ lbDMF - Distributed Multiplatform Framework
 <xsl:param name="ApplicationID"/><xsl:param name="ApplicationName"/><xsl:param name="FormularName"/><xsl:param name="FormularID"/>
 namespace <xsl:value-of select="$ApplicationName"/>Module.Reports
 {
+
+<xsl:variable name="TableName">
+<xsl:for-each select="//lbDMF/formularfields/formular[@formularid=$FormularID]">
+<xsl:if test="position()=1">
+<xsl:value-of select="@tablename"/>
+</xsl:if>
+</xsl:for-each>
+</xsl:variable>
+
     partial class <xsl:value-of select="$FormularName"/>Report
     {
         /// &lt;summary&gt;
@@ -91,7 +100,7 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.Reports
             // 
             // collection<xsl:value-of select="$FormularName"/>
             // 
-            this.collection<xsl:value-of select="$FormularName"/>.ObjectType = typeof(<xsl:value-of select="$ApplicationName"/>Common.XPO.<xsl:value-of select="$FormularName"/>);
+            this.collection<xsl:value-of select="$FormularName"/>.ObjectType = typeof(<xsl:value-of select="$ApplicationName"/>Common.XPO.<xsl:value-of select="$TableName"/>);
             // 
             // <xsl:value-of select="$FormularName"/>Report
             // 

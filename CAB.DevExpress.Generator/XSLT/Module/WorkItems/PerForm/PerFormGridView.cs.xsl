@@ -58,21 +58,29 @@ using DevExpress.XtraGrid.Views.Grid.ViewInfo;
 using Microsoft.Practices.CompositeUI;
 using Microsoft.Practices.CompositeUI.SmartParts;
 
+<xsl:variable name="TableName">
+<xsl:for-each select="//lbDMF/formularfields/formular[@formularid=$FormularID]">
+<xsl:if test="position()=1">
+<xsl:value-of select="@tablename"/>
+</xsl:if>
+</xsl:for-each>
+</xsl:variable>
+
 namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-of select="$FormularName"/>
 {
 	[SmartPart]
 	public partial class <xsl:value-of select="$FormularName"/>PerFormGridView : XtraUserControl
 	{
 
-		private <xsl:value-of select="$ApplicationName"/>Common<xsl:if test="$USE_XPO='yes'">.XPO</xsl:if>.<xsl:value-of select="$FormularName"/><xsl:value-of select="' '"/>_<xsl:value-of select="$FormularName"/>;
-		public <xsl:value-of select="$ApplicationName"/>Common<xsl:if test="$USE_XPO='yes'">.XPO</xsl:if>.<xsl:value-of select="$FormularName"/><xsl:value-of select="' '"/><xsl:value-of select="$FormularName"/>
+		private <xsl:value-of select="$ApplicationName"/>Common<xsl:if test="$USE_XPO='yes'">.XPO</xsl:if>.<xsl:value-of select="$TableName"/><xsl:value-of select="' '"/>_<xsl:value-of select="$FormularName"/>;
+		public <xsl:value-of select="$ApplicationName"/>Common<xsl:if test="$USE_XPO='yes'">.XPO</xsl:if>.<xsl:value-of select="$TableName"/><xsl:value-of select="' '"/><xsl:value-of select="$FormularName"/>
         {
             get { return _<xsl:value-of select="$FormularName"/>; }
             set { _<xsl:value-of select="$FormularName"/> = value; }
         }
 
 		
-		private <xsl:value-of select="$FormularName"/>Service _<xsl:value-of select="$FormularName"/>Service;
+		private <xsl:value-of select="$TableName"/>Service _<xsl:value-of select="$FormularName"/>Service;
 <xsl:for-each select="//lbDMF/formularfields/formular[@formularid=$FormularID]">
 <xsl:variable name="FieldName" select="@name"/> 
 <xsl:variable name="TableName" select="@tablename"/>
@@ -80,12 +88,7 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 <xsl:variable name="DisplayTable" select="@fktable"/>
 <xsl:choose>
 	<xsl:when test="@isfk='1'">
-<xsl:variable name="targetformularid" select="//lbDMF/formularfields/formular[@tablename=$DisplayTable][@name=$DisplayField]/@formularid"/>
-<xsl:variable name="EntityName" select="//lbDMF/formulare/formular[@ID=$targetformularid]/@name"/>
-
-<xsl:if test="$EntityName!=''">
-		private <xsl:value-of select="$EntityName"/>Service _<xsl:value-of select="$EntityName"/>Service;
-</xsl:if>
+		private <xsl:value-of select="@fktable"/>Service _<xsl:value-of select="@fktable"/>Service;
 	</xsl:when>
 	<xsl:otherwise>
 	</xsl:otherwise>
@@ -96,7 +99,7 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 
 		// Make sure our required <xsl:value-of select="$FormularName"/>Service is available
 		[ServiceDependency]
-		public <xsl:value-of select="$FormularName"/>Service <xsl:value-of select="$FormularName"/>Service
+		public <xsl:value-of select="$TableName"/>Service <xsl:value-of select="$FormularName"/>Service
 		{
 			set { _<xsl:value-of select="$FormularName"/>Service = value; }
 		}
@@ -111,14 +114,12 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 <xsl:variable name="targetformularid" select="//lbDMF/formularfields/formular[@tablename=$DisplayTable][@name=$DisplayField]/@formularid"/>
 <xsl:variable name="EntityName" select="//lbDMF/formulare/formular[@ID=$targetformularid]/@name"/>
 
-<xsl:if test="$EntityName!=''">
-		// Make sure our required <xsl:value-of select="$EntityName"/>Service is available
+		// Make sure our required <xsl:value-of select="@fktable"/>Service is available
 		[ServiceDependency]
-		public <xsl:value-of select="$EntityName"/>Service <xsl:value-of select="$EntityName"/>Service
+		public <xsl:value-of select="@fktable"/>Service <xsl:value-of select="@fktable"/>Service
 		{
-			set { _<xsl:value-of select="$EntityName"/>Service = value; }
+			set { _<xsl:value-of select="@fktable"/>Service = value; }
 		}
-</xsl:if>
 	</xsl:when>
 	<xsl:otherwise>
 	</xsl:otherwise>
@@ -126,7 +127,7 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 </xsl:for-each>
 
 		
-		public void Select<xsl:value-of select="$FormularName"/>(<xsl:value-of select="$ApplicationName"/>Common<xsl:if test="$USE_XPO='yes'">.XPO</xsl:if>.<xsl:value-of select="$FormularName"/> _<xsl:value-of select="$FormularName"/>)
+		public void Select<xsl:value-of select="$FormularName"/>(<xsl:value-of select="$ApplicationName"/>Common<xsl:if test="$USE_XPO='yes'">.XPO</xsl:if>.<xsl:value-of select="$TableName"/> _<xsl:value-of select="$FormularName"/>)
 		{
 		
 		}
@@ -176,17 +177,9 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
             grid<xsl:value-of select="$FormularName"/>.DataSource = <xsl:value-of select="$FormularName"/>BindingSource;
 
 		<xsl:for-each select="//lbDMF/formularfields/formular[@formularid=$FormularID]">
-<xsl:variable name="FieldName" select="@name"/> 
-<xsl:variable name="TableName" select="@tablename"/>
-<xsl:variable name="DisplayField" select="@fkname"/>
-<xsl:variable name="DisplayTable" select="@fktable"/>
 <xsl:choose>
 	<xsl:when test="@isfk='1'">
-<xsl:variable name="targetformularid" select="//lbDMF/formularfields/formular[@tablename=$DisplayTable][@name=$DisplayField]/@formularid"/>
-<xsl:variable name="EntityName" select="//lbDMF/formulare/formular[@ID=$targetformularid]/@name"/>
-<xsl:if test="$EntityName!=''">
-			<xsl:value-of select="@name"/>BindingSource.DataSource = _<xsl:value-of select="$EntityName"/>Service.Load();
-</xsl:if>
+			<xsl:value-of select="@name"/>BindingSource.DataSource = _<xsl:value-of select="@fktable"/>Service.Load();
 	</xsl:when>
 	<xsl:otherwise>
 	</xsl:otherwise>

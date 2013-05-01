@@ -168,8 +168,17 @@ lbDMF - Distributed Multiplatform Framework
 	</xsl:call-template>
 </xsl:variable>
     &lt;Compile Include="Services\<xsl:value-of select="$FormularName"/>QueueService.cs" /&gt;
-    &lt;Compile Include="Services\<xsl:value-of select="$FormularName"/>Service.cs" /&gt;
+    <!--&lt;Compile Include="Services\<xsl:value-of select="$FormularName"/>Service.cs" /&gt;-->
 </xsl:for-each>
+
+<xsl:for-each select="dbtables/table">
+<xsl:variable name="TableID" select="@ID"/>
+<xsl:variable name="TableName" select="@name"/>
+    &lt;Compile Include="Services\<xsl:value-of select="$TableName"/>Service.cs" /&gt;
+</xsl:for-each>
+
+
+
     &lt;Compile Include="WorkItems\<xsl:value-of select="$ApplicationName"/>\About<xsl:value-of select="$ApplicationName"/>View.cs"&gt;
       &lt;SubType&gt;UserControl&lt;/SubType&gt;
     &lt;/Compile&gt;

@@ -60,6 +60,14 @@ using System.Collections.Generic;
 using DevExpress.Xpo;
 </xsl:if>
 
+<xsl:variable name="TableName">
+<xsl:for-each select="//lbDMF/formularfields/formular[@formularid=$FormularID]">
+<xsl:if test="position()=1">
+<xsl:value-of select="@tablename"/>
+</xsl:if>
+</xsl:for-each>
+</xsl:variable>
+
 namespace <xsl:value-of select="$ApplicationName"/>Module.Services
 {
 	public class MockValue<xsl:value-of select="$FormularName"/> {
@@ -74,16 +82,16 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.Services
 	public class <xsl:value-of select="$FormularName"/>Service
 	{
 <xsl:if test="$USE_XPO!='yes'">
-		private ListDictionary&lt;int, <xsl:value-of select="$FormularName"/>&gt; _<xsl:value-of select="$FormularName"/>List;
-        public List&lt;<xsl:value-of select="$FormularName"/>&gt; <xsl:value-of select="$FormularName"/>List
+		private ListDictionary&lt;int, <xsl:value-of select="$TableName"/>&gt; _<xsl:value-of select="$FormularName"/>List;
+        public List&lt;<xsl:value-of select="$TableName"/>&gt; <xsl:value-of select="$FormularName"/>List
         {
             get { return _<xsl:value-of select="$FormularName"/>List.Values; }
         }
 </xsl:if>
 
 <xsl:if test="$USE_XPO='yes'">
-		XPCollection&lt;<xsl:value-of select="$FormularName"/>&gt; coll<xsl:value-of select="$FormularName"/> = new XPCollection&lt;<xsl:value-of select="$FormularName"/>&gt;();
-		public XPCollection&lt;<xsl:value-of select="$FormularName"/>&gt; Load()
+		XPCollection&lt;<xsl:value-of select="$TableName"/>&gt; coll<xsl:value-of select="$FormularName"/> = new XPCollection&lt;<xsl:value-of select="$TableName"/>&gt;();
+		public XPCollection&lt;<xsl:value-of select="$TableName"/>&gt; Load()
 		{
 			int AccountIDValue = 1;
 
@@ -92,7 +100,7 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.Services
 		
             if (coll<xsl:value-of select="$FormularName"/>.Count == 0)
 			{
-				CreateMockData();
+				//CreateMockData();
                 coll<xsl:value-of select="$FormularName"/>.Reload();
                 coll<xsl:value-of select="$FormularName"/>.Load();
 			}
@@ -101,98 +109,7 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.Services
 		}
 </xsl:if>
 
-		protected void CreateMockData()
-		{
-			int AccountIDValue = 1;
-			MockValue<xsl:value-of select="$FormularName"/> mv = new MockValue<xsl:value-of select="$FormularName"/>();
-<xsl:if test="$USE_XPO='yes'">
-			ListDictionary&lt;int, <xsl:value-of select="$FormularName"/>&gt; _<xsl:value-of select="$FormularName"/>List;
-</xsl:if>
-			_<xsl:value-of select="$FormularName"/>List = new ListDictionary&lt;int, <xsl:value-of select="$FormularName"/>&gt;
-			                   	{
-<xsl:call-template name="MockData">
-		<xsl:with-param name="CustomerID" select="'1'"/>
-		<xsl:with-param name="FormularID" select="$FormularID"/>
-		<xsl:with-param name="FormularName" select="$FormularName"/>
-		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
-</xsl:call-template>,
-<xsl:call-template name="MockData">
-		<xsl:with-param name="CustomerID" select="'2'"/>
-		<xsl:with-param name="FormularID" select="$FormularID"/>
-		<xsl:with-param name="FormularName" select="$FormularName"/>
-		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
-</xsl:call-template>,
-<xsl:call-template name="MockData">
-		<xsl:with-param name="CustomerID" select="'3'"/>
-		<xsl:with-param name="FormularID" select="$FormularID"/>
-		<xsl:with-param name="FormularName" select="$FormularName"/>
-		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
-</xsl:call-template>,
-<xsl:call-template name="MockData">
-		<xsl:with-param name="CustomerID" select="'4'"/>
-		<xsl:with-param name="FormularID" select="$FormularID"/>
-		<xsl:with-param name="FormularName" select="$FormularName"/>
-		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
-</xsl:call-template>,
-<xsl:call-template name="MockData">
-		<xsl:with-param name="CustomerID" select="'5'"/>
-		<xsl:with-param name="FormularID" select="$FormularID"/>
-		<xsl:with-param name="FormularName" select="$FormularName"/>
-		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
-</xsl:call-template>,
-<xsl:call-template name="MockData">
-		<xsl:with-param name="CustomerID" select="'6'"/>
-		<xsl:with-param name="FormularID" select="$FormularID"/>
-		<xsl:with-param name="FormularName" select="$FormularName"/>
-		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
-</xsl:call-template>,
-<xsl:call-template name="MockData">
-		<xsl:with-param name="CustomerID" select="'7'"/>
-		<xsl:with-param name="FormularID" select="$FormularID"/>
-		<xsl:with-param name="FormularName" select="$FormularName"/>
-		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
-</xsl:call-template>,
-<xsl:call-template name="MockData">
-		<xsl:with-param name="CustomerID" select="'8'"/>
-		<xsl:with-param name="FormularID" select="$FormularID"/>
-		<xsl:with-param name="FormularName" select="$FormularName"/>
-		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
-</xsl:call-template>,
-<xsl:call-template name="MockData">
-		<xsl:with-param name="CustomerID" select="'9'"/>
-		<xsl:with-param name="FormularID" select="$FormularID"/>
-		<xsl:with-param name="FormularName" select="$FormularName"/>
-		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
-</xsl:call-template>,
-<xsl:call-template name="MockData">
-		<xsl:with-param name="CustomerID" select="'10'"/>
-		<xsl:with-param name="FormularID" select="$FormularID"/>
-		<xsl:with-param name="FormularName" select="$FormularName"/>
-		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
-</xsl:call-template>,
-<xsl:call-template name="MockData">
-		<xsl:with-param name="CustomerID" select="'11'"/>
-		<xsl:with-param name="FormularID" select="$FormularID"/>
-		<xsl:with-param name="FormularName" select="$FormularName"/>
-		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
-</xsl:call-template>,
-<xsl:call-template name="MockData">
-		<xsl:with-param name="CustomerID" select="'12'"/>
-		<xsl:with-param name="FormularID" select="$FormularID"/>
-		<xsl:with-param name="FormularName" select="$FormularName"/>
-		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
-</xsl:call-template>,
-<xsl:call-template name="MockData">
-		<xsl:with-param name="CustomerID" select="'13'"/>
-		<xsl:with-param name="FormularID" select="$FormularID"/>
-		<xsl:with-param name="FormularName" select="$FormularName"/>
-		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
-</xsl:call-template>
-			};
-            foreach (<xsl:value-of select="$FormularName"/> a in _<xsl:value-of select="$FormularName"/>List.Values) a.Save();
 
-		}
-		
 		public <xsl:value-of select="$FormularName"/>Service()
 		{
 			int AccountIDValue = 1;
@@ -202,23 +119,23 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.Services
             if (coll<xsl:value-of select="$FormularName"/>.Count == 0)
             {
 </xsl:if>
-				CreateMockData();
+				//CreateMockData();
 <xsl:if test="$USE_XPO='yes'">
 			}
 </xsl:if>			
 		}
 
-		public void Add(<xsl:value-of select="$FormularName"/> new<xsl:value-of select="$FormularName"/>)
+		public void Add(<xsl:value-of select="$TableName"/> new<xsl:value-of select="$FormularName"/>)
 		{
 		
 		}
 
-		public void Delete(<xsl:value-of select="$FormularName"/> new<xsl:value-of select="$FormularName"/>)
+		public void Delete(<xsl:value-of select="$TableName"/> new<xsl:value-of select="$FormularName"/>)
 		{
 		
 		}
 
-		public void Save(<xsl:value-of select="$FormularName"/> new<xsl:value-of select="$FormularName"/>)
+		public void Save(<xsl:value-of select="$TableName"/> new<xsl:value-of select="$FormularName"/>)
 		{
 		
 		}
@@ -233,7 +150,7 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.Services
 </xsl:if>			
 		}
 		
-		public <xsl:value-of select="$FormularName"/> GetByIndex(int index)
+		public <xsl:value-of select="$TableName"/> GetByIndex(int index)
 		{
 <xsl:if test="$USE_XPO='yes'">
             return coll<xsl:value-of select="$FormularName"/>[index];;

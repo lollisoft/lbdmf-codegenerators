@@ -49,34 +49,24 @@ using <xsl:value-of select="$ApplicationName"/>Common;
 using Microsoft.Practices.CompositeUI;
 using System;
 
+<xsl:variable name="TableName">
+<xsl:for-each select="//lbDMF/formularfields/formular[@formularid=$FormularID]">
+<xsl:if test="position()=1">
+<xsl:value-of select="@tablename"/>
+</xsl:if>
+</xsl:for-each>
+</xsl:variable>
+
 namespace <xsl:value-of select="$ApplicationName"/>Module.Services
 {
-	public class MockValue<xsl:value-of select="$FormularName"/>Queue {
-		static Random r = new Random();
-		
-		public string StringValue { get { return "Mock value " + r.Next(10); } }
-		public string BinaryValue { get { return "Mock value " + r.Next(10); } }
-		public bool BitValue { get { return false; } }
-		public int IntegerValue { get { return r.Next(10000); } }
-	}
 	[Service]
 	public class <xsl:value-of select="$FormularName"/>QueueService
 	{
-		private readonly <xsl:value-of select="$FormularName"/>[] <xsl:value-of select="$FormularName"/>Array;
+		private readonly <xsl:value-of select="$TableName"/>[] <xsl:value-of select="$FormularName"/>Array;
 		private int idx;
 
 		public <xsl:value-of select="$FormularName"/>QueueService()
 		{
-			int <xsl:value-of select="$FormularName"/>IDValue = 1;
-			MockValue<xsl:value-of select="$FormularName"/>Queue mv = new MockValue<xsl:value-of select="$FormularName"/>Queue();
-			<xsl:if test="count(//lbDMF/formularfields/formular[@formularid=$FormularID])>0">
-			<xsl:value-of select="$FormularName"/>Array = new[]
-				{
-		<xsl:for-each select="//lbDMF/formularfields/formular[@formularid=$FormularID]"><xsl:variable name="FieldName" select="@name"/><xsl:variable name="TableName" select="@tablename"/>new <xsl:value-of select="$FormularName"/>(<xsl:value-of select="$FormularName"/>IDValue++, <xsl:for-each select="//lbDMF/formularfields/formular[@formularid=$FormularID]">
-<xsl:variable name="FieldName" select="@name"/><xsl:variable name="TableName" select="@tablename"/>mv.<xsl:value-of select="@dbtype"/>Value<xsl:if test="position()!=last()">, </xsl:if></xsl:for-each>)<xsl:if test="position()!=last()">,
-</xsl:if></xsl:for-each>
-				};
-			</xsl:if>
 		}
 
 		public bool HasMore
@@ -87,7 +77,7 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.Services
 			}
 		}
 
-		public <xsl:value-of select="$FormularName"/> GetNext()
+		public <xsl:value-of select="$TableName"/> GetNext()
 		{
 			if (!HasMore)
 				return null;

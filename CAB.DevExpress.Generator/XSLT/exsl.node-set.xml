@@ -76,7 +76,7 @@ lbDMF - Distributed Multiplatform Framework
       </rdf:Description>
    </exslt:revision>
 </rdf:Description>
-
+<!--
 <exslt:user-doc xmlns="">
    <section>
       <para>
@@ -98,7 +98,7 @@ lbDMF - Distributed Multiplatform Framework
       </p>
    </div>
 </exslt:doc>
-
+-->
 <exslt:definition>
    <exslt:return type="node-set" />
    <exslt:arg name="RTF" type="object" default="/.." />
@@ -153,12 +153,14 @@ lbDMF - Distributed Multiplatform Framework
             </rdf:Description>
          </exslt:revision>
       </rdf:Description>
+<!--
       <exslt:doc>
          <para>
             This use case shows the result of using <code>exsl:node-set()</code> to convert a result tree fragment to a node-set.
          </para>
       </exslt:doc>
-   </exslt:use-case>
+-->
+	  </exslt:use-case>
    <exslt:use-case type="example" data="exsl.node-set.data.2.xml" 
                    xslt="exsl.node-set.2.xsl" 
                    result="exsl.node-set.result.2.xml">
@@ -179,12 +181,14 @@ lbDMF - Distributed Multiplatform Framework
             </rdf:Description>
          </exslt:revision>
       </rdf:Description>
+<!--
       <exslt:doc>
          <para>
             This use case shows the result of using <code>exsl:node-set()</code> to convert a result tree fragment to a node-set.
          </para>
       </exslt:doc>
-   </exslt:use-case>
+-->
+  </exslt:use-case>
 </exslt:use-cases>
 
 </exslt:function>

@@ -1,0 +1,206 @@
+<xsl:stylesheet version="1.1" xmlns:xsl="http://www.w3.org/1999/XSL/Transform" xmlns:exsl="http://exslt.org/common" extension-element-prefixes="exsl">
+<!--
+lbDMF - Distributed Multiplatform Framework
+*******************************************
+
+    DMF Distributed Multiplatform Framework (the initial goal of this library)
+    This file is part of lbDMF.
+    Copyright (C) 2000-2013  Lothar Behrens (lothar.behrens@lollisoft.de)
+
+    This library is free software; you can redistribute it and/or
+    modify it under the terms of the GNU Lesser General Public
+    License as published by the Free Software Foundation; either
+    version 2.1 of the License, or (at your option) any later version.
+
+    This library is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+    Lesser General Public License for more details.
+
+    You should have received a copy of the GNU Lesser General Public
+    License along with this library; if not, write to the Free Software
+    Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
+
+
+    The author of this work will be reached by e-Mail or paper mail.
+    e-Mail: lothar.behrens@lollisoft.de
+    p-Mail: Lothar Behrens
+            Ginsterweg 4
+            
+            65760 Eschborn (germany)
+-->
+<xsl:import href="../../exsl.xsl"/>
+
+<xsl:template name="XPOTableEntity.cs">
+<xsl:param name="ApplicationID"/><xsl:param name="ApplicationName"/><xsl:param name="TableName"/><xsl:param name="TableID"/>
+//===============================================================================
+// Microsoft patterns &amp; practices
+// CompositeUI Application Block
+//===============================================================================
+// Copyright (c) Microsoft Corporation.  All rights reserved.
+// THIS CODE AND INFORMATION IS PROVIDED "AS IS" WITHOUT WARRANTY
+// OF ANY KIND, EITHER EXPRESSED OR IMPLIED, INCLUDING BUT NOT
+// LIMITED TO THE IMPLIED WARRANTIES OF MERCHANTABILITY AND
+// FITNESS FOR A PARTICULAR PURPOSE.
+//===============================================================================
+
+using System;
+using DevExpress.Xpo;
+
+namespace <xsl:value-of select="$ApplicationName"/>Common.XPO
+{
+	public class <xsl:value-of select="$TableName"/> : XPObject
+	{
+		public <xsl:value-of select="$TableName"/>() : base()
+		{
+			// This constructor is used when an object is loaded from a persistent storage. 
+			// Do not place any code here. 
+		}
+		
+		public <xsl:value-of select="$TableName"/>(Session session)
+			: base(session)
+		{
+			// This constructor is used when an object is loaded from a persistent storage. 
+			// Do not place any code here. 
+		}
+
+	    public override void AfterConstruction()
+		{
+			base.AfterConstruction();
+			// Place here your initialization code. 
+		}
+<!--
+		public <xsl:value-of select="$TableName"/>(<xsl:for-each select="//lbDMF/dbcolumns/column[@tablename=$TableName]">
+<xsl:variable name="FieldName" select="@name"/>
+<xsl:choose>
+			<xsl:when test="@typ='Bit'">
+			bool _<xsl:value-of select="@name"/><xsl:if test="position()!=last()">,</xsl:if>
+			</xsl:when>
+			<xsl:when test="@typ='Float'">
+			float _<xsl:value-of select="@name"/><xsl:if test="position()!=last()">,</xsl:if>
+			</xsl:when>
+			<xsl:when test="@typ='int4'">
+<xsl:if test="//lbDMF/foreignkeys/foreignkey[@pktable=$TableName][@fkcolumn=$FieldName]=''">
+			int _<xsl:value-of select="@name"/><xsl:if test="position()!=last()">,</xsl:if>
+</xsl:if>
+			</xsl:when>
+			<xsl:when test="@typ='bpchar'">
+			string _<xsl:value-of select="@name"/><xsl:if test="position()!=last()">,</xsl:if>
+			</xsl:when>
+			<xsl:when test="@typ='Binary'">
+			string _<xsl:value-of select="@name"/><xsl:if test="position()!=last()">,</xsl:if>
+			</xsl:when>
+			<xsl:otherwise>
+			/*unknown _<xsl:value-of select="@name"/><xsl:if test="position()!=last()">,</xsl:if>*/
+			</xsl:otherwise>
+	</xsl:choose>
+</xsl:for-each>)
+		{
+			//Oid = _id;
+		<xsl:for-each select="//lbDMF/dbcolumns/column[@tablename=$TableName]">
+<xsl:variable name="FieldName" select="@name"/>
+<xsl:choose>
+			<xsl:when test="@typ='Bit'">
+            this._<xsl:value-of select="@name"/> = _<xsl:value-of select="@name"/>;
+			</xsl:when>
+			<xsl:when test="@typ='Float'">
+            this._<xsl:value-of select="@name"/> = _<xsl:value-of select="@name"/>;
+			</xsl:when>
+			<xsl:when test="@typ='int4'">
+<xsl:if test="//lbDMF/foreignkeys/foreignkey[@pktable=$TableName][@fkcolumn=$FieldName]=''">
+            this._<xsl:value-of select="@name"/> = _<xsl:value-of select="@name"/>;
+</xsl:if>
+			</xsl:when>
+			<xsl:when test="@typ='bpchar'">
+            this._<xsl:value-of select="@name"/> = _<xsl:value-of select="@name"/>;
+			</xsl:when>
+			<xsl:when test="@typ='Binary'">
+            this._<xsl:value-of select="@name"/> = _<xsl:value-of select="@name"/>;
+			</xsl:when>
+			<xsl:otherwise>
+            //this._<xsl:value-of select="@name"/> = _<xsl:value-of select="@name"/>;
+			</xsl:otherwise>
+</xsl:choose>
+</xsl:for-each>
+		}
+-->
+		/// &lt;summary&gt;
+		/// The unique id of the <xsl:value-of select="$TableName"/>.
+		/// &lt;/summary&gt;
+		[Aggregated]
+		public int ID
+		{
+			get { return Oid; }
+		}
+
+		<xsl:for-each select="//lbDMF/dbcolumns/column[@tablename=$TableName]">
+<xsl:variable name="FieldName" select="@name"/>
+<xsl:choose>
+		<xsl:when test="@typ='Bit'">
+		/// &lt;summary&gt;
+		/// <xsl:value-of select="@name"/> of <xsl:value-of select="$TableName"/>.
+		/// &lt;/summary&gt;
+		[Persistent("<xsl:value-of select="@name"/>")]
+		public bool _<xsl:value-of select="@name"/> { get; set; }
+			</xsl:when>
+			<xsl:when test="@typ='Float'">
+		/// &lt;summary&gt;
+		/// <xsl:value-of select="@name"/> of <xsl:value-of select="$TableName"/>.
+		/// &lt;/summary&gt;
+		[Persistent("<xsl:value-of select="@name"/>")]
+		public float _<xsl:value-of select="@name"/> { get; set; }
+			</xsl:when>
+			<xsl:when test="@typ='int4'">
+<xsl:if test="//lbDMF/foreignkeys/foreignkey[@pktable=$TableName][@fkcolumn=$FieldName]=''">
+		/// &lt;summary&gt;
+		/// <xsl:value-of select="@name"/> of <xsl:value-of select="$TableName"/>.
+		/// &lt;/summary&gt;
+		[Persistent("<xsl:value-of select="@name"/>")]
+		public int _<xsl:value-of select="@name"/> { get; set; }
+</xsl:if>
+			</xsl:when>
+			<xsl:when test="@typ='bpchar'">
+		/// &lt;summary&gt;
+		/// <xsl:value-of select="@name"/> of <xsl:value-of select="$TableName"/>.
+		/// &lt;/summary&gt;
+		[Persistent("<xsl:value-of select="@name"/>")]
+		public string _<xsl:value-of select="@name"/> { get; set; }
+			</xsl:when>
+			<xsl:when test="@typ='Binary'">
+		/// &lt;summary&gt;
+		/// <xsl:value-of select="@name"/> of <xsl:value-of select="$TableName"/>.
+		/// &lt;/summary&gt;
+		[Persistent("<xsl:value-of select="@name"/>")]
+		public string _<xsl:value-of select="@name"/> { get; set; }
+			</xsl:when>
+			<xsl:otherwise>
+		/// &lt;summary&gt;
+		/// <xsl:value-of select="@name"/> of <xsl:value-of select="$TableName"/>.
+		/// &lt;/summary&gt;
+		//[Persistent("<xsl:value-of select="@name"/>")]
+		//public _<xsl:value-of select="@typ"/>  <xsl:value-of select="@name"/> { get; set; }
+			</xsl:otherwise>
+</xsl:choose>
+</xsl:for-each>
+
+		// Relation definitions (collection side) <xsl:value-of select="$TableName"/>
+<!-- The collection side. -->
+	<xsl:for-each select="//lbDMF/foreignkeys/foreignkey[@pktable=$TableName]">
+	[Association("<xsl:value-of select="@pktable"/>-<xsl:value-of select="@fktable"/>_<xsl:value-of select="@fkcolumn"/>")]
+	public XPCollection&lt;<xsl:value-of select="@fktable"/>&gt; <xsl:value-of select="@fktable"/>_<xsl:value-of select="@fkcolumn"/> { get { return GetCollection&lt;<xsl:value-of select="@fktable"/>&gt;("<xsl:value-of select="@fktable"/>_<xsl:value-of select="@fkcolumn"/>"); } }
+	</xsl:for-each>
+
+		// Relation definitions (single side)
+<!-- The single side. -->
+	<xsl:for-each select="//lbDMF/foreignkeys/foreignkey[@fktable=$TableName]">
+	private <xsl:value-of select="@pktable"/> _<xsl:value-of select="@fkcolumn"/>;
+	[Association("<xsl:value-of select="@pktable"/>-<xsl:value-of select="$TableName"/>_<xsl:value-of select="@fkcolumn"/>")]
+	public <xsl:value-of select="@pktable"/><xsl:value-of select="' '"/><xsl:value-of select="@fkcolumn"/> {
+      get { return _<xsl:value-of select="@fkcolumn"/>; }
+      set { SetPropertyValue("<xsl:value-of select="@fkcolumn"/>", ref _<xsl:value-of select="@fkcolumn"/>, value); }
+    }
+	</xsl:for-each>
+	}
+}
+</xsl:template>
+</xsl:stylesheet>

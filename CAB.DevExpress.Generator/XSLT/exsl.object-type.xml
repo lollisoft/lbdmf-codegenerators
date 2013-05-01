@@ -50,8 +50,10 @@ lbDMF - Distributed Multiplatform Framework
          <dc:creator email="mail@jenitennison.com" 
                      url="http://www.jenitennison.com">Jeni Tennison</dc:creator>
          <dc:date>2001-04-24</dc:date>
+<!--
          <dc:description>Added <code>'external'</code> as a possible object type.</dc:description>
-      </rdf:Description>
+-->
+	 </rdf:Description>
    </exslt:revision>
    <exslt:revision>
       <rdf:Description xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"

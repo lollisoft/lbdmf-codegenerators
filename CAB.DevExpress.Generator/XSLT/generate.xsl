@@ -73,6 +73,10 @@ lbDMF - Distributed Multiplatform Framework
 <xsl:import href="Common/BusinessEntities/XPOEntity.cs.xsl"/>
 <xsl:import href="Common/BusinessEntities/XPOLightEntity.cs.xsl"/>
 
+<xsl:import href="Common/BusinessEntities/TableEntity.cs.xsl"/>
+<xsl:import href="Common/BusinessEntities/XPOTableEntity.cs.xsl"/>
+<xsl:import href="Common/BusinessEntities/XPOTableLightEntity.cs.xsl"/>
+
 <xsl:import href="Module/Module.csproj.xsl"/>
 <xsl:import href="Module/ModuleInit.cs.xsl"/>
 
@@ -96,6 +100,7 @@ lbDMF - Distributed Multiplatform Framework
 <xsl:import href="Module/Properties/DataSources/Common.X.datasource.xsl"/>
 
 <xsl:import href="Module/Services/QueuingService.cs.xsl"/>
+<xsl:import href="Module/Services/TableService.cs.xsl"/>
 <xsl:import href="Module/Services/Service.cs.xsl"/>
 
 <xsl:import href="Module/WorkItems/PerApplication/AboutView.cs.xsl"/>
@@ -682,8 +687,54 @@ InternalDBName <xsl:value-of select="$InternalDBName"/>
 </xsl:call-template>
 </exsl:document>
 
+<!-- Create entity classes based on the tables in the model -->
 
+<xsl:for-each select="dbtables/table">
+<xsl:variable name="TableID" select="@ID"/>
+<xsl:variable name="TableName" select="@name"/>
 
+<exsl:document href="DevExpressSmartClient/{$ApplicationName}/Common/BusinessTableEntities/{$TableName}.cs" method="text">
+<xsl:call-template name="TableEntity.cs">
+		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
+		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
+		<xsl:with-param name="TableID" select="$TableID"/>
+		<xsl:with-param name="TableName" select="$TableName"/>
+</xsl:call-template>
+</exsl:document>
+<xsl:if test="$USE_XPOLight='yes'">
+<exsl:document href="DevExpressSmartClient/{$ApplicationName}/Common/BusinessTableEntities/XPO/{$TableName}.cs" method="text">
+<xsl:call-template name="XPOTableLightEntity.cs">
+		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
+		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
+		<xsl:with-param name="TableID" select="$TableID"/>
+		<xsl:with-param name="TableName" select="$TableName"/>
+</xsl:call-template>
+</exsl:document>
+</xsl:if>
+<xsl:if test="$USE_XPOLight='no'">
+<exsl:document href="DevExpressSmartClient/{$ApplicationName}/Common/BusinessTableEntities/XPO/{$TableName}.cs" method="text">
+<xsl:call-template name="XPOTableEntity.cs">
+		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
+		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
+		<xsl:with-param name="TableID" select="$TableID"/>
+		<xsl:with-param name="TableName" select="$TableName"/>
+</xsl:call-template>
+</exsl:document>
+</xsl:if>
+
+<exsl:document href="DevExpressSmartClient/{$ApplicationName}/Module/Services/{$TableName}Service.cs" method="text">
+<xsl:call-template name="TableService.cs">
+		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
+		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
+		<xsl:with-param name="TableID" select="$TableID"/>
+		<xsl:with-param name="TableName" select="$TableName"/>
+		<xsl:with-param name="USE_XPO" select="$USE_XPO"/>
+</xsl:call-template>
+</exsl:document>
+
+</xsl:for-each>
+
+<!-- Create forms based on the formular definitions -->
 
 <xsl:for-each select="formulare/formular[@applicationid=$ApplicationID]">
 <xsl:variable name="FormularID" select="@ID"/>
@@ -758,7 +809,7 @@ InternalDBName <xsl:value-of select="$InternalDBName"/>
 		<xsl:with-param name="FormularName" select="$FormularName"/>
 </xsl:call-template>
 </exsl:document>
-
+<!--
 <exsl:document href="DevExpressSmartClient/{$ApplicationName}/Module/Services/{$FormularName}Service.cs" method="text">
 <xsl:call-template name="Service.cs">
 		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
@@ -768,7 +819,7 @@ InternalDBName <xsl:value-of select="$InternalDBName"/>
 		<xsl:with-param name="USE_XPO" select="$USE_XPO"/>
 </xsl:call-template>
 </exsl:document>
-
+-->
 <exsl:document href="DevExpressSmartClient/{$ApplicationName}/Module/Reports/{$FormularName}Report.cs" method="text">
 <xsl:call-template name="Report.cs">
 		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>

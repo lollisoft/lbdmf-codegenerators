@@ -209,7 +209,14 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 			// 
 			// <xsl:value-of select="$FormularName"/>BindingSource
 			// 
-			this.<xsl:value-of select="$FormularName"/>BindingSource.DataSource = typeof(<xsl:value-of select="$ApplicationName"/>Common.<xsl:value-of select="$FormularName"/>);
+<xsl:variable name="TableName">
+<xsl:for-each select="//lbDMF/formularfields/formular[@formularid=$FormularID]">
+<xsl:if test="position()=1">
+<xsl:value-of select="@tablename"/>
+</xsl:if>
+</xsl:for-each>
+</xsl:variable>
+			this.<xsl:value-of select="$FormularName"/>BindingSource.DataSource = typeof(<xsl:value-of select="$ApplicationName"/>Common.<xsl:value-of select="$TableName"/>);
 			// 
 			// grid<xsl:value-of select="$FormularName"/>
 			// 
@@ -243,11 +250,36 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 		<xsl:with-param name="substringOut" select="''"/>
 	</xsl:call-template>
 		</xsl:variable>		
+
+<xsl:variable name="DetailFormularFormularID" select="//lbDMF/formulare/formular[@name=$DetailFormularName][@applicationid=$ApplicationID]/@ID"/>		
+
+<xsl:variable name="TableName">
+<xsl:for-each select="//lbDMF/formularfields/formular[@formularid=$DetailFormularFormularID]">
+<xsl:if test="position()=1">
+<xsl:value-of select="@tablename"/>
+</xsl:if>
+</xsl:for-each>
+</xsl:variable>
+
+// DetailFormularFormularID = <xsl:value-of select="$DetailFormularFormularID"/>
+// tablename = <xsl:value-of select="//lbDMF/formularfields/formular[@formularid=$DetailFormularFormularID][@fktable=$TableName]/@tablename"/>
+// name = <xsl:value-of select="//lbDMF/formularfields/formular[@formularid=$DetailFormularFormularID][@fktable=$TableName]/@name"/>
+// fkname = <xsl:value-of select="//lbDMF/formularfields/formular[@formularid=$DetailFormularFormularID][@fktable=$TableName]/@fkname"/>
+// fktable = <xsl:value-of select="//lbDMF/formularfields/formular[@formularid=$DetailFormularFormularID][@fktable=$TableName]/@fktable"/>
+	
+<xsl:variable name="RelationName">
+<xsl:for-each select="//lbDMF/formularfields/formular[@formularid=$DetailFormularFormularID][@fktable=$TableName]">
+<xsl:if test="position()=1">
+<xsl:value-of select="@tablename"/>
+</xsl:if>
+</xsl:for-each>
+</xsl:variable>
 	
 	<xsl:choose>
 		<xsl:when test="@steptyp='4'">
             gridLevelNode<xsl:value-of select="$DetailFormularName"/>.LevelTemplate = this.grid<xsl:value-of select="$DetailFormularName"/>View;
-            gridLevelNode<xsl:value-of select="$DetailFormularName"/>.RelationName = "<xsl:value-of select="$DetailFormularName"/>";
+            gridLevelNode<xsl:value-of select="$DetailFormularName"/>.RelationName = "<xsl:value-of select="$RelationName"/>_<xsl:value-of select="//lbDMF/formularfields/formular[@formularid=$DetailFormularFormularID][@fktable=$TableName]/@name"/>";
+			this.grid<xsl:value-of select="$DetailFormularName"/>View.ViewCaption = "<xsl:value-of select="$DetailFormularName"/>";
             this.grid<xsl:value-of select="$FormularName"/>.LevelTree.Nodes.AddRange(new DevExpress.XtraGrid.GridLevelNode[] { gridLevelNode<xsl:value-of select="$DetailFormularName"/> });
 		</xsl:when>
 		<xsl:when test="@steptyp='5'">
@@ -486,7 +518,7 @@ this.grid<xsl:value-of select="$FormularName"/>View.Columns.AddRange(new DevExpr
 <xsl:choose>
 	<xsl:when test="@isfk='1'">
 <xsl:variable name="targetformularid" select="//lbDMF/formularfields/formular[@tablename=$DisplayTable][@name=$DisplayField]/@formularid"/>
-<xsl:variable name="EntityName" select="//lbDMF/formulare/formular[@ID=$targetformularid]/@name"/>
+<xsl:variable name="EntityName" select="//lbDMF/formularfields/formular[@formularid=$targetformularid]/@tablename"/>
 
             // 
             // gridColumn<xsl:value-of select="$FieldName"/>
@@ -495,7 +527,7 @@ this.grid<xsl:value-of select="$FormularName"/>View.Columns.AddRange(new DevExpr
             this.gridColumn<xsl:value-of select="$FieldName"/>.ColumnEdit = this.repositotyItemLookupEdit<xsl:value-of select="$FieldName"/>;
             this.gridColumn<xsl:value-of select="$FieldName"/>.Name = "gridColumn<xsl:value-of select="$FieldName"/>";
 <xsl:if test="$EntityName!=''">
-            this.gridColumn<xsl:value-of select="$FieldName"/>.FieldName = "<xsl:value-of select="$EntityName"/>!";
+            this.gridColumn<xsl:value-of select="$FieldName"/>.FieldName = "<xsl:value-of select="@name"/>!";
 </xsl:if>
             this.gridColumn<xsl:value-of select="$FieldName"/>.Visible = true;
             this.gridColumn<xsl:value-of select="$FieldName"/>.VisibleIndex = <xsl:value-of select="position()-1"/>;

@@ -49,12 +49,20 @@ lbDMF - Distributed Multiplatform Framework
 using <xsl:value-of select="$ApplicationName"/>Module.Services;
 using Microsoft.Practices.CompositeUI;
 
+<xsl:variable name="TableName">
+<xsl:for-each select="//lbDMF/formularfields/formular[@formularid=$FormularID]">
+<xsl:if test="position()=1">
+<xsl:value-of select="@tablename"/>
+</xsl:if>
+</xsl:for-each>
+</xsl:variable>
+
 namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-of select="$ApplicationName"/>
 {
 	public class <xsl:value-of select="$FormularName"/>CRUDController : Controller
 	{
 		// We depend on the customer queue service to tell us which customer is next
-		private <xsl:value-of select="$FormularName"/>Service _<xsl:value-of select="$FormularName"/>Service;
+		private <xsl:value-of select="$TableName"/>Service _<xsl:value-of select="$FormularName"/>Service;
 		private int index;
 
 		public <xsl:value-of select="$FormularName"/>CRUDController()
@@ -63,7 +71,7 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 		}
 		
 		[ServiceDependency]
-		public <xsl:value-of select="$FormularName"/>Service <xsl:value-of select="$FormularName"/>CRUDService
+		public <xsl:value-of select="$TableName"/>Service <xsl:value-of select="$FormularName"/>CRUDService
 		{
 			set { _<xsl:value-of select="$FormularName"/>Service = value; }
 		}
@@ -73,7 +81,7 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 			get { return base.WorkItem as <xsl:value-of select="$FormularName"/>.<xsl:value-of select="$FormularName"/>CRUDWorkItem; }
 		}
 
-		public <xsl:value-of select="$ApplicationName"/>Common<xsl:if test="$USE_XPO='yes'">.XPO</xsl:if>.<xsl:value-of select="$FormularName"/> GetNext<xsl:value-of select="$FormularName"/>()
+		public <xsl:value-of select="$ApplicationName"/>Common<xsl:if test="$USE_XPO='yes'">.XPO</xsl:if>.<xsl:value-of select="$TableName"/> GetNext<xsl:value-of select="$FormularName"/>()
 		{
 			if (index &lt; _<xsl:value-of select="$FormularName"/>Service.Count() - 1) 
 				index++;
@@ -82,7 +90,7 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 
 		// A grid directly operates on a list of <xsl:value-of select="$FormularName"/>, thus it does not need to operate with
 		// The navigation buttons. But when a navigarion button is pressed the grid may be notified about the navigation event.
-		public void WorkWith<xsl:value-of select="$FormularName"/>(<xsl:value-of select="$ApplicationName"/>Common<xsl:if test="$USE_XPO='yes'">.XPO</xsl:if>.<xsl:value-of select="$FormularName"/> _<xsl:value-of select="$FormularName"/>)
+		public void WorkWith<xsl:value-of select="$FormularName"/>(<xsl:value-of select="$ApplicationName"/>Common<xsl:if test="$USE_XPO='yes'">.XPO</xsl:if>.<xsl:value-of select="$TableName"/> _<xsl:value-of select="$FormularName"/>)
 		{
 			WorkItem.WorkWith<xsl:value-of select="$FormularName"/>(_<xsl:value-of select="$FormularName"/>);
 		}
