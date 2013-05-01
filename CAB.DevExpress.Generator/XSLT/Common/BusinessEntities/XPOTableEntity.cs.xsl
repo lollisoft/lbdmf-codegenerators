@@ -124,6 +124,7 @@ namespace <xsl:value-of select="$ApplicationName"/>Common.XPO
 </xsl:for-each>
 		}
 -->
+
 		/// &lt;summary&gt;
 		/// The unique id of the <xsl:value-of select="$TableName"/>.
 		/// &lt;/summary&gt;
@@ -151,12 +152,19 @@ namespace <xsl:value-of select="$ApplicationName"/>Common.XPO
 		public float _<xsl:value-of select="@name"/> { get; set; }
 			</xsl:when>
 			<xsl:when test="@typ='int4'">
-<xsl:if test="//lbDMF/foreignkeys/foreignkey[@pktable=$TableName][@fkcolumn=$FieldName]=''">
-		/// &lt;summary&gt;
-		/// <xsl:value-of select="@name"/> of <xsl:value-of select="$TableName"/>.
-		/// &lt;/summary&gt;
+<xsl:variable name="PK" select="//lbDMF/primarykeys/primarykey[@pkcolumn=$FieldName]/@pkcolumn"/>
+<xsl:variable name="Key" select="//lbDMF/foreignkeys/foreignkey[@fktable=$TableName][@fkcolumn=$FieldName]/@fktable"/>
+<!-- Ignore primary key definitions as defined above using an explicite aggregated field -->
+<xsl:if test="not($PK)">
+<!-- Ignore foreign keys as they are represented by object references and not their foreign key value -->
+<xsl:if test="$Key!=$TableName">
 		[Persistent("<xsl:value-of select="@name"/>")]
 		public int _<xsl:value-of select="@name"/> { get; set; }
+</xsl:if>
+<xsl:if test="not($Key)">
+		[Persistent("<xsl:value-of select="@name"/>")]
+		public int _<xsl:value-of select="@name"/> { get; set; }
+</xsl:if>
 </xsl:if>
 			</xsl:when>
 			<xsl:when test="@typ='bpchar'">
@@ -183,22 +191,20 @@ namespace <xsl:value-of select="$ApplicationName"/>Common.XPO
 </xsl:choose>
 </xsl:for-each>
 
-		// Relation definitions (collection side) <xsl:value-of select="$TableName"/>
 <!-- The collection side. -->
-	<xsl:for-each select="//lbDMF/foreignkeys/foreignkey[@pktable=$TableName]">
-	[Association("<xsl:value-of select="@pktable"/>-<xsl:value-of select="@fktable"/>_<xsl:value-of select="@fkcolumn"/>")]
-	public XPCollection&lt;<xsl:value-of select="@fktable"/>&gt; <xsl:value-of select="@fktable"/>_<xsl:value-of select="@fkcolumn"/> { get { return GetCollection&lt;<xsl:value-of select="@fktable"/>&gt;("<xsl:value-of select="@fktable"/>_<xsl:value-of select="@fkcolumn"/>"); } }
-	</xsl:for-each>
+		<xsl:for-each select="//lbDMF/foreignkeys/foreignkey[@pktable=$TableName]">
+		[Association("<xsl:value-of select="@pktable"/>-<xsl:value-of select="@fktable"/>_<xsl:value-of select="@fkcolumn"/>")]
+		public XPCollection&lt;<xsl:value-of select="@fktable"/>&gt; <xsl:value-of select="@fktable"/>_<xsl:value-of select="@fkcolumn"/> { get { return GetCollection&lt;<xsl:value-of select="@fktable"/>&gt;("<xsl:value-of select="@fktable"/>_<xsl:value-of select="@fkcolumn"/>"); } }
+		</xsl:for-each>
 
-		// Relation definitions (single side)
 <!-- The single side. -->
-	<xsl:for-each select="//lbDMF/foreignkeys/foreignkey[@fktable=$TableName]">
-	private <xsl:value-of select="@pktable"/> _<xsl:value-of select="@fkcolumn"/>;
-	[Association("<xsl:value-of select="@pktable"/>-<xsl:value-of select="$TableName"/>_<xsl:value-of select="@fkcolumn"/>")]
-	public <xsl:value-of select="@pktable"/><xsl:value-of select="' '"/><xsl:value-of select="@fkcolumn"/> {
-      get { return _<xsl:value-of select="@fkcolumn"/>; }
-      set { SetPropertyValue("<xsl:value-of select="@fkcolumn"/>", ref _<xsl:value-of select="@fkcolumn"/>, value); }
-    }
+		<xsl:for-each select="//lbDMF/foreignkeys/foreignkey[@fktable=$TableName]">
+		private <xsl:value-of select="@pktable"/> _<xsl:value-of select="@fkcolumn"/>;
+		[Association("<xsl:value-of select="@pktable"/>-<xsl:value-of select="$TableName"/>_<xsl:value-of select="@fkcolumn"/>")]
+		public <xsl:value-of select="@pktable"/><xsl:value-of select="' '"/><xsl:value-of select="@fkcolumn"/> {
+			get { return _<xsl:value-of select="@fkcolumn"/>; }
+			set { SetPropertyValue("<xsl:value-of select="@fkcolumn"/>", ref _<xsl:value-of select="@fkcolumn"/>, value); }
+		}
 	</xsl:for-each>
 	}
 }
