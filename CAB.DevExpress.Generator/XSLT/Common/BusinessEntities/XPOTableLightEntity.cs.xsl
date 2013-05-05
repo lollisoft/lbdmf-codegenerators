@@ -185,21 +185,22 @@ namespace <xsl:value-of select="$ApplicationName"/>Common.XPO
 
 		// Relation definitions (collection side) <xsl:value-of select="$TableName"/>
 <!-- The collection side. -->
-	<xsl:for-each select="//lbDMF/foreignkeys/foreignkey[@pktable=$TableName]">
-	[Association("<xsl:value-of select="@pktable"/>-<xsl:value-of select="@fktable"/>_<xsl:value-of select="@fkcolumn"/>")]
-	public XPCollection&lt;<xsl:value-of select="@fktable"/>&gt; <xsl:value-of select="@fktable"/>_<xsl:value-of select="@fkcolumn"/> { get { return GetCollection&lt;<xsl:value-of select="@fktable"/>&gt;("<xsl:value-of select="@fktable"/>_<xsl:value-of select="@fkcolumn"/>"); } }
-	</xsl:for-each>
+		<xsl:for-each select="//lbDMF/foreignkeys/foreignkey[@pktable=$TableName]">
+		[Association("<xsl:value-of select="@pktable"/>-<xsl:value-of select="@fktable"/>_<xsl:value-of select="@fkcolumn"/>")]
+		public XPCollection&lt;<xsl:value-of select="@fktable"/>&gt; <xsl:value-of select="@fktable"/>_<xsl:value-of select="@fkcolumn"/> { get { return GetCollection&lt;<xsl:value-of select="@fktable"/>&gt;("<xsl:value-of select="@fktable"/>_<xsl:value-of select="@fkcolumn"/>"); } }
+		</xsl:for-each>
 
 		// Relation definitions (single side)
 <!-- The single side. -->
-	<xsl:for-each select="//lbDMF/foreignkeys/foreignkey[@fktable=$TableName]">
-	private <xsl:value-of select="@pktable"/> _<xsl:value-of select="@fkcolumn"/>;
-	[Association("<xsl:value-of select="@pktable"/>-<xsl:value-of select="$TableName"/>_<xsl:value-of select="@fkcolumn"/>")]
-	public <xsl:value-of select="@pktable"/><xsl:value-of select="' '"/><xsl:value-of select="@fkcolumn"/> {
-      get { return _<xsl:value-of select="@fkcolumn"/>; }
-      set { SetPropertyValue("<xsl:value-of select="@fkcolumn"/>", ref _<xsl:value-of select="@fkcolumn"/>, value); }
-    }
+		<xsl:for-each select="//lbDMF/foreignkeys/foreignkey[@fktable=$TableName]">
+		private <xsl:value-of select="@pktable"/> _<xsl:value-of select="@fkcolumn"/>;
+		[Association("<xsl:value-of select="@pktable"/>-<xsl:value-of select="$TableName"/>_<xsl:value-of select="@fkcolumn"/>")]
+		public <xsl:value-of select="@pktable"/><xsl:value-of select="' '"/><xsl:value-of select="@fkcolumn"/> {
+		get { return _<xsl:value-of select="@fkcolumn"/>; }
+		set { SetPropertyValue("<xsl:value-of select="@fkcolumn"/>", ref _<xsl:value-of select="@fkcolumn"/>, value); }
+		}
 	</xsl:for-each>
+	}
 }
 </xsl:template>
 </xsl:stylesheet>
