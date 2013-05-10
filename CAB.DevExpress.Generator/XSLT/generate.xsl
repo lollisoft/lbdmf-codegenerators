@@ -187,15 +187,16 @@ lbDMF - Distributed Multiplatform Framework
 	be used with caution and should not be used in production automatically.
 	Instead, warn, request for an administrator to backup the database and exit.
 -->
-<xsl:variable name="USE_XPOLight" select="'no'"/>
-<!--<xsl:variable name="USE_XPOLight" select="'yes'"/>-->
+<!--<xsl:variable name="USE_XPOLight" select="'no'"/>-->
+<xsl:variable name="USE_XPOLight" select="'yes'"/>
 
 <!-- 
 	Using postgresql means that the prototyper also should use it when using XPOLight.
 	This is because the prototyper will create the database schema.
 -->
 <!--<xsl:variable name="DB_ENGINE" select="'postgresql'"/>-->
-<xsl:variable name="DB_ENGINE" select="'access'"/>
+<!--<xsl:variable name="DB_ENGINE" select="'access'"/>-->
+<xsl:variable name="DB_ENGINE" select="'sqlite'"/>
 
 <!-- OldToolsVersion for .Net framework selection (probably) -->
 <xsl:variable name="OldToolsVersion" select="'3.5'"/>

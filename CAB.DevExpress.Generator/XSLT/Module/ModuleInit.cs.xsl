@@ -78,6 +78,14 @@ namespace <xsl:value-of select="$ApplicationName"/>Module
 <xsl:if test="$DB_ENGINE='access'">
 				DevExpress.Xpo.DB.AccessConnectionProvider.GetConnectionString(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments), @".\<xsl:value-of select="$ApplicationName"/>.mdb")),
 </xsl:if>
+<xsl:if test="$DB_ENGINE='sqlite'">
+<xsl:if test="$ApplicationName='lbDMFManager'">
+                DevExpress.Xpo.DB.SQLiteConnectionProvider.GetConnectionString(Path.Combine(@"C:\lbDMF", @"lbDMF.db3")),
+</xsl:if>
+<xsl:if test="$ApplicationName!='lbDMFManager'">
+				DevExpress.Xpo.DB.SQLiteConnectionProvider.GetConnectionString(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments), @".\<xsl:value-of select="$ApplicationName"/>.db3")),
+</xsl:if>
+</xsl:if>
 				DevExpress.Xpo.DB.AutoCreateOption.DatabaseAndSchema);
 </xsl:if>
 			}
