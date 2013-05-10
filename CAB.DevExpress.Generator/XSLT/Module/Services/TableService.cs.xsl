@@ -88,7 +88,7 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.Services
 			int AccountIDValue = 1;
 
 			coll<xsl:value-of select="$TableName"/>.DeleteObjectOnRemove = true;
-            coll<xsl:value-of select="$TableName"/>.Load();
+            coll<xsl:value-of select="$TableName"/>.Reload();
 		
             if (coll<xsl:value-of select="$TableName"/>.Count == 0)
 			{
