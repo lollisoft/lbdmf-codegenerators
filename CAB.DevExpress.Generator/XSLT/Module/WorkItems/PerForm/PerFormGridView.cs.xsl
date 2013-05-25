@@ -173,6 +173,19 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 		{
 			HookupCabEvents();
 
+			ReloadData();
+		}
+
+        private void grid<xsl:value-of select="$FormularName"/>View_KeyUp(object sender, KeyEventArgs e)
+        {
+            if (e.KeyCode == Keys.F5)
+            {
+                ReloadData();
+            }
+        }
+
+		private void ReloadData() 
+		{
 			<xsl:value-of select="$FormularName"/>BindingSource.DataSource = _<xsl:value-of select="$FormularName"/>Service.Load();
             grid<xsl:value-of select="$FormularName"/>.DataSource = <xsl:value-of select="$FormularName"/>BindingSource;
 
@@ -185,12 +198,11 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 	</xsl:otherwise>
 </xsl:choose>
 </xsl:for-each>
-
 		}
-
+		
 		private void HookupCabEvents()
 		{
-			ParentWorkItem.Commands[CommandNames.DxMenuSamplePopup].AddInvoker(popupMenuItem, "Click");
+			//ParentWorkItem.Commands[CommandNames.DxMenuSamplePopup].AddInvoker(popupMenuItem, "Click");
 		}
 	}
 }

@@ -114,6 +114,7 @@ namespace <xsl:value-of select="$ApplicationName"/>Module
 
         private BarButtonItem editMenuItemSimpleMode;
         private BarButtonItem editMenuItemDesignableMode;
+        private BarButtonItem editMenuItemGenericDataLayoutMode;
         private BarButtonItem editMenuItemGridMode;
         private BarButtonItem editMenuItemRefreshReportList;
 		
@@ -249,6 +250,7 @@ namespace <xsl:value-of select="$ApplicationName"/>Module
             CreateBarButtonItem(<xsl:value-of select="$ApplicationName"/>RibbonCRUDWindowGroup, "ViewGrid", Resources.ViewGrid, ref editMenuItemGridMode);
             CreateBarButtonItem(<xsl:value-of select="$ApplicationName"/>RibbonCRUDWindowGroup, "ViewFixedForm", Resources.ViewFixedForm, ref editMenuItemSimpleMode);
             CreateBarButtonItem(<xsl:value-of select="$ApplicationName"/>RibbonCRUDWindowGroup, "ViewDesignableForm", Resources.ViewDesignableForm, ref editMenuItemDesignableMode);
+            CreateBarButtonItem(<xsl:value-of select="$ApplicationName"/>RibbonCRUDWindowGroup, "ViewGenericDataLayoutForm", Resources.ViewDesignableForm, ref editMenuItemGenericDataLayoutMode);
 
             CreateBarMenuItem(<xsl:value-of select="$ApplicationName"/>RibbonCRUDReportGroup, "Create report", Resources.ViewGrid, ref editMenuItemCreateReport);
 

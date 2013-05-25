@@ -124,7 +124,7 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 
 	public class <xsl:value-of select="$ApplicationName"/>WorkItem : WorkItem, IShowInShell
 	{
-        private ViewMode viewMode = ViewMode.ViewFixedForm;
+        private ViewMode viewMode = ViewMode.ViewGrid;
 		private BarItem queueItem;
 		private IWorkspace contentWorkspace;
 
@@ -316,6 +316,12 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 			viewMode = ViewMode.ViewDesignableForm;
         }
 
+        [CommandHandler("ViewGenericDataLayoutForm")]
+        public void OnViewGenericDataLayoutForm(object sender, EventArgs e)
+        {
+			viewMode = ViewMode.ViewGenericDataLayoutForm;
+        }
+
 		private void LoadPreview(string url)
 		{
 			XtraReport r = XtraReport.FromFile(url, true);
@@ -452,7 +458,8 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 	public enum ViewMode {
 		ViewGrid,
 		ViewFixedForm,
-		ViewDesignableForm
+		ViewDesignableForm,
+		ViewGenericDataLayoutForm
 	}
 }
 </xsl:template>

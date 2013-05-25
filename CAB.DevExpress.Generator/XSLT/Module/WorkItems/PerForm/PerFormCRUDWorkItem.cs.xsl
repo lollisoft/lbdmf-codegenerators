@@ -108,6 +108,7 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 		
 		private BarItem edit<xsl:value-of select="$FormularName"/>MenuItem1;
 		
+		private <xsl:value-of select="$ApplicationName"/>Module.Forms.GenericDataLayoutCRUDFormView&lt;<xsl:value-of select="$ApplicationName"/>Common<xsl:if test="$USE_XPO='yes'">.XPO</xsl:if>.<xsl:value-of select="$TableName"/>&gt;<xsl:value-of select="' '"/><xsl:value-of select="$FormularName"/>GenericDataLayoutCRUDFormView;
 		private <xsl:value-of select="$FormularName"/>SimpleCRUDFormView<xsl:value-of select="' '"/><xsl:value-of select="$FormularName"/>SimpleCRUDFormView;
 		private <xsl:value-of select="$FormularName"/>LayoutCRUDFormView<xsl:value-of select="' '"/><xsl:value-of select="$FormularName"/>LayoutCRUDFormView;
         private <xsl:value-of select="$FormularName"/>PerFormGridView<xsl:value-of select="' '"/><xsl:value-of select="$FormularName"/>GridCRUDFormView;
@@ -146,10 +147,19 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
             else if (<xsl:value-of select="$FormularName"/>LayoutCRUDFormView == null)
                 <xsl:value-of select="$FormularName"/>LayoutCRUDFormView = Items.AddNew&lt;<xsl:value-of select="$FormularName"/>LayoutCRUDFormView&gt;();
 		}
+
+		protected void ShowGenericDataLayout()
+		{
+            if (<xsl:value-of select="$FormularName"/>GenericDataLayoutCRUDFormView != null &amp;&amp; <xsl:value-of select="$FormularName"/>GenericDataLayoutCRUDFormView.IsDisposed)
+	    		<xsl:value-of select="$FormularName"/>GenericDataLayoutCRUDFormView = Items.AddNew&lt;<xsl:value-of select="$ApplicationName"/>Module.Forms.GenericDataLayoutCRUDFormView&lt;<xsl:value-of select="$ApplicationName"/>Common<xsl:if test="$USE_XPO='yes'">.XPO</xsl:if>.<xsl:value-of select="$TableName"/>&gt;&gt;();
+            else if (<xsl:value-of select="$FormularName"/>GenericDataLayoutCRUDFormView == null)
+                <xsl:value-of select="$FormularName"/>GenericDataLayoutCRUDFormView = Items.AddNew&lt;<xsl:value-of select="$ApplicationName"/>Module.Forms.GenericDataLayoutCRUDFormView&lt;<xsl:value-of select="$ApplicationName"/>Common<xsl:if test="$USE_XPO='yes'">.XPO</xsl:if>.<xsl:value-of select="$TableName"/>&gt;&gt;();
+		}
 		
 		public void Show(IWorkspace parentWorkspace)
 		{
             if (viewMode == <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-of select="$ApplicationName"/>.ViewMode.ViewDesignableForm) ShowLayout();
+            if (viewMode == <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-of select="$ApplicationName"/>.ViewMode.ViewGenericDataLayoutForm) ShowGenericDataLayout();
             if (viewMode == <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-of select="$ApplicationName"/>.ViewMode.ViewFixedForm) ShowSimple();
             if (viewMode == <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-of select="$ApplicationName"/>.ViewMode.ViewGrid) ShowGrid();
 			
@@ -168,6 +178,12 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 			{
 				<xsl:value-of select="$FormularName"/>LayoutCRUDFormView.Dock = DockStyle.Fill;
 				parentWorkspace.Show(<xsl:value-of select="$FormularName"/>LayoutCRUDFormView, smartPartInfo);
+			}
+			
+            if (viewMode == <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-of select="$ApplicationName"/>.ViewMode.ViewGenericDataLayoutForm)
+			{
+				<xsl:value-of select="$FormularName"/>GenericDataLayoutCRUDFormView.Dock = DockStyle.Fill;
+				parentWorkspace.Show(<xsl:value-of select="$FormularName"/>GenericDataLayoutCRUDFormView, smartPartInfo);
 			}
 			
             if (viewMode == <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-of select="$ApplicationName"/>.ViewMode.ViewFixedForm)
@@ -200,6 +216,12 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 					this.Activate();
 			}
 
+			if (viewMode == <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-of select="$ApplicationName"/>.ViewMode.ViewGenericDataLayoutForm)
+			{
+				if ((e.SmartPart==<xsl:value-of select="$FormularName"/>GenericDataLayoutCRUDFormView)&amp;&amp; (this.Status==WorkItemStatus.Inactive))
+					this.Activate();
+			}
+
 			if (viewMode == <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-of select="$ApplicationName"/>.ViewMode.ViewFixedForm)
 			{
 				if ((e.SmartPart==<xsl:value-of select="$FormularName"/>SimpleCRUDFormView)&amp;&amp; (this.Status==WorkItemStatus.Inactive))
@@ -217,6 +239,7 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 		protected void Refresh()
 		{
 			if (viewMode == <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-of select="$ApplicationName"/>.ViewMode.ViewDesignableForm) <xsl:value-of select="$FormularName"/>LayoutCRUDFormView.Refresh();
+			if (viewMode == <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-of select="$ApplicationName"/>.ViewMode.ViewGenericDataLayoutForm) <xsl:value-of select="$FormularName"/>GenericDataLayoutCRUDFormView.Refresh();
 			if (viewMode == <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-of select="$ApplicationName"/>.ViewMode.ViewFixedForm) <xsl:value-of select="$FormularName"/>SimpleCRUDFormView.Refresh();
 			if (viewMode == <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-of select="$ApplicationName"/>.ViewMode.ViewGrid) <xsl:value-of select="$FormularName"/>GridCRUDFormView.Refresh();
 		}
@@ -228,6 +251,7 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 		protected void SetViewEntity()
 		{
 			if (viewMode == <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-of select="$ApplicationName"/>.ViewMode.ViewDesignableForm) <xsl:value-of select="$FormularName"/>LayoutCRUDFormView.<xsl:value-of select="$FormularName"/> = current<xsl:value-of select="$FormularName"/>;
+			if (viewMode == <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-of select="$ApplicationName"/>.ViewMode.ViewGenericDataLayoutForm) <xsl:value-of select="$FormularName"/>GenericDataLayoutCRUDFormView.TItem = current<xsl:value-of select="$FormularName"/>;
 			if (viewMode == <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-of select="$ApplicationName"/>.ViewMode.ViewFixedForm) <xsl:value-of select="$FormularName"/>SimpleCRUDFormView.<xsl:value-of select="$FormularName"/> = current<xsl:value-of select="$FormularName"/>;
 			if (viewMode == <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-of select="$ApplicationName"/>.ViewMode.ViewGrid) <xsl:value-of select="$FormularName"/>GridCRUDFormView.Select<xsl:value-of select="$FormularName"/>(current<xsl:value-of select="$FormularName"/>);
 			Refresh();
@@ -236,6 +260,7 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 		protected <xsl:value-of select="$ApplicationName"/>Common<xsl:if test="$USE_XPO='yes'">.XPO</xsl:if>.<xsl:value-of select="$TableName"/> GetViewEntity()
 		{
 			if (viewMode == <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-of select="$ApplicationName"/>.ViewMode.ViewDesignableForm) return <xsl:value-of select="$FormularName"/>LayoutCRUDFormView.<xsl:value-of select="$FormularName"/>;
+			if (viewMode == <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-of select="$ApplicationName"/>.ViewMode.ViewGenericDataLayoutForm) return <xsl:value-of select="$FormularName"/>GenericDataLayoutCRUDFormView.TItem;
 			if (viewMode == <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-of select="$ApplicationName"/>.ViewMode.ViewFixedForm) return <xsl:value-of select="$FormularName"/>SimpleCRUDFormView.<xsl:value-of select="$FormularName"/>;
 			if (viewMode == <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-of select="$ApplicationName"/>.ViewMode.ViewGrid) return <xsl:value-of select="$FormularName"/>GridCRUDFormView.<xsl:value-of select="$FormularName"/>;
 			throw new Exception("View mode not supported");
@@ -244,6 +269,7 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 		protected bool IsViewDisposed()
 		{
 			if (viewMode == <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-of select="$ApplicationName"/>.ViewMode.ViewDesignableForm &amp;&amp; <xsl:value-of select="$FormularName"/>LayoutCRUDFormView.IsDisposed) return true;
+			if (viewMode == <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-of select="$ApplicationName"/>.ViewMode.ViewGenericDataLayoutForm &amp;&amp; <xsl:value-of select="$FormularName"/>GenericDataLayoutCRUDFormView.IsDisposed) return true;
 			if (viewMode == <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-of select="$ApplicationName"/>.ViewMode.ViewFixedForm &amp;&amp; <xsl:value-of select="$FormularName"/>SimpleCRUDFormView.IsDisposed) return true;
 			if (viewMode == <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-of select="$ApplicationName"/>.ViewMode.ViewGrid &amp;&amp; <xsl:value-of select="$FormularName"/>GridCRUDFormView.IsDisposed) return true;
 			return false;

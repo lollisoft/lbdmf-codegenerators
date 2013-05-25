@@ -79,6 +79,9 @@ lbDMF - Distributed Multiplatform Framework
 
 <xsl:import href="Module/Module.csproj.xsl"/>
 <xsl:import href="Module/ModuleInit.cs.xsl"/>
+<xsl:import href="Module/GenericDataLayoutCRUDFormView.cs.xsl"/>
+<xsl:import href="Module/GenericDataLayoutCRUDFormView.Designer.cs.xsl"/>
+<xsl:import href="Module/GenericDataLayoutCRUDFormView.resx.xsl"/>
 
 <xsl:import href="Module/Reports/IReport.cs.xsl"/>
 <xsl:import href="Module/Reports/ReportService.cs.xsl"/>
@@ -499,6 +502,24 @@ InternalDBName <xsl:value-of select="$InternalDBName"/>
 		<xsl:with-param name="DB_ENGINE" select="$DB_ENGINE"/>
 		<xsl:with-param name="OldToolsVersion" select="$OldToolsVersion"/>
 		<xsl:with-param name="TargetFrameworkVersion" select="$TargetFrameworkVersion"/>
+</xsl:call-template>
+</exsl:document>
+
+<exsl:document href="DevExpressSmartClient/{$ApplicationName}/Module/GenericDataLayoutCRUDFormView.cs" method="text">
+<xsl:call-template name="GenericDataLayoutCRUDFormView.cs">
+		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
+</xsl:call-template>
+</exsl:document>
+
+<exsl:document href="DevExpressSmartClient/{$ApplicationName}/Module/GenericDataLayoutCRUDFormView.Designer.cs" method="text">
+<xsl:call-template name="GenericDataLayoutCRUDFormView.Designer.cs">
+		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
+</xsl:call-template>
+</exsl:document>
+
+<exsl:document href="DevExpressSmartClient/{$ApplicationName}/Module/GenericDataLayoutCRUDFormView.resx" method="text">
+<xsl:call-template name="GenericDataLayoutCRUDFormView.resx">
+		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
 </xsl:call-template>
 </exsl:document>
 

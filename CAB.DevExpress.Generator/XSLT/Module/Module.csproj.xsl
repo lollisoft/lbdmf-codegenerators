@@ -132,6 +132,14 @@ lbDMF - Distributed Multiplatform Framework
     &lt;Reference Include="System.Xml" /&gt;
   &lt;/ItemGroup&gt;
   &lt;ItemGroup&gt;
+    &lt;Compile Include="GenericDataLayoutCRUDFormView.cs"&gt;
+      &lt;SubType&gt;UserControl&lt;/SubType&gt;
+    &lt;/Compile&gt;
+    &lt;Compile Include="GenericDataLayoutCRUDFormView.Designer.cs"&gt;
+      &lt;DependentUpon&gt;GenericDataLayoutCRUDFormView.cs&lt;/DependentUpon&gt;
+    &lt;/Compile&gt;
+  &lt;/ItemGroup&gt;
+  &lt;ItemGroup&gt;
     &lt;Compile Include="Constants\CommandNames.cs" /&gt;
     &lt;Compile Include="Constants\EventNames.cs" /&gt;
     &lt;Compile Include="Constants\ExtensionSiteNames.cs" /&gt;
@@ -328,6 +336,10 @@ lbDMF - Distributed Multiplatform Framework
     &lt;/ProjectReference&gt;
   &lt;/ItemGroup&gt;
   &lt;ItemGroup&gt;
+    &lt;EmbeddedResource Include="GenericDataLayoutCRUDFormView.resx"&gt;
+      &lt;DependentUpon&gt;GenericDataLayoutCRUDFormView.cs&lt;/DependentUpon&gt;
+      &lt;SubType&gt;Designer&lt;/SubType&gt;
+    &lt;/EmbeddedResource&gt;
     &lt;EmbeddedResource Include="Properties\Resources.resx"&gt;
       &lt;SubType&gt;Designer&lt;/SubType&gt;
       &lt;Generator&gt;ResXFileCodeGenerator&lt;/Generator&gt;

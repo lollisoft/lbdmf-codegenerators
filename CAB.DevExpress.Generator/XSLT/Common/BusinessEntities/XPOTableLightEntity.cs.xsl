@@ -141,6 +141,7 @@ namespace <xsl:value-of select="$ApplicationName"/>Common.XPO
 		/// <xsl:value-of select="@name"/> of <xsl:value-of select="$TableName"/>.
 		/// &lt;/summary&gt;
 		[Persistent("<xsl:value-of select="@name"/>")]
+		[DisplayName("<xsl:value-of select="concat(translate(substring(@name, 1, 1), 'abcdefghijklmnopqrstuvwxyz', 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'), substring(@name, 2))"/>")]
 		public bool _<xsl:value-of select="@name"/> { get; set; }
 			</xsl:when>
 			<xsl:when test="@typ='Float'">
@@ -148,6 +149,7 @@ namespace <xsl:value-of select="$ApplicationName"/>Common.XPO
 		/// <xsl:value-of select="@name"/> of <xsl:value-of select="$TableName"/>.
 		/// &lt;/summary&gt;
 		[Persistent("<xsl:value-of select="@name"/>")]
+		[DisplayName("<xsl:value-of select="concat(translate(substring(@name, 1, 1), 'abcdefghijklmnopqrstuvwxyz', 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'), substring(@name, 2))"/>")]
 		public float _<xsl:value-of select="@name"/> { get; set; }
 			</xsl:when>
 			<xsl:when test="@typ='int4'">
@@ -158,10 +160,12 @@ namespace <xsl:value-of select="$ApplicationName"/>Common.XPO
 <!-- Ignore foreign keys as they are represented by object references and not their foreign key value -->
 <xsl:if test="$Key!=$TableName">
 		[Persistent("<xsl:value-of select="@name"/>")]
+		[DisplayName("<xsl:value-of select="concat(translate(substring(@name, 1, 1), 'abcdefghijklmnopqrstuvwxyz', 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'), substring(@name, 2))"/>")]
 		public int _<xsl:value-of select="@name"/> { get; set; }
 </xsl:if>
 <xsl:if test="not($Key)">
 		[Persistent("<xsl:value-of select="@name"/>")]
+		[DisplayName("<xsl:value-of select="concat(translate(substring(@name, 1, 1), 'abcdefghijklmnopqrstuvwxyz', 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'), substring(@name, 2))"/>")]
 		public int _<xsl:value-of select="@name"/> { get; set; }
 </xsl:if>
 </xsl:if>
@@ -171,6 +175,7 @@ namespace <xsl:value-of select="$ApplicationName"/>Common.XPO
 		/// <xsl:value-of select="@name"/> of <xsl:value-of select="$TableName"/>.
 		/// &lt;/summary&gt;
 		[Persistent("<xsl:value-of select="@name"/>")]
+		[DisplayName("<xsl:value-of select="concat(translate(substring(@name, 1, 1), 'abcdefghijklmnopqrstuvwxyz', 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'), substring(@name, 2))"/>")]
 		public string _<xsl:value-of select="@name"/> { get; set; }
 			</xsl:when>
 			<xsl:when test="@typ='Binary'">
@@ -194,6 +199,7 @@ namespace <xsl:value-of select="$ApplicationName"/>Common.XPO
 <!-- The collection side. -->
 		<xsl:for-each select="//lbDMF/foreignkeys/foreignkey[@pktable=$TableName]">
 		[Association("<xsl:value-of select="@pktable"/>-<xsl:value-of select="@fktable"/>_<xsl:value-of select="@fkcolumn"/>")]
+		[DisplayName("<xsl:value-of select="concat(translate(substring(@fktable, 1, 1), 'abcdefghijklmnopqrstuvwxyz', 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'), substring(@fktable, 2))"/>")]
 		public XPCollection&lt;<xsl:value-of select="@fktable"/>&gt; <xsl:value-of select="@fktable"/>_<xsl:value-of select="@fkcolumn"/> { get { return GetCollection&lt;<xsl:value-of select="@fktable"/>&gt;("<xsl:value-of select="@fktable"/>_<xsl:value-of select="@fkcolumn"/>"); } }
 		</xsl:for-each>
 
@@ -202,6 +208,7 @@ namespace <xsl:value-of select="$ApplicationName"/>Common.XPO
 		<xsl:for-each select="//lbDMF/foreignkeys/foreignkey[@fktable=$TableName]">
 		private <xsl:value-of select="@pktable"/> _<xsl:value-of select="@fkcolumn"/>;
 		[Association("<xsl:value-of select="@pktable"/>-<xsl:value-of select="$TableName"/>_<xsl:value-of select="@fkcolumn"/>")]
+		[DisplayName("<xsl:value-of select="concat(translate(substring(@pktable, 1, 1), 'abcdefghijklmnopqrstuvwxyz', 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'), substring(@pktable, 2))"/>")]
 		public <xsl:value-of select="@pktable"/><xsl:value-of select="' '"/><xsl:value-of select="@fkcolumn"/> {
 		get { return _<xsl:value-of select="@fkcolumn"/>; }
 		set { SetPropertyValue("<xsl:value-of select="@fkcolumn"/>", ref _<xsl:value-of select="@fkcolumn"/>, value); }

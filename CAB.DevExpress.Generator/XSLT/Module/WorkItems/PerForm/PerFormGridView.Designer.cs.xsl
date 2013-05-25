@@ -651,6 +651,8 @@ this.grid<xsl:value-of select="$FormularName"/>View.Columns.AddRange(new DevExpr
             this.grid<xsl:value-of select="$FormularName"/>View.OptionsView.NewItemRowPosition = DevExpress.XtraGrid.Views.Grid.NewItemRowPosition.Top;
             this.grid<xsl:value-of select="$FormularName"/>View.OptionsView.ShowAutoFilterRow = true;
             this.grid<xsl:value-of select="$FormularName"/>View.OptionsBehavior.AllowDeleteRows = DevExpress.Utils.DefaultBoolean.True;
+            this.grid<xsl:value-of select="$FormularName"/>View.KeyUp += new System.Windows.Forms.KeyEventHandler(this.grid<xsl:value-of select="$FormularName"/>View_KeyUp);
+
 			// 
 			// <xsl:value-of select="$FormularName"/>PerFormGridView
 			// 
@@ -660,6 +662,7 @@ this.grid<xsl:value-of select="$FormularName"/>View.Columns.AddRange(new DevExpr
 			this.Name = "<xsl:value-of select="$FormularName"/>PerFormGridView";
 			this.Size = new System.Drawing.Size(445, 271);
 			this.Load += new System.EventHandler(this.<xsl:value-of select="$FormularName"/>sView_Load);
+
 			<xsl:for-each select="//lbDMF/formularfields/formular[@formularid=$FormularID]">
 <xsl:variable name="FieldName" select="@name"/> 
 <xsl:variable name="TableName" select="@tablename"/>
