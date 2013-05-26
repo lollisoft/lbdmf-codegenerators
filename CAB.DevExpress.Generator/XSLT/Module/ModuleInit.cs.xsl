@@ -226,6 +226,10 @@ namespace <xsl:value-of select="$ApplicationName"/>Module
 		<xsl:with-param name="substringOut" select="''"/>
 	</xsl:call-template>
 </xsl:variable>
+
+<xsl:variable name="RibbonPageName"><xsl:call-template name="GetRibbonPageName"><xsl:with-param name="FormularID"><xsl:value-of select="$FormularID"/></xsl:with-param></xsl:call-template></xsl:variable>
+<xsl:variable name="RibbonGroupName"><xsl:call-template name="GetRibbonGroupName"><xsl:with-param name="FormularID"><xsl:value-of select="$FormularID"/></xsl:with-param></xsl:call-template></xsl:variable>
+
                 //<xsl:value-of select="$FormularName"/>
                 const string <xsl:value-of select="$FormularName"/> = "<xsl:value-of select="@menuname"/>";
                 var btn<xsl:value-of select="$FormularName"/> = new BarButtonItem
@@ -236,7 +240,8 @@ namespace <xsl:value-of select="$ApplicationName"/>Module
                     LargeGlyph = Resources.<xsl:value-of select="$FormularName"/>,
                     //ItemShortcut = new BarShortcut(Keys.Control | Keys.A)
                 };
-                createCommandButton(<xsl:value-of select="$ApplicationName"/>RibbonGroup, <xsl:value-of select="$FormularName"/>, btn<xsl:value-of select="$FormularName"/>);
+
+                createCommandButton(<xsl:value-of select="$ApplicationName"/>RibbonGroup, <xsl:value-of select="$FormularName"/>, btn<xsl:value-of select="$FormularName"/>, "<xsl:value-of select="$RibbonPageName"/>", "<xsl:value-of select="$RibbonGroupName"/>");
 </xsl:for-each>
 
             CreateBarButtonItem(<xsl:value-of select="$ApplicationName"/>RibbonCRUDGroup, "Save", Resources.CommitRow, ref editMenuItemSave);
@@ -425,21 +430,58 @@ namespace <xsl:value-of select="$ApplicationName"/>Module
             workItem.Commands[acceptCustomerCaption].AddInvoker(command1, "ItemClick");
         }
 
-        private void createCommandButton(string <xsl:value-of select="$ApplicationName"/>RibbonGroup, string acceptCustomerCaption, BarButtonItem command1)
+        private void CreateRibbonGroup(string pageName, string groupName)
         {
-            string extensionSite;
-#if UseRibbonForm
-            extensionSite = ExtensionSiteNames.File;
-            // add also the the Quick Access Toolbar and to the ApplicationMenu
-            workItem.UIExtensionSites[ExtensionSiteNames.RibbonQuickAccessToolbar].Add(command1);
-            workItem.UIExtensionSites[<xsl:value-of select="$ApplicationName"/>RibbonGroup].Add(command1);
-#else
-                queueItem = new BarSubItem { Caption = "Queue" };
+            if (!workItem.UIExtensionSites.Contains(groupName))
+            {
+                RibbonPageGroup ribbonGroup = new RibbonPageGroup(groupName);
+                workItem.UIExtensionSites[pageName].Add&lt;RibbonPageGroup&gt;(ribbonGroup);
+                workItem.UIExtensionSites.RegisterSite(groupName, ribbonGroup);
+            }
+        }
 
-                workItem.UIExtensionSites[ExtensionSiteNames.File].Add(queueItem);
-                workItem.UIExtensionSites.RegisterSite(ExtensionSiteNames.Queue, queueItem);
-                extensionSite = ExtensionSiteNames.Queue;
-                workItem.UIExtensionSites[ExtensionSiteNames.ToolBar].Add(command1);
+        private void CreateRibbonPage(string pageName)
+        {
+            if (!workItem.UIExtensionSites.Contains(pageName))
+            {
+                RibbonPage ribbonPage = new RibbonPage(pageName);
+                workItem.UIExtensionSites[ExtensionSiteNames.Ribbon].Add&lt;RibbonPage&gt;(ribbonPage);
+                workItem.UIExtensionSites.RegisterSite(pageName, ribbonPage);
+            }
+        }
+
+        private void createCommandButton(string <xsl:value-of select="$ApplicationName"/>RibbonGroup, string acceptCustomerCaption, BarButtonItem command1, string ribbonPageName, string ribbonGroupName)
+        {
+#if UseRibbonForm
+            // add also the the Quick Access Toolbar and to the ApplicationMenu
+            //workItem.UIExtensionSites[ExtensionSiteNames.RibbonQuickAccessToolbar].Add(command1);
+			
+            if (ribbonGroupName != null &amp;&amp; ribbonGroupName.Trim() != "")
+            {
+                if (!workItem.UIExtensionSites.Contains(ribbonGroupName))
+                {
+                    if (ribbonPageName != null &amp;&amp; ribbonPageName.Trim() != "")
+                    {
+                        CreateRibbonPage(ribbonPageName);
+                    }
+                    CreateRibbonGroup(ribbonPageName, ribbonGroupName);
+                }
+
+                workItem.UIExtensionSites[ribbonGroupName].Add(command1);
+            }
+            else
+            {
+                workItem.UIExtensionSites[<xsl:value-of select="$ApplicationName"/>RibbonGroup].Add(command1);
+            }
+#else
+            string extensionSite;
+            extensionSite = ExtensionSiteNames.File;
+            queueItem = new BarSubItem { Caption = "Queue" };
+
+			workItem.UIExtensionSites[ExtensionSiteNames.File].Add(queueItem);
+			workItem.UIExtensionSites.RegisterSite(ExtensionSiteNames.Queue, queueItem);
+			extensionSite = ExtensionSiteNames.Queue;
+			workItem.UIExtensionSites[ExtensionSiteNames.ToolBar].Add(command1);
 #endif
             workItem.Commands[acceptCustomerCaption].AddInvoker(command1, "ItemClick");
         }
@@ -456,7 +498,7 @@ namespace <xsl:value-of select="$ApplicationName"/>Module
                     LargeGlyph = icon
                 };
                 //UIExtensionSites[ExtensionSiteNames.File].Add(item);
-				createCommandButton(<xsl:value-of select="$ApplicationName"/>RibbonGroup, Caption, item);
+				createCommandButton(<xsl:value-of select="$ApplicationName"/>RibbonGroup, Caption, item, "", "");
             }
         }
 
@@ -472,4 +514,8 @@ namespace <xsl:value-of select="$ApplicationName"/>Module
 	}
 }
 </xsl:template>
+
+<xsl:template name="GetRibbonPageName"><xsl:param name="FormularID"/><xsl:value-of select="//lbDMF/formularparameter/parameter[@formularid=$FormularID][@name='RibbonPageName']/@value"/></xsl:template>
+<xsl:template name="GetRibbonGroupName"><xsl:param name="FormularID"/><xsl:value-of select="//lbDMF/formularparameter/parameter[@formularid=$FormularID][@name='RibbonGroupName']/@value"/></xsl:template>
+
 </xsl:stylesheet>
