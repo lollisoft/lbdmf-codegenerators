@@ -126,7 +126,7 @@ namespace <xsl:value-of select="$ApplicationName"/>Module
 		
         private string <xsl:value-of select="$ApplicationName"/>RibbonCRUDReportGroup;
 
-<xsl:for-each select="formulare/formular[@applicationid=$ApplicationID]">
+<xsl:for-each select="formulare/formular[@applicationid=$ApplicationID][@typid='1']">
 <xsl:variable name="FormularID" select="@ID"/>
 <xsl:variable name="tempFormularName" select="@name"/>
 <xsl:variable name="FormularName">
@@ -202,7 +202,7 @@ namespace <xsl:value-of select="$ApplicationName"/>Module
                 workItem.UIExtensionSites[<xsl:value-of select="$ApplicationName"/>Ribbon].Add&lt;RibbonPageGroup&gt;(ribbonCRUDReportGroup);
                 workItem.UIExtensionSites.RegisterSite(<xsl:value-of select="$ApplicationName"/>RibbonCRUDReportGroup, ribbonCRUDReportGroup);
 
-<xsl:for-each select="formulare/formular[@applicationid=$ApplicationID]">
+<xsl:for-each select="formulare/formular[@applicationid=$ApplicationID][@typid='1']">
 <xsl:variable name="FormularID" select="@ID"/>
 <xsl:variable name="tempFormularName" select="@name"/>
 <xsl:variable name="FormularName">
@@ -260,7 +260,7 @@ namespace <xsl:value-of select="$ApplicationName"/>Module
 			
 			
 			
-<xsl:for-each select="formulare/formular[@applicationid=$ApplicationID]">
+<xsl:for-each select="formulare/formular[@applicationid=$ApplicationID][@typid='1']">
 <xsl:variable name="FormularID" select="@ID"/>
 <xsl:variable name="tempFormularName" select="@name"/>
 <xsl:variable name="FormularName">
@@ -315,7 +315,7 @@ namespace <xsl:value-of select="$ApplicationName"/>Module
         {
             switch (name)
             {
-<xsl:for-each select="formulare/formular[@applicationid=$ApplicationID]">
+<xsl:for-each select="formulare/formular[@applicationid=$ApplicationID][@typid='1']">
 <xsl:variable name="FormularID" select="@ID"/>
 <xsl:variable name="tempFormularName" select="@name"/>
 <xsl:variable name="FormularName">

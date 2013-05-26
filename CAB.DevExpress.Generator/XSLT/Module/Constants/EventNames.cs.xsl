@@ -40,7 +40,7 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.Constants
 		public const string StatusUpdate = "topic://BankShell/StatusUpdate";
         public const string SkinPopup = "topic://BankShell/SkinPopup";
         public const string SwitchSkin = "topic://BankShell/SwitchSkin";
-<xsl:for-each select="formulare/formular[@applicationid=$ApplicationID]">
+<xsl:for-each select="formulare/formular[@applicationid=$ApplicationID][@typid='1']">
 <xsl:variable name="FormularID" select="@ID"/>
 <xsl:variable name="tempFormularName" select="@name"/>
 <xsl:variable name="FormularName">

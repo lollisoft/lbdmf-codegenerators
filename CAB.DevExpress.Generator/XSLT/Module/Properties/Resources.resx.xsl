@@ -215,7 +215,7 @@ lbDMF - Distributed Multiplatform Framework
   &lt;data name="ViewDesignableForm" type="System.Resources.ResXFileRef, System.Windows.Forms"&gt;
     &lt;value&gt;..\..\..\..\Images\tools-wizard-3.ico;System.Drawing.Bitmap, System.Drawing, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a&lt;/value&gt;
   &lt;/data&gt;
-<xsl:for-each select="formulare/formular[@applicationid=$ApplicationID]">
+<xsl:for-each select="formulare/formular[@applicationid=$ApplicationID][@typid='1']">
 <xsl:variable name="FormularID" select="@ID"/>
 <xsl:variable name="tempFormularName" select="@name"/>
 <xsl:variable name="FormularName">

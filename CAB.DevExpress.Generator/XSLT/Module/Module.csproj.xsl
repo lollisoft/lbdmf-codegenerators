@@ -151,7 +151,7 @@ lbDMF - Distributed Multiplatform Framework
       &lt;DesignTime&gt;True&lt;/DesignTime&gt;
       &lt;DependentUpon&gt;Resources.resx&lt;/DependentUpon&gt;
     &lt;/Compile&gt;
-<xsl:for-each select="formulare/formular[@applicationid=$ApplicationID]">
+<xsl:for-each select="formulare/formular[@applicationid=$ApplicationID][@typid='1']">
 <xsl:variable name="FormularID" select="@ID"/>
 <xsl:variable name="tempFormularName" select="@name"/>
 <xsl:variable name="FormularName">
@@ -227,7 +227,7 @@ lbDMF - Distributed Multiplatform Framework
     &lt;Compile Include="WorkItems\Customer\CustomerWorkItem.cs" /&gt;
 </xsl:if>	
     &lt;Compile Include="Reports\IReport.cs"/&gt;
-<xsl:for-each select="formulare/formular[@applicationid=$ApplicationID]">
+<xsl:for-each select="formulare/formular[@applicationid=$ApplicationID][@typid='1']">
 <xsl:variable name="FormularID" select="@ID"/>
 <xsl:variable name="tempFormularName" select="@name"/>
 <xsl:variable name="FormularName">
@@ -365,7 +365,7 @@ lbDMF - Distributed Multiplatform Framework
       &lt;SubType&gt;Designer&lt;/SubType&gt;
     &lt;/EmbeddedResource&gt;
 </xsl:if>
-<xsl:for-each select="formulare/formular[@applicationid=$ApplicationID]">
+<xsl:for-each select="formulare/formular[@applicationid=$ApplicationID][@typid='1']">
 <xsl:variable name="FormularID" select="@ID"/>
 <xsl:variable name="tempFormularName" select="@name"/>
 <xsl:variable name="FormularName">

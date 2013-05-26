@@ -43,7 +43,7 @@ namespace <xsl:value-of select="$ApplicationName"/>Shell
     }
     public class ExtensionSiteNames
     {
-<xsl:for-each select="formulare/formular[@applicationid=$ApplicationID]">
+<xsl:for-each select="formulare/formular[@applicationid=$ApplicationID][@typid='1']">
 <xsl:variable name="FormularID" select="@ID"/>
 <xsl:variable name="tempFormularName" select="@name"/>
 <xsl:variable name="FormularName">
@@ -98,7 +98,7 @@ namespace <xsl:value-of select="$ApplicationName"/>Shell
         public const string StatusUpdate = "topic://BankShell/StatusUpdate";
         public const string SkinPopup = "topic://BankShell/SkinPopup";
         public const string SwitchSkin = "topic://BankShell/SwitchSkin";
-<xsl:for-each select="formulare/formular[@applicationid=$ApplicationID]">
+<xsl:for-each select="formulare/formular[@applicationid=$ApplicationID][@typid='1']">
 <xsl:variable name="FormularID" select="@ID"/>
 <xsl:variable name="tempFormularName" select="@name"/>
 <xsl:variable name="FormularName">
@@ -135,7 +135,7 @@ namespace <xsl:value-of select="$ApplicationName"/>Shell
     {
         public const string Exit = "ExitCommand";				// string is repeated in config
         public const string HelpAbout = "HelpAboutCommand";		// string is repeated in config
-<xsl:for-each select="formulare/formular[@applicationid=$ApplicationID]">
+<xsl:for-each select="formulare/formular[@applicationid=$ApplicationID][@typid='1']">
 <xsl:variable name="FormularID" select="@ID"/>
 <xsl:variable name="tempFormularName" select="@name"/>
 <xsl:variable name="FormularName">

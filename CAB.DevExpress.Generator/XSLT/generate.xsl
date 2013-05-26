@@ -756,9 +756,9 @@ InternalDBName <xsl:value-of select="$InternalDBName"/>
 
 </xsl:for-each>
 
-<!-- Create forms based on the formular definitions -->
+<!-- Create forms based on the formular definitions (those having the type for a dynamically created form, but not others from any plugins or hard coded forms) -->
 
-<xsl:for-each select="formulare/formular[@applicationid=$ApplicationID]">
+<xsl:for-each select="formulare/formular[@applicationid=$ApplicationID][@typid='1']">
 <xsl:variable name="FormularID" select="@ID"/>
 <xsl:variable name="tempFormularName" select="@name"/>
 <xsl:variable name="FormularName">
