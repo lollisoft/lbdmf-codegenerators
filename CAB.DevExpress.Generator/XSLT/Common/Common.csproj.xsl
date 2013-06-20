@@ -119,7 +119,7 @@ lbDMF - Distributed Multiplatform Framework
     &lt;Compile Include="BusinessEntities\<xsl:value-of select="$FormularName"/>.cs" /&gt;
 </xsl:for-each>
 -->
-<xsl:for-each select="dbtables/table">
+<xsl:for-each select="dbtables/table[@anwendungenid=$ApplicationID]">
     &lt;Compile Include="BusinessTableEntities\<xsl:value-of select="@name"/>.cs" /&gt;
 </xsl:for-each>
 <!--
@@ -153,7 +153,7 @@ lbDMF - Distributed Multiplatform Framework
 </xsl:if>
 -->
 <xsl:if test="$USE_XPO='yes'">
-<xsl:for-each select="dbtables/table">
+<xsl:for-each select="dbtables/table[@anwendungenid=$ApplicationID]">
     &lt;Compile Include="BusinessTableEntities\XPO\<xsl:value-of select="@name"/>.cs" /&gt;
 </xsl:for-each>
 </xsl:if>

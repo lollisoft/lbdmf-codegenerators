@@ -711,7 +711,7 @@ InternalDBName <xsl:value-of select="$InternalDBName"/>
 
 <!-- Create entity classes based on the tables in the model -->
 
-<xsl:for-each select="dbtables/table">
+<xsl:for-each select="dbtables/table[@anwendungenid=$ApplicationID]">
 <xsl:variable name="TableID" select="@ID"/>
 <xsl:variable name="TableName" select="@name"/>
 
