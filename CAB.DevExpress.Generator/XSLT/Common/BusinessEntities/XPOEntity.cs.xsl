@@ -85,9 +85,6 @@ namespace <xsl:value-of select="$ApplicationName"/>Common.XPO
 			<xsl:when test="@dbtype='Bit'">
 			, bool _<xsl:value-of select="@name"/>
 			</xsl:when>
-			<xsl:when test="@dbtype='BIT'">
-			, bool _<xsl:value-of select="@name"/>
-			</xsl:when>
 			<xsl:when test="@dbtype='Float'">
 			, float _<xsl:value-of select="@name"/>
 			</xsl:when>
@@ -122,9 +119,6 @@ namespace <xsl:value-of select="$ApplicationName"/>Common.XPO
 	<xsl:otherwise>
 		<xsl:choose>
 			<xsl:when test="@dbtype='Bit'">
-            this._<xsl:value-of select="@name"/> = _<xsl:value-of select="@name"/>;
-			</xsl:when>
-			<xsl:when test="@dbtype='BIT'">
             this._<xsl:value-of select="@name"/> = _<xsl:value-of select="@name"/>;
 			</xsl:when>
 			<xsl:when test="@dbtype='Float'">
@@ -175,13 +169,6 @@ namespace <xsl:value-of select="$ApplicationName"/>Common.XPO
 	<xsl:otherwise>
 		<xsl:choose>
 			<xsl:when test="@dbtype='Bit'">
-		/// &lt;summary&gt;
-		/// <xsl:value-of select="@name"/> of <xsl:value-of select="$FormularName"/>.
-		/// &lt;/summary&gt;
-		[Persistent("<xsl:value-of select="@name"/>")]
-		public bool _<xsl:value-of select="@name"/> { get; set; }
-			</xsl:when>
-			<xsl:when test="@dbtype='BIT'">
 		/// &lt;summary&gt;
 		/// <xsl:value-of select="@name"/> of <xsl:value-of select="$FormularName"/>.
 		/// &lt;/summary&gt;

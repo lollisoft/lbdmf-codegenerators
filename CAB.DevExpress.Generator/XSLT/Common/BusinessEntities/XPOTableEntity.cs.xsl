@@ -144,13 +144,6 @@ namespace <xsl:value-of select="$ApplicationName"/>Common.XPO
 		[Persistent("<xsl:value-of select="@name"/>")]
 		public bool _<xsl:value-of select="@name"/> { get; set; }
 			</xsl:when>
-		<xsl:when test="@typ='BIT'">
-		/// &lt;summary&gt;
-		/// <xsl:value-of select="@name"/> of <xsl:value-of select="$TableName"/>.
-		/// &lt;/summary&gt;
-		[Persistent("<xsl:value-of select="@name"/>")]
-		public bool _<xsl:value-of select="@name"/> { get; set; }
-			</xsl:when>
 			<xsl:when test="@typ='Float'">
 		/// &lt;summary&gt;
 		/// <xsl:value-of select="@name"/> of <xsl:value-of select="$TableName"/>.
