@@ -80,13 +80,37 @@ namespace <xsl:value-of select="$ApplicationName"/>Common
 		/// &lt;/summary&gt;
 		public float _<xsl:value-of select="@name"/> { get; set; }
 			</xsl:when>
+			<xsl:when test="@typ='FLOAT'">
+		/// &lt;summary&gt;
+		/// <xsl:value-of select="@name"/> of <xsl:value-of select="$TableName"/>.
+		/// &lt;/summary&gt;
+		public float _<xsl:value-of select="@name"/> { get; set; }
+			</xsl:when>
 			<xsl:when test="@typ='int4'">
 		/// &lt;summary&gt;
 		/// <xsl:value-of select="@name"/> of <xsl:value-of select="$TableName"/>.
 		/// &lt;/summary&gt;
 		public int _<xsl:value-of select="@name"/> { get; set; }
 			</xsl:when>
+			<xsl:when test="@typ='String'">
+		/// &lt;summary&gt;
+		/// <xsl:value-of select="@name"/> of <xsl:value-of select="$TableName"/>.
+		/// &lt;/summary&gt;
+		public string _<xsl:value-of select="@name"/> { get; set; }
+			</xsl:when>
 			<xsl:when test="@typ='bpchar'">
+		/// &lt;summary&gt;
+		/// <xsl:value-of select="@name"/> of <xsl:value-of select="$TableName"/>.
+		/// &lt;/summary&gt;
+		public string _<xsl:value-of select="@name"/> { get; set; }
+			</xsl:when>
+			<xsl:when test="@typ='DATETIME'">
+		/// &lt;summary&gt;
+		/// <xsl:value-of select="@name"/> of <xsl:value-of select="$TableName"/>.
+		/// &lt;/summary&gt;
+		public DateTime _<xsl:value-of select="@name"/> { get; set; }
+			</xsl:when>
+			<xsl:when test="@typ='TEXT'">
 		/// &lt;summary&gt;
 		/// <xsl:value-of select="@name"/> of <xsl:value-of select="$TableName"/>.
 		/// &lt;/summary&gt;

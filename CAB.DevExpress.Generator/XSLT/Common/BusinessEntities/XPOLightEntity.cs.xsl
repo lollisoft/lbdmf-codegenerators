@@ -112,6 +112,13 @@ namespace <xsl:value-of select="$ApplicationName"/>Common.XPO
 		[Persistent("<xsl:value-of select="@name"/>")]
 		public float _<xsl:value-of select="@name"/> { get; set; }
 			</xsl:when>
+			<xsl:when test="@dbtype='FLOAT'">
+		/// &lt;summary&gt;
+		/// <xsl:value-of select="@name"/> of <xsl:value-of select="$FormularName"/>.
+		/// &lt;/summary&gt;
+		[Persistent("<xsl:value-of select="@name"/>")]
+		public float _<xsl:value-of select="@name"/> { get; set; }
+			</xsl:when>
 			<xsl:when test="@dbtype='Integer'">
 		/// &lt;summary&gt;
 		/// <xsl:value-of select="@name"/> of <xsl:value-of select="$FormularName"/>.
@@ -120,6 +127,27 @@ namespace <xsl:value-of select="$ApplicationName"/>Common.XPO
 		public int _<xsl:value-of select="@name"/> { get; set; }
 			</xsl:when>
 			<xsl:when test="@dbtype='String'">
+		/// &lt;summary&gt;
+		/// <xsl:value-of select="@name"/> of <xsl:value-of select="$FormularName"/>.
+		/// &lt;/summary&gt;
+		[Persistent("<xsl:value-of select="@name"/>")]
+		public string _<xsl:value-of select="@name"/> { get; set; }
+			</xsl:when>
+			<xsl:when test="@dbtype='bpchar'">
+		/// &lt;summary&gt;
+		/// <xsl:value-of select="@name"/> of <xsl:value-of select="$FormularName"/>.
+		/// &lt;/summary&gt;
+		[Persistent("<xsl:value-of select="@name"/>")]
+		public string _<xsl:value-of select="@name"/> { get; set; }
+			</xsl:when>
+			<xsl:when test="@dbtype='DATETIME'">
+		/// &lt;summary&gt;
+		/// <xsl:value-of select="@name"/> of <xsl:value-of select="$FormularName"/>.
+		/// &lt;/summary&gt;
+		[Persistent("<xsl:value-of select="@name"/>")]
+		public DateTime _<xsl:value-of select="@name"/> { get; set; }
+			</xsl:when>
+			<xsl:when test="@dbtype='TEXT'">
 		/// &lt;summary&gt;
 		/// <xsl:value-of select="@name"/> of <xsl:value-of select="$FormularName"/>.
 		/// &lt;/summary&gt;

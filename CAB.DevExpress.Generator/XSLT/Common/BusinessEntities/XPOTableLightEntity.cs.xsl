@@ -69,58 +69,7 @@ namespace <xsl:value-of select="$ApplicationName"/>Common.XPO
 			base.AfterConstruction();
 			// Place here your initialization code. 
 		}
-<!--
-		public <xsl:value-of select="$TableName"/>(<xsl:for-each select="//lbDMF/dbcolumns/column[@tablename=$TableName]">
-<xsl:variable name="FieldName" select="@name"/>
-<xsl:choose>
-			<xsl:when test="@typ='Bit'">
-			bool _<xsl:value-of select="@name"/><xsl:if test="position()!=last()">,</xsl:if>
-			</xsl:when>
-			<xsl:when test="@typ='Float'">
-			float _<xsl:value-of select="@name"/><xsl:if test="position()!=last()">,</xsl:if>
-			</xsl:when>
-			<xsl:when test="@typ='int4'">
-<xsl:if test="//lbDMF/foreignkeys/foreignkey[@pktable=$TableName][@fkcolumn=$FieldName]=''">
-			int _<xsl:value-of select="@name"/><xsl:if test="position()!=last()">,</xsl:if>
-</xsl:if>
-			</xsl:when>
-			<xsl:when test="@typ='bpchar'">
-			string _<xsl:value-of select="@name"/><xsl:if test="position()!=last()">,</xsl:if>
-			</xsl:when>
-			<xsl:when test="@typ='Binary'">
-			string _<xsl:value-of select="@name"/><xsl:if test="position()!=last()">,</xsl:if>
-			</xsl:when>
-			<xsl:otherwise>
-			/*unknown _<xsl:value-of select="@name"/><xsl:if test="position()!=last()">,</xsl:if>*/
-			</xsl:otherwise>
-	</xsl:choose>
-</xsl:for-each>)
-		{
-			//this._id = _id;
-		<xsl:for-each select="//lbDMF/dbcolumns/column[@tablename=$TableName]">
-<xsl:choose>
-			<xsl:when test="@typ='Bit'">
-            this._<xsl:value-of select="@name"/> = _<xsl:value-of select="@name"/>;
-			</xsl:when>
-			<xsl:when test="@typ='Float'">
-            this._<xsl:value-of select="@name"/> = _<xsl:value-of select="@name"/>;
-			</xsl:when>
-			<xsl:when test="@typ='int4'">
-            this._<xsl:value-of select="@name"/> = _<xsl:value-of select="@name"/>;
-			</xsl:when>
-			<xsl:when test="@typ='bpchar'">
-            this._<xsl:value-of select="@name"/> = _<xsl:value-of select="@name"/>;
-			</xsl:when>
-			<xsl:when test="@typ='Binary'">
-            //this._<xsl:value-of select="@name"/> = _<xsl:value-of select="@name"/>;
-			</xsl:when>
-			<xsl:otherwise>
-            //this._<xsl:value-of select="@name"/> = _<xsl:value-of select="@name"/>;
-			</xsl:otherwise>
-</xsl:choose>
-</xsl:for-each>
-		}
--->
+
         int _id;
 
 		/// &lt;summary&gt;
@@ -168,6 +117,14 @@ namespace <xsl:value-of select="$ApplicationName"/>Common.XPO
 		[DisplayName("<xsl:value-of select="concat(translate(substring(@name, 1, 1), 'abcdefghijklmnopqrstuvwxyz', 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'), substring(@name, 2))"/>")]
 		public float _<xsl:value-of select="@name"/> { get; set; }
 			</xsl:when>
+			<xsl:when test="@typ='FLOAT'">
+		/// &lt;summary&gt;
+		/// <xsl:value-of select="@name"/> of <xsl:value-of select="$TableName"/>.
+		/// &lt;/summary&gt;
+		[Persistent("<xsl:value-of select="@name"/>")]
+		[DisplayName("<xsl:value-of select="concat(translate(substring(@name, 1, 1), 'abcdefghijklmnopqrstuvwxyz', 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'), substring(@name, 2))"/>")]
+		public float _<xsl:value-of select="@name"/> { get; set; }
+			</xsl:when>
 			<xsl:when test="@typ='int4'">
 <xsl:variable name="PK" select="//lbDMF/primarykeys/primarykey[@pkcolumn=$FieldName]/@pkcolumn"/>
 <xsl:variable name="Key" select="//lbDMF/foreignkeys/foreignkey[@fktable=$TableName][@fkcolumn=$FieldName]/@fktable"/>
@@ -187,6 +144,22 @@ namespace <xsl:value-of select="$ApplicationName"/>Common.XPO
 </xsl:if>
 			</xsl:when>
 			<xsl:when test="@typ='bpchar'">
+		/// &lt;summary&gt;
+		/// <xsl:value-of select="@name"/> of <xsl:value-of select="$TableName"/>.
+		/// &lt;/summary&gt;
+		[Persistent("<xsl:value-of select="@name"/>")]
+		[DisplayName("<xsl:value-of select="concat(translate(substring(@name, 1, 1), 'abcdefghijklmnopqrstuvwxyz', 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'), substring(@name, 2))"/>")]
+		public string _<xsl:value-of select="@name"/> { get; set; }
+			</xsl:when>
+			<xsl:when test="@typ='DATETIME'">
+		/// &lt;summary&gt;
+		/// <xsl:value-of select="@name"/> of <xsl:value-of select="$TableName"/>.
+		/// &lt;/summary&gt;
+		[Persistent("<xsl:value-of select="@name"/>")]
+		[DisplayName("<xsl:value-of select="concat(translate(substring(@name, 1, 1), 'abcdefghijklmnopqrstuvwxyz', 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'), substring(@name, 2))"/>")]
+		public DateTime _<xsl:value-of select="@name"/> { get; set; }
+			</xsl:when>
+			<xsl:when test="@typ='TEXT'">
 		/// &lt;summary&gt;
 		/// <xsl:value-of select="@name"/> of <xsl:value-of select="$TableName"/>.
 		/// &lt;/summary&gt;
