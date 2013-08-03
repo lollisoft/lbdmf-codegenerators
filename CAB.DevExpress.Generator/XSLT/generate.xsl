@@ -79,6 +79,7 @@ lbDMF - Distributed Multiplatform Framework
 
 <xsl:import href="Module/Module.csproj.xsl"/>
 <xsl:import href="Module/ModuleInit.cs.xsl"/>
+<xsl:import href="Module/MaskedTextProvider.cs.xsl"/>
 <xsl:import href="Module/GenericDataLayoutCRUDFormView.cs.xsl"/>
 <xsl:import href="Module/GenericDataLayoutCRUDFormView.Designer.cs.xsl"/>
 <xsl:import href="Module/GenericDataLayoutCRUDFormView.resx.xsl"/>
@@ -542,6 +543,17 @@ InternalDBName <xsl:value-of select="$InternalDBName"/>
 		<xsl:with-param name="DB_ENGINE" select="$DB_ENGINE"/>
 </xsl:call-template>
 </exsl:document>
+
+<exsl:document href="DevExpressSmartClient/{$ApplicationName}/Module/MaskedTextProvider.cs" method="text">
+<xsl:call-template name="MaskedTextProvider.cs">
+		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
+		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
+		<xsl:with-param name="USE_XPO" select="$USE_XPO"/>
+		<xsl:with-param name="DB_ENGINE" select="$DB_ENGINE"/>
+</xsl:call-template>
+</exsl:document>
+
+
 
 <exsl:document href="DevExpressSmartClient/{$ApplicationName}/Module/Constants/CommandNames.cs" method="text">
 <xsl:call-template name="CommandNames.cs">

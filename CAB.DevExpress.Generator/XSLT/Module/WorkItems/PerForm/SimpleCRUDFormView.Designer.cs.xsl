@@ -225,6 +225,9 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 			<xsl:when test="@dbtype='Bit'">
             System.Windows.Forms.Label lbl<xsl:value-of select="@name"/>;
 			</xsl:when>
+			<xsl:when test="@dbtype='PhoneNumber'">
+            System.Windows.Forms.Label lbl<xsl:value-of select="@name"/>;
+			</xsl:when>
 			<xsl:when test="@dbtype='Float'">
             System.Windows.Forms.Label lbl<xsl:value-of select="@name"/>;
 			</xsl:when>
@@ -262,6 +265,9 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 	<xsl:otherwise>
 		<xsl:choose>
 			<xsl:when test="@dbtype='Bit'">
+            private DevExpress.XtraEditors.TextEdit txt<xsl:value-of select="@name"/>;
+			</xsl:when>
+			<xsl:when test="@dbtype='PhoneNumber'">
             private DevExpress.XtraEditors.TextEdit txt<xsl:value-of select="@name"/>;
 			</xsl:when>
 			<xsl:when test="@dbtype='Float'">

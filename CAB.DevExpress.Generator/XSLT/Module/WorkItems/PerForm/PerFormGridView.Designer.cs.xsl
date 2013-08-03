@@ -103,6 +103,14 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 	</xsl:when>
 	<xsl:otherwise>
             this.gridColumn<xsl:value-of select="@name"/> = new DevExpress.XtraGrid.Columns.GridColumn();
+		<xsl:choose>
+			<xsl:when test="@dbtype='PhoneNumber'">
+            // Phonenumber format
+			this.repositoryItemTextEdit<xsl:value-of select="$FieldName"/> = new DevExpress.XtraEditors.Repository.RepositoryItemTextEdit();;
+			</xsl:when>
+			<xsl:otherwise>
+			</xsl:otherwise>
+		</xsl:choose>
 	</xsl:otherwise>
 </xsl:choose>
 </xsl:for-each>
@@ -153,6 +161,14 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 	</xsl:when>
 	<xsl:otherwise>
             this.gridColumnDetail<xsl:value-of select="$DetailFormularName"/><xsl:value-of select="@name"/> = new DevExpress.XtraGrid.Columns.GridColumn();
+		<xsl:choose>
+			<xsl:when test="@dbtype='PhoneNumber'">
+            // Phonenumber format
+			this.repositoryItemTextEditDetail<xsl:value-of select="$DetailFormularName"/><xsl:value-of select="@name"/> = new DevExpress.XtraEditors.Repository.RepositoryItemTextEdit();;
+			</xsl:when>
+			<xsl:otherwise>
+			</xsl:otherwise>
+		</xsl:choose>
 	</xsl:otherwise>
 </xsl:choose>
 </xsl:for-each>
@@ -531,7 +547,6 @@ this.grid<xsl:value-of select="$FormularName"/>View.Columns.AddRange(new DevExpr
 </xsl:if>
             this.gridColumn<xsl:value-of select="$FieldName"/>.Visible = true;
             this.gridColumn<xsl:value-of select="$FieldName"/>.VisibleIndex = <xsl:value-of select="position()-1"/>;
-
             // 
             // repositotyItemLookupEdit<xsl:value-of select="$FieldName"/>
             // 
@@ -554,6 +569,10 @@ this.grid<xsl:value-of select="$FormularName"/>View.Columns.AddRange(new DevExpr
             this.gridColumn<xsl:value-of select="$FieldName"/>.FieldName = "_<xsl:value-of select="$FieldName"/>";
             this.gridColumn<xsl:value-of select="$FieldName"/>.Visible = true;
             this.gridColumn<xsl:value-of select="$FieldName"/>.VisibleIndex = <xsl:value-of select="position()-1"/>;
+			<xsl:if test="@dbtype='PhoneNumber'">
+            // Phonenumber format
+            this.gridColumn<xsl:value-of select="$FieldName"/>.ColumnEdit = this.repositoryItemTextEdit<xsl:value-of select="$FieldName"/>;
+			</xsl:if>
 	</xsl:otherwise>
 </xsl:choose>
 </xsl:for-each>
@@ -606,6 +625,11 @@ this.grid<xsl:value-of select="$FormularName"/>View.Columns.AddRange(new DevExpr
             this.gridColumnDetail<xsl:value-of select="$DetailFormularName"/><xsl:value-of select="$FieldName"/>.FieldName = "_<xsl:value-of select="$FieldName"/>";
             this.gridColumnDetail<xsl:value-of select="$DetailFormularName"/><xsl:value-of select="$FieldName"/>.Visible = true;
             this.gridColumnDetail<xsl:value-of select="$DetailFormularName"/><xsl:value-of select="$FieldName"/>.VisibleIndex = <xsl:value-of select="position()-1"/>;
+						<xsl:if test="@dbtype='PhoneNumber'">
+            // Phonenumber format
+            this.gridColumnDetail<xsl:value-of select="$DetailFormularName"/><xsl:value-of select="$FieldName"/>.ColumnEdit = this.repositoryItemTextEditDetail<xsl:value-of select="$DetailFormularName"/><xsl:value-of select="@name"/>;
+			</xsl:if>
+
 	</xsl:otherwise>
 </xsl:choose>
 </xsl:for-each>
@@ -731,6 +755,10 @@ this.grid<xsl:value-of select="$FormularName"/>View.Columns.AddRange(new DevExpr
 	</xsl:when>
 	<xsl:otherwise>
         private DevExpress.XtraGrid.Columns.GridColumn gridColumnDetail<xsl:value-of select="$DetailFormularName"/><xsl:value-of select="$FieldName"/>;
+			<xsl:if test="@dbtype='PhoneNumber'">
+            // Phonenumber format
+        private DevExpress.XtraEditors.Repository.RepositoryItemTextEdit repositoryItemTextEditDetail<xsl:value-of select="$DetailFormularName"/><xsl:value-of select="@name"/>;
+			</xsl:if>
 	</xsl:otherwise>
 </xsl:choose>
 </xsl:for-each>
@@ -781,6 +809,10 @@ this.grid<xsl:value-of select="$FormularName"/>View.Columns.AddRange(new DevExpr
 	</xsl:when>
 	<xsl:otherwise>
         private DevExpress.XtraGrid.Columns.GridColumn gridColumn<xsl:value-of select="$FieldName"/>;
+			<xsl:if test="@dbtype='PhoneNumber'">
+            // Phonenumber format
+        private DevExpress.XtraEditors.Repository.RepositoryItemTextEdit repositoryItemTextEdit<xsl:value-of select="$FieldName"/>;
+			</xsl:if>
 	</xsl:otherwise>
 </xsl:choose>
 </xsl:for-each>

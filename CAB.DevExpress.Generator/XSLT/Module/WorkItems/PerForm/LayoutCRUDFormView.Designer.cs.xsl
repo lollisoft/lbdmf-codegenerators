@@ -105,10 +105,10 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 <xsl:choose>
 	<xsl:when test="@isfk='1'">
 	</xsl:when>
-			<xsl:when test="@dbtype='Bit'">
+	<xsl:when test="@dbtype='Bit'">
             this.text<xsl:value-of select="@name"/> = new DevExpress.XtraEditors.CheckEdit();
             this.layoutControlItem<xsl:value-of select="@name"/> = new DevExpress.XtraLayout.LayoutControlItem();
-			</xsl:when>
+	</xsl:when>
 	<xsl:when test="@dbtype='Binary'">
             this.text<xsl:value-of select="@name"/> = new DevExpress.XtraEditors.MemoEdit();
             this.layoutControlItem<xsl:value-of select="@name"/> = new DevExpress.XtraLayout.LayoutControlItem();
@@ -413,6 +413,10 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 			private DevExpress.XtraLayout.LayoutControlItem layoutControlItem<xsl:value-of select="@name"/>;
 			</xsl:when>
 			<xsl:when test="@dbtype='String'">
+            private DevExpress.XtraEditors.TextEdit text<xsl:value-of select="@name"/>;
+			private DevExpress.XtraLayout.LayoutControlItem layoutControlItem<xsl:value-of select="@name"/>;
+			</xsl:when>
+			<xsl:when test="@dbtype='PhoneNumber'">
             private DevExpress.XtraEditors.TextEdit text<xsl:value-of select="@name"/>;
 			private DevExpress.XtraLayout.LayoutControlItem layoutControlItem<xsl:value-of select="@name"/>;
 			</xsl:when>
