@@ -33,7 +33,7 @@ lbDMF - Distributed Multiplatform Framework
 
 <xsl:template name="QueuingService.cs">
 <xsl:param name="ApplicationID"/><xsl:param name="ApplicationName"/>
-<xsl:param name="FormularID"/><xsl:param name="FormularName"/>
+<xsl:param name="FormularID"/><xsl:param name="FormularName"/><xsl:param name="USE_XPO"/>
 //===============================================================================
 // Microsoft patterns &amp; practices
 // CompositeUI Application Block
@@ -45,7 +45,7 @@ lbDMF - Distributed Multiplatform Framework
 // FITNESS FOR A PARTICULAR PURPOSE.
 //===============================================================================
 
-using <xsl:value-of select="$ApplicationName"/>Common;
+using <xsl:value-of select="$ApplicationName"/>Common<xsl:if test="$USE_XPO='yes'">.XPO</xsl:if>;
 using Microsoft.Practices.CompositeUI;
 using System;
 
