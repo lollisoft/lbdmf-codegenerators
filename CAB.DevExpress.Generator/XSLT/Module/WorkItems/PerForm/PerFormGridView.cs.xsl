@@ -82,26 +82,22 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 		
 		//private <xsl:value-of select="$TableName"/>Service _<xsl:value-of select="$FormularName"/>Service;
 
-<xsl:for-each select="//lbDMF/formulare/formular[@applicationid=$ApplicationID]">
-<xsl:variable name="FormularID" select="@ID"/>
-		private System.Windows.Forms.BindingSource <xsl:value-of select="//lbDMF/formularfields/formular[@formularid=$FormularID][position()=1]/@tablename"/>BindingSource = new System.Windows.Forms.BindingSource();
+<xsl:for-each select="//lbDMF/dbtables/table[@anwendungenid=$ApplicationID]">
+		private System.Windows.Forms.BindingSource <xsl:value-of select="@name"/>BindingSource = new System.Windows.Forms.BindingSource();
 </xsl:for-each>
 
-<xsl:for-each select="//lbDMF/formulare/formular[@applicationid=$ApplicationID]">
-<xsl:variable name="FormularID" select="@ID"/>
-		private <xsl:value-of select="//lbDMF/formularfields/formular[@formularid=$FormularID][position()=1]/@tablename"/>Service _<xsl:value-of select="//lbDMF/formularfields/formular[@formularid=$FormularID][position()=1]/@tablename"/>Service;
+<xsl:for-each select="//lbDMF/dbtables/table[@anwendungenid=$ApplicationID]">
+		private <xsl:value-of select="@name"/>Service _<xsl:value-of select="@name"/>Service;
 </xsl:for-each>
 
 		private readonly DXMenuItem popupMenuItem = new DXMenuItem("Say Hello...");
 
-<xsl:for-each select="//lbDMF/formulare/formular[@applicationid=$ApplicationID]">
-<xsl:variable name="FormularID" select="@ID"/>
-
-		// Make sure our required <xsl:value-of select="//lbDMF/formularfields/formular[@formularid=$FormularID][position()=1]/@tablename"/>Service is available
+<xsl:for-each select="//lbDMF/dbtables/table[@anwendungenid=$ApplicationID]">
+		// Make sure our required <xsl:value-of select="@name"/>Service is available
 		[ServiceDependency]
-		public <xsl:value-of select="//lbDMF/formularfields/formular[@formularid=$FormularID][position()=1]/@tablename"/>Service <xsl:value-of select="//lbDMF/formularfields/formular[@formularid=$FormularID][position()=1]/@tablename"/>Service
+		public <xsl:value-of select="@name"/>Service <xsl:value-of select="@name"/>Service
 		{
-			set { _<xsl:value-of select="//lbDMF/formularfields/formular[@formularid=$FormularID][position()=1]/@tablename"/>Service = value; }
+			set { _<xsl:value-of select="@name"/>Service = value; }
 		}
 </xsl:for-each>
 
@@ -280,15 +276,18 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 
 		private void ReloadData() 
 		{
-			<xsl:value-of select="$FormularName"/>BindingSource.DataSource = _<xsl:value-of select="$FormularName"/>Service.Load();
-            grid<xsl:value-of select="$FormularName"/>.DataSource = <xsl:value-of select="$FormularName"/>BindingSource;
+<xsl:for-each select="//lbDMF/formulare/formular[@ID=$FormularID][@applicationid=$ApplicationID]">
+		<xsl:value-of select="//lbDMF/formularfields/formular[@formularid=$FormularID][position()=1]/@tablename"/>BindingSource.DataSource = _<xsl:value-of select="//lbDMF/formularfields/formular[@formularid=$FormularID][position()=1]/@tablename"/>Service.Load();
+		grid<xsl:value-of select="$FormularName"/>.DataSource = <xsl:value-of select="//lbDMF/formularfields/formular[@formularid=$FormularID][position()=1]/@tablename"/>BindingSource;
+</xsl:for-each>
+
 
 		<xsl:for-each select="//lbDMF/formularfields/formular[@formularid=$FormularID]">
 <xsl:choose>
 	<xsl:when test="@isfk='1'">
-			<xsl:value-of select="@name"/>BindingSource.DataSource = _<xsl:value-of select="@fktable"/>Service.Load();
+			<xsl:value-of select="@fktable"/>BindingSource.DataSource = _<xsl:value-of select="@fktable"/>Service.Load();
 			
-			repositoryItemSearchLookUpEdit<xsl:value-of select="@name"/>.DataSource = <xsl:value-of select="@name"/>BindingSource;
+			repositoryItemSearchLookUpEdit<xsl:value-of select="@name"/>.DataSource = <xsl:value-of select="@fktable"/>BindingSource;
 
 <xsl:variable name="FKTable" select="@fktable"/>
 <xsl:for-each select="//lbDMF/formularfields/formular[@tablename=$FKTable]">
@@ -297,7 +296,7 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 <xsl:choose>
 	<xsl:when test="@isfk='1'">
 			<xsl:value-of select="@fktable"/>BindingSource.DataSource = _<xsl:value-of select="@fktable"/>Service.Load();
-			repositoryItemSearchLookUpEdit<xsl:value-of select="$FKTable"/><xsl:value-of select="@fktable"/>.DataSource = <xsl:value-of select="@name"/>BindingSource;
+			repositoryItemSearchLookUpEdit<xsl:value-of select="$FKTable"/><xsl:value-of select="@name"/>.DataSource = <xsl:value-of select="@fktable"/>BindingSource;
 	</xsl:when>
 </xsl:choose>	
 

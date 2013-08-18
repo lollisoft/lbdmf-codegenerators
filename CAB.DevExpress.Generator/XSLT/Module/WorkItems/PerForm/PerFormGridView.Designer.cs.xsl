@@ -644,7 +644,7 @@ this.grid<xsl:value-of select="$FormularName"/>View.Columns.AddRange(new DevExpr
 			
 <xsl:variable name="FKTable" select="@fktable"/>
 <xsl:for-each select="//lbDMF/formularfields/formular[@tablename=$FKTable]">
-<xsl:variable name="DisplayField" select="@fkname"/> 
+<xsl:variable name="DisplayField1" select="@fkname"/> 
             this.repositoryItemSearchLookUpEdit<xsl:value-of select="$FieldName"/>View.Columns.Add(gridColumnLookup<xsl:value-of select="$FKTable"/><xsl:value-of select="@name"/>);
 <xsl:choose>
 	<xsl:when test="@isfk='1'">
@@ -656,7 +656,7 @@ this.grid<xsl:value-of select="$FormularName"/>View.Columns.AddRange(new DevExpr
             this.gridColumnLookup<xsl:value-of select="$FKTable"/><xsl:value-of select="@name"/>.Visible = true;
             this.gridColumnLookup<xsl:value-of select="$FKTable"/><xsl:value-of select="@name"/>.FieldName = "<xsl:value-of select="@name"/>!";
             this.gridColumnLookup<xsl:value-of select="$FKTable"/><xsl:value-of select="@name"/>.VisibleIndex = <xsl:value-of select="position()-1"/>;
-			this.repositoryItemSearchLookUpEdit<xsl:value-of select="$FKTable"/><xsl:value-of select="@name"/>.DisplayMember = "_<xsl:value-of select="$DisplayField"/>";
+			this.repositoryItemSearchLookUpEdit<xsl:value-of select="$FKTable"/><xsl:value-of select="@name"/>.DisplayMember = "_<xsl:value-of select="$DisplayField1"/>";
 			this.repositoryItemSearchLookUpEdit<xsl:value-of select="$FKTable"/><xsl:value-of select="@name"/>.ValueMember = "This";
 			this.gridColumnLookup<xsl:value-of select="$FKTable"/><xsl:value-of select="@name"/>.ColumnEdit = repositoryItemSearchLookUpEdit<xsl:value-of select="$FKTable"/><xsl:value-of select="@name"/>;
 	</xsl:when>
