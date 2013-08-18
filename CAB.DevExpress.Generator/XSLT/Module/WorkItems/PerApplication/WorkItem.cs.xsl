@@ -88,6 +88,7 @@ using Microsoft.Practices.CompositeUI.SmartParts;
 using DevExpress.XtraEditors;
 using <xsl:value-of select="$ApplicationName"/>Module.Reports;
 using DevExpress.XtraReports.UI;
+using System.IO;
 
 namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-of select="$ApplicationName"/>
 {
@@ -343,7 +344,7 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
             }
 		}
 
-		private void LoadDesigner(ReportType type)
+		private void LoadDesigner(ReportType type, string tag = null)
 		{
             XRDesignRibbonForm form = new XRDesignRibbonForm();
 			var controller = form.DesignMdiController;
@@ -378,7 +379,29 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 			}
 </xsl:for-each>
 			
-			controller.CreateNewReport();
+			if (tag == null || tag == "")
+            {
+                OpenFileDialog openFileDialog1 = new OpenFileDialog();
+                openFileDialog1.InitialDirectory = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments), "<xsl:value-of select="$ApplicationName"/>");
+                openFileDialog1.Filter = "Report files (*.repx)|*.repx|All files (*.*)|*.*";
+                openFileDialog1.FilterIndex = 2;
+                openFileDialog1.RestoreDirectory = true;
+
+                if (openFileDialog1.ShowDialog() == DialogResult.OK)
+                {
+                    tag = openFileDialog1.FileName;
+                }
+            }
+
+            if (tag != null &amp;&amp; tag != "")
+            {
+                controller.OpenReport(XtraReport.FromFile(tag, true));
+            }
+            else 
+            {
+                controller.CreateNewReport();
+            }
+
 			form.DesignDockManager[DesignDockPanelType.FieldList].Show();
 			form.ShowDialog();
 		}
