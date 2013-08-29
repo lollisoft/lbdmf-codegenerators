@@ -3,12 +3,12 @@
 
 [Setup]
 AppName=lbDMF CAB DevExpress Generator Compilation
-AppVerName=lbDMF CAB DevExpress Generator Compilation 1.0.4-stable-rc4
-OutputBaseFilename=lbDMF-CAB-DevExpress-Generator-Compilation-1.0.4-stable-rc4
+AppVerName=lbDMF CAB DevExpress Generator Compilation 1.0.5-rc1
+OutputBaseFilename=lbDMF-CAB-DevExpress-Generator-Compilation-1.0.5-rc1
 AppPublisher=Lothar Behrens
 AppPublisherURL=http://www.lollisoft.de
-AppSupportURL=http://www.lollisoft.de
-AppUpdatesURL=http://www.lollisoft.de
+AppSupportURL=http://www.lollisoft.de/index.php?module=xarpages&func=display&pid=22
+AppUpdatesURL=http://www.lollisoft.de/index.php?module=xarpages&func=display&pid=22
 DefaultDirName={sd}\lbDMF
 DefaultGroupName=lbDMF
 LicenseFile=license-bindist.txt
@@ -27,4 +27,5 @@ Source: "..\..\ReferenzProjekte\CSharp\SmartClientSoftwareFactory\DevExpress\XSL
 [Icons]
 
 [Run]
+Filename: "http://www.lollisoft.de/index.php?module=xarpages&func=display&pid=22"; Flags: shellexec
 
