@@ -69,6 +69,10 @@ lbDMF - Distributed Multiplatform Framework
 <xsl:import href="Common/Common.csproj.xsl"/>
 <xsl:import href="Common/Properties/AssemblyInfo.cs.xsl"/>
 
+<xsl:import href="Security/Security.csproj.xsl"/>
+<xsl:import href="Security/Properties/AssemblyInfo.cs.xsl"/>
+<xsl:import href="Security/Authorization/AuthorizationRoleProvider.cs.xsl"/>
+
 <xsl:import href="Common/BusinessEntities/Entity.cs.xsl"/>
 <xsl:import href="Common/BusinessEntities/XPOEntity.cs.xsl"/>
 <xsl:import href="Common/BusinessEntities/XPOLightEntity.cs.xsl"/>
@@ -182,6 +186,7 @@ lbDMF - Distributed Multiplatform Framework
 
 <xsl:output method="text" indent="no"/>
 
+<xsl:variable name="USE_AUTH" select="'yes'"/>
 
 <xsl:variable name="USE_XPO" select="'yes'"/>
 
@@ -467,8 +472,32 @@ InternalDBName <xsl:value-of select="$InternalDBName"/>
 </xsl:call-template>
 </exsl:document>
 
-<exsl:document href="DevExpressSmartClient/{$ApplicationName}/Common/IShowInShell.cs" method="text">
-<xsl:call-template name="IShowInShell.cs">
+<exsl:document href="DevExpressSmartClient/{$ApplicationName}/Security/{$ApplicationName}Security.csproj" method="text">
+<xsl:call-template name="Security.csproj">
+		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
+		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
+		<xsl:with-param name="USE_AUTH" select="$USE_AUTH"/>
+		<xsl:with-param name="AUTH_METHOD" select="'Enterprise Library'"/>
+		<xsl:with-param name="DevExpressVersion" select="$DEVExpressVersion"/>
+		<xsl:with-param name="DevExpressFileVersion" select="$DEVExpressFileVersion"/>
+		<xsl:with-param name="USE_XPO" select="$USE_XPO"/>
+		<xsl:with-param name="OldToolsVersion" select="$OldToolsVersion"/>
+		<xsl:with-param name="TargetFrameworkVersion" select="$TargetFrameworkVersion"/>
+</xsl:call-template>
+</exsl:document>
+
+<xsl:if test="$USE_AUTH='yes'">
+<exsl:document href="DevExpressSmartClient/{$ApplicationName}/Security/Authorization/{$ApplicationName}Authorization.cs" method="text">
+<xsl:call-template name="AuthorizationRoleProvider.cs">
+		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
+		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
+</xsl:call-template>
+</exsl:document>
+</xsl:if>
+
+
+<exsl:document href="DevExpressSmartClient/{$ApplicationName}/Security/Properties/AssemblyInfo.cs" method="text">
+<xsl:call-template name="Security.AssemblyInfo.cs">
 		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
 		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
 </xsl:call-template>
@@ -478,11 +507,20 @@ InternalDBName <xsl:value-of select="$InternalDBName"/>
 <xsl:call-template name="Common.csproj">
 		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
 		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
+		<xsl:with-param name="USE_AUTH" select="$USE_AUTH"/>
+		<xsl:with-param name="AUTH_METHOD" select="'Enterprise Library'"/>
 		<xsl:with-param name="DevExpressVersion" select="$DEVExpressVersion"/>
 		<xsl:with-param name="DevExpressFileVersion" select="$DEVExpressFileVersion"/>
 		<xsl:with-param name="USE_XPO" select="$USE_XPO"/>
 		<xsl:with-param name="OldToolsVersion" select="$OldToolsVersion"/>
 		<xsl:with-param name="TargetFrameworkVersion" select="$TargetFrameworkVersion"/>
+</xsl:call-template>
+</exsl:document>
+
+<exsl:document href="DevExpressSmartClient/{$ApplicationName}/Common/IShowInShell.cs" method="text">
+<xsl:call-template name="IShowInShell.cs">
+		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
+		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
 </xsl:call-template>
 </exsl:document>
 

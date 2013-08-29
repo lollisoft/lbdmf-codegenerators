@@ -57,6 +57,9 @@ using <xsl:value-of select="$ApplicationName"/>Module.Properties;
 using System.Drawing;
 using System.IO;
 using Microsoft.Practices.CompositeUI.Commands;
+using Microsoft.Practices.EnterpriseLibrary.Security;
+using System.Security.Principal;
+using System.Threading;
 
 namespace <xsl:value-of select="$ApplicationName"/>Module
 {
@@ -202,6 +205,21 @@ namespace <xsl:value-of select="$ApplicationName"/>Module
                 workItem.UIExtensionSites[<xsl:value-of select="$ApplicationName"/>Ribbon].Add&lt;RibbonPageGroup&gt;(ribbonCRUDReportGroup);
                 workItem.UIExtensionSites.RegisterSite(<xsl:value-of select="$ApplicationName"/>RibbonCRUDReportGroup, ribbonCRUDReportGroup);
 
+                IAuthorizationProvider authorizationProvider = null;
+				IPrincipal principal = null;
+
+				try {
+					authorizationProvider = AuthorizationFactory.GetAuthorizationProvider("Custom Authorization Provider");
+				}
+				catch (Exception e)
+				{
+				
+				}
+				finally
+				{
+	                principal = new GenericPrincipal(Thread.CurrentPrincipal.Identity, new string[]{"Manager"});
+				}
+				
 <xsl:for-each select="formulare/formular[@applicationid=$ApplicationID][@typid='1']">
 <xsl:variable name="FormularID" select="@ID"/>
 <xsl:variable name="tempFormularName" select="@name"/>
@@ -232,16 +250,26 @@ namespace <xsl:value-of select="$ApplicationName"/>Module
 
                 //<xsl:value-of select="$FormularName"/>
                 const string <xsl:value-of select="$FormularName"/> = "<xsl:value-of select="@menuname"/>";
-                var btn<xsl:value-of select="$FormularName"/> = new BarButtonItem
-                {
-                    Caption = <xsl:value-of select="$FormularName"/>,
-                    Hint = "<xsl:value-of select="@menuhilfe"/>",
-                    Glyph = Resources.<xsl:value-of select="$FormularName"/>,
-                    LargeGlyph = Resources.<xsl:value-of select="$FormularName"/>,
-                    //ItemShortcut = new BarShortcut(Keys.Control | Keys.A)
-                };
+				var btn<xsl:value-of select="$FormularName"/> = new BarButtonItem
+				{
+					Caption = <xsl:value-of select="$FormularName"/>,
+					Hint = "<xsl:value-of select="@menuhilfe"/>",
+					Glyph = Resources.<xsl:value-of select="$FormularName"/>,
+					LargeGlyph = Resources.<xsl:value-of select="$FormularName"/>,
+					//ItemShortcut = new BarShortcut(Keys.Control | Keys.A)
+				};
 
-                createCommandButton(<xsl:value-of select="$ApplicationName"/>RibbonGroup, <xsl:value-of select="$FormularName"/>, btn<xsl:value-of select="$FormularName"/>, "<xsl:value-of select="$RibbonPageName"/>", "<xsl:value-of select="$RibbonGroupName"/>");
+                if (authorizationProvider != null &amp;&amp; authorizationProvider.Authorize(principal, <xsl:value-of select="$FormularName"/>)) 
+                {
+					createCommandButton(<xsl:value-of select="$ApplicationName"/>RibbonGroup, <xsl:value-of select="$FormularName"/>, btn<xsl:value-of select="$FormularName"/>, "<xsl:value-of select="$RibbonPageName"/>", "<xsl:value-of select="$RibbonGroupName"/>");
+				} else 
+				{
+					// Fallback bis es geht
+					if (authorizationProvider == null) 
+					{
+						createCommandButton(<xsl:value-of select="$ApplicationName"/>RibbonGroup, <xsl:value-of select="$FormularName"/>, btn<xsl:value-of select="$FormularName"/>, "<xsl:value-of select="$RibbonPageName"/>", "<xsl:value-of select="$RibbonGroupName"/>");
+					}
+				}
 </xsl:for-each>
 
             CreateBarButtonItem(<xsl:value-of select="$ApplicationName"/>RibbonCRUDGroup, "Save", Resources.CommitRow, ref editMenuItemSave);

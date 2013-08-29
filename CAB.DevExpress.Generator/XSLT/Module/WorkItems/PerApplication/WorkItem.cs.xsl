@@ -344,7 +344,12 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
             }
 		}
 
-		private void LoadDesigner(ReportType type, string tag = null)
+		private void LoadDesigner(ReportType type)
+		{
+			LoadDesigner(type, null);
+		}
+
+		private void LoadDesigner(ReportType type, string tag)
 		{
             XRDesignRibbonForm form = new XRDesignRibbonForm();
 			var controller = form.DesignMdiController;

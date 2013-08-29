@@ -35,9 +35,16 @@ lbDMF - Distributed Multiplatform Framework
 <xsl:param name="ApplicationID"/><xsl:param name="ApplicationName"/>&lt;?xml version="1.0" encoding="utf-8"?&gt;
 &lt;configuration&gt;
 	&lt;configSections&gt;
+		&lt;section name="securityConfiguration" type="Microsoft.Practices.EnterpriseLibrary.Security.Configuration.SecuritySettings, Microsoft.Practices.EnterpriseLibrary.Security, Version=4.1.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35" /&gt;
 		&lt;section name="shellitems" type="<xsl:value-of select="$ApplicationName"/>Shell.ShellItemsSection, <xsl:value-of select="$ApplicationName"/>Shell" /&gt;
 		&lt;section name="CompositeUI" type="Microsoft.Practices.CompositeUI.Configuration.SettingsSection, Microsoft.Practices.CompositeUI" allowExeDefinition="MachineToLocalUser" /&gt;
 	&lt;/configSections&gt;
+	&lt;securityConfiguration defaultAuthorizationInstance="" defaultSecurityCacheInstance=""&gt;
+		&lt;authorizationProviders&gt;
+		&lt;add type="<xsl:value-of select="$ApplicationName"/>Security.Authorization.<xsl:value-of select="$ApplicationName"/>Authorization, <xsl:value-of select="$ApplicationName"/>Security, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null"
+        name="Custom Authorization Provider" /&gt;
+		&lt;/authorizationProviders&gt;
+	&lt;/securityConfiguration&gt;
 	&lt;CompositeUI&gt;
 		&lt;!--&lt;visualizer&gt;
 			&lt;add type="SampleVisualizations.WorkItemVisualization, SampleVisualizations" /&gt;
