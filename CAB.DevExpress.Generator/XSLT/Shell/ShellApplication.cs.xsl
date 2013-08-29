@@ -55,9 +55,57 @@ using DevExpress.XtraBars.Ribbon;
 using DevExpress.XtraEditors;
 using Microsoft.Practices.CompositeUI;
 using Microsoft.Practices.CompositeUI.WinForms;
+using Microsoft.Practices.CompositeUI.Services;
+using System.Security.Principal;
+using lbDMFManagerModule.Services;
+using System.IO;
 
 namespace <xsl:value-of select="$ApplicationName"/>Shell
 {
+    public class lbDMFManagerAuthenticationService : IAuthenticationService
+    {
+        usersService _usersService;
+
+        public lbDMFManagerAuthenticationService()
+        {
+            lbDMFManagerModule.lbDMFManagerModuleInit.InitDAL();
+
+			// Important after InitDAL!
+			_usersService = new usersService();
+            _usersService.Load();
+        }
+
+        public void Authenticate()
+        {
+			LoginForm loginForm = new LoginForm();
+
+			loginForm.OnValidateLogin += ValidateLogin;
+			 
+            if (loginForm.ShowDialog() == System.Windows.Forms.DialogResult.OK)
+            {
+                // Create a principal to use for new threads.
+                IIdentity identity = new GenericIdentity(loginForm.User);
+                IPrincipal principal = new GenericPrincipal(identity, null);
+                AppDomain.CurrentDomain.SetThreadPrincipal(principal);
+            }
+		}
+		
+		bool ValidateLogin(string user, string pass)
+        {
+            int count = _usersService.Count();
+
+            for (int i = 0; i &lt; count; i++)
+            {
+                if (_usersService.GetByIndex(i)._userid == user &amp;&amp; _usersService.GetByIndex(i)._passwort == pass) 
+                {
+                    return true;
+                }
+            }
+
+            return false;
+        }
+    }
+
 #if UseRibbonForm
     public class <xsl:value-of select="$ApplicationName"/>ShellApplication : XtraFormApplication&lt;WorkItem, <xsl:value-of select="$ApplicationName"/>ShellRibbonForm&gt;
 #else
@@ -74,6 +122,18 @@ namespace <xsl:value-of select="$ApplicationName"/>Shell
             new <xsl:value-of select="$ApplicationName"/>ShellApplication().Run();
         }
 
+		
+        protected override void AddServices()
+        {
+            base.AddServices();
+
+            RootWorkItem.Services.Remove&lt;IAuthenticationService&gt;();
+
+            lbDMFManagerAuthenticationService lbDMFManagerAuthenticationService = new lbDMFManagerAuthenticationService();
+
+            RootWorkItem.Services.Add&lt;IAuthenticationService&gt;(lbDMFManagerAuthenticationService);
+        }
+		
         // This method is called just after your shell has been created (the root work item
         // also exists). Here, you might want to:
         //   - Attach UIElementManagers

@@ -537,6 +537,7 @@ InternalDBName <xsl:value-of select="$InternalDBName"/>
 		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
 		<xsl:with-param name="DevExpressVersion" select="$DEVExpressVersion"/>
 		<xsl:with-param name="DevExpressFileVersion" select="$DEVExpressFileVersion"/>
+		<xsl:with-param name="USE_AUTH" select="$USE_AUTH"/>
 		<xsl:with-param name="USE_XPO" select="$USE_XPO"/>
 		<xsl:with-param name="DB_ENGINE" select="$DB_ENGINE"/>
 		<xsl:with-param name="OldToolsVersion" select="$OldToolsVersion"/>

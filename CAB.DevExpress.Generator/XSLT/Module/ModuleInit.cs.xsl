@@ -69,10 +69,18 @@ namespace <xsl:value-of select="$ApplicationName"/>Module
 
 	public class <xsl:value-of select="$ApplicationName"/>ModuleInit : ModuleInit
 	{
-        private static void InitDAL()
+		protected static bool _DALInitialized = false;
+        public static void InitDAL()
         {
+			if (_DALInitialized)
+				return;
+			
+			_DALInitialized = true;
+				
 			try 
 			{
+			
+			
 <xsl:if test="$USE_XPO='yes'">
 				DevExpress.Xpo.XpoDefault.DataLayer = DevExpress.Xpo.XpoDefault.GetDataLayer(
 <xsl:if test="$DB_ENGINE='postgresql'">

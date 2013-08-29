@@ -36,18 +36,59 @@ lbDMF - Distributed Multiplatform Framework
 using Microsoft.Practices.EnterpriseLibrary.Common.Configuration;
 using Microsoft.Practices.EnterpriseLibrary.Security;
 using Microsoft.Practices.EnterpriseLibrary.Security.Configuration;
+using System.Collections.Specialized;
+using lbDMFManagerModule.Services;
 
 namespace <xsl:value-of select="$ApplicationName"/>Security.Authorization
 {
 	[ConfigurationElementType(typeof(CustomAuthorizationProviderData))]
 	public class <xsl:value-of select="$ApplicationName"/>Authorization : AuthorizationProvider
 	{
+        usersService usersService;
+        user_anwendungenService user_anwendungenService;
+
+        public lbDMFManagerAuthorization(NameValueCollection attributes) 
+        {
+            usersService = new usersService();
+            user_anwendungenService = new user_anwendungenService();
+
+            usersService.Load();
+            user_anwendungenService.Load();
+        }
+		
         public override bool Authorize(System.Security.Principal.IPrincipal principal, string context)
         {
             bool authorized = false;
             string name = principal.Identity.Name;
+            int count = usersService.Count();
 
-            return authorized;
+            for (int i = 0; i &lt; count; i++)
+            {
+				// Domain user must exist in users
+				if (usersService.GetByIndex(i)._userid == name) 
+                {
+                    int uacount = user_anwendungenService.Count();
+
+					// If user is connected to the application, full access is granted
+                    for (int ii = 0; ii &lt; uacount; ii++)
+                    {
+                        if (user_anwendungenService.GetByIndex(ii).userid.ID == usersService.GetByIndex(i).ID) 
+                        {
+							// No further role management is implemented.
+                            return true;
+                        }
+                    }
+
+					// Initially only the user management is allowed, thus the domain user must at least exist.
+                    if (context == "Benutzer verwalten")
+                        return true;
+
+                    if (context == "AnwendungenBenutzer verwalten")
+                        return true;
+                }
+            }
+
+			return authorized;
         }
 	}
 

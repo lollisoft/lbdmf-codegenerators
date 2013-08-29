@@ -85,14 +85,18 @@ lbDMF - Distributed Multiplatform Framework
   &lt;/PropertyGroup&gt;
   &lt;ItemGroup&gt;
 <xsl:if test="$USE_AUTH='yes'">
-    &lt;Reference Include="Microsoft.Practices.EnterpriseLibrary.Common, Version=4.1.0.0, Culture=neutral, processorArchitecture=MSIL"&gt;
+    &lt;Reference Include="Microsoft.Practices.EnterpriseLibrary.Common, Version=3.1.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL"&gt;
       &lt;SpecificVersion&gt;False&lt;/SpecificVersion&gt;
-      &lt;HintPath&gt;..\..\..\Blocks\bin\Microsoft.Practices.EnterpriseLibrary.Common.dll&lt;/HintPath&gt;
+      &lt;HintPath&gt;..\..\..\Lib\Microsoft.Practices.EnterpriseLibrary.Common.dll&lt;/HintPath&gt;
     &lt;/Reference&gt;
-    &lt;Reference Include="Microsoft.Practices.EnterpriseLibrary.Security, Version=4.1.0.0, Culture=neutral, processorArchitecture=MSIL"&gt;
+    &lt;Reference Include="Microsoft.Practices.EnterpriseLibrary.Security, Version=3.1.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL"&gt;
       &lt;SpecificVersion&gt;False&lt;/SpecificVersion&gt;
-      &lt;HintPath&gt;..\..\..\Blocks\bin\Microsoft.Practices.EnterpriseLibrary.Security.dll&lt;/HintPath&gt;
+      &lt;HintPath&gt;..\..\..\Lib\Microsoft.Practices.EnterpriseLibrary.Security.dll&lt;/HintPath&gt;
     &lt;/Reference&gt;
+</xsl:if>
+    &lt;Reference Include="DevExpress.Data.<xsl:value-of select="$DevExpressFileVersion"/>, Version=<xsl:value-of select="$DevExpressVersion"/>, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" /&gt;
+<xsl:if test="$USE_XPO='yes'">
+    &lt;Reference Include="DevExpress.Xpo.<xsl:value-of select="$DevExpressFileVersion"/>, Version=<xsl:value-of select="$DevExpressVersion"/>, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" /&gt;
 </xsl:if>
     &lt;Reference Include="System" /&gt;
     &lt;Reference Include="System.configuration" /&gt;
@@ -106,6 +110,16 @@ lbDMF - Distributed Multiplatform Framework
 <xsl:if test="$USE_AUTH='yes'">
     &lt;Compile Include="Authorization\<xsl:value-of select="$ApplicationName"/>Authorization.cs" /&gt;
 </xsl:if>
+  &lt;/ItemGroup&gt;
+  &lt;ItemGroup&gt;
+    &lt;ProjectReference Include="..\Common\lbDMFManagerCommon.csproj"&gt;
+      &lt;Project&gt;{5461523C-4DCE-4672-BC72-7F0C99501F43}&lt;/Project&gt;
+      &lt;Name&gt;lbDMFManagerCommon&lt;/Name&gt;
+    &lt;/ProjectReference&gt;
+    &lt;ProjectReference Include="..\Module\Module.csproj"&gt;
+      &lt;Project&gt;{F5E262B3-2535-4579-B2A6-3FC5BD45EABB}&lt;/Project&gt;
+      &lt;Name&gt;Module&lt;/Name&gt;
+    &lt;/ProjectReference&gt;
   &lt;/ItemGroup&gt;
   &lt;Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" /&gt;
 &lt;/Project&gt;

@@ -34,6 +34,7 @@ lbDMF - Distributed Multiplatform Framework
 <xsl:template name="Module.csproj">
 <xsl:param name="ApplicationID"/><xsl:param name="ApplicationName"/>
 <xsl:param name="OldToolsVersion"/>
+<xsl:param name="USE_AUTH"/>
 <xsl:param name="TargetFrameworkVersion"/>
 <xsl:param name="DevExpressFileVersion"/>
 <xsl:param name="DevExpressVersion"/>
@@ -124,6 +125,7 @@ lbDMF - Distributed Multiplatform Framework
       &lt;SpecificVersion&gt;False&lt;/SpecificVersion&gt;
       &lt;HintPath&gt;..\..\..\Lib\Microsoft.Practices.ObjectBuilder.dll&lt;/HintPath&gt;
     &lt;/Reference&gt;
+<xsl:if test="$USE_AUTH='yes'">
     &lt;Reference Include="Microsoft.Practices.EnterpriseLibrary.Common, Version=3.1.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL"&gt;
       &lt;SpecificVersion&gt;False&lt;/SpecificVersion&gt;
       &lt;HintPath&gt;..\..\..\Lib\Microsoft.Practices.EnterpriseLibrary.Common.dll&lt;/HintPath&gt;
@@ -132,6 +134,7 @@ lbDMF - Distributed Multiplatform Framework
       &lt;SpecificVersion&gt;False&lt;/SpecificVersion&gt;
       &lt;HintPath&gt;..\..\..\Lib\Microsoft.Practices.EnterpriseLibrary.Security.dll&lt;/HintPath&gt;
     &lt;/Reference&gt;
+</xsl:if>
     &lt;Reference Include="System" /&gt;
     &lt;Reference Include="System.Data" /&gt;
     &lt;Reference Include="System.Design" /&gt;
