@@ -230,6 +230,10 @@ lbDMF - Distributed Multiplatform Framework
       &lt;Project&gt;{F5E262B3-2535-4579-B2A6-3FC5BD45EABB}&lt;/Project&gt;
       &lt;Name&gt;<xsl:value-of select="$ApplicationName"/>Module&lt;/Name&gt;
     &lt;/ProjectReference&gt;
+    &lt;ProjectReference Include="..\Security\<xsl:value-of select="$ApplicationName"/>Security.csproj"&gt;
+      &lt;Project&gt;{5461523c-4dce-4672-bc72-7f0c99501f44}&lt;/Project&gt;
+      &lt;Name&gt;<xsl:value-of select="$ApplicationName"/>Security&lt;/Name&gt;
+    &lt;/ProjectReference&gt;
   &lt;/ItemGroup&gt;
   &lt;ItemGroup&gt;
     &lt;Content Include="ProfileCatalog.xml"&gt;

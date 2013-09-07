@@ -37,23 +37,114 @@ using Microsoft.Practices.EnterpriseLibrary.Common.Configuration;
 using Microsoft.Practices.EnterpriseLibrary.Security;
 using Microsoft.Practices.EnterpriseLibrary.Security.Configuration;
 using System.Collections.Specialized;
-using lbDMFManagerModule.Services;
+using DevExpress.Xpo;
 
 namespace <xsl:value-of select="$ApplicationName"/>Security.Authorization
 {
+	public class SecurityUsers : XPLiteObject
+	{
+		public SecurityUsers() : base()
+		{
+			// This constructor is used when an object is loaded from a persistent storage. 
+			// Do not place any code here. 
+		}
+		
+		public SecurityUsers(Session session)
+			: base(session)
+		{
+			// This constructor is used when an object is loaded from a persistent storage. 
+			// Do not place any code here. 
+		}
+
+	    public override void AfterConstruction()
+		{
+			base.AfterConstruction();
+			// Place here your initialization code. 
+		}
+
+        int _id;
+
+        [Key(true)]
+        public int ID
+        {
+            get { return _id; }
+            set { SetPropertyValue&lt;int&gt;("ID", ref _id, value); }
+        }
+
+		[Persistent("name")]
+		[DisplayName("Name")]
+		public string _name { get; set; }
+			
+		[Persistent("vorname")]
+		[DisplayName("Vorname")]
+		public string _vorname { get; set; }
+			
+		[Persistent("userid")]
+		[DisplayName("Userid")]
+		public string _userid { get; set; }
+			
+		[Persistent("passwort")]
+		[DisplayName("Passwort")]
+		public string _passwort { get; set; }
+	}
+
+	public class usersService
+	{
+		XPCollection&lt;SecurityUsers&gt; collusers = new XPCollection&lt;SecurityUsers&gt;();
+		public XPCollection&lt;SecurityUsers&gt; Load()
+		{
+			int AccountIDValue = 1;
+
+			collusers.DeleteObjectOnRemove = true;
+            collusers.Reload();
+		
+            if (collusers.Count == 0)
+			{
+				SecurityUsers defaultAdminUser = new SecurityUsers();
+				defaultAdminUser._name = "System";
+				defaultAdminUser._vorname = "Administrator";
+				defaultAdminUser._userid = "admin";
+				//TODO: Define your products secret default password.
+				defaultAdminUser._passwort = "";
+				
+				defaultAdminUser.Save();
+				
+                collusers.Reload();
+                collusers.Load();
+			}
+
+			return collusers;
+		}
+
+		public usersService()
+		{
+			int AccountIDValue = 1;
+
+            collusers.Load();
+		}
+
+		public int Count()
+		{
+            return collusers.Count;
+		}
+		
+		public SecurityUsers GetByIndex(int index)
+		{
+            return collusers[index];;
+		}
+
+	}
+
 	[ConfigurationElementType(typeof(CustomAuthorizationProviderData))]
 	public class <xsl:value-of select="$ApplicationName"/>Authorization : AuthorizationProvider
 	{
         usersService usersService;
-        user_anwendungenService user_anwendungenService;
 
-        public lbDMFManagerAuthorization(NameValueCollection attributes) 
+        public <xsl:value-of select="$ApplicationName"/>Authorization(NameValueCollection attributes) 
         {
             usersService = new usersService();
-            user_anwendungenService = new user_anwendungenService();
 
             usersService.Load();
-            user_anwendungenService.Load();
         }
 		
         public override bool Authorize(System.Security.Principal.IPrincipal principal, string context)
@@ -64,27 +155,11 @@ namespace <xsl:value-of select="$ApplicationName"/>Security.Authorization
 
             for (int i = 0; i &lt; count; i++)
             {
+				SecurityUsers user = usersService.GetByIndex(i);
 				// Domain user must exist in users
-				if (usersService.GetByIndex(i)._userid == name) 
+				if (user._userid == name) 
                 {
-                    int uacount = user_anwendungenService.Count();
-
-					// If user is connected to the application, full access is granted
-                    for (int ii = 0; ii &lt; uacount; ii++)
-                    {
-                        if (user_anwendungenService.GetByIndex(ii).userid.ID == usersService.GetByIndex(i).ID) 
-                        {
-							// No further role management is implemented.
-                            return true;
-                        }
-                    }
-
-					// Initially only the user management is allowed, thus the domain user must at least exist.
-                    if (context == "Benutzer verwalten")
-                        return true;
-
-                    if (context == "AnwendungenBenutzer verwalten")
-                        return true;
+                    return true;
                 }
             }
 

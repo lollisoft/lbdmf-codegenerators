@@ -57,7 +57,7 @@ using Microsoft.Practices.CompositeUI;
 using Microsoft.Practices.CompositeUI.WinForms;
 using Microsoft.Practices.CompositeUI.Services;
 using System.Security.Principal;
-using lbDMFManagerModule.Services;
+using <xsl:value-of select="$ApplicationName"/>Security.Authorization;
 using System.IO;
 
 namespace <xsl:value-of select="$ApplicationName"/>Shell
@@ -68,7 +68,7 @@ namespace <xsl:value-of select="$ApplicationName"/>Shell
 
         public lbDMFManagerAuthenticationService()
         {
-            lbDMFManagerModule.lbDMFManagerModuleInit.InitDAL();
+            <xsl:value-of select="$ApplicationName"/>Module.<xsl:value-of select="$ApplicationName"/>ModuleInit.InitDAL();
 
 			// Important after InitDAL!
 			_usersService = new usersService();
