@@ -1,0 +1,7 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ServiceConfiguration serviceName="CustomAuthenticationService.Azure" xmlns="http://schemas.microsoft.com/ServiceHosting/2008/10/ServiceConfiguration" osFamily="1" osVersion="*" schemaVersion="2013-10.2.2">
+  <Role name="CustomAuthenticationService">
+    <Instances count="1" />
+    <ConfigurationSettings></ConfigurationSettings>
+  </Role>
+</ServiceConfiguration>
