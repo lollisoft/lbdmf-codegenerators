@@ -1,0 +1,42 @@
+<div data-options="dxView : { name: 'ContactEdit', title: 'Contact' } ">
+    <div data-bind="dxCommand: { action: handleSave, id: 'save', title: 'Save', icon: 'save' }"></div>
+    <div data-options="dxContent : { targetPlaceholder: 'myheader' } ">
+        <div data-bind="dxToolbar: {
+    items: [
+            { align: 'center', text: 'Contact' },
+            { align: 'right', widget: 'button', options: { text: 'Save', clickAction: handleSave, icon: 'save' } },
+            { align: 'left', widget: 'button', options: { text: 'Cancel', clickAction: '#_back', icon: 'close' } }
+    ]
+}">
+        </div>
+    </div>
+    <div data-options="dxContent : { targetPlaceholder: 'content' } ">
+        <div data-bind="dxScrollView: {}">
+            <div class="dx-fieldset">
+                <div class="dx-field">
+                    <div class="dx-field-label">FirstName: </div>
+                    <div class="dx-field-value" data-bind="dxTextBox: { value: contact.FirstName, placeholder: 'Enter firstname' }"></div>
+                </div>
+                <div class="dx-field">
+                    <div class="dx-field-label">LastName: </div>
+                    <div class="dx-field-value" data-bind="dxTextBox: { value: contact.LastName, placeholder: 'Enter lastname' }"></div>
+                </div>
+                <div class="dx-field">
+                    <div class="dx-field-label">Email: </div>
+                    <div class="dx-field-value" data-bind="dxTextBox: { value: contact.Email, placeholder: 'Enter email' }"></div>
+                </div>
+                <div id="overlay" data-bind="dxOverlay: {}">
+                    <div data-bind="text: ErrorMessage"></div>
+                    <div id="hideButton" data-bind="dxButton: { text: 'Close', clickAction: hideOverlay }"></div>
+                </div>
+            </div>
+            <br>
+            <br>
+        </div>
+        <div id="saveSuccessful" data-bind="dxPopup: { width: 270, height: 150, title: 'Data saved' }">
+            <div class="msg">The changes jou have made, are successfully saved</div>
+            <div class="msg-button-left" data-bind="dxButton: { text: 'Ok', clickAction: handleSaveSuccessful }"></div>
+            <div class="msg-button-right" data-bind="dxButton: { text: 'Do not notify', clickAction: doNotNotify }"></div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,25 @@
+
+<div data-options="dxView : { name: 'Contact', title: 'Contacts', targetFrame: 'navigation' } " >
+    <div data-bind="dxCommand: { action: '#ContactEdit', id: 'create', title: 'Add', icon: 'plus' }"></div>
+    <div data-options="dxContent : { targetPlaceholder: 'myheader' } " >
+        <div data-bind="dxToolbar: { items: [
+                { align: 'center', text: 'Contacts' },
+                { align: 'right', widget: 'button', options: { title: 'Add', icon: 'plus', clickAction: '#ContactEdit' } },
+                { align: 'left', widget: 'button', options: { text: 'Log Off', clickAction: handleLogOffClick } }
+            ] }">
+        </div>
+    </div>
+    <div  data-options="dxContent : { targetPlaceholder: 'content' } " >             
+        <div data-bind="dxList: { dataSource: dataSource, pullRefreshEnabled: true }">
+          <div data-bind="dxAction: '#ContactDetails/{oid}'" data-options="dxTemplate : { name: 'item' } " >
+                <div class="contact-icon">
+                    <img data-bind="attr: { src: ($data.Photo) }" width="60" height="60" />
+                </div>
+                <div class="contact-info">
+                    <div class="contact-FirstName" data-bind="text: $data.FirstName"></div>
+                    <div class="contact-LastName" data-bind="text: $data.LastName"></div>
+                </div>
+          </div>                  
+        </div>
+    </div>
+</div>
