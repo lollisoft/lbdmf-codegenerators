@@ -113,6 +113,10 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
             this.text<xsl:value-of select="@name"/> = new DevExpress.XtraEditors.MemoEdit();
             this.layoutControlItem<xsl:value-of select="@name"/> = new DevExpress.XtraLayout.LayoutControlItem();
 	</xsl:when>
+	<xsl:when test="@dbtype='Richtext'">
+            this.rich<xsl:value-of select="@name"/> = new DevExpress.XtraRichEdit.RichEditControl();
+            this.layoutControlItem<xsl:value-of select="@name"/> = new DevExpress.XtraLayout.LayoutControlItem();
+	</xsl:when>
 	<xsl:otherwise>
             this.text<xsl:value-of select="@name"/> = new DevExpress.XtraEditors.TextEdit();
             this.layoutControlItem<xsl:value-of select="@name"/> = new DevExpress.XtraLayout.LayoutControlItem();
@@ -140,8 +144,15 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 	<xsl:when test="@isfk='1'">
 	</xsl:when>
 	<xsl:otherwise>
+		<xsl:choose>
+			<xsl:when test="@dbtype!='Richtext'">
             ((System.ComponentModel.ISupportInitialize)(this.text<xsl:value-of select="@name"/>.Properties)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.layoutControlItem<xsl:value-of select="@name"/>)).BeginInit();
+			</xsl:when>
+			<xsl:when test="@dbtype='Richtext'">
+            ((System.ComponentModel.ISupportInitialize)(this.layoutControlItem<xsl:value-of select="@name"/>)).BeginInit();
+			</xsl:when>
+		</xsl:choose>	
 	</xsl:otherwise>
 </xsl:choose>
 </xsl:for-each>
@@ -241,6 +252,8 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 	<xsl:when test="@isfk='1'">
 	</xsl:when>
 	<xsl:otherwise>
+		<xsl:choose>
+			<xsl:when test="@dbtype!='Richtext'">
             // 
             // text<xsl:value-of select="@name"/>
             // 
@@ -250,7 +263,6 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
             this.text<xsl:value-of select="@name"/>.Size = new System.Drawing.Size(122, <xsl:value-of select="position()*30+40"/>);
             this.text<xsl:value-of select="@name"/>.StyleController = this.layoutControl1;
             this.text<xsl:value-of select="@name"/>.TabIndex = <xsl:value-of select="position()"/>;
-
             // 
             // layoutControlItem<xsl:value-of select="@name"/>
             // 
@@ -262,6 +274,32 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
             this.layoutControlItem<xsl:value-of select="@name"/>.Size = new System.Drawing.Size(130, 30);
             this.layoutControlItem<xsl:value-of select="@name"/>.Text = "<xsl:value-of select="@name"/>:";
             this.layoutControlItem<xsl:value-of select="@name"/>.TextSize = new System.Drawing.Size(60, 13);
+			</xsl:when>
+			<xsl:when test="@dbtype='Richtext'">
+            // 
+            // rich<xsl:value-of select="@name"/>
+            // 
+            this.rich<xsl:value-of select="@name"/>.DataBindings.Add(new System.Windows.Forms.Binding("RtfText", this.<xsl:value-of select="$FormularName"/>BindingSource, "_<xsl:value-of select="@name"/>", true));
+            this.rich<xsl:value-of select="@name"/>.Location = new System.Drawing.Point(99, 173);
+            this.rich<xsl:value-of select="@name"/>.MenuManager = this.barManager1;
+            this.rich<xsl:value-of select="@name"/>.Name = "rich<xsl:value-of select="@name"/>";
+            this.rich<xsl:value-of select="@name"/>.Options.Fields.UseCurrentCultureDateTimeFormat = false;
+            this.rich<xsl:value-of select="@name"/>.Options.MailMerge.KeepLastParagraph = false;
+            this.rich<xsl:value-of select="@name"/>.Size = new System.Drawing.Size(281, 20);
+            this.rich<xsl:value-of select="@name"/>.TabIndex = 6;
+            // 
+            // layoutControlItem<xsl:value-of select="@name"/>
+            // 
+            this.layoutControlItem<xsl:value-of select="@name"/>.Control = this.rich<xsl:value-of select="@name"/>;
+            this.layoutControlItem<xsl:value-of select="@name"/>.CustomizationFormText = "<xsl:value-of select="@name"/>";
+            this.layoutControlItem<xsl:value-of select="@name"/>.Location = new System.Drawing.Point(64, <xsl:value-of select="position()*30+40"/>);
+            this.layoutControlItem<xsl:value-of select="@name"/>.Name = "<xsl:value-of select="@name"/>";
+            this.layoutControlItem<xsl:value-of select="@name"/>.Padding = new DevExpress.XtraLayout.Utils.Padding(5, 5, 5, 5);
+            this.layoutControlItem<xsl:value-of select="@name"/>.Size = new System.Drawing.Size(130, 30);
+            this.layoutControlItem<xsl:value-of select="@name"/>.Text = "<xsl:value-of select="@name"/>:";
+            this.layoutControlItem<xsl:value-of select="@name"/>.TextSize = new System.Drawing.Size(60, 13);
+			</xsl:when>
+		</xsl:choose>
 	</xsl:otherwise>
 </xsl:choose>
 </xsl:for-each>
@@ -292,7 +330,14 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 	<xsl:when test="@isfk='1'">
 	</xsl:when>
 	<xsl:otherwise>
+		<xsl:choose>
+			<xsl:when test="@dbtype!='Richtext'">
             this.layoutControl1.Controls.Add(this.text<xsl:value-of select="@name"/>);
+			</xsl:when>
+			<xsl:when test="@dbtype='Richtext'">
+            this.layoutControl1.Controls.Add(this.rich<xsl:value-of select="@name"/>);
+			</xsl:when>
+		</xsl:choose>
 	</xsl:otherwise>
 </xsl:choose>
 </xsl:for-each>
@@ -358,8 +403,15 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 	<xsl:when test="@isfk='1'">
 	</xsl:when>
 	<xsl:otherwise>
+		<xsl:choose>
+			<xsl:when test="@dbtype!='Richtext'">
             ((System.ComponentModel.ISupportInitialize)(this.text<xsl:value-of select="@name"/>.Properties)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.layoutControlItem<xsl:value-of select="@name"/>)).EndInit();
+			</xsl:when>
+			<xsl:when test="@dbtype='Richtext'">
+            ((System.ComponentModel.ISupportInitialize)(this.layoutControlItem<xsl:value-of select="@name"/>)).EndInit();
+			</xsl:when>
+		</xsl:choose>	
 	</xsl:otherwise>
 </xsl:choose>
 </xsl:for-each>
@@ -422,6 +474,10 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 			</xsl:when>
 			<xsl:when test="@dbtype='Binary'">
             private DevExpress.XtraEditors.MemoEdit text<xsl:value-of select="@name"/>;
+			private DevExpress.XtraLayout.LayoutControlItem layoutControlItem<xsl:value-of select="@name"/>;
+			</xsl:when>
+			<xsl:when test="@dbtype='Richtext'">
+            private DevExpress.XtraRichEdit.RichEditControl rich<xsl:value-of select="@name"/>;
 			private DevExpress.XtraLayout.LayoutControlItem layoutControlItem<xsl:value-of select="@name"/>;
 			</xsl:when>
 			<xsl:otherwise>

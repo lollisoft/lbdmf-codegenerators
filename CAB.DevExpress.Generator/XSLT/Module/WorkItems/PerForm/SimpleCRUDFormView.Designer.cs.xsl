@@ -102,7 +102,11 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 	<xsl:when test="@isfk='1'">
     </xsl:when>
 	<xsl:otherwise>
+		<xsl:choose>
+			<xsl:when test="@dbtype!='Richtext'">
 			this.lbl<xsl:value-of select="@name"/> = new System.Windows.Forms.Label();
+			</xsl:when>
+		</xsl:choose>
 	</xsl:otherwise>
 </xsl:choose>
 </xsl:for-each>
@@ -115,6 +119,8 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
     </xsl:when>
 	<xsl:when test="@dbtype='Binary'">
 			this.txt<xsl:value-of select="@name"/> = new DevExpress.XtraEditors.MemoEdit();
+	</xsl:when>
+	<xsl:when test="@dbtype='Richtext'">
 	</xsl:when>
 	<xsl:otherwise>
 			this.txt<xsl:value-of select="@name"/> = new DevExpress.XtraEditors.TextEdit();
@@ -133,6 +139,8 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 	<xsl:when test="@isfk='1'">
     </xsl:when>
 	<xsl:otherwise>
+<xsl:choose>
+	<xsl:when test="@dbtype!='Richtext'">
 			// 
 			// lbl<xsl:value-of select="@name"/>
 			// 
@@ -142,6 +150,8 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 			this.lbl<xsl:value-of select="@name"/>.Size = new System.Drawing.Size(100, 13);
 			this.lbl<xsl:value-of select="@name"/>.TabIndex = 0;
 			this.lbl<xsl:value-of select="@name"/>.Text = "<xsl:value-of select="@name"/>:";
+	</xsl:when>
+</xsl:choose>
 	</xsl:otherwise>
 </xsl:choose>
 </xsl:for-each>
@@ -153,6 +163,8 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 	<xsl:when test="@isfk='1'">
     </xsl:when>
 	<xsl:otherwise>
+<xsl:choose>
+	<xsl:when test="@dbtype!='Richtext'">
 			// 
 			// txtFirstName
 			// 
@@ -163,6 +175,8 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 			this.txt<xsl:value-of select="@name"/>.Name = "txt<xsl:value-of select="@name"/>";
 			this.txt<xsl:value-of select="@name"/>.Size = new System.Drawing.Size(100, 20);
 			this.txt<xsl:value-of select="@name"/>.TabIndex = <xsl:value-of select="position()"/>;
+	</xsl:when>
+</xsl:choose>
 	</xsl:otherwise>
 </xsl:choose>
 </xsl:for-each>
@@ -182,8 +196,12 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 	<xsl:when test="@isfk='1'">
     </xsl:when>
 	<xsl:otherwise>
+		<xsl:choose>
+			<xsl:when test="@dbtype!='Richtext'">
 			this.Controls.Add(this.lbl<xsl:value-of select="@name"/>);
 			this.Controls.Add(this.txt<xsl:value-of select="@name"/>);
+			</xsl:when>
+		</xsl:choose>
 	</xsl:otherwise>
 </xsl:choose>
 </xsl:for-each>
