@@ -280,7 +280,13 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
         {
 			if (!EnableSharedCRUDEvents) return;
 			if (IsViewDisposed()) return;
-            _<xsl:value-of select="$FormularName"/>Service.Save(current<xsl:value-of select="$FormularName"/>);
+ 
+            if (viewMode == <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-of select="$ApplicationName"/>.ViewMode.ViewDesignableForm) <xsl:value-of select="$FormularName"/>LayoutCRUDFormView.EndEdit();
+            if (viewMode == <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-of select="$ApplicationName"/>.ViewMode.ViewGenericDataLayoutForm) <xsl:value-of select="$FormularName"/>GenericDataLayoutCRUDFormView.EndEdit();
+            if (viewMode == <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-of select="$ApplicationName"/>.ViewMode.ViewFixedForm) <xsl:value-of select="$FormularName"/>SimpleCRUDFormView.EndEdit();
+            if (viewMode == <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-of select="$ApplicationName"/>.ViewMode.ViewGrid) <xsl:value-of select="$FormularName"/>GridCRUDFormView.EndEdit();
+
+			_<xsl:value-of select="$FormularName"/>Service.Save(current<xsl:value-of select="$FormularName"/>);
         }
 		
         [CommandHandler("Delete")]
@@ -312,6 +318,12 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
         {
 			if (!EnableSharedCRUDEvents) return;
 			if (IsViewDisposed()) return;
+			
+			if (viewMode == <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-of select="$ApplicationName"/>.ViewMode.ViewDesignableForm) <xsl:value-of select="$FormularName"/>LayoutCRUDFormView.EndEdit();
+            if (viewMode == <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-of select="$ApplicationName"/>.ViewMode.ViewGenericDataLayoutForm) <xsl:value-of select="$FormularName"/>GenericDataLayoutCRUDFormView.EndEdit();
+            if (viewMode == <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-of select="$ApplicationName"/>.ViewMode.ViewFixedForm) <xsl:value-of select="$FormularName"/>SimpleCRUDFormView.EndEdit();
+            if (viewMode == <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-of select="$ApplicationName"/>.ViewMode.ViewGrid) <xsl:value-of select="$FormularName"/>GridCRUDFormView.EndEdit();
+
             _<xsl:value-of select="$FormularName"/>Service.Save(current<xsl:value-of select="$FormularName"/>);
             index = 0;
             current<xsl:value-of select="$FormularName"/> = _<xsl:value-of select="$FormularName"/>Service.GetByIndex(index);
@@ -324,6 +336,12 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 			if (!EnableSharedCRUDEvents) return;
 			if (IsViewDisposed()) return;
             if (index &gt; 0) index--;
+			
+			if (viewMode == <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-of select="$ApplicationName"/>.ViewMode.ViewDesignableForm) <xsl:value-of select="$FormularName"/>LayoutCRUDFormView.EndEdit();
+            if (viewMode == <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-of select="$ApplicationName"/>.ViewMode.ViewGenericDataLayoutForm) <xsl:value-of select="$FormularName"/>GenericDataLayoutCRUDFormView.EndEdit();
+            if (viewMode == <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-of select="$ApplicationName"/>.ViewMode.ViewFixedForm) <xsl:value-of select="$FormularName"/>SimpleCRUDFormView.EndEdit();
+            if (viewMode == <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-of select="$ApplicationName"/>.ViewMode.ViewGrid) <xsl:value-of select="$FormularName"/>GridCRUDFormView.EndEdit();
+
             _<xsl:value-of select="$FormularName"/>Service.Save(current<xsl:value-of select="$FormularName"/>);
             current<xsl:value-of select="$FormularName"/> = _<xsl:value-of select="$FormularName"/>Service.GetByIndex(index);
 			SetViewEntity();
@@ -335,6 +353,13 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 			if (!EnableSharedCRUDEvents) return;
 			if (IsViewDisposed()) return;
             if (index &lt; _<xsl:value-of select="$FormularName"/>Service.Count() - 1) index++;
+
+			
+			if (viewMode == <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-of select="$ApplicationName"/>.ViewMode.ViewDesignableForm) <xsl:value-of select="$FormularName"/>LayoutCRUDFormView.EndEdit();
+            if (viewMode == <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-of select="$ApplicationName"/>.ViewMode.ViewGenericDataLayoutForm) <xsl:value-of select="$FormularName"/>GenericDataLayoutCRUDFormView.EndEdit();
+            if (viewMode == <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-of select="$ApplicationName"/>.ViewMode.ViewFixedForm) <xsl:value-of select="$FormularName"/>SimpleCRUDFormView.EndEdit();
+            if (viewMode == <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-of select="$ApplicationName"/>.ViewMode.ViewGrid) <xsl:value-of select="$FormularName"/>GridCRUDFormView.EndEdit();
+
             _<xsl:value-of select="$FormularName"/>Service.Save(current<xsl:value-of select="$FormularName"/>);
             current<xsl:value-of select="$FormularName"/> = _<xsl:value-of select="$FormularName"/>Service.GetByIndex(index);
 			SetViewEntity();
@@ -346,6 +371,12 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 			if (!EnableSharedCRUDEvents) return;
 			if (IsViewDisposed()) return;
             index = _<xsl:value-of select="$FormularName"/>Service.Count() - 1;
+			
+			if (viewMode == <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-of select="$ApplicationName"/>.ViewMode.ViewDesignableForm) <xsl:value-of select="$FormularName"/>LayoutCRUDFormView.EndEdit();
+            if (viewMode == <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-of select="$ApplicationName"/>.ViewMode.ViewGenericDataLayoutForm) <xsl:value-of select="$FormularName"/>GenericDataLayoutCRUDFormView.EndEdit();
+            if (viewMode == <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-of select="$ApplicationName"/>.ViewMode.ViewFixedForm) <xsl:value-of select="$FormularName"/>SimpleCRUDFormView.EndEdit();
+            if (viewMode == <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-of select="$ApplicationName"/>.ViewMode.ViewGrid) <xsl:value-of select="$FormularName"/>GridCRUDFormView.EndEdit();
+
             _<xsl:value-of select="$FormularName"/>Service.Save(current<xsl:value-of select="$FormularName"/>);
             current<xsl:value-of select="$FormularName"/> = _<xsl:value-of select="$FormularName"/>Service.GetByIndex(index);
 			SetViewEntity();

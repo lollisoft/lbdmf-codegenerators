@@ -310,6 +310,12 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 </xsl:for-each>
 		}
 		
+		
+		public void EndEdit()
+        {
+            <xsl:value-of select="//lbDMF/formularfields/formular[@formularid=$FormularID][position()=1]/@tablename"/>BindingSource.EndEdit();
+        }
+
 		private void HookupCabEvents()
 		{
 			//ParentWorkItem.Commands[CommandNames.DxMenuSamplePopup].AddInvoker(popupMenuItem, "Click");
