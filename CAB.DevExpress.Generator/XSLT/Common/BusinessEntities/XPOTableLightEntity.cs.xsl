@@ -151,6 +151,14 @@ namespace <xsl:value-of select="$ApplicationName"/>Common.XPO
 		[DisplayName("<xsl:value-of select="concat(translate(substring(@name, 1, 1), 'abcdefghijklmnopqrstuvwxyz', 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'), substring(@name, 2))"/>")]
 		public string _<xsl:value-of select="@name"/> { get; set; }
 			</xsl:when>
+			<xsl:when test="@typ='richtext'">
+		/// &lt;summary&gt;
+		/// <xsl:value-of select="@name"/> of <xsl:value-of select="$TableName"/>.
+		/// &lt;/summary&gt;
+		[Persistent("<xsl:value-of select="@name"/>")]
+		[DisplayName("<xsl:value-of select="concat(translate(substring(@name, 1, 1), 'abcdefghijklmnopqrstuvwxyz', 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'), substring(@name, 2))"/>")]
+		public string _<xsl:value-of select="@name"/> { get; set; }
+			</xsl:when>
 			<xsl:when test="@typ='DATETIME'">
 		/// &lt;summary&gt;
 		/// <xsl:value-of select="@name"/> of <xsl:value-of select="$TableName"/>.
