@@ -127,6 +127,11 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 			}
 		}
 
+		public void EndEdit()
+        {
+            <xsl:value-of select="$FormularName"/>BindingSource.EndEdit();
+        }
+
 		private void <xsl:value-of select="$FormularName"/>SimpleCRUDFormView_Load(object sender, EventArgs e)
 		{
 			if (!DesignMode)

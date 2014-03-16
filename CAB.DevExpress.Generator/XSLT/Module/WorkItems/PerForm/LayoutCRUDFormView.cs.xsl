@@ -156,6 +156,11 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 			}
 		}
 		
+		public void EndEdit()
+        {
+            <xsl:value-of select="$FormularName"/>BindingSource.EndEdit();
+        }
+
 		private void OnShowComments(object sender, ItemClickEventArgs e)
 		{
 			//controller.Show<xsl:value-of select="$FormularName"/>Comments();

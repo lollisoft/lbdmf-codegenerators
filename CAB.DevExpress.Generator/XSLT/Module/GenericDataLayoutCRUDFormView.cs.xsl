@@ -113,6 +113,10 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.Forms
             }
         }
 
+		public void EndEdit()
+        {
+            TItemBindingSource.EndEdit();
+        }
 
         private void FormulareDataLayoutCRUDFormView_Load(object sender, EventArgs e)
         {
