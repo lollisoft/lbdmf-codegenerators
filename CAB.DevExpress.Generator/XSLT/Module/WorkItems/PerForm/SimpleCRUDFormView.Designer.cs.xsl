@@ -103,7 +103,7 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
     </xsl:when>
 	<xsl:otherwise>
 		<xsl:choose>
-			<xsl:when test="@dbtype!='Richtext'">
+			<xsl:when test="@dbtype!='richtext'">
 			this.lbl<xsl:value-of select="@name"/> = new System.Windows.Forms.Label();
 			</xsl:when>
 		</xsl:choose>
@@ -120,7 +120,7 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 	<xsl:when test="@dbtype='Binary'">
 			this.txt<xsl:value-of select="@name"/> = new DevExpress.XtraEditors.MemoEdit();
 	</xsl:when>
-	<xsl:when test="@dbtype='Richtext'">
+	<xsl:when test="@dbtype='richtext'">
 	</xsl:when>
 	<xsl:otherwise>
 			this.txt<xsl:value-of select="@name"/> = new DevExpress.XtraEditors.TextEdit();
@@ -140,7 +140,7 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
     </xsl:when>
 	<xsl:otherwise>
 <xsl:choose>
-	<xsl:when test="@dbtype!='Richtext'">
+	<xsl:when test="@dbtype!='richtext'">
 			// 
 			// lbl<xsl:value-of select="@name"/>
 			// 
@@ -164,7 +164,7 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
     </xsl:when>
 	<xsl:otherwise>
 <xsl:choose>
-	<xsl:when test="@dbtype!='Richtext'">
+	<xsl:when test="@dbtype!='richtext'">
 			// 
 			// txtFirstName
 			// 
@@ -197,7 +197,7 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
     </xsl:when>
 	<xsl:otherwise>
 		<xsl:choose>
-			<xsl:when test="@dbtype!='Richtext'">
+			<xsl:when test="@dbtype!='richtext'">
 			this.Controls.Add(this.lbl<xsl:value-of select="@name"/>);
 			this.Controls.Add(this.txt<xsl:value-of select="@name"/>);
 			</xsl:when>
