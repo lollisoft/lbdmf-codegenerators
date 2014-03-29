@@ -290,13 +290,14 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 			repositoryItemSearchLookUpEdit<xsl:value-of select="@name"/>.DataSource = <xsl:value-of select="@fktable"/>BindingSource;
 
 <xsl:variable name="FKTable" select="@fktable"/>
+<xsl:variable name="FKColumn" select="@name"/>
 <xsl:for-each select="//lbDMF/formularfields/formular[@tablename=$FKTable]">
 <xsl:variable name="DisplayField" select="@fkname"/> 
 
 <xsl:choose>
 	<xsl:when test="@isfk='1'">
 			<xsl:value-of select="@fktable"/>BindingSource.DataSource = _<xsl:value-of select="@fktable"/>Service.Load();
-			repositoryItemSearchLookUpEdit<xsl:value-of select="$FKTable"/><xsl:value-of select="@name"/>.DataSource = <xsl:value-of select="@fktable"/>BindingSource;
+			repositoryItemSearchLookUpEdit<xsl:value-of select="$FKColumn"/><xsl:value-of select="$FKTable"/><xsl:value-of select="@name"/>.DataSource = <xsl:value-of select="@fktable"/>BindingSource;
 	</xsl:when>
 </xsl:choose>	
 
