@@ -85,6 +85,16 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 		{
             this.components = new System.ComponentModel.Container();
             this.<xsl:value-of select="$FormularName"/>BindingSource = new System.Windows.Forms.BindingSource(this.components);
+<xsl:for-each select="//lbDMF/formularfields/formular[@formularid=$FormularID]">
+<xsl:variable name="FieldName" select="@name"/> 
+<xsl:variable name="TableName" select="@tablename"/>
+<xsl:choose>
+	<xsl:when test="@isfk='1'">
+            this.<xsl:value-of select="$FieldName"/><xsl:value-of select="$TableName"/>BindingSource = new System.Windows.Forms.BindingSource(this.components);
+	</xsl:when>
+</xsl:choose>
+</xsl:for-each>
+
             this.barManager1 = new DevExpress.XtraBars.BarManager(this.components);
             this.bar1 = new DevExpress.XtraBars.Bar();
             this.bbiComments = new DevExpress.XtraBars.BarButtonItem();
@@ -104,6 +114,9 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 <xsl:variable name="TableName" select="@tablename"/>
 <xsl:choose>
 	<xsl:when test="@isfk='1'">
+            this.gridLookUpEdit<xsl:value-of select="@name"/> = new DevExpress.XtraEditors.GridLookUpEdit();
+            this.layoutControlItem<xsl:value-of select="@name"/> = new DevExpress.XtraLayout.LayoutControlItem();
+            this.gridLookUpEditView<xsl:value-of select="@name"/> = new DevExpress.XtraGrid.Views.Grid.GridView();
 	</xsl:when>
 	<xsl:when test="@dbtype='Bit'">
             this.text<xsl:value-of select="@name"/> = new DevExpress.XtraEditors.CheckEdit();
@@ -142,6 +155,8 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 <xsl:variable name="TableName" select="@tablename"/>
 <xsl:choose>
 	<xsl:when test="@isfk='1'">
+            ((System.ComponentModel.ISupportInitialize)(this.gridLookUpEdit<xsl:value-of select="@name"/>.Properties)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.layoutControlItem<xsl:value-of select="@name"/>)).BeginInit();
 	</xsl:when>
 	<xsl:otherwise>
 		<xsl:choose>
@@ -247,9 +262,40 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 
 		<xsl:for-each select="//lbDMF/formularfields/formular[@formularid=$FormularID]">
 <xsl:variable name="FieldName" select="@name"/> 
+<xsl:variable name="DispalyField" select="@fkname"/> 
 <xsl:variable name="TableName" select="@tablename"/>
 <xsl:choose>
 	<xsl:when test="@isfk='1'">
+            // 
+            // text<xsl:value-of select="@name"/>
+            // 
+            // 
+            // gridLookUpEdit<xsl:value-of select="@name"/>
+            // 
+            this.gridLookUpEdit<xsl:value-of select="@name"/>.DataBindings.Add(new System.Windows.Forms.Binding("EditValue", this.<xsl:value-of select="$FormularName"/>BindingSource, "<xsl:value-of select="@name"/>!", true));
+            this.gridLookUpEdit<xsl:value-of select="@name"/>.Location = new System.Drawing.Point(75, <xsl:value-of select="position()*30+40"/>);
+            this.gridLookUpEdit<xsl:value-of select="@name"/>.MenuManager = this.barManager1;
+            this.gridLookUpEdit<xsl:value-of select="@name"/>.Name = "gridLookUpEdit<xsl:value-of select="@name"/>";
+            this.gridLookUpEdit<xsl:value-of select="@name"/>.Properties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] {
+            new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)});
+            this.gridLookUpEdit<xsl:value-of select="@name"/>.Properties.DataSource = this.<xsl:value-of select="$FieldName"/><xsl:value-of select="$TableName"/>BindingSource;
+            this.gridLookUpEdit<xsl:value-of select="@name"/>.Properties.DisplayMember = "_<xsl:value-of select="$DispalyField"/>";
+            this.gridLookUpEdit<xsl:value-of select="@name"/>.Properties.ValueMember = "This";
+            this.gridLookUpEdit<xsl:value-of select="@name"/>.Properties.View = this.gridLookUpEditView<xsl:value-of select="@name"/>;
+            this.gridLookUpEdit<xsl:value-of select="@name"/>.Size = new System.Drawing.Size(302, <xsl:value-of select="position()*30+40"/>);
+            this.gridLookUpEdit<xsl:value-of select="@name"/>.StyleController = this.layoutControl1;
+            this.gridLookUpEdit<xsl:value-of select="@name"/>.TabIndex = <xsl:value-of select="position()"/>;
+            // 
+            // layoutControlItem<xsl:value-of select="@name"/>
+            // 
+            this.layoutControlItem<xsl:value-of select="@name"/>.Control = this.gridLookUpEdit<xsl:value-of select="@name"/>;
+            this.layoutControlItem<xsl:value-of select="@name"/>.CustomizationFormText = "<xsl:value-of select="@name"/>";
+            this.layoutControlItem<xsl:value-of select="@name"/>.Location = new System.Drawing.Point(64, <xsl:value-of select="position()*30+40"/>);
+            this.layoutControlItem<xsl:value-of select="@name"/>.Name = "<xsl:value-of select="@name"/>";
+            this.layoutControlItem<xsl:value-of select="@name"/>.Padding = new DevExpress.XtraLayout.Utils.Padding(5, 5, 5, 5);
+            this.layoutControlItem<xsl:value-of select="@name"/>.Size = new System.Drawing.Size(130, 30);
+            this.layoutControlItem<xsl:value-of select="@name"/>.Text = "<xsl:value-of select="@name"/>:";
+            this.layoutControlItem<xsl:value-of select="@name"/>.TextSize = new System.Drawing.Size(60, 13);
 	</xsl:when>
 	<xsl:otherwise>
 		<xsl:choose>
@@ -314,6 +360,7 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 <xsl:variable name="TableName" select="@tablename"/>
 <xsl:choose>
 	<xsl:when test="@isfk='1'">
+			this.layoutControlItem<xsl:value-of select="@name"/>,
 	</xsl:when>
 	<xsl:otherwise>
 			this.layoutControlItem<xsl:value-of select="@name"/>,
@@ -328,6 +375,7 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 <xsl:variable name="TableName" select="@tablename"/>
 <xsl:choose>
 	<xsl:when test="@isfk='1'">
+            this.layoutControl1.Controls.Add(this.gridLookUpEdit<xsl:value-of select="@name"/>);
 	</xsl:when>
 	<xsl:otherwise>
 		<xsl:choose>
@@ -401,6 +449,8 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 <xsl:variable name="TableName" select="@tablename"/>
 <xsl:choose>
 	<xsl:when test="@isfk='1'">
+            ((System.ComponentModel.ISupportInitialize)(this.gridLookUpEdit<xsl:value-of select="@name"/>.Properties)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.layoutControlItem<xsl:value-of select="@name"/>)).EndInit();
 	</xsl:when>
 	<xsl:otherwise>
 		<xsl:choose>
@@ -424,6 +474,15 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 		#endregion
 
 		private System.Windows.Forms.BindingSource <xsl:value-of select="$FormularName"/>BindingSource;
+<xsl:for-each select="//lbDMF/formularfields/formular[@formularid=$FormularID]">
+<xsl:variable name="FieldName" select="@name"/> 
+<xsl:variable name="TableName" select="@tablename"/>
+<xsl:choose>
+	<xsl:when test="@isfk='1'">
+		private System.Windows.Forms.BindingSource <xsl:value-of select="$FieldName"/><xsl:value-of select="$TableName"/>BindingSource;
+	</xsl:when>
+</xsl:choose>
+</xsl:for-each>
 		private DevExpress.XtraBars.BarManager barManager1;
 		private DevExpress.XtraBars.Bar bar1;
 		private DevExpress.XtraBars.BarDockControl barDockControlTop;
@@ -444,6 +503,9 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 
 <xsl:choose>
 	<xsl:when test="@isfk='1'">
+            private DevExpress.XtraEditors.GridLookUpEdit gridLookUpEdit<xsl:value-of select="@name"/>;
+            private DevExpress.XtraGrid.Views.Grid.GridView gridLookUpEditView<xsl:value-of select="@name"/>;
+            private DevExpress.XtraLayout.LayoutControlItem layoutControlItem<xsl:value-of select="@name"/>;
     </xsl:when>
 	<xsl:when test="//lbDMF/columntypes/columntype[@name=$FieldName][@tablename=$TableName][@specialcolumn='1']">
 		// Special column <xsl:value-of select="@name"/>
