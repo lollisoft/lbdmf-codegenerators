@@ -117,6 +117,26 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
             this.gridLookUpEdit<xsl:value-of select="@name"/> = new DevExpress.XtraEditors.GridLookUpEdit();
             this.layoutControlItem<xsl:value-of select="@name"/> = new DevExpress.XtraLayout.LayoutControlItem();
             this.gridLookUpEditView<xsl:value-of select="@name"/> = new DevExpress.XtraGrid.Views.Grid.GridView();
+			
+<xsl:variable name="FKTable" select="@fktable"/>
+<xsl:variable name="FKColumn" select="@name"/>
+<xsl:for-each select="//lbDMF/formularfields/formular[@tablename=$FKTable]">
+<xsl:choose>
+	<xsl:when test="@isfk='1'">
+<!-- Lookup Combobox -->	
+	
+            //this.repositotyItemLookupEdit<xsl:value-of select="$FKTable"/><xsl:value-of select="@name"/> = new DevExpress.XtraEditors.Repository.RepositoryItemLookUpEdit();
+            //this.gridColumn<xsl:value-of select="$FKTable"/><xsl:value-of select="@name"/> = new DevExpress.XtraGrid.Columns.GridColumn();
+
+<!-- Grid Search Lookup -->
+
+            this.repositoryItemSearchLookUpEdit<xsl:value-of select="$FKColumn"/><xsl:value-of select="$FKTable"/><xsl:value-of select="@name"/> = new DevExpress.XtraEditors.Repository.RepositoryItemSearchLookUpEdit();
+            this.repositoryItemSearchLookUpEdit<xsl:value-of select="$FKColumn"/><xsl:value-of select="$FKTable"/><xsl:value-of select="@name"/>View = new DevExpress.XtraGrid.Views.Grid.GridView();
+	</xsl:when>
+</xsl:choose>
+            this.gridColumnLookup<xsl:value-of select="$FKColumn"/><xsl:value-of select="$FKTable"/><xsl:value-of select="@name"/> = new DevExpress.XtraGrid.Columns.GridColumn();
+</xsl:for-each>
+			
 	</xsl:when>
 	<xsl:when test="@dbtype='Bit'">
             this.text<xsl:value-of select="@name"/> = new DevExpress.XtraEditors.CheckEdit();
@@ -296,6 +316,43 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
             this.layoutControlItem<xsl:value-of select="@name"/>.Size = new System.Drawing.Size(130, 30);
             this.layoutControlItem<xsl:value-of select="@name"/>.Text = "<xsl:value-of select="@name"/>:";
             this.layoutControlItem<xsl:value-of select="@name"/>.TextSize = new System.Drawing.Size(60, 13);
+			
+<xsl:variable name="FKTable" select="@fktable"/>
+<xsl:variable name="FKColumn" select="@name"/>
+<xsl:for-each select="//lbDMF/formularfields/formular[@tablename=$FKTable]">
+<xsl:variable name="DisplayField1" select="@fkname"/> 
+            this.gridLookUpEditView<xsl:value-of select="$FKColumn"/>.Columns.Add(gridColumnLookup<xsl:value-of select="$FKColumn"/><xsl:value-of select="$FKTable"/><xsl:value-of select="@name"/>);
+<xsl:choose>
+	<xsl:when test="@isfk='1'">
+            // 
+            // gridColumnLookup<xsl:value-of select="$FKColumn"/><xsl:value-of select="$FKTable"/><xsl:value-of select="@name"/>
+            // 
+            this.gridColumnLookup<xsl:value-of select="$FKColumn"/><xsl:value-of select="$FKTable"/><xsl:value-of select="@name"/>.Caption = "<xsl:value-of select="@name"/>";
+            this.gridColumnLookup<xsl:value-of select="$FKColumn"/><xsl:value-of select="$FKTable"/><xsl:value-of select="@name"/>.Name = "gridColumnLookup<xsl:value-of select="$FKColumn"/><xsl:value-of select="$FKTable"/><xsl:value-of select="@name"/>";
+            this.gridColumnLookup<xsl:value-of select="$FKColumn"/><xsl:value-of select="$FKTable"/><xsl:value-of select="@name"/>.Visible = true;
+            this.gridColumnLookup<xsl:value-of select="$FKColumn"/><xsl:value-of select="$FKTable"/><xsl:value-of select="@name"/>.FieldName = "<xsl:value-of select="@name"/>!";
+            this.gridColumnLookup<xsl:value-of select="$FKColumn"/><xsl:value-of select="$FKTable"/><xsl:value-of select="@name"/>.VisibleIndex = <xsl:value-of select="position()-1"/>;
+			this.repositoryItemSearchLookUpEdit<xsl:value-of select="$FKColumn"/><xsl:value-of select="$FKTable"/><xsl:value-of select="@name"/>.DisplayMember = "_<xsl:value-of select="$DisplayField1"/>";
+			this.repositoryItemSearchLookUpEdit<xsl:value-of select="$FKColumn"/><xsl:value-of select="$FKTable"/><xsl:value-of select="@name"/>.ValueMember = "This";
+			this.gridColumnLookup<xsl:value-of select="$FKColumn"/><xsl:value-of select="$FKTable"/><xsl:value-of select="@name"/>.ColumnEdit = repositoryItemSearchLookUpEdit<xsl:value-of select="$FKColumn"/><xsl:value-of select="$FKTable"/><xsl:value-of select="@name"/>;
+	</xsl:when>
+<xsl:otherwise>
+            // 
+            // gridColumnLookup<xsl:value-of select="$FKColumn"/><xsl:value-of select="$FKTable"/><xsl:value-of select="@name"/>
+            // 
+            this.gridColumnLookup<xsl:value-of select="$FKColumn"/><xsl:value-of select="$FKTable"/><xsl:value-of select="@name"/>.Caption = "<xsl:value-of select="@name"/>";
+            this.gridColumnLookup<xsl:value-of select="$FKColumn"/><xsl:value-of select="$FKTable"/><xsl:value-of select="@name"/>.Name = "gridColumnLookup<xsl:value-of select="$FKColumn"/><xsl:value-of select="$FKTable"/><xsl:value-of select="@name"/>";
+            this.gridColumnLookup<xsl:value-of select="$FKColumn"/><xsl:value-of select="$FKTable"/><xsl:value-of select="@name"/>.FieldName = "_<xsl:value-of select="@name"/>";
+            this.gridColumnLookup<xsl:value-of select="$FKColumn"/><xsl:value-of select="$FKTable"/><xsl:value-of select="@name"/>.Visible = true;
+            this.gridColumnLookup<xsl:value-of select="$FKColumn"/><xsl:value-of select="$FKTable"/><xsl:value-of select="@name"/>.VisibleIndex = <xsl:value-of select="position()-1"/>;
+			<xsl:if test="@dbtype='PhoneNumber'">
+            // Phonenumber format
+            //this.gridColumnLookup<xsl:value-of select="$FKColumn"/><xsl:value-of select="$FKTable"/><xsl:value-of select="@name"/>.ColumnEdit = this.repositoryItemTextEdit<xsl:value-of select="$FieldName"/>;
+			</xsl:if>
+	</xsl:otherwise>
+</xsl:choose>	
+	</xsl:for-each>
+			
 	</xsl:when>
 	<xsl:otherwise>
 		<xsl:choose>
@@ -506,6 +563,21 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
             private DevExpress.XtraEditors.GridLookUpEdit gridLookUpEdit<xsl:value-of select="@name"/>;
             private DevExpress.XtraGrid.Views.Grid.GridView gridLookUpEditView<xsl:value-of select="@name"/>;
             private DevExpress.XtraLayout.LayoutControlItem layoutControlItem<xsl:value-of select="@name"/>;
+			
+<xsl:variable name="FKTable" select="@fktable"/>
+<xsl:variable name="FKColumn" select="@name"/>
+<xsl:for-each select="//lbDMF/formularfields/formular[@tablename=$FKTable]">
+<xsl:choose>
+	<xsl:when test="@isfk='1'">
+		private DevExpress.XtraGrid.Views.Grid.GridView repositoryItemSearchLookUpEdit<xsl:value-of select="$FKColumn"/><xsl:value-of select="$FKTable"/><xsl:value-of select="@name"/>View;
+		private DevExpress.XtraEditors.Repository.RepositoryItemSearchLookUpEdit repositoryItemSearchLookUpEdit<xsl:value-of select="$FKColumn"/><xsl:value-of select="$FKTable"/><xsl:value-of select="@name"/>;
+		
+	</xsl:when>
+
+</xsl:choose>
+		private DevExpress.XtraGrid.Columns.GridColumn gridColumnLookup<xsl:value-of select="$FKColumn"/><xsl:value-of select="$FKTable"/><xsl:value-of select="@name"/>;
+</xsl:for-each>
+			
     </xsl:when>
 	<xsl:when test="//lbDMF/columntypes/columntype[@name=$FieldName][@tablename=$TableName][@specialcolumn='1']">
 		// Special column <xsl:value-of select="@name"/>
