@@ -52,6 +52,7 @@ using Microsoft.Practices.CompositeUI;
 using Microsoft.Practices.CompositeUI.SmartParts;
 using Microsoft.Practices.ObjectBuilder;
 using System.IO;
+using <xsl:value-of select="$ApplicationName"/>Module.Services;
 
 <xsl:variable name="TableName">
 <xsl:for-each select="//lbDMF/formularfields/formular[@formularid=$FormularID]">
@@ -67,6 +68,29 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 	public partial class <xsl:value-of select="$FormularName"/>LayoutCRUDFormView : XtraUserControl
 	{
 		private <xsl:value-of select="$ApplicationName"/>Common<xsl:if test="$USE_XPO='yes'">.XPO</xsl:if>.<xsl:value-of select="$TableName"/><xsl:value-of select="' '"/>_<xsl:value-of select="$FormularName"/>;
+
+<xsl:for-each select="//lbDMF/formularfields/formular[@formularid=$FormularID]">
+<xsl:variable name="FieldName" select="@name"/> 
+<xsl:variable name="TableName" select="@tablename"/>
+<xsl:variable name="FKTableName" select="@fktable"/>
+ 
+<xsl:choose>
+	<xsl:when test="@isfk='1'">
+		private <xsl:value-of select="$FKTableName"/>Service _<xsl:value-of select="$FKTableName"/>Service;
+
+		// Make sure our required anwendungenService is available
+		[ServiceDependency]
+		public <xsl:value-of select="$FKTableName"/>Service <xsl:value-of select="$FKTableName"/>Service
+		{
+			set 
+			{ 
+				_<xsl:value-of select="$FKTableName"/>Service = value;
+				<xsl:value-of select="$FieldName"/><xsl:value-of select="$TableName"/>BindingSource.DataSource = _<xsl:value-of select="$FKTableName"/>Service.Load();
+			}
+		}
+    </xsl:when>
+</xsl:choose>
+</xsl:for-each> 
 
 		// The <xsl:value-of select="$FormularName"/> state is stored in our parent work item
 		[State]
@@ -116,7 +140,7 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 	</xsl:otherwise>
 </xsl:choose>
 </xsl:for-each> 
-			}
+		}
 
 		[ServiceDependency]
 		public WorkItem ParentWorkItem
