@@ -193,6 +193,7 @@ namespace <xsl:value-of select="$ApplicationName"/>Module
 
             try
             {
+			/*
                 RibbonPage ribbonPage = new RibbonPage(<xsl:value-of select="$ApplicationName"/>Ribbon);
                 workItem.UIExtensionSites[ExtensionSiteNames.Ribbon].Add&lt;RibbonPage&gt;(ribbonPage);
                 workItem.UIExtensionSites.RegisterSite(<xsl:value-of select="$ApplicationName"/>Ribbon, ribbonPage);
@@ -212,6 +213,7 @@ namespace <xsl:value-of select="$ApplicationName"/>Module
                 RibbonPageGroup ribbonCRUDReportGroup = new RibbonPageGroup(<xsl:value-of select="$ApplicationName"/>RibbonCRUDReportGroup);
                 workItem.UIExtensionSites[<xsl:value-of select="$ApplicationName"/>Ribbon].Add&lt;RibbonPageGroup&gt;(ribbonCRUDReportGroup);
                 workItem.UIExtensionSites.RegisterSite(<xsl:value-of select="$ApplicationName"/>RibbonCRUDReportGroup, ribbonCRUDReportGroup);
+			*/
 
                 IAuthorizationProvider authorizationProvider = null;
 				IPrincipal principal = null;
@@ -280,24 +282,24 @@ namespace <xsl:value-of select="$ApplicationName"/>Module
 				}
 </xsl:for-each>
 
-            CreateBarButtonItem(<xsl:value-of select="$ApplicationName"/>RibbonCRUDGroup, "Save", Resources.CommitRow, ref editMenuItemSave);
-            CreateBarButtonItem(<xsl:value-of select="$ApplicationName"/>RibbonCRUDGroup, "Delete", Resources.DeleteRow, ref editMenuItemDelete);
-            CreateBarButtonItem(<xsl:value-of select="$ApplicationName"/>RibbonCRUDGroup, "New", Resources.NewRow, ref editMenuItemNew);
-            CreateBarButtonItem(<xsl:value-of select="$ApplicationName"/>RibbonCRUDGroup, "First", Resources.FirstRow, ref editMenuItemFirst);
-            CreateBarButtonItem(<xsl:value-of select="$ApplicationName"/>RibbonCRUDGroup, "Previous", Resources.PreviousRow, ref editMenuItemPrevious);
-            CreateBarButtonItem(<xsl:value-of select="$ApplicationName"/>RibbonCRUDGroup, "Next", Resources.NextRow, ref editMenuItemNext);
-            CreateBarButtonItem(<xsl:value-of select="$ApplicationName"/>RibbonCRUDGroup, "Last", Resources.LastRow, ref editMenuItemLast);
+            CreateBarButtonItem(<xsl:value-of select="$ApplicationName"/>RibbonCRUDGroup, "Save", Resources.CommitRow, ref editMenuItemSave, "Home", "File");
+            CreateBarButtonItem(<xsl:value-of select="$ApplicationName"/>RibbonCRUDGroup, "Delete", Resources.DeleteRow, ref editMenuItemDelete, "Home", "File");
+            CreateBarButtonItem(<xsl:value-of select="$ApplicationName"/>RibbonCRUDGroup, "New", Resources.NewRow, ref editMenuItemNew, "Home", "File");
+            CreateBarButtonItem(<xsl:value-of select="$ApplicationName"/>RibbonCRUDGroup, "First", Resources.FirstRow, ref editMenuItemFirst, "Home", "Navigation");
+            CreateBarButtonItem(<xsl:value-of select="$ApplicationName"/>RibbonCRUDGroup, "Previous", Resources.PreviousRow, ref editMenuItemPrevious, "Home", "Navigation");
+            CreateBarButtonItem(<xsl:value-of select="$ApplicationName"/>RibbonCRUDGroup, "Next", Resources.NextRow, ref editMenuItemNext, "Home", "Navigation");
+            CreateBarButtonItem(<xsl:value-of select="$ApplicationName"/>RibbonCRUDGroup, "Last", Resources.LastRow, ref editMenuItemLast, "Home", "Navigation");
 
-            CreateBarButtonItem(<xsl:value-of select="$ApplicationName"/>RibbonCRUDWindowGroup, "ViewGrid", Resources.ViewGrid, ref editMenuItemGridMode);
-            CreateBarButtonItem(<xsl:value-of select="$ApplicationName"/>RibbonCRUDWindowGroup, "ViewFixedForm", Resources.ViewFixedForm, ref editMenuItemSimpleMode);
-            CreateBarButtonItem(<xsl:value-of select="$ApplicationName"/>RibbonCRUDWindowGroup, "ViewDesignableForm", Resources.ViewDesignableForm, ref editMenuItemDesignableMode);
-            CreateBarButtonItem(<xsl:value-of select="$ApplicationName"/>RibbonCRUDWindowGroup, "ViewGenericDataLayoutForm", Resources.ViewDesignableForm, ref editMenuItemGenericDataLayoutMode);
+            CreateBarButtonItem(<xsl:value-of select="$ApplicationName"/>RibbonCRUDWindowGroup, "ViewGrid", Resources.ViewGrid, ref editMenuItemGridMode, "Settings", "View");
+            CreateBarButtonItem(<xsl:value-of select="$ApplicationName"/>RibbonCRUDWindowGroup, "ViewFixedForm", Resources.ViewFixedForm, ref editMenuItemSimpleMode, "Settings", "View");
+            CreateBarButtonItem(<xsl:value-of select="$ApplicationName"/>RibbonCRUDWindowGroup, "ViewDesignableForm", Resources.ViewDesignableForm, ref editMenuItemDesignableMode, "Settings", "View");
+            CreateBarButtonItem(<xsl:value-of select="$ApplicationName"/>RibbonCRUDWindowGroup, "ViewGenericDataLayoutForm", Resources.ViewDesignableForm, ref editMenuItemGenericDataLayoutMode, "Settings", "View");
 
-            CreateBarMenuItem(<xsl:value-of select="$ApplicationName"/>RibbonCRUDReportGroup, "Create report", Resources.ViewGrid, ref editMenuItemCreateReport);
+            CreateBarMenuItem(<xsl:value-of select="$ApplicationName"/>RibbonCRUDReportGroup, "Create report", Resources.ViewGrid, ref editMenuItemCreateReport, "Home", "Reports");
 
-            CreateBarMenuItem(<xsl:value-of select="$ApplicationName"/>RibbonCRUDReportGroup, "Preview report", Resources.ViewGrid, ref editMenuItemPreviewReport);
+            CreateBarMenuItem(<xsl:value-of select="$ApplicationName"/>RibbonCRUDReportGroup, "Preview report", Resources.ViewGrid, ref editMenuItemPreviewReport, "Home", "Reports");
 
-            CreateBarButtonItem(<xsl:value-of select="$ApplicationName"/>RibbonCRUDReportGroup, "Refresh report menu", Resources.ViewDesignableForm, ref editMenuItemRefreshReportList);
+            CreateBarButtonItem(<xsl:value-of select="$ApplicationName"/>RibbonCRUDReportGroup, "Refresh report menu", Resources.ViewDesignableForm, ref editMenuItemRefreshReportList, "Home", "Reports");
 			
 			
 			
@@ -427,7 +429,7 @@ namespace <xsl:value-of select="$ApplicationName"/>Module
 
         }
 		
-        private void CreateBarMenuItem(string CRMRibbonGroup, string Caption, Bitmap icon, ref BarSubItem item)
+        private void CreateBarMenuItem(string CRMRibbonGroup, string Caption, Bitmap icon, ref BarSubItem item, string ribbonPageName, string ribbonGroupName)
         {
             if (item == null)
             {
@@ -438,7 +440,7 @@ namespace <xsl:value-of select="$ApplicationName"/>Module
                     Glyph = icon,
                     LargeGlyph = icon
                 };
-                createBarSubItem(CRMRibbonGroup, Caption, item);
+                createBarSubItem(CRMRibbonGroup, Caption, item, ribbonPageName, ribbonGroupName);
             }
         }
 
@@ -447,68 +449,31 @@ namespace <xsl:value-of select="$ApplicationName"/>Module
             workItem.Commands[acceptCustomerCaption].AddInvoker(command1, "ItemClick");
         }
 
-        private void createBarSubItem(string CRMRibbonGroup, string acceptCustomerCaption, BarSubItem command1)
-        {
-            string extensionSite;
-#if UseRibbonForm
-            extensionSite = ExtensionSiteNames.File;
-            // add also the the Quick Access Toolbar and to the ApplicationMenu
-            workItem.UIExtensionSites[ExtensionSiteNames.RibbonQuickAccessToolbar].Add(command1);
-            workItem.UIExtensionSites[CRMRibbonGroup].Add(command1);
-#else
-                queueItem = new BarSubItem { Caption = "Queue" };
-
-                workItem.UIExtensionSites[ExtensionSiteNames.File].Add(queueItem);
-                workItem.UIExtensionSites.RegisterSite(ExtensionSiteNames.Queue, queueItem);
-                extensionSite = ExtensionSiteNames.Queue;
-                workItem.UIExtensionSites[ExtensionSiteNames.ToolBar].Add(command1);
-#endif
-            workItem.Commands[acceptCustomerCaption].AddInvoker(command1, "ItemClick");
-        }
-
-        private void CreateRibbonGroup(string pageName, string groupName)
-        {
-            if (!workItem.UIExtensionSites.Contains(groupName))
-            {
-                RibbonPageGroup ribbonGroup = new RibbonPageGroup(groupName);
-                workItem.UIExtensionSites[pageName].Add&lt;RibbonPageGroup&gt;(ribbonGroup);
-                workItem.UIExtensionSites.RegisterSite(groupName, ribbonGroup);
-            }
-        }
-
-        private void CreateRibbonPage(string pageName)
-        {
-            if (!workItem.UIExtensionSites.Contains(pageName))
-            {
-                RibbonPage ribbonPage = new RibbonPage(pageName);
-                workItem.UIExtensionSites[ExtensionSiteNames.Ribbon].Add&lt;RibbonPage&gt;(ribbonPage);
-                workItem.UIExtensionSites.RegisterSite(pageName, ribbonPage);
-            }
-        }
-
-        private void createCommandButton(string <xsl:value-of select="$ApplicationName"/>RibbonGroup, string acceptCustomerCaption, BarButtonItem command1, string ribbonPageName, string ribbonGroupName)
+        private void createBarSubItem(string <xsl:value-of select="$ApplicationName"/>RibbonGroup, string acceptCustomerCaption, BarSubItem command1, string ribbonPageName, string ribbonGroupName)
         {
 #if UseRibbonForm
-            // add also the the Quick Access Toolbar and to the ApplicationMenu
-            //workItem.UIExtensionSites[ExtensionSiteNames.RibbonQuickAccessToolbar].Add(command1);
-			
-            if (ribbonGroupName != null &amp;&amp; ribbonGroupName.Trim() != "")
+            if (ribbonGroupName == null || ribbonGroupName.Trim() == "")
             {
-                if (!workItem.UIExtensionSites.Contains(ribbonGroupName))
+                ribbonPageName = "Application";
+                ribbonGroupName = <xsl:value-of select="$ApplicationName"/>RibbonGroup;
+            }
+
+            string pageTitle = ribbonPageName;
+            string groupTitle = ribbonGroupName;
+
+            ribbonPageName = "Page_" + ribbonPageName;
+            ribbonGroupName = ribbonPageName + "_Group_" + ribbonGroupName;
+
+            if (!workItem.UIExtensionSites.Contains(ribbonGroupName))
+            {
+                if (ribbonPageName != null &amp;&amp; ribbonPageName.Trim() != "")
                 {
-                    if (ribbonPageName != null &amp;&amp; ribbonPageName.Trim() != "")
-                    {
-                        CreateRibbonPage(ribbonPageName);
-                    }
-                    CreateRibbonGroup(ribbonPageName, ribbonGroupName);
+                    CreateRibbonPage(ribbonPageName, pageTitle);
                 }
+                CreateRibbonGroup(ribbonPageName, ribbonGroupName, groupTitle);
+            }
 
-                workItem.UIExtensionSites[ribbonGroupName].Add(command1);
-            }
-            else
-            {
-                workItem.UIExtensionSites[<xsl:value-of select="$ApplicationName"/>RibbonGroup].Add(command1);
-            }
+            workItem.UIExtensionSites[ribbonGroupName].Add(command1);
 #else
             string extensionSite;
             extensionSite = ExtensionSiteNames.File;
@@ -522,7 +487,67 @@ namespace <xsl:value-of select="$ApplicationName"/>Module
             workItem.Commands[acceptCustomerCaption].AddInvoker(command1, "ItemClick");
         }
 
-        private void CreateBarButtonItem(string <xsl:value-of select="$ApplicationName"/>RibbonGroup, string Caption, Bitmap icon, ref BarButtonItem item)
+        private void CreateRibbonGroup(string pageName, string groupName, string groupTitle)
+        {
+            if (!workItem.UIExtensionSites.Contains(groupName))
+            {
+                RibbonPageGroup ribbonGroup = new RibbonPageGroup(groupTitle);
+                workItem.UIExtensionSites[pageName].Add&lt;RibbonPageGroup&gt;(ribbonGroup);
+                workItem.UIExtensionSites.RegisterSite(groupName, ribbonGroup);
+            }
+        }
+
+        private void CreateRibbonPage(string pageName, string pageTitle)
+        {
+            if (!workItem.UIExtensionSites.Contains(pageName))
+            {
+                RibbonPage ribbonPage = new RibbonPage(pageTitle);
+                workItem.UIExtensionSites[ExtensionSiteNames.Ribbon].Add&lt;RibbonPage&gt;(ribbonPage);
+                workItem.UIExtensionSites.RegisterSite(pageName, ribbonPage);
+            }
+        }
+
+        private void createCommandButton(string <xsl:value-of select="$ApplicationName"/>RibbonGroup, string acceptCustomerCaption, BarButtonItem command1, string ribbonPageName, string ribbonGroupName)
+        {
+#if UseRibbonForm
+
+            if (ribbonGroupName == null || ribbonGroupName.Trim() == "")
+            {
+                ribbonPageName = "Application";
+                ribbonGroupName = <xsl:value-of select="$ApplicationName"/>RibbonGroup;
+            }
+			
+			string pageTitle = ribbonPageName;
+            string groupTitle = ribbonGroupName;
+
+            ribbonPageName = "Page_" + ribbonPageName;
+            ribbonGroupName = ribbonPageName + "_Group_" + ribbonGroupName;
+
+            if (!workItem.UIExtensionSites.Contains(ribbonGroupName))
+            {
+                if (ribbonPageName != null &amp;&amp; ribbonPageName.Trim() != "")
+                {
+                    CreateRibbonPage(ribbonPageName, pageTitle);
+                }
+                CreateRibbonGroup(ribbonPageName, ribbonGroupName, groupTitle);
+            }
+
+            workItem.UIExtensionSites[ribbonGroupName].Add(command1);
+
+#else
+            string extensionSite;
+            extensionSite = ExtensionSiteNames.File;
+            queueItem = new BarSubItem { Caption = "Queue" };
+
+			workItem.UIExtensionSites[ExtensionSiteNames.File].Add(queueItem);
+			workItem.UIExtensionSites.RegisterSite(ExtensionSiteNames.Queue, queueItem);
+			extensionSite = ExtensionSiteNames.Queue;
+			workItem.UIExtensionSites[ExtensionSiteNames.ToolBar].Add(command1);
+#endif
+            workItem.Commands[acceptCustomerCaption].AddInvoker(command1, "ItemClick");
+        }
+
+        private void CreateBarButtonItem(string <xsl:value-of select="$ApplicationName"/>RibbonGroup, string Caption, Bitmap icon, ref BarButtonItem item, string ribbonPageName, string ribbonGroupName)
         {
             if (item == null)
             {
@@ -534,7 +559,7 @@ namespace <xsl:value-of select="$ApplicationName"/>Module
                     LargeGlyph = icon
                 };
                 //UIExtensionSites[ExtensionSiteNames.File].Add(item);
-				createCommandButton(<xsl:value-of select="$ApplicationName"/>RibbonGroup, Caption, item, "", "");
+				createCommandButton(<xsl:value-of select="$ApplicationName"/>RibbonGroup, Caption, item, ribbonPageName, ribbonGroupName);
             }
         }
 

@@ -157,7 +157,7 @@ namespace <xsl:value-of select="$ApplicationName"/>Shell
             RootWorkItem.UIExtensionSites.RegisterSite(ExtensionSiteNames.RibbonApplicationMenu, new
                 RibbonApplicationMenuUIAdapter(Shell.applicationMenu));
 
-            RibbonPageGroup ribbonGroup = new RibbonPageGroup(ExtensionSiteNames.File);
+            RibbonPageGroup ribbonGroup = new RibbonPageGroup("File");
             RootWorkItem.UIExtensionSites[ExtensionSiteNames.MainMenu].Add&lt;RibbonPageGroup&gt;(ribbonGroup);
             RootWorkItem.UIExtensionSites.RegisterSite(ExtensionSiteNames.File, ribbonGroup);
             RootWorkItem.UIExtensionSites.RegisterSite(ExtensionSiteNames.RibbonPageHeader, new
