@@ -79,6 +79,12 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
             set { _<xsl:value-of select="$FormularName"/> = value; }
         }
 
+		private int position;
+		
+		public void Position(int _position) {
+			position = _position;
+		}
+
 		
 		//private <xsl:value-of select="$TableName"/>Service _<xsl:value-of select="$FormularName"/>Service;
 
@@ -263,30 +269,32 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 		{
 			HookupCabEvents();
 
-			ReloadData();
+			Refresh();
 		}
 
         private void grid<xsl:value-of select="$FormularName"/>View_KeyUp(object sender, KeyEventArgs e)
         {
             if (e.KeyCode == Keys.F5)
             {
-                ReloadData();
+                Refresh();
             }
         }
 
-		private void ReloadData() 
+		public void Refresh() 
 		{
-<xsl:for-each select="//lbDMF/formulare/formular[@ID=$FormularID][@applicationid=$ApplicationID]">
-		<xsl:value-of select="//lbDMF/formularfields/formular[@formularid=$FormularID][position()=1]/@tablename"/>BindingSource.DataSource = _<xsl:value-of select="//lbDMF/formularfields/formular[@formularid=$FormularID][position()=1]/@tablename"/>Service.Load();
-		grid<xsl:value-of select="$FormularName"/>.DataSource = <xsl:value-of select="//lbDMF/formularfields/formular[@formularid=$FormularID][position()=1]/@tablename"/>BindingSource;
+			<xsl:for-each select="//lbDMF/formulare/formular[@ID=$FormularID][@applicationid=$ApplicationID]">
+			<xsl:value-of select="//lbDMF/formularfields/formular[@formularid=$FormularID][position()=1]/@tablename"/>BindingSource.DataSource = _<xsl:value-of select="//lbDMF/formularfields/formular[@formularid=$FormularID][position()=1]/@tablename"/>Service.Load();
+			grid<xsl:value-of select="$FormularName"/>.DataSource = <xsl:value-of select="//lbDMF/formularfields/formular[@formularid=$FormularID][position()=1]/@tablename"/>BindingSource;
+			<xsl:value-of select="//lbDMF/formularfields/formular[@formularid=$FormularID][position()=1]/@tablename"/>BindingSource.Position = position;
+			grid<xsl:value-of select="$FormularName"/>View.SelectRow(grid<xsl:value-of select="$FormularName"/>View.GetRowHandle(position));
 </xsl:for-each>
 
 
 		<xsl:for-each select="//lbDMF/formularfields/formular[@formularid=$FormularID]">
-<xsl:choose>
-	<xsl:when test="@isfk='1'">
+			<xsl:choose>
+			<xsl:when test="@isfk='1'">
+
 			<xsl:value-of select="@fktable"/>BindingSource.DataSource = _<xsl:value-of select="@fktable"/>Service.Load();
-			
 			repositoryItemSearchLookUpEdit<xsl:value-of select="@name"/>.DataSource = <xsl:value-of select="@fktable"/>BindingSource;
 
 <xsl:variable name="FKTable" select="@fktable"/>
@@ -294,8 +302,9 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 <xsl:for-each select="//lbDMF/formularfields/formular[@tablename=$FKTable]">
 <xsl:variable name="DisplayField" select="@fkname"/> 
 
-<xsl:choose>
-	<xsl:when test="@isfk='1'">
+			<xsl:choose>
+			<xsl:when test="@isfk='1'">
+	
 			<xsl:value-of select="@fktable"/>BindingSource.DataSource = _<xsl:value-of select="@fktable"/>Service.Load();
 			repositoryItemSearchLookUpEdit<xsl:value-of select="$FKColumn"/><xsl:value-of select="$FKTable"/><xsl:value-of select="@name"/>.DataSource = <xsl:value-of select="@fktable"/>BindingSource;
 	</xsl:when>

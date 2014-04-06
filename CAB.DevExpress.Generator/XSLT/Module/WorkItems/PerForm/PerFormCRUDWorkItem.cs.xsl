@@ -248,12 +248,14 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 		
 		}
 		
-		protected void SetViewEntity()
+		// Move to position
+		protected void SetViewEntity(int index)
 		{
-			if (viewMode == <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-of select="$ApplicationName"/>.ViewMode.ViewDesignableForm) <xsl:value-of select="$FormularName"/>LayoutCRUDFormView.<xsl:value-of select="$FormularName"/> = current<xsl:value-of select="$FormularName"/>;
-			if (viewMode == <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-of select="$ApplicationName"/>.ViewMode.ViewGenericDataLayoutForm) <xsl:value-of select="$FormularName"/>GenericDataLayoutCRUDFormView.TItem = current<xsl:value-of select="$FormularName"/>;
-			if (viewMode == <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-of select="$ApplicationName"/>.ViewMode.ViewFixedForm) <xsl:value-of select="$FormularName"/>SimpleCRUDFormView.<xsl:value-of select="$FormularName"/> = current<xsl:value-of select="$FormularName"/>;
-			if (viewMode == <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-of select="$ApplicationName"/>.ViewMode.ViewGrid) <xsl:value-of select="$FormularName"/>GridCRUDFormView.Select<xsl:value-of select="$FormularName"/>(current<xsl:value-of select="$FormularName"/>);
+			if (viewMode == <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-of select="$ApplicationName"/>.ViewMode.ViewDesignableForm) <xsl:value-of select="$FormularName"/>LayoutCRUDFormView.Position(index);
+			if (viewMode == <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-of select="$ApplicationName"/>.ViewMode.ViewGenericDataLayoutForm) <xsl:value-of select="$FormularName"/>GenericDataLayoutCRUDFormView.Position(index);
+			if (viewMode == <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-of select="$ApplicationName"/>.ViewMode.ViewFixedForm) <xsl:value-of select="$FormularName"/>SimpleCRUDFormView.Position(index);
+			if (viewMode == <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-of select="$ApplicationName"/>.ViewMode.ViewGrid) <xsl:value-of select="$FormularName"/>GridCRUDFormView.Position(index);
+			
 			Refresh();
 		}
 
@@ -299,7 +301,7 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 			if (index &gt; _<xsl:value-of select="$FormularName"/>Service.Count() - 1) index--;
 			if (_<xsl:value-of select="$FormularName"/>Service.Count() == 0)
 				current<xsl:value-of select="$FormularName"/> = null;
-			SetViewEntity();
+			SetViewEntity(index);
         }
 
         [CommandHandler("New")]
@@ -310,7 +312,7 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
             _<xsl:value-of select="$FormularName"/>Service.Save(current<xsl:value-of select="$FormularName"/>);
             current<xsl:value-of select="$FormularName"/> = new <xsl:value-of select="$ApplicationName"/>Common<xsl:if test="$USE_XPO='yes'">.XPO</xsl:if>.<xsl:value-of select="$TableName"/>();
             _<xsl:value-of select="$FormularName"/>Service.Add(current<xsl:value-of select="$FormularName"/>);
-			SetViewEntity();
+			SetViewEntity(index);
         }
 
         [CommandHandler("First")]
@@ -327,7 +329,7 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
             _<xsl:value-of select="$FormularName"/>Service.Save(current<xsl:value-of select="$FormularName"/>);
             index = 0;
             current<xsl:value-of select="$FormularName"/> = _<xsl:value-of select="$FormularName"/>Service.GetByIndex(index);
-			SetViewEntity();
+			SetViewEntity(index);
         }
 
         [CommandHandler("Previous")]
@@ -344,7 +346,7 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 
             _<xsl:value-of select="$FormularName"/>Service.Save(current<xsl:value-of select="$FormularName"/>);
             current<xsl:value-of select="$FormularName"/> = _<xsl:value-of select="$FormularName"/>Service.GetByIndex(index);
-			SetViewEntity();
+			SetViewEntity(index);
         }
 
         [CommandHandler("Next")]
@@ -362,7 +364,7 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 
             _<xsl:value-of select="$FormularName"/>Service.Save(current<xsl:value-of select="$FormularName"/>);
             current<xsl:value-of select="$FormularName"/> = _<xsl:value-of select="$FormularName"/>Service.GetByIndex(index);
-			SetViewEntity();
+			SetViewEntity(index);
         }
 
         [CommandHandler("Last")]
@@ -379,7 +381,7 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 
             _<xsl:value-of select="$FormularName"/>Service.Save(current<xsl:value-of select="$FormularName"/>);
             current<xsl:value-of select="$FormularName"/> = _<xsl:value-of select="$FormularName"/>Service.GetByIndex(index);
-			SetViewEntity();
+			SetViewEntity(index);
         }
 		
 		private void UpdateUserAddressLabel(<xsl:value-of select="$ApplicationName"/>Common<xsl:if test="$USE_XPO='yes'">.XPO</xsl:if>.<xsl:value-of select="$TableName"/><xsl:value-of select="' '"/><xsl:value-of select="$FormularName"/>)

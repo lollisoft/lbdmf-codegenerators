@@ -444,11 +444,11 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
         [CommandHandler("<xsl:value-of select="@menuname"/>")]
         public void On<xsl:value-of select="$FormularName"/>(object sender, EventArgs e)
         {
-            var workItem = WorkItems.Get&lt;<xsl:value-of select="$FormularName"/>CRUDWorkItem&gt;("<xsl:value-of select="$FormularName"/>");
+            var workItem = WorkItems.Get&lt;<xsl:value-of select="$FormularName"/>CRUDWorkItem&gt;("<xsl:value-of select="$FormularName"/>_" + viewMode);
 
             if (workItem == null)
             {
-                workItem = WorkItems.AddNew&lt;<xsl:value-of select="$FormularName"/>CRUDWorkItem&gt;("<xsl:value-of select="$FormularName"/>");
+                workItem = WorkItems.AddNew&lt;<xsl:value-of select="$FormularName"/>CRUDWorkItem&gt;("<xsl:value-of select="$FormularName"/>_" + viewMode);
             }
 
 			workItem.ViewMode = viewMode;

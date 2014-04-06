@@ -636,6 +636,8 @@ this.grid<xsl:value-of select="$FormularName"/>View.Columns.AddRange(new DevExpr
             this.repositoryItemSearchLookUpEdit<xsl:value-of select="$FieldName"/>.View = this.repositoryItemSearchLookUpEdit<xsl:value-of select="$FieldName"/>View;
             this.repositoryItemSearchLookUpEdit<xsl:value-of select="$FieldName"/>.DisplayMember = "_<xsl:value-of select="$DisplayField"/>";
             this.repositoryItemSearchLookUpEdit<xsl:value-of select="$FieldName"/>.ValueMember = "This";
+            this.repositoryItemSearchLookUpEdit<xsl:value-of select="$FieldName"/>.BestFitMode = DevExpress.XtraEditors.Controls.BestFitMode.BestFitResizePopup;
+
             // 
             // repositoryItemSearchLookUpEdit<xsl:value-of select="$FieldName"/>View
             // 

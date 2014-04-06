@@ -301,6 +301,7 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
             this.gridLookUpEdit<xsl:value-of select="@name"/>.Properties.DataSource = this.<xsl:value-of select="$FieldName"/><xsl:value-of select="$TableName"/>BindingSource;
             this.gridLookUpEdit<xsl:value-of select="@name"/>.Properties.DisplayMember = "_<xsl:value-of select="$DispalyField"/>";
             this.gridLookUpEdit<xsl:value-of select="@name"/>.Properties.ValueMember = "This";
+            this.gridLookUpEdit<xsl:value-of select="@name"/>.Properties.BestFitMode = DevExpress.XtraEditors.Controls.BestFitMode.BestFitResizePopup;
             this.gridLookUpEdit<xsl:value-of select="@name"/>.Properties.View = this.gridLookUpEditView<xsl:value-of select="@name"/>;
             this.gridLookUpEdit<xsl:value-of select="@name"/>.Size = new System.Drawing.Size(302, <xsl:value-of select="position()*30+40"/>);
             this.gridLookUpEdit<xsl:value-of select="@name"/>.StyleController = this.layoutControl1;
