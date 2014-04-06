@@ -69,6 +69,12 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 	{
 		private <xsl:value-of select="$ApplicationName"/>Common<xsl:if test="$USE_XPO='yes'">.XPO</xsl:if>.<xsl:value-of select="$TableName"/><xsl:value-of select="' '"/>_<xsl:value-of select="$FormularName"/>;
 
+		private int position;
+		
+		public void Position(int _position) {
+			position = _position;
+		}
+		
 <xsl:for-each select="//lbDMF/formularfields/formular[@formularid=$FormularID]">
 <xsl:variable name="FieldName" select="@name"/> 
 <xsl:variable name="TableName" select="@tablename"/>
@@ -174,10 +180,16 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 
 		public void Refresh()
 		{
-			if (_<xsl:value-of select="$FormularName"/> != null)
-			{
-				<xsl:value-of select="$FormularName"/>BindingSource.DataSource = _<xsl:value-of select="$FormularName"/>;
-			}
+<xsl:variable name="TableName">
+<xsl:for-each select="//lbDMF/formularfields/formular[@formularid=$FormularID]">
+<xsl:if test="position()=1">
+<xsl:value-of select="@tablename"/>
+</xsl:if>
+</xsl:for-each>
+</xsl:variable>
+			DevExpress.Xpo.XPCollection&lt;<xsl:value-of select="$ApplicationName"/>Common<xsl:if test="$USE_XPO='yes'">.XPO</xsl:if>.<xsl:value-of select="$TableName"/>&gt; coll = new DevExpress.Xpo.XPCollection&lt;<xsl:value-of select="$ApplicationName"/>Common<xsl:if test="$USE_XPO='yes'">.XPO</xsl:if>.<xsl:value-of select="$TableName"/>&gt;();
+			<xsl:value-of select="$FormularName"/>BindingSource.DataSource = coll;
+			<xsl:value-of select="$FormularName"/>BindingSource.Position = position;
 		}
 		
 		public void EndEdit()

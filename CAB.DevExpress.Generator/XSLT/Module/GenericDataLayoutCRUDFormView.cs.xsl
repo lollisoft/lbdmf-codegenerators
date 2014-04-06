@@ -48,6 +48,12 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.Forms
     [SmartPart]
     public partial class GenericDataLayoutCRUDFormView&lt;T&gt; : DevExpress.XtraEditors.XtraUserControl where T : XPLiteObject
     {
+		private int position;
+		
+		public void Position(int _position) {
+			position = _position;
+		}
+
         // The T state is stored in our parent work item
         private T _TItem;
 

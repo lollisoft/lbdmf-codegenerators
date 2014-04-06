@@ -79,6 +79,11 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 
 		private readonly DXMenuItem popupMenuItem = new DXMenuItem("Say Hello...");
 
+		private int position;
+		
+		public void Position(int _position) {
+			position = _position;
+		}
 
 <xsl:if test="$FormularName='CustomerAccount'">
 		// The <xsl:value-of select="$FormularName"/> state is stored in our parent work item
