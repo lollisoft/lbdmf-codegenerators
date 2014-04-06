@@ -71,8 +71,8 @@ namespace <xsl:value-of select="$ApplicationName"/>Shell
         public const string <xsl:value-of select="$FormularName"/> = "<xsl:value-of select="$FormularName"/>";
 </xsl:for-each>
         public const string Queue = "Queue";
-        public const string File = "File";
-        public const string MainMenu = "MainMenu";
+        public const string File = "Page_Home_Group_File";
+        public const string MainMenu = "Page_Home";
         public const string FileDropDown = "FileDropDown";
         public const string MainStatus = "MainStatus";
         public const string NavBar = "NavBar";

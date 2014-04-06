@@ -55,9 +55,9 @@ lbDMF - Distributed Multiplatform Framework
 	&lt;/CompositeUI&gt;
 	&lt;shellitems&gt;
 		&lt;menuitems&gt;
-			&lt;add id="1" site="MainMenu" label="&amp;amp;Help" register="true" registrationsite="Help" /&gt;
+			&lt;!--&lt;add id="1" site="MainMenu" label="&amp;amp;Help" register="true" registrationsite="Help" /&gt;--&gt;
 			&lt;add id="2" site="ToolBar;Help;RibbonPageHeader;RibbonAppMenuBottomPane=SimpleButton" label="&amp;amp;About" glyph="About16" largeglyph="About32" commandname="HelpAboutCommand" key="F1" /&gt;
-			&lt;add id="3" site="File;RibbonAppMenuBottomPane=SimpleButton" label="E&amp;amp;xit" glyph="Exit16" largeglyph="Exit32" commandname="ExitCommand" key="Alt, F4" /&gt;
+			&lt;add id="3" site="Page_Home_Group_File;RibbonAppMenuBottomPane=SimpleButton" label="E&amp;amp;xit" glyph="Exit16" largeglyph="Exit32" commandname="ExitCommand" key="Alt, F4" /&gt;
 		&lt;/menuitems&gt;
 	&lt;/shellitems&gt;
 
