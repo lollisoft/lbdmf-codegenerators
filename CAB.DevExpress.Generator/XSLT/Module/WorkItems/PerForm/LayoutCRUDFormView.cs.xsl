@@ -82,16 +82,16 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
  
 <xsl:choose>
 	<xsl:when test="@isfk='1'">
-		private <xsl:value-of select="$FKTableName"/>Service _<xsl:value-of select="$FKTableName"/>Service;
+		private <xsl:value-of select="$FKTableName"/>Service _<xsl:value-of select="$FieldName"/><xsl:value-of select="$TableName"/>Service;
 
 		// Make sure our required anwendungenService is available
 		[ServiceDependency]
-		public <xsl:value-of select="$FKTableName"/>Service <xsl:value-of select="$FKTableName"/>Service
+		public <xsl:value-of select="$FKTableName"/>Service <xsl:value-of select="$FieldName"/><xsl:value-of select="$TableName"/>Service
 		{
 			set 
 			{ 
-				_<xsl:value-of select="$FKTableName"/>Service = value;
-				<xsl:value-of select="$FieldName"/><xsl:value-of select="$TableName"/>BindingSource.DataSource = _<xsl:value-of select="$FKTableName"/>Service.Load();
+				_<xsl:value-of select="$FieldName"/><xsl:value-of select="$TableName"/>Service = value;
+				<xsl:value-of select="$FieldName"/><xsl:value-of select="$TableName"/>BindingSource.DataSource = _<xsl:value-of select="$FieldName"/><xsl:value-of select="$TableName"/>Service.Load();
 			}
 		}
     </xsl:when>
