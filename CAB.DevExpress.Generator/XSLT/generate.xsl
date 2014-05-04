@@ -188,6 +188,10 @@ lbDMF - Distributed Multiplatform Framework
 
 <xsl:variable name="USE_AUTH" select="'yes'"/>
 
+<xsl:variable name="USE_DATASTORECLIENT" select="'yes'"/>
+<xsl:variable name="DATASTORECLIENT_BINDING" select="'net.tcp'"/>
+<xsl:variable name="DATASTORECLIENT_SECURITY_MODE" select="'None'"/>
+
 <xsl:variable name="USE_XPO" select="'yes'"/>
 
 <!-- 
@@ -588,6 +592,9 @@ InternalDBName <xsl:value-of select="$InternalDBName"/>
 		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
 		<xsl:with-param name="USE_XPO" select="$USE_XPO"/>
 		<xsl:with-param name="DB_ENGINE" select="$DB_ENGINE"/>
+		<xsl:with-param name="USE_DATASTORECLIENT" select="$USE_DATASTORECLIENT"/>
+		<xsl:with-param name="DATASTORECLIENT_BINDING" select="$DATASTORECLIENT_BINDING"/>
+		<xsl:with-param name="DATASTORECLIENT_SECURITY_MODE" select="$DATASTORECLIENT_SECURITY_MODE"/>
 </xsl:call-template>
 </exsl:document>
 

@@ -32,7 +32,14 @@ lbDMF - Distributed Multiplatform Framework
 <xsl:import href="../exsl.xsl"/>
 
 <xsl:template name="ModuleInit.cs">
-<xsl:param name="ApplicationID"/><xsl:param name="ApplicationName"/><xsl:param name="USE_XPO"/><xsl:param name="DB_ENGINE"/>
+<xsl:param name="ApplicationID"/>
+<xsl:param name="ApplicationName"/>
+<xsl:param name="USE_XPO"/>
+<!-- WCF Based communication to a server -->
+<xsl:param name="USE_DATASTORECLIENT"/>
+<xsl:param name="DATASTORECLIENT_BINDING"/>
+<xsl:param name="DATASTORECLIENT_SECURITY_MODE"/>
+<xsl:param name="DB_ENGINE"/>
 //===============================================================================
 // Microsoft patterns &amp; practices
 // CompositeUI Application Block
@@ -60,6 +67,8 @@ using Microsoft.Practices.CompositeUI.Commands;
 using Microsoft.Practices.EnterpriseLibrary.Security;
 using System.Security.Principal;
 using System.Threading;
+using System.Configuration;
+using System.ServiceModel;
 
 namespace <xsl:value-of select="$ApplicationName"/>Module
 {
@@ -79,7 +88,29 @@ namespace <xsl:value-of select="$ApplicationName"/>Module
 				
 			try 
 			{
-			
+<xsl:if test="$USE_DATASTORECLIENT='yes'">
+
+				string host = ConfigurationManager.AppSettings.Get("DataStoreHost");
+                string port = ConfigurationManager.AppSettings.Get("DataStorePort");
+                string security_mode = ConfigurationManager.AppSettings.Get("DataStoreSecurityMode");
+
+                string auxPath = "net.tcp://" + host + ":" + port + "/lbDMFService";
+
+                NetTcpBinding binding;
+
+                if (security_mode == "None")
+                {
+                    binding = new NetTcpBinding(SecurityMode.None);
+                }
+                else
+                {
+                    binding = new NetTcpBinding();
+                }
+				
+				DevExpress.Xpo.DB.DataStoreClient dataLayer = new DevExpress.Xpo.DB.DataStoreClient(binding, new EndpointAddress(auxPath));
+                DevExpress.Xpo.XpoDefault.DataLayer = new DevExpress.Xpo.SimpleDataLayer(dataLayer);
+</xsl:if>			
+<xsl:if test="USE_DATASTORECLIENT!='yes'">
 			
 <xsl:if test="$USE_XPO='yes'">
 				DevExpress.Xpo.XpoDefault.DataLayer = DevExpress.Xpo.XpoDefault.GetDataLayer(
@@ -99,6 +130,8 @@ namespace <xsl:value-of select="$ApplicationName"/>Module
 </xsl:if>
 				DevExpress.Xpo.DB.AutoCreateOption.DatabaseAndSchema);
 </xsl:if>
+
+</xsl:if>			
 			}
 			catch (Exception e)
 			{

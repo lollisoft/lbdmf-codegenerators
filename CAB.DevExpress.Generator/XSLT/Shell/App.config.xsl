@@ -72,6 +72,13 @@ lbDMF - Distributed Multiplatform Framework
             &lt;add name="ASPxHttpHandlerModule" type="DevExpress.Web.ASPxClasses.ASPxHttpHandlerModule, DevExpress.Web.v11.1, Version=11.1.7.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a" /&gt;
         &lt;/modules&gt;
     &lt;/system.webServer&gt;
+
+	&lt;appSettings&gt;
+      &lt;add key="DataStoreSecurityMode" value="None"/&gt;
+      &lt;add key="DataStoreHost" value="t43"/&gt;
+      &lt;add key="DataStorePort" value="49381"/&gt;
+    &lt;/appSettings>
+
 &lt;/configuration&gt;
 </xsl:template>
 </xsl:stylesheet>

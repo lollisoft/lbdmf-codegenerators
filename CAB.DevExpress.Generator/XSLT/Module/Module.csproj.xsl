@@ -138,6 +138,8 @@ lbDMF - Distributed Multiplatform Framework
     &lt;/Reference&gt;
 </xsl:if>
     &lt;Reference Include="System" /&gt;
+    &lt;Reference Include="System.configuration" /&gt;
+    &lt;Reference Include="System.ServiceModel" /&gt;
     &lt;Reference Include="System.Data" /&gt;
     &lt;Reference Include="System.Design" /&gt;
     &lt;Reference Include="System.Drawing" /&gt;
