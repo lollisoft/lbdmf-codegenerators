@@ -69,6 +69,8 @@ using System.Security.Principal;
 using System.Threading;
 using System.Configuration;
 using System.ServiceModel;
+using System.ServiceModel.Channels;
+using System.ServiceModel.Security;
 
 namespace <xsl:value-of select="$ApplicationName"/>Module
 {
@@ -79,6 +81,58 @@ namespace <xsl:value-of select="$ApplicationName"/>Module
 	public class <xsl:value-of select="$ApplicationName"/>ModuleInit : ModuleInit
 	{
 		protected static bool _DALInitialized = false;
+		
+		protected static Binding CreateBinding(string security_mode)
+        {
+            NetTcpBinding binding;
+
+            switch (security_mode)
+            {
+                case "Transport":
+                    binding = new NetTcpBinding(SecurityMode.Transport);
+                    binding.Security.Transport.ProtectionLevel = System.Net.Security.ProtectionLevel.EncryptAndSign;
+                    binding.Security.Transport.ClientCredentialType = TcpClientCredentialType.None;
+
+                    break;
+                case "Message":
+                    binding = new NetTcpBinding(SecurityMode.Message);
+                    binding.Security.Transport.ProtectionLevel = System.Net.Security.ProtectionLevel.EncryptAndSign;
+                    binding.Security.Message.ClientCredentialType = MessageCredentialType.None;
+                    break;
+                case "None":
+                    binding = new NetTcpBinding(SecurityMode.None);
+                    break;
+                default:
+                    binding = new NetTcpBinding();
+                    break;
+            }
+
+            return binding;
+        }
+
+        protected static X509CertificateValidationMode SetCertificateValidationMode(string X509CertificateValidationMode)
+        {
+            X509CertificateValidationMode mode = System.ServiceModel.Security.X509CertificateValidationMode.ChainTrust;
+
+            switch (X509CertificateValidationMode)
+            {
+                case "None":
+                    mode = System.ServiceModel.Security.X509CertificateValidationMode.None;
+                    break;
+                case "PeerTrust":
+                    mode = System.ServiceModel.Security.X509CertificateValidationMode.PeerTrust;
+                    break;
+                case "PeerOrChainTrust":
+                    mode = System.ServiceModel.Security.X509CertificateValidationMode.PeerOrChainTrust;
+                    break;
+                case "ChainTrust":
+                    mode = System.ServiceModel.Security.X509CertificateValidationMode.ChainTrust;
+                    break;
+            }
+
+            return mode;
+        }
+
         public static void InitDAL()
         {
 			if (_DALInitialized)
@@ -89,25 +143,31 @@ namespace <xsl:value-of select="$ApplicationName"/>Module
 			try 
 			{
 <xsl:if test="$USE_DATASTORECLIENT='yes'">
-
-				string host = ConfigurationManager.AppSettings.Get("DataStoreHost");
+                string host = ConfigurationManager.AppSettings.Get("DataStoreHost");
                 string port = ConfigurationManager.AppSettings.Get("DataStorePort");
                 string security_mode = ConfigurationManager.AppSettings.Get("DataStoreSecurityMode");
+                string X509CertificateValidationMode = ConfigurationManager.AppSettings.Get("X509CertificateValidationMode");
+                string DnsIdentity = ConfigurationManager.AppSettings.Get("DnsIdentity");
 
                 string auxPath = "net.tcp://" + host + ":" + port + "/lbDMFService";
 
-                NetTcpBinding binding;
+                Binding binding = CreateBinding(security_mode);
 
-                if (security_mode == "None")
+                EndpointAddress addr;
+
+                if (DnsIdentity != "")
                 {
-                    binding = new NetTcpBinding(SecurityMode.None);
+                    addr = new EndpointAddress(new Uri(auxPath), EndpointIdentity.CreateDnsIdentity(DnsIdentity));
                 }
                 else
                 {
-                    binding = new NetTcpBinding();
+                    addr = new EndpointAddress(new Uri(auxPath));
                 }
-				
-				DevExpress.Xpo.DB.DataStoreClient dataLayer = new DevExpress.Xpo.DB.DataStoreClient(binding, new EndpointAddress(auxPath));
+
+                DevExpress.Xpo.DB.DataStoreClient dataLayer = new DevExpress.Xpo.DB.DataStoreClient(binding, addr);
+
+                dataLayer.ClientCredentials.ServiceCertificate.Authentication.CertificateValidationMode = SetCertificateValidationMode(X509CertificateValidationMode);
+
                 DevExpress.Xpo.XpoDefault.DataLayer = new DevExpress.Xpo.SimpleDataLayer(dataLayer);
 </xsl:if>			
 <xsl:if test="USE_DATASTORECLIENT!='yes'">
