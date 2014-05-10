@@ -119,8 +119,15 @@ namespace <xsl:value-of select="$ApplicationName"/>Shell
             OfficeSkins.Register();
             SkinManager.EnableFormSkins();
 
-            new <xsl:value-of select="$ApplicationName"/>ShellApplication().Run();
-        }
+			try
+            {
+                new <xsl:value-of select="$ApplicationName"/>ShellApplication().Run();
+            }
+            catch (Exception e)
+            {
+
+            }
+		}
 
 		
         protected override void AddServices()
@@ -129,10 +136,19 @@ namespace <xsl:value-of select="$ApplicationName"/>Shell
 
             RootWorkItem.Services.Remove&lt;IAuthenticationService&gt;();
 
-            lbDMFManagerAuthenticationService lbDMFManagerAuthenticationService = new lbDMFManagerAuthenticationService();
+			try
+            {
+				lbDMFManagerAuthenticationService lbDMFManagerAuthenticationService = new lbDMFManagerAuthenticationService();
 
-            RootWorkItem.Services.Add&lt;IAuthenticationService&gt;(lbDMFManagerAuthenticationService);
-        }
+				RootWorkItem.Services.Add&lt;IAuthenticationService&gt;(lbDMFManagerAuthenticationService);
+			}
+            catch (Exception e)
+            {
+                XtraMessageBox.Show("Required authentification service failed to initialize.", "Error");
+                Trace.WriteLine("Required authentification service failed to initialize: " + e.Message);
+                throw;
+            }
+		}
 		
         // This method is called just after your shell has been created (the root work item
         // also exists). Here, you might want to:
