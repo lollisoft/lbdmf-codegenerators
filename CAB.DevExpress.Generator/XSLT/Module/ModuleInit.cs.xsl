@@ -155,7 +155,7 @@ namespace <xsl:value-of select="$ApplicationName"/>Module
 
                 EndpointAddress addr;
 
-                if (DnsIdentity != "")
+                if (DnsIdentity != null &amp;&amp; DnsIdentity != "")
                 {
                     addr = new EndpointAddress(new Uri(auxPath), EndpointIdentity.CreateDnsIdentity(DnsIdentity));
                 }
