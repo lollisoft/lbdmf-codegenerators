@@ -93,6 +93,12 @@ namespace <xsl:value-of select="$ApplicationName"/>Module
                     binding.Security.Transport.ProtectionLevel = System.Net.Security.ProtectionLevel.EncryptAndSign;
                     binding.Security.Transport.ClientCredentialType = TcpClientCredentialType.None;
 
+                    binding.MaxReceivedMessageSize = Int32.MaxValue;
+                    binding.ReaderQuotas.MaxArrayLength = Int32.MaxValue;
+                    binding.ReaderQuotas.MaxDepth = Int32.MaxValue;
+                    binding.ReaderQuotas.MaxBytesPerRead = Int32.MaxValue;
+                    binding.ReaderQuotas.MaxStringContentLength = Int32.MaxValue;
+
                     break;
                 case "Message":
                     binding = new NetTcpBinding(SecurityMode.Message);
