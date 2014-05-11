@@ -75,10 +75,10 @@ lbDMF - Distributed Multiplatform Framework
 
 	&lt;appSettings&gt;
       &lt;add key="DataStoreSecurityMode" value="Transport"/&gt;
-      &lt;add key="DataStoreHost" value="t43"/&gt;
+      &lt;add key="DataStoreHost" value="cloud.lollisoft.de"/&gt;
       &lt;add key="DataStorePort" value="49381"/&gt;
       &lt;!--add key="X509CertificateValidationMode" value="None"/--&gt;
-      &lt;add key="DnsIdentity" value="T43 Service lbDMFService"/&gt;
+      &lt;!--add key="DnsIdentity" value="cloud.lollisoft.de"/--&gt;
     &lt;/appSettings>
 
 &lt;/configuration&gt;
