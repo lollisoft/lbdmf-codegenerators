@@ -59,6 +59,7 @@ using Microsoft.Practices.CompositeUI.Services;
 using System.Security.Principal;
 using <xsl:value-of select="$ApplicationName"/>Security.Authorization;
 using System.IO;
+using System.Diagnostics;
 
 namespace <xsl:value-of select="$ApplicationName"/>Shell
 {
