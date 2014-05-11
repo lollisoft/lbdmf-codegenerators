@@ -145,7 +145,7 @@ namespace <xsl:value-of select="$ApplicationName"/>Shell
 			}
             catch (Exception e)
             {
-                XtraMessageBox.Show("Required authentification service failed to initialize.", "Error");
+                XtraMessageBox.Show("Required authentification service failed to initialize. Message:\n\n" + e.Message, "Error");
                 Trace.WriteLine("Required authentification service failed to initialize: " + e.Message);
                 throw;
             }
