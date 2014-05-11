@@ -145,6 +145,7 @@ lbDMF - Distributed Multiplatform Framework
     &lt;Reference Include="System.Drawing" /&gt;
     &lt;Reference Include="System.Windows.Forms" /&gt;
     &lt;Reference Include="System.Xml" /&gt;
+    &lt;Reference Include="System.Runtime.Serialization" /&gt;
   &lt;/ItemGroup&gt;
   &lt;ItemGroup&gt;
     &lt;Compile Include="MaskedTextProvider.cs" /&gt;
