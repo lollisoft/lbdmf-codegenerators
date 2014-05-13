@@ -183,6 +183,9 @@ lbDMF - Distributed Multiplatform Framework
 <xsl:import href="Module/WorkItems/PerForm/PerFormGridView.Designer.cs.xsl"/>
 <xsl:import href="Module/WorkItems/PerForm/PerFormGridView.cs.xsl"/>
 
+<!-- New datastore service implementation -->
+<xsl:import href="DataStoreService/generate.xsl"/>
+<xsl:import href="DataStoreServiceSetup/generate.xsl"/>
 
 <xsl:output method="text" indent="no"/>
 
@@ -232,6 +235,7 @@ Older version on my developer box
 <xsl:variable name="ApplicationID" select="//lbDMF/@applicationid"/>
 <xsl:variable name="DBName" select="//lbDMF/applicationparameter/parameter[@name='DBName'][@applicationid=$ApplicationID]/@value"/>
 <xsl:variable name="DBUser" select="//lbDMF/applicationparameter/parameter[@name='DBUser'][@applicationid=$ApplicationID]/@value"/>
+<xsl:variable name="UpgradeCode" select="//lbDMF/applicationparameter/parameter[@name='UpgradeCode'][@applicationid=$ApplicationID]/@value"/>
 <xsl:variable name="InternalDBName" select="//lbDMF/applicationparameter/parameter[@name='InternalDBName'][@applicationid=$ApplicationID]/@value"/>
 <xsl:variable name="OrginalApplicationName" select="//lbDMF/applications/application[@ID=$ApplicationID]/@name"/>
 <xsl:variable name="ApplicationName">
@@ -260,6 +264,21 @@ Have application ID = <xsl:value-of select="$ApplicationID"/>
 Create <xsl:value-of select="$OrginalApplicationName"/>
 DBName <xsl:value-of select="$DBName"/>
 InternalDBName <xsl:value-of select="$InternalDBName"/>
+
+<!-- New datastore service -->
+
+<xsl:call-template name="generate.datastore.service">
+		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
+		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
+</xsl:call-template>
+
+<xsl:call-template name="generate.datastore.service.setup">
+		<xsl:with-param name="UpgradeCode" select="$UpgradeCode"/>
+		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
+		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
+</xsl:call-template>
+
+<!-- -->
 
 <exsl:document href="DevExpressSmartClient/{$ApplicationName}/CommonDefinitions/CommonDefinitions.cs" method="text">
 <xsl:call-template name="CommonDefinitions.cs">
