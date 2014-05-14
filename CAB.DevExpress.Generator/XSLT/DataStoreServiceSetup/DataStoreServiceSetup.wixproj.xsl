@@ -32,8 +32,7 @@ lbDMF - Distributed Multiplatform Framework
 <xsl:import href="../exsl.xsl"/>
 
 <xsl:template name="DataStoreServiceSetup.wixproj">
-<xsl:param name="ApplicationID"/><xsl:param name="ApplicationName"/>
-&lt;?xml version="1.0" encoding="utf-8"?&gt;
+<xsl:param name="ApplicationID"/><xsl:param name="ApplicationName"/><xsl:param name="ProductVersion"/>&lt;?xml version="1.0" encoding="utf-8"?&gt;
 &lt;Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003"&gt;
   &lt;PropertyGroup&gt;
     &lt;Configuration Condition=" '$(Configuration)' == '' "&gt;Debug&lt;/Configuration&gt;
@@ -41,7 +40,7 @@ lbDMF - Distributed Multiplatform Framework
     &lt;ProductVersion&gt;3.5&lt;/ProductVersion&gt;
     &lt;ProjectGuid&gt;39f23985-023c-472e-a1d1-9d5908c14358&lt;/ProjectGuid&gt;
     &lt;SchemaVersion&gt;2.0&lt;/SchemaVersion&gt;
-    &lt;OutputName&gt;<xsl:value-of select="$ApplicationName"/>DataStoreServiceSetup&lt;/OutputName&gt;
+    &lt;OutputName&gt;<xsl:value-of select="$ApplicationName"/>DataStoreServiceSetup-<xsl:value-of select="$ProductVersion"/>&lt;/OutputName&gt;
     &lt;OutputType&gt;Package&lt;/OutputType&gt;
     &lt;WixTargetsPath Condition=" '$(WixTargetsPath)' == '' AND '$(MSBuildExtensionsPath32)' != '' "&gt;$(MSBuildExtensionsPath32)\Microsoft\WiX\v3.x\Wix.targets&lt;/WixTargetsPath&gt;
     &lt;WixTargetsPath Condition=" '$(WixTargetsPath)' == '' "&gt;$(MSBuildExtensionsPath)\Microsoft\WiX\v3.x\Wix.targets&lt;/WixTargetsPath&gt;

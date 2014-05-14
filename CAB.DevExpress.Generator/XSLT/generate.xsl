@@ -235,6 +235,8 @@ Older version on my developer box
 <xsl:variable name="ApplicationID" select="//lbDMF/@applicationid"/>
 <xsl:variable name="DBName" select="//lbDMF/applicationparameter/parameter[@name='DBName'][@applicationid=$ApplicationID]/@value"/>
 <xsl:variable name="DBUser" select="//lbDMF/applicationparameter/parameter[@name='DBUser'][@applicationid=$ApplicationID]/@value"/>
+<xsl:variable name="ProductCode" select="//lbDMF/applicationparameter/parameter[@name='ProductCode'][@applicationid=$ApplicationID]/@value"/>
+<xsl:variable name="ProductVersion" select="//lbDMF/applicationparameter/parameter[@name='ProductVersion'][@applicationid=$ApplicationID]/@value"/>
 <xsl:variable name="UpgradeCode" select="//lbDMF/applicationparameter/parameter[@name='UpgradeCode'][@applicationid=$ApplicationID]/@value"/>
 <xsl:variable name="InternalDBName" select="//lbDMF/applicationparameter/parameter[@name='InternalDBName'][@applicationid=$ApplicationID]/@value"/>
 <xsl:variable name="OrginalApplicationName" select="//lbDMF/applications/application[@ID=$ApplicationID]/@name"/>
@@ -273,6 +275,8 @@ InternalDBName <xsl:value-of select="$InternalDBName"/>
 </xsl:call-template>
 
 <xsl:call-template name="generate.datastore.service.setup">
+		<xsl:with-param name="ProductCode" select="$ProductCode"/>
+		<xsl:with-param name="ProductVersion" select="$ProductVersion"/>
 		<xsl:with-param name="UpgradeCode" select="$UpgradeCode"/>
 		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
 		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
@@ -336,7 +340,7 @@ InternalDBName <xsl:value-of select="$InternalDBName"/>
 </exsl:document>
 
 <exsl:document href="DevExpressSmartClient/{$ApplicationName}/Shell/App.config" method="text">
-<xsl:call-template name="App.config">
+<xsl:call-template name="ShellApp.config">
 		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
 		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
 </xsl:call-template>

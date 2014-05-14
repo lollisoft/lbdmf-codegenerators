@@ -31,7 +31,7 @@ lbDMF - Distributed Multiplatform Framework
 -->
 <xsl:import href="../exsl.xsl"/>
 
-<xsl:template name="App.config">
+<xsl:template name="ShellApp.config">
 <xsl:param name="ApplicationID"/><xsl:param name="ApplicationName"/>&lt;?xml version="1.0" encoding="utf-8"?&gt;
 &lt;configuration&gt;
 	&lt;configSections&gt;

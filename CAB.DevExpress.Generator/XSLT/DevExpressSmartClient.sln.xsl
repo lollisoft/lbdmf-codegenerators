@@ -32,9 +32,10 @@ lbDMF - Distributed Multiplatform Framework
 <xsl:import href="exsl.xsl"/>
 
 <xsl:template name="DevExpressSmartClient.sln">
-<xsl:param name="ApplicationID"/><xsl:param name="ApplicationName"/>
-Microsoft Visual Studio Solution File, Format Version 10.00
+<xsl:param name="ApplicationID"/><xsl:param name="ApplicationName"/>Microsoft Visual Studio Solution File, Format Version 10.00
 # Visual Studio 2008
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Shell", "Shell\Shell.csproj", "{62B89443-7C08-4753-9C43-F53DABF7549D}"
+EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "CAB", "CAB", "{901BB619-478A-463E-A940-D09B9CCF2E0D}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CompositeUI", "..\..\Blocks\CAB\CS\Source\CompositeUI\CompositeUI.csproj", "{C478E40B-A05E-4C69-9AB3-7A3BB374243F}"
@@ -49,7 +50,13 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "<xsl:value-of select="$Appl
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "<xsl:value-of select="$ApplicationName"/>Module", "Module\Module.csproj", "{F5E262B3-2535-4579-B2A6-3FC5BD45EABB}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Shell", "Shell\Shell.csproj", "{62B89443-7C08-4753-9C43-F53DABF7549D}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "<xsl:value-of select="$ApplicationName"/>DataStoreService", "DataStoreService\<xsl:value-of select="$ApplicationName"/>DataStoreService.csproj", "{943A8233-7603-4970-AD13-FB46866718E5}"
+EndProject
+Project("{930C7802-8A8C-48F9-8165-68863BCCD9DD}") = "<xsl:value-of select="$ApplicationName"/>DataStoreServiceSetup", "DataStoreServiceSetup\<xsl:value-of select="$ApplicationName"/>DataStoreServiceSetup.wixproj", "{39F23985-023C-472E-A1D1-9D5908C14358}"
+	ProjectSection(ProjectDependencies) = postProject
+		{943A8233-7603-4970-AD13-FB46866718E5} = {943A8233-7603-4970-AD13-FB46866718E5}
+		{5461523C-4DCE-4672-BC72-7F0C99501F43} = {5461523C-4DCE-4672-BC72-7F0C99501F43}
+	EndProjectSection
 EndProject
 <!--
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CustomerMapExtensionModule", "ModuleExtension\CustomerMapExtensionModule.csproj", "{A7848178-09E6-4FC7-A21E-9CB9418984A5}"
@@ -85,6 +92,9 @@ Global
 		{F5E262B3-2535-4579-B2A6-3FC5BD45EABB}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{F5E262B3-2535-4579-B2A6-3FC5BD45EABB}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{F5E262B3-2535-4579-B2A6-3FC5BD45EABB}.Release|Any CPU.Build.0 = Release|Any CPU
+		{39F23985-023C-472E-A1D1-9D5908C14358}.Debug|Any CPU.ActiveCfg = Debug|x86
+		{39F23985-023C-472E-A1D1-9D5908C14358}.Debug|Any CPU.Build.0 = Debug|x86
+		{39F23985-023C-472E-A1D1-9D5908C14358}.Release|Any CPU.ActiveCfg = Release|x86
 		{62B89443-7C08-4753-9C43-F53DABF7549D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{62B89443-7C08-4753-9C43-F53DABF7549D}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{62B89443-7C08-4753-9C43-F53DABF7549D}.Release|Any CPU.ActiveCfg = Release|Any CPU
