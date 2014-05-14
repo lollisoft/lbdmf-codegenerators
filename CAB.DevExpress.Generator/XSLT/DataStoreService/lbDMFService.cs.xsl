@@ -64,6 +64,11 @@ namespace <xsl:value-of select="$ApplicationName"/>DataStoreService
         {
             try
             {
+                if (!Directory.Exists(@"C:\<xsl:value-of select="$ApplicationName"/>DataStoreService"))
+                {
+                    Directory.CreateDirectory(@"C:\<xsl:value-of select="$ApplicationName"/>DataStoreService");
+                }				
+			
                 dataStoreSqLite = DevExpress.Xpo.XpoDefault.GetConnectionProvider(
 
 				//TODO: Fix Database file name.

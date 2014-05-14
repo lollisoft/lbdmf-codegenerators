@@ -54,42 +54,42 @@ lbDMF - Distributed Multiplatform Framework
 </exsl:document>
 
 <exsl:document href="DevExpressSmartClient/{$ApplicationName}/DataStoreService/App.config" method="text">
-<xsl:call-template name="App.config">
+<xsl:call-template name="ServiceApp.config">
 		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
 		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
 </xsl:call-template>
 </exsl:document>
 
 <exsl:document href="DevExpressSmartClient/{$ApplicationName}/DataStoreService/{$ApplicationName}DataStore.cs" method="text">
-<xsl:call-template name="lbDMFDataStore.cs">
+<xsl:call-template name="DataStore.cs">
 		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
 		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
 </xsl:call-template>
 </exsl:document>
 
 <exsl:document href="DevExpressSmartClient/{$ApplicationName}/DataStoreService/{$ApplicationName}DataStoreService.csproj" method="text">
-<xsl:call-template name="lbDMFDataStoreService.csproj">
+<xsl:call-template name="DataStoreService.csproj">
 		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
 		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
 </xsl:call-template>
 </exsl:document>
 
 <exsl:document href="DevExpressSmartClient/{$ApplicationName}/DataStoreService/{$ApplicationName}Service.cs" method="text">
-<xsl:call-template name="lbDMFService.cs">
+<xsl:call-template name="Service.cs">
 		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
 		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
 </xsl:call-template>
 </exsl:document>
 
 <exsl:document href="DevExpressSmartClient/{$ApplicationName}/DataStoreService/{$ApplicationName}Service.Designer.cs" method="text">
-<xsl:call-template name="lbDMFService.Designer.cs">
+<xsl:call-template name="Service.Designer.cs">
 		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
 		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
 </xsl:call-template>
 </exsl:document>
 
 <exsl:document href="DevExpressSmartClient/{$ApplicationName}/DataStoreService/{$ApplicationName}Service.resx" method="text">
-<xsl:call-template name="lbDMFService.resx">
+<xsl:call-template name="Service.resx">
 		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
 		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
 </xsl:call-template>
