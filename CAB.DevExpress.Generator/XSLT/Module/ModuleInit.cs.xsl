@@ -155,7 +155,7 @@ namespace <xsl:value-of select="$ApplicationName"/>Module
                 string X509CertificateValidationMode = ConfigurationManager.AppSettings.Get("X509CertificateValidationMode");
                 string DnsIdentity = ConfigurationManager.AppSettings.Get("DnsIdentity");
 
-                string auxPath = "net.tcp://" + host + ":" + port + "/lbDMFService";
+                string auxPath = "net.tcp://" + host + ":" + port + "/<xsl:value-of select="$ApplicationName"/>Service";
 
                 Binding binding = CreateBinding(security_mode);
 

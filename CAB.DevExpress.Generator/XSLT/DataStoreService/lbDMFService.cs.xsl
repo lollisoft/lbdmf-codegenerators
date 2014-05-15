@@ -34,6 +34,7 @@ lbDMF - Distributed Multiplatform Framework
 <xsl:template name="Service.cs">
 <xsl:param name="ApplicationID"/><xsl:param name="ApplicationName"/>
 using DevExpress.Xpo.DB;
+using DevExpress.Xpo.Metadata;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -60,13 +61,15 @@ namespace <xsl:value-of select="$ApplicationName"/>DataStoreService
             InitializeComponent();
         }
 
-        protected static bool CreateDataStore()
+        protected static bool CreateDataStore(out bool forceCreateSchema)
         {
+            forceCreateSchema = false;
             try
             {
                 if (!Directory.Exists(@"C:\<xsl:value-of select="$ApplicationName"/>DataStoreService"))
                 {
                     Directory.CreateDirectory(@"C:\<xsl:value-of select="$ApplicationName"/>DataStoreService");
+					forceCreateSchema = true;
                 }				
 			
                 dataStoreSqLite = DevExpress.Xpo.XpoDefault.GetConnectionProvider(
@@ -75,7 +78,7 @@ namespace <xsl:value-of select="$ApplicationName"/>DataStoreService
                 DevExpress.Xpo.DB.SQLiteConnectionProvider.GetConnectionString(Path.Combine(@"C:\<xsl:value-of select="$ApplicationName"/>DataStoreService", @"<xsl:value-of select="$ApplicationName"/>.db3")),
 
                 DevExpress.Xpo.DB.AutoCreateOption.DatabaseAndSchema);
-            }
+			}
             catch (Exception e)
             {
                 Trace.WriteLine("GetConnectionProvider could not get created: " + e.Message);
@@ -88,7 +91,8 @@ namespace <xsl:value-of select="$ApplicationName"/>DataStoreService
         protected override void OnStart(string[] args)
         {
             Trace.WriteLine("Service is starting ...");
-            if (!CreateDataStore())
+			bool forceCreateSchema = false;
+            if (!CreateDataStore(out forceCreateSchema))
             {
                 Trace.WriteLine("Service could not get started.");
                 throw new InvalidOperationException("Failed to open datastore");
@@ -109,6 +113,22 @@ namespace <xsl:value-of select="$ApplicationName"/>DataStoreService
                 string auxPath = "net.tcp://" + host + ":" + port + "/<xsl:value-of select="$ApplicationName"/>Service";
 
                 dataStore = new <xsl:value-of select="$ApplicationName"/>DataStore(dataStoreSqLite);
+				
+				if (forceCreateSchema) {
+<xsl:for-each select="dbtables/table[@anwendungenid=$ApplicationID]">
+<xsl:variable name="TableID" select="@ID"/>
+<xsl:variable name="TableName" select="@name"/>
+
+<xsl:if test="position()=1">
+					XPDictionary dict = new ReflectionDictionary();
+					DBTable[] tables = dict.GetDataStoreSchema(typeof(<xsl:value-of select="$ApplicationName"/>Common.XPO.<xsl:value-of select="$TableName"/>).Assembly); //get all persistent classes from the assembly
+					dataStore.UpdateSchema(false, tables);
+</xsl:if>
+
+</xsl:for-each>
+				}
+
+				
                 serviceHost = new ServiceHost(dataStore);
 
                 if (IncludeExceptionDetailInFaults != null &amp;&amp; IncludeExceptionDetailInFaults.ToUpper() == "TRUE")
