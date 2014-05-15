@@ -51,6 +51,9 @@ EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "<xsl:value-of select="$ApplicationName"/>Module", "Module\Module.csproj", "{F5E262B3-2535-4579-B2A6-3FC5BD45EABB}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "<xsl:value-of select="$ApplicationName"/>DataStoreService", "DataStoreService\<xsl:value-of select="$ApplicationName"/>DataStoreService.csproj", "{943A8233-7603-4970-AD13-FB46866718E5}"
+	ProjectSection(ProjectDependencies) = postProject
+		{5461523C-4DCE-4672-BC72-7F0C99501F43} = {5461523C-4DCE-4672-BC72-7F0C99501F43}
+	EndProjectSection
 EndProject
 Project("{930C7802-8A8C-48F9-8165-68863BCCD9DD}") = "<xsl:value-of select="$ApplicationName"/>DataStoreServiceSetup", "DataStoreServiceSetup\<xsl:value-of select="$ApplicationName"/>DataStoreServiceSetup.wixproj", "{39F23985-023C-472E-A1D1-9D5908C14358}"
 	ProjectSection(ProjectDependencies) = postProject
