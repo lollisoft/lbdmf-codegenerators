@@ -96,6 +96,7 @@ lbDMF - Distributed Multiplatform Framework
     &lt;Reference Include="System.configuration" /&gt;
     &lt;Reference Include="System.Configuration.Install" /&gt;
     &lt;Reference Include="System.Core" /&gt;
+    &lt;Reference Include="System.IdentityModel" /&gt;
     &lt;Reference Include="System.Management" /&gt;
     &lt;Reference Include="System.Runtime.Serialization" /&gt;
     &lt;Reference Include="System.ServiceModel" /&gt;

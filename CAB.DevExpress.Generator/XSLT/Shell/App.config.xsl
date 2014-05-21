@@ -32,7 +32,7 @@ lbDMF - Distributed Multiplatform Framework
 <xsl:import href="../exsl.xsl"/>
 
 <xsl:template name="ShellApp.config">
-<xsl:param name="ApplicationID"/><xsl:param name="ApplicationName"/>&lt;?xml version="1.0" encoding="utf-8"?&gt;
+<xsl:param name="ApplicationID"/><xsl:param name="ApplicationName"/><xsl:param name="SUPPORT_BROKERED_AUTH"/>&lt;?xml version="1.0" encoding="utf-8"?&gt;
 &lt;configuration&gt;
 	&lt;configSections&gt;
 		&lt;section name="securityConfiguration" type="Microsoft.Practices.EnterpriseLibrary.Security.Configuration.SecuritySettings, Microsoft.Practices.EnterpriseLibrary.Security, Version=3.1.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" /&gt;
@@ -74,13 +74,93 @@ lbDMF - Distributed Multiplatform Framework
     &lt;/system.webServer&gt;
 
 	&lt;appSettings&gt;
+<xsl:if test="$SUPPORT_BROKERED_AUTH!='yes'">
       &lt;add key="DataStoreSecurityMode" value="Transport"/&gt;
+</xsl:if>					
+<xsl:if test="$SUPPORT_BROKERED_AUTH='yes'">
+      &lt;add key="DataStoreSecurityMode" value="Brokered_Auth"/&gt;
+</xsl:if>					
+
       &lt;add key="DataStoreHost" value="cloud.lollisoft.de"/&gt;
       &lt;add key="DataStorePort" value="49381"/&gt;
       &lt;!--add key="X509CertificateValidationMode" value="None"/--&gt;
       &lt;!--add key="DnsIdentity" value="cloud.lollisoft.de"/--&gt;
     &lt;/appSettings>
 
+<xsl:if test="$SUPPORT_BROKERED_AUTH='yes'">
+  &lt;system.serviceModel&gt;
+    &lt;diagnostics&gt;
+      &lt;messageLogging
+				logMalformedMessages="false"
+				logMessagesAtServiceLevel="false"
+				logEntireMessage="false"
+				logMessagesAtTransportLevel="false"/&gt;
+    &lt;/diagnostics&gt;
+
+    &lt;client&gt;
+      &lt;endpoint name="clientendpoint" address="net.tcp://cloud.lollisoft.de:49381/lbDMFManagerService"
+				binding="customBinding"
+				contract="DevExpress.Xpo.DB.IDataStoreWarpService"
+				behaviorConfiguration="ServiceBehavior"
+				bindingConfiguration="ServiceBinding"&gt;
+      &lt;/endpoint&gt;
+    &lt;/client&gt;
+
+    &lt;bindings&gt;
+      &lt;customBinding&gt;
+
+        &lt;binding name="UsernameBinding"&gt;
+          &lt;security authenticationMode="SecureConversation"  requireSecurityContextCancellation="true"&gt;
+            &lt;secureConversationBootstrap authenticationMode="UserNameForCertificate" /&gt;
+          &lt;/security&gt;
+          &lt;binaryMessageEncoding/&gt;
+          &lt;tcpTransport/&gt;
+        &lt;/binding&gt;
+
+        &lt;binding name="MutalCertificateBinding"&gt;
+          &lt;security authenticationMode="SecureConversation" requireSecurityContextCancellation="true"&gt;
+            &lt;secureConversationBootstrap
+              authenticationMode="MutualCertificate"/&gt;
+          &lt;/security&gt;
+          &lt;binaryMessageEncoding/&gt;
+          &lt;tcpTransport /&gt;
+        &lt;/binding&gt;
+
+        &lt;binding name="ServiceBinding"&gt;
+          &lt;security authenticationMode="SecureConversation"&gt;
+            &lt;secureConversationBootstrap authenticationMode="IssuedToken"&gt;
+              &lt;issuedTokenParameters tokenType="http://docs.oasis-open.org/wss/oasis-wss-saml-token-profile-1.1#SAMLV1.1"&gt;
+                &lt;issuer address="net.tcp://cloud.lollisoft.de:8000/sts" bindingConfiguration="UsernameBinding" binding="customBinding"&gt;
+                  &lt;identity&gt;
+                    &lt;dns value="cloud.lollisoft.de"/&gt;
+                  &lt;/identity&gt;
+                &lt;/issuer&gt;
+              &lt;/issuedTokenParameters&gt;
+            &lt;/secureConversationBootstrap&gt;
+          &lt;/security&gt;
+          &lt;binaryMessageEncoding/&gt;
+          &lt;tcpTransport /&gt;
+        &lt;/binding&gt;
+      &lt;/customBinding&gt;
+    &lt;/bindings&gt;
+
+    &lt;behaviors&gt;
+      &lt;endpointBehaviors&gt;
+        &lt;behavior name="ServiceBehavior"&gt;
+          &lt;clientCredentials&gt;
+            &lt;clientCertificate findValue="25 48 30 8a 11 01 e2 77 7b 5e f2 77 83 53 51 6a 72 2d d6 4e" storeLocation="LocalMachine" storeName="My" x509FindType="FindByThumbprint"/&gt;
+            &lt;serviceCertificate&gt;
+              &lt;defaultCertificate findValue="25 48 30 8a 11 01 e2 77 7b 5e f2 77 83 53 51 6a 72 2d d6 4e" storeLocation="LocalMachine" storeName="My" x509FindType="FindByThumbprint"/&gt;
+              &lt;authentication revocationMode="NoCheck" certificateValidationMode="None"&gt;&lt;/authentication&gt;
+            &lt;/serviceCertificate&gt;
+          &lt;/clientCredentials&gt;
+        &lt;/behavior&gt;
+      &lt;/endpointBehaviors&gt;
+    &lt;/behaviors&gt;
+  &lt;/system.serviceModel&gt;
+</xsl:if>					
+
+	
 &lt;/configuration&gt;
 </xsl:template>
 </xsl:stylesheet>

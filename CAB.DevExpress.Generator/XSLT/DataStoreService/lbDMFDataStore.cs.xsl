@@ -34,16 +34,20 @@ lbDMF - Distributed Multiplatform Framework
 <xsl:template name="DataStore.cs">
 <xsl:param name="ApplicationID"/><xsl:param name="ApplicationName"/>
 using DevExpress.Xpo.DB;
+using DevExpress.Xpo.Metadata;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
 using System.Diagnostics;
+using System.IdentityModel.Claims;
+using System.IdentityModel.Policy;
 using System.IO;
 using System.Linq;
 using System.ServiceModel;
 using System.ServiceProcess;
 using System.Text;
+using System.Threading;
 
 namespace <xsl:value-of select="$ApplicationName"/>DataStoreService
 {
@@ -51,11 +55,154 @@ namespace <xsl:value-of select="$ApplicationName"/>DataStoreService
     [ServiceBehaviorAttribute(InstanceContextMode = InstanceContextMode.Single)]
     public class <xsl:value-of select="$ApplicationName"/>DataStore : DataStoreService
     {
-        public <xsl:value-of select="$ApplicationName"/>DataStore(IDataStore dataStore)
-            : base(dataStore)
+        static IDataStore dataStoreSqLite;
+        static bool forceCreateSchema;
+
+		protected static IDataStore CreateDataStore()
         {
+            forceCreateSchema = false;
+            try
+            {
+                if (!Directory.Exists(@"C:\lbDMFManagerDataStoreService"))
+                {
+                    Directory.CreateDirectory(@"C:\lbDMFManagerDataStoreService");
+                    forceCreateSchema = true;
+                }
+
+                dataStoreSqLite = DevExpress.Xpo.XpoDefault.GetConnectionProvider(
+
+                //TODO: Fix Database file name.
+                DevExpress.Xpo.DB.SQLiteConnectionProvider.GetConnectionString(Path.Combine(@"C:\lbDMFManagerDataStoreService", @"lbDMFManager.db3")),
+
+                DevExpress.Xpo.DB.AutoCreateOption.DatabaseAndSchema);
+            }
+            catch (Exception e)
+            {
+                Trace.WriteLine("GetConnectionProvider could not get created: " + e.Message);
+                throw;
+            }
+
+            return dataStoreSqLite;
+        }
+
+		public <xsl:value-of select="$ApplicationName"/>DataStore(IDataStore dataStore)
+            : base(dataStore)
+		{
+		}
+		
+        public <xsl:value-of select="$ApplicationName"/>DataStore()
+            : base(CreateDataStore())
+        {
+            if (forceCreateSchema)
+            {
+<xsl:for-each select="dbtables/table[@anwendungenid=$ApplicationID]">
+<xsl:variable name="TableID" select="@ID"/>
+<xsl:variable name="TableName" select="@name"/>
+
+<xsl:if test="position()=1">
+					XPDictionary dict = new ReflectionDictionary();
+					DBTable[] tables = dict.GetDataStoreSchema(typeof(<xsl:value-of select="$ApplicationName"/>Common.XPO.<xsl:value-of select="$TableName"/>).Assembly); //get all persistent classes from the assembly
+					UpdateSchema(false, tables);
+</xsl:if>
+
+</xsl:for-each>
+            }
         }
     }
+
+    public class <xsl:value-of select="$ApplicationName"/>DataStoreServiceAuthorizationManager : ServiceAuthorizationManager
+    {
+        // Override AccessCheck to enforce access control requirements.
+        public override bool CheckAccess(OperationContext operationContext)
+        {
+            AuthorizationContext authContext =
+            operationContext.ServiceSecurityContext.AuthorizationContext;
+            if (authContext.ClaimSets == null)
+                return false;
+            //if (authContext.ClaimSets.Count != 1)
+            //    return false;
+            ClaimSet myClaimSet = authContext.ClaimSets[1];
+            //if (!IssuedBySTS_A(myClaimSet))
+            //    return false;
+            if (myClaimSet.Count != 4)
+                return false;
+
+            bool rolesFound = false;
+            bool customFound = false;
+
+            // Check for generally required claims
+            foreach (var myClaim in myClaimSet)
+            {
+                if (myClaim.ClaimType == "http://schemas.microsoft.com/xsi/2005/05/role_meins/role")
+                {
+                    rolesFound = true;
+                }
+
+                //if (myClaim.ClaimType == "MyClaimType")
+                //{
+                customFound = true;
+                //}
+            }
+
+            if (rolesFound &amp;&amp; customFound)
+            {
+                //TODO: Map actions against roles to be required from a database.
+                string action = operationContext.IncomingMessageHeaders.Action;
+
+                operationContext.ServiceSecurityContext.AuthorizationContext.Properties["Principal"] = Thread.CurrentPrincipal;
+
+                return true;
+            }
+
+            return false;
+
+            //Claim myClaim = myClaimSet[0];
+            //if (myClaim.ClaimType == "http://www.tmpuri.org:userAuthenticated")
+            //{
+            //    string resource = myClaim.Resource as string;
+            //    if (resource == null)
+            //        return false;
+            //    if (resource != "true")
+            //        return false;
+            //    return true;
+            //}
+            //else
+            //    return false;
+        }
+
+        //// This helper method checks whether SAML Token was issued by STS-A. 
+        //// It compares the Thumbprint Claim of the Issuer against the 
+        //// Certificate of STS-A.
+        //private bool IssuedBySTS_A(ClaimSet myClaimSet)
+        //{
+        //    ClaimSet issuerClaimSet = myClaimSet.Issuer;
+        //    if (issuerClaimSet == null)
+        //        return false;
+        //    if (issuerClaimSet.Count != 1)
+        //        return false;
+        //    Claim issuerClaim = issuerClaimSet[0];
+        //    if (issuerClaim.ClaimType != ClaimTypes.Thumbprint)
+        //        return false;
+        //    if (issuerClaim.Resource == null)
+        //        return false;
+        //    byte[] claimThumbprint = (byte[])issuerClaim.Resource;
+        //    // It is assumed that stsA_Certificate is a variable of type X509Certificate2
+        //    // that is initialized with the Certificate of STS-A.
+        //    X509Certificate2 stsA_Certificate = GetStsACertificate();
+
+        //    byte[] certThumbprint = stsA_Certificate.GetCertHash();
+        //    if (claimThumbprint.Length != certThumbprint.Length)
+        //        return false;
+        //    for (int i = 0; i &lt; claimThumbprint.Length; i++)
+        //    {
+        //        if (claimThumbprint[i] != certThumbprint[i])
+        //            return false;
+        //    }
+        //    return true;
+        //}
+    }
+
+	
 }
 </xsl:template>
 </xsl:stylesheet>

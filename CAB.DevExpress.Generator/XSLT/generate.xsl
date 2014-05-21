@@ -190,6 +190,64 @@ lbDMF - Distributed Multiplatform Framework
 <xsl:output method="text" indent="no"/>
 
 <xsl:variable name="USE_AUTH" select="'yes'"/>
+<!-- 
+Here in this code generator I am using a net.tcp based STS as a development environment.
+
+The STS is based on http://weblogs.asp.net/cibrax/archive/2008/04/21/federation-over-tcp-with-wcf.aspx
+	http://cibrax.me/
+
+The net.tcp binding is created using a custom binding to hook in the STS auth mechanism.
+
+Further research was made with these links in the demo application:
+Auth with username token: http://msdn.microsoft.com/en-us/library/ms751480.aspx
+Auth Policy: http://stackoverflow.com/questions/5310700/problem-using-custom-principal-and-identity-with-wcf-services
+AudienceUri Probleme - Post: http://stackoverflow.com/questions/23724990/trouble-getting-wcf-service-working-unable-to-validate-audienceuri
+http://stackoverflow.com/questions/11778658/audienceuris-vs-realm
+https://www.google.de/#q=must+a+client+provide+audienceuri
+http://msdn.microsoft.com/en-us/library/microsoft.web.services2.security.saml.elementnames.audiencerestrictioncondition.aspx
+http://msdn.microsoft.com/de-de/library/vstudio/aa738485%28v=vs.100%29.aspx
+Problem / Frage: http://stackoverflow.com/questions/3578560/how-do-i-specify-claim-type-requirements-on-the-service-side-so-they-will-be-obe
+Problemloesung im STS: http://stackoverflow.com/questions/1348947/audiencerestriction-in-saml-assertion
+Referenzcode, der half: http://referencesource.microsoft.com/#System.IdentityModel/System/IdentityModel/Selectors/SamlSecurityTokenAuthenticator.cs#21
+Moegliche Konfiguration: http://msdn.microsoft.com/en-us/library/hh568638%28v=vs.110%29.aspx
+Weitere Moeglichkeit?: http://msdn.microsoft.com/en-us/library/hh568654%28v=vs.110%29.aspx
+http://social.msdn.microsoft.com/Forums/en-US/d5d0f452-f413-46fb-8308-a79a1ef68414/multiple-values-for-audience-uris
+http://msdn.microsoft.com/en-us/library/system.identitymodel.tokens.samlsecuritytokenhandler%28v=vs.110%29.aspx
+http://social.msdn.microsoft.com/Forums/vstudio/en-US/c3b12f5a-d2f7-4ca4-b33d-6568621562a7/how-to-investigate-invalid-security-token-error-in-wcf-service?forum=wcf
+http://msdn.microsoft.com/en-us/library/aa355062.aspx
+http://social.msdn.microsoft.com/Forums/vstudio/en-US/d6dd7ce5-1301-4200-b54a-d84bebc1d077/saml-token-provider?forum=wcf
+http://stackoverflow.com/questions/602329/cannot-find-x-509-certificate-using-findbythumbprint
+http://social.msdn.microsoft.com/Forums/vstudio/en-US/86ed7974-97d4-4cc8-a965-542a3063aced/no-custom-principal-is-specified-in-the-authorization-context?forum=wcf
+Federation Fachartikel: http://msdn.microsoft.com/en-us/library/ms730908%28v=vs.110%29.aspx
+SamlSecurityTokenAuthenticator: http://msdn.microsoft.com/en-us/library/system.identitymodel.selectors.samlsecuritytokenauthenticator%28v=vs.110%29.aspx
+
+There researches are stored in the app.config for the STS service host:
+http://weblogs.asp.net/cibrax/archive/2008/04/21/federation-over-tcp-with-wcf.aspx
+https://github.com/thinktecture
+http://stackoverflow.com/questions/6111754/possible-to-have-wcf-sts-with-username-password-and-client-certificate
+http://msdn.microsoft.com/en-us/library/dd833059%28v=vs.95%29.aspx
+http://cibrax.me/
+http://msdn.microsoft.com/en-us/library/aa347793%28v=vs.110%29.aspx
+http://www.hanselman.com/blog/BreakingAllTheRulesWithWCF.aspx
+http://msdn.microsoft.com/en-us/library/system.servicemodel.configuration.authenticationmode%28v=vs.110%29.aspx
+http://msdn.microsoft.com/en-us/library/aa749859%28v=vs.110%29.aspx
+http://msdn.microsoft.com/en-us/library/aa355062%28v=vs.100%29.aspx
+http://social.msdn.microsoft.com/Forums/en-US/eacae126-7539-4de4-81fe-4a1f923a3482/federation-over-tcp-part-2?forum=wcf
+http://blog.tonysneed.com/2012/06/18/building-scalable-and-secure-wcf-services/
+http://stackoverflow.com/questions/12828295/wcf-custom-username-authentication-using-http
+http://social.msdn.microsoft.com/Forums/vstudio/en-US/dcf8dcb1-d9d8-44c0-9415-d985b2d19300/help-me-programmatically-create-a-custom-binding?forum=wcf
+http://stackoverflow.com/questions/10978022/wcf-service-secured-by-sts-issuedtoken-configuration-issue
+http://litwarehr.codeplex.com/SourceControl/latest#litware%20-%20May%202008/solution/LitwareHR/LitwareHR.Authentication.SvcHost/Web.config
+http://social.msdn.microsoft.com/Forums/vstudio/en-US/1b99c331-9d38-447a-bb3b-64d7d5f04190/sts-with-custom-usernamepassword-validator-and-windows-integrated-authentication?forum=wcf
+http://msdn.microsoft.com/en-us/library/aa354513.aspx
+http://social.msdn.microsoft.com/Forums/vstudio/en-US/47cc69d3-c124-453f-a82c-746c95e3e526/how-to-store-soap-message-header-username-and-password-for-later-authentication-in-the-service?forum=wcf
+http://stackoverflow.com/questions/3354361/wcf-customusernamepasswordvalidatortype
+http://stackoverflow.com/questions/10144348/configuring-wcf-client-gives-the-error-the-message-could-not-be-processed-this
+
+Here I also use the pattern name to not be platform specific.
+-->
+<xsl:variable name="SUPPORT_BROKERED_AUTH" select="'yes'"/>
+
 
 <xsl:variable name="USE_DATASTORECLIENT" select="'yes'"/>
 <xsl:variable name="DATASTORECLIENT_BINDING" select="'net.tcp'"/>
@@ -343,6 +401,7 @@ InternalDBName <xsl:value-of select="$InternalDBName"/>
 <xsl:call-template name="ShellApp.config">
 		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
 		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
+		<xsl:with-param name="SUPPORT_BROKERED_AUTH" select="$SUPPORT_BROKERED_AUTH"/>
 </xsl:call-template>
 </exsl:document>
 
@@ -350,6 +409,7 @@ InternalDBName <xsl:value-of select="$InternalDBName"/>
 <xsl:call-template name="ShellApplication.cs">
 		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
 		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
+		<xsl:with-param name="SUPPORT_BROKERED_AUTH" select="$SUPPORT_BROKERED_AUTH"/>
 </xsl:call-template>
 </exsl:document>
 
@@ -615,6 +675,7 @@ InternalDBName <xsl:value-of select="$InternalDBName"/>
 		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
 		<xsl:with-param name="USE_XPO" select="$USE_XPO"/>
 		<xsl:with-param name="DB_ENGINE" select="$DB_ENGINE"/>
+		<xsl:with-param name="SUPPORT_BROKERED_AUTH" select="$SUPPORT_BROKERED_AUTH"/>
 		<xsl:with-param name="USE_DATASTORECLIENT" select="$USE_DATASTORECLIENT"/>
 		<xsl:with-param name="DATASTORECLIENT_BINDING" select="$DATASTORECLIENT_BINDING"/>
 		<xsl:with-param name="DATASTORECLIENT_SECURITY_MODE" select="$DATASTORECLIENT_SECURITY_MODE"/>
