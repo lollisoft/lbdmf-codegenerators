@@ -32,8 +32,10 @@ lbDMF - Distributed Multiplatform Framework
 <xsl:import href="../exsl.xsl"/>
 
 <xsl:template name="ShellApplication.cs">
-<xsl:param name="ApplicationID"/><xsl:param name="ApplicationName"/>
-//===============================================================================
+<xsl:param name="ApplicationID"/>
+<xsl:param name="ApplicationName"/>
+<!-- Auth pattern to be implemented -->
+<xsl:param name="SUPPORT_BROKERED_AUTH"/>//===============================================================================
 // Microsoft patterns &amp; practices
 // CompositeUI Application Block
 //===============================================================================
@@ -65,15 +67,19 @@ namespace <xsl:value-of select="$ApplicationName"/>Shell
 {
     public class lbDMFManagerAuthenticationService : IAuthenticationService
     {
+<xsl:if test="$SUPPORT_BROKERED_AUTH!='yes'">
         usersService _usersService;
+</xsl:if>
 
         public lbDMFManagerAuthenticationService()
         {
+<xsl:if test="$SUPPORT_BROKERED_AUTH!='yes'">
             <xsl:value-of select="$ApplicationName"/>Module.<xsl:value-of select="$ApplicationName"/>ModuleInit.InitDAL();
 
 			// Important after InitDAL!
 			_usersService = new usersService();
             _usersService.Load();
+</xsl:if>
         }
 
         public void Authenticate()
@@ -88,12 +94,16 @@ namespace <xsl:value-of select="$ApplicationName"/>Shell
                 IIdentity identity = new GenericIdentity(loginForm.User);
                 IPrincipal principal = new GenericPrincipal(identity, null);
                 AppDomain.CurrentDomain.SetThreadPrincipal(principal);
-            }
+			}
 		}
 		
 		bool ValidateLogin(string user, string pass)
         {
-            int count = _usersService.Count();
+<xsl:if test="$SUPPORT_BROKERED_AUTH='yes'">
+			return <xsl:value-of select="$ApplicationName"/>Module.<xsl:value-of select="$ApplicationName"/>ModuleInit.InitDAL(user, pass);
+</xsl:if>
+<xsl:if test="$SUPPORT_BROKERED_AUTH!='yes'">
+			int count = _usersService.Count();
 
             for (int i = 0; i &lt; count; i++)
             {
@@ -104,6 +114,7 @@ namespace <xsl:value-of select="$ApplicationName"/>Shell
             }
 
             return false;
+</xsl:if>
         }
     }
 

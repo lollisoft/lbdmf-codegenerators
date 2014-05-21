@@ -35,6 +35,9 @@ lbDMF - Distributed Multiplatform Framework
 <xsl:param name="ApplicationID"/>
 <xsl:param name="ApplicationName"/>
 <xsl:param name="USE_XPO"/>
+<!-- Auth pattern to be implemented -->
+<xsl:param name="SUPPORT_BROKERED_AUTH"/>
+
 <!-- WCF Based communication to a server -->
 <xsl:param name="USE_DATASTORECLIENT"/>
 <xsl:param name="DATASTORECLIENT_BINDING"/>
@@ -71,6 +74,9 @@ using System.Configuration;
 using System.ServiceModel;
 using System.ServiceModel.Channels;
 using System.ServiceModel.Security;
+<xsl:if test="$SUPPORT_BROKERED_AUTH='yes'">
+using System.Security.Cryptography.X509Certificates;
+</xsl:if>					
 
 namespace <xsl:value-of select="$ApplicationName"/>Module
 {
@@ -84,36 +90,47 @@ namespace <xsl:value-of select="$ApplicationName"/>Module
 		
 		protected static Binding CreateBinding(string security_mode)
         {
-            NetTcpBinding binding;
+            Binding _binding;
 
             switch (security_mode)
             {
+<xsl:if test="$SUPPORT_BROKERED_AUTH='yes'">
+                case "Brokered_Auth":
+                    CustomBinding bindingBA = new CustomBinding("UsernameBinding"); // Use the configuration
+                    _binding = bindingBA;
+                    break;
+</xsl:if>					
                 case "Transport":
-                    binding = new NetTcpBinding(SecurityMode.Transport);
-                    binding.Security.Transport.ProtectionLevel = System.Net.Security.ProtectionLevel.EncryptAndSign;
-                    binding.Security.Transport.ClientCredentialType = TcpClientCredentialType.None;
+                    NetTcpBinding bindingT = new NetTcpBinding(SecurityMode.Transport);
+                    bindingT.Security.Transport.ProtectionLevel = System.Net.Security.ProtectionLevel.EncryptAndSign;
+                    bindingT.Security.Transport.ClientCredentialType = TcpClientCredentialType.None;
 
-                    binding.MaxReceivedMessageSize = Int32.MaxValue;
-                    binding.ReaderQuotas.MaxArrayLength = Int32.MaxValue;
-                    binding.ReaderQuotas.MaxDepth = Int32.MaxValue;
-                    binding.ReaderQuotas.MaxBytesPerRead = Int32.MaxValue;
-                    binding.ReaderQuotas.MaxStringContentLength = Int32.MaxValue;
+                    bindingT.MaxReceivedMessageSize = Int32.MaxValue;
+                    bindingT.ReaderQuotas.MaxArrayLength = Int32.MaxValue;
+                    bindingT.ReaderQuotas.MaxDepth = Int32.MaxValue;
+                    bindingT.ReaderQuotas.MaxBytesPerRead = Int32.MaxValue;
+                    bindingT.ReaderQuotas.MaxStringContentLength = Int32.MaxValue;
+                    _binding = bindingT;
 
                     break;
                 case "Message":
-                    binding = new NetTcpBinding(SecurityMode.Message);
-                    binding.Security.Transport.ProtectionLevel = System.Net.Security.ProtectionLevel.EncryptAndSign;
-                    binding.Security.Message.ClientCredentialType = MessageCredentialType.None;
+                    NetTcpBinding bindingM = new NetTcpBinding(SecurityMode.Message);
+                    bindingM.Security.Transport.ProtectionLevel = System.Net.Security.ProtectionLevel.EncryptAndSign;
+                    bindingM.Security.Message.ClientCredentialType = MessageCredentialType.None;
+                    _binding = bindingM;
                     break;
                 case "None":
-                    binding = new NetTcpBinding(SecurityMode.None);
+                    NetTcpBinding bindingN = new NetTcpBinding(SecurityMode.None);
+                    _binding = bindingN;
+
                     break;
                 default:
-                    binding = new NetTcpBinding();
+                    NetTcpBinding bindingD = new NetTcpBinding();
+                    _binding = bindingD;
                     break;
             }
-
-            return binding;
+            
+            return _binding;
         }
 
         protected static X509CertificateValidationMode SetCertificateValidationMode(string X509CertificateValidationMode)
@@ -139,13 +156,11 @@ namespace <xsl:value-of select="$ApplicationName"/>Module
             return mode;
         }
 
-        public static void InitDAL()
+        public static bool InitDAL(string user, string pass)
         {
 			if (_DALInitialized)
-				return;
-			
-			_DALInitialized = true;
-				
+				return true;
+							
 			try 
 			{
 <xsl:if test="$USE_DATASTORECLIENT='yes'">
@@ -157,6 +172,8 @@ namespace <xsl:value-of select="$ApplicationName"/>Module
 
                 string auxPath = "net.tcp://" + host + ":" + port + "/<xsl:value-of select="$ApplicationName"/>Service";
 
+				// Security mode tells also when to use brokered auth, if supported.
+				
                 Binding binding = CreateBinding(security_mode);
 
                 EndpointAddress addr;
@@ -170,9 +187,28 @@ namespace <xsl:value-of select="$ApplicationName"/>Module
                     addr = new EndpointAddress(new Uri(auxPath));
                 }
 
-                DevExpress.Xpo.DB.DataStoreClient dataLayer = new DevExpress.Xpo.DB.DataStoreClient(binding, addr);
+                DevExpress.Xpo.DB.DataStoreClient dataLayer;
+
+                // Auth with STS
+                if (security_mode == "Brokered_Auth")
+                {
+                    dataLayer = new DevExpress.Xpo.DB.DataStoreClient("clientendpoint");
+                }
+                else
+                {
+                    dataLayer = new DevExpress.Xpo.DB.DataStoreClient(binding, addr);
+                }
 
                 dataLayer.ClientCredentials.ServiceCertificate.Authentication.CertificateValidationMode = SetCertificateValidationMode(X509CertificateValidationMode);
+				
+<xsl:if test="$SUPPORT_BROKERED_AUTH='yes'">
+                // Auth with STS
+				if (security_mode == "Brokered_Auth") {
+                    dataLayer.ClientCredentials.ClientCertificate.SetCertificate(StoreLocation.LocalMachine, StoreName.My, X509FindType.FindBySubjectName, "cloud.lollisoft.de");
+					dataLayer.ChannelFactory.Credentials.UserName.UserName = user;
+					dataLayer.ChannelFactory.Credentials.UserName.Password = pass;
+				}
+</xsl:if>					
 
                 DevExpress.Xpo.XpoDefault.DataLayer = new DevExpress.Xpo.SimpleDataLayer(dataLayer);
 </xsl:if>			
@@ -202,7 +238,11 @@ namespace <xsl:value-of select="$ApplicationName"/>Module
 			catch (Exception e)
 			{
 				XtraMessageBox.Show("Something went wrong while connecting to the database '<xsl:value-of select="$ApplicationName"/>DevExpress': " + e.Message, "Error");
+				return false;
 			}
+			
+			_DALInitialized = true;
+			return true;
         }
 
 		private readonly WorkItem workItem;
@@ -210,7 +250,7 @@ namespace <xsl:value-of select="$ApplicationName"/>Module
 		[InjectionConstructor]
 		public <xsl:value-of select="$ApplicationName"/>ModuleInit([ServiceDependency] WorkItem workItem)
 		{
-            InitDAL();
+            //InitDAL();
 			this.workItem = workItem;
 		}
 

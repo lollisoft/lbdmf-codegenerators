@@ -100,14 +100,30 @@ namespace <xsl:value-of select="$ApplicationName"/>DataStoreService
 
             try
             {
-                string host = ConfigurationManager.AppSettings.Get("DataStoreHost");
-                string port = ConfigurationManager.AppSettings.Get("DataStorePort");
+                string IncludeExceptionDetailInFaults = ConfigurationManager.AppSettings.Get("IncludeExceptionDetailInFaults");
                 string security_mode = ConfigurationManager.AppSettings.Get("DataStoreSecurityMode");
+				
+				if (security_mode == "Brokered_Auth") 
+				{
+					serviceHost = new ServiceHost(typeof(lbDMFManagerDataStore));
+					
+					if (IncludeExceptionDetailInFaults != null &amp;&amp; IncludeExceptionDetailInFaults.ToUpper() == "TRUE")
+					{
+						ServiceBehaviorAttribute sba = serviceHost.Description.Behaviors.Find&lt;ServiceBehaviorAttribute&gt;();
+						sba.IncludeExceptionDetailInFaults = true;
+					}
+					
+					serviceHost.Open();
+					
+					return;
+				}
+
+				string host = ConfigurationManager.AppSettings.Get("DataStoreHost");
+                string port = ConfigurationManager.AppSettings.Get("DataStorePort");
 
                 string CertLoc = ConfigurationManager.AppSettings.Get("CertLoc");
                 string CertGroup = ConfigurationManager.AppSettings.Get("CertGroup");
                 string Fingerprint = ConfigurationManager.AppSettings.Get("Fingerprint").Replace(" ", "");
-                string IncludeExceptionDetailInFaults = ConfigurationManager.AppSettings.Get("IncludeExceptionDetailInFaults");
 
 
                 string auxPath = "net.tcp://" + host + ":" + port + "/<xsl:value-of select="$ApplicationName"/>Service";
