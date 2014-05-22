@@ -95,6 +95,10 @@ namespace <xsl:value-of select="$ApplicationName"/>Shell
                 IPrincipal principal = new GenericPrincipal(identity, null);
                 AppDomain.CurrentDomain.SetThreadPrincipal(principal);
 			}
+            else
+            {
+                throw new Exception("Authentification cancelled");
+            }
 		}
 		
 		bool ValidateLogin(string user, string pass)
