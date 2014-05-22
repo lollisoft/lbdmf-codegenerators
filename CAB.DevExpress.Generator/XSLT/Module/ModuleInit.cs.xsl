@@ -211,13 +211,34 @@ namespace <xsl:value-of select="$ApplicationName"/>Module
 </xsl:if>					
 
                 DevExpress.Xpo.XpoDefault.DataLayer = new DevExpress.Xpo.SimpleDataLayer(dataLayer);
+				
+				if (security_mode == "Brokered_Auth")
+                {
+                    try
+                    {
+						// Make a server roundtrip to test login credentials are working.
+						// This enables a retry without using specific select statements.
+                        DevExpress.Xpo.UnitOfWork uow = new DevExpress.Xpo.UnitOfWork();
+
+                        uow.ExplicitBeginTransaction();
+                        uow.ExplicitRollbackTransaction();
+                    }
+                    catch (MessageSecurityException secex)
+                    {
+                        if (secex.InnerException != null)
+                        {
+                            XtraMessageBox.Show("Something went wrong while connecting to the database '<xsl:value-of select="$ApplicationName"/>': " + secex.InnerException.Message, "Error");
+                            return false;
+                        }
+                    }
+                }
 </xsl:if>			
 <xsl:if test="USE_DATASTORECLIENT!='yes'">
 			
 <xsl:if test="$USE_XPO='yes'">
 				DevExpress.Xpo.XpoDefault.DataLayer = DevExpress.Xpo.XpoDefault.GetDataLayer(
 <xsl:if test="$DB_ENGINE='postgresql'">
-				DevExpress.Xpo.DB.PostgreSqlConnectionProvider.GetConnectionString("vmhost.behrens.de", "dba", "trainres", "<xsl:value-of select="$ApplicationName"/>DevExpress"),
+				DevExpress.Xpo.DB.PostgreSqlConnectionProvider.GetConnectionString("vmhost.behrens.de", "dba", "trainres", "<xsl:value-of select="$ApplicationName"/>"),
 </xsl:if>
 <xsl:if test="$DB_ENGINE='access'">
 				DevExpress.Xpo.DB.AccessConnectionProvider.GetConnectionString(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments), @".\<xsl:value-of select="$ApplicationName"/>.mdb")),
@@ -237,7 +258,7 @@ namespace <xsl:value-of select="$ApplicationName"/>Module
 			}
 			catch (Exception e)
 			{
-				XtraMessageBox.Show("Something went wrong while connecting to the database '<xsl:value-of select="$ApplicationName"/>DevExpress': " + e.Message, "Error");
+				XtraMessageBox.Show("Something went wrong while connecting to the database '<xsl:value-of select="$ApplicationName"/>': " + e.Message, "Error");
 				return false;
 			}
 			
