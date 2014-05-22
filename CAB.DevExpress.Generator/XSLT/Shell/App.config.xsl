@@ -138,8 +138,10 @@ lbDMF - Distributed Multiplatform Framework
               &lt;/issuedTokenParameters&gt;
             &lt;/secureConversationBootstrap&gt;
           &lt;/security&gt;
-          &lt;binaryMessageEncoding/&gt;
-          &lt;tcpTransport /&gt;
+          &lt;binaryMessageEncoding&gt;
+            &lt;readerQuotas maxDepth="64" maxStringContentLength="2147483647" maxArrayLength="2147483647" maxBytesPerRead="2147483647" maxNameTableCharCount="2147483647"/&gt;
+          &lt;/binaryMessageEncoding&gt;
+          &lt;tcpTransport maxReceivedMessageSize="2147483647"/&gt;
         &lt;/binding&gt;
       &lt;/customBinding&gt;
     &lt;/bindings&gt;

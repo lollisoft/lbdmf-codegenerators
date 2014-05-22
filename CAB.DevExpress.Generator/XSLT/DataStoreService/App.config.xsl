@@ -37,13 +37,13 @@ lbDMF - Distributed Multiplatform Framework
   
 &lt;system.diagnostics&gt;
   &lt;sources&gt;
-    &lt;source name="System.ServiceModel.MessageLogging" switchValue="Warning, ActivityTracing"&gt;
+    &lt;source name="System.ServiceModel.MessageLogging" switchValue="Error"&gt;
       &lt;listeners&gt;
         &lt;add type="System.Diagnostics.DefaultTraceListener" name="Default"/&gt;
         &lt;add name="ServiceModelMessageLoggingListener"/&gt;
       &lt;/listeners&gt;
     &lt;/source&gt;
-    &lt;source name="System.ServiceModel" switchValue="Error,ActivityTracing"
+    &lt;source name="System.ServiceModel" switchValue="Error"
         propagateActivity="true"&gt;
       &lt;listeners&gt;
         &lt;add type="System.Diagnostics.DefaultTraceListener" name="Default"/&gt;
@@ -89,9 +89,9 @@ lbDMF - Distributed Multiplatform Framework
     &lt;diagnostics&gt;
       &lt;messageLogging
 				logMalformedMessages="true"
-				logMessagesAtServiceLevel="true"
-				logEntireMessage="true"
-				logMessagesAtTransportLevel="true"/&gt;
+				logMessagesAtServiceLevel="false"
+				logEntireMessage="false"
+				logMessagesAtTransportLevel="false"/&gt;
     &lt;/diagnostics&gt;
     &lt;services&gt;
       &lt;service name="lbDMFManagerDataStoreService.lbDMFManagerDataStore" behaviorConfiguration="SampleService"&gt;
@@ -122,8 +122,10 @@ lbDMF - Distributed Multiplatform Framework
             &lt;/secureConversationBootstrap&gt;
 
           &lt;/security&gt;
-          &lt;binaryMessageEncoding/&gt;
-          &lt;tcpTransport /&gt;
+          &lt;binaryMessageEncoding&gt;
+            &lt;readerQuotas maxDepth="64" maxStringContentLength="2147483647" maxArrayLength="2147483647" maxBytesPerRead="2147483647" maxNameTableCharCount="2147483647"/&gt;
+          &lt;/binaryMessageEncoding&gt;
+          &lt;tcpTransport maxReceivedMessageSize="2147483647"/&gt;
         &lt;/binding&gt;
       &lt;/customBinding&gt;
     &lt;/bindings&gt;
