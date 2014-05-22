@@ -107,13 +107,13 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.Services
 			int AccountIDValue = 1;
 			
 <xsl:if test="$USE_XPO='yes'">
-            coll<xsl:value-of select="$TableName"/>.Load();
-            if (coll<xsl:value-of select="$TableName"/>.Count == 0)
-            {
+            //coll<xsl:value-of select="$TableName"/>.Load();
+            //if (coll<xsl:value-of select="$TableName"/>.Count == 0)
+            //{
 </xsl:if>
 				//CreateMockData();
 <xsl:if test="$USE_XPO='yes'">
-			}
+			//}
 </xsl:if>			
 		}
 
