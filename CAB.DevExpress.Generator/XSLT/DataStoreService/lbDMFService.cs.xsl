@@ -105,7 +105,7 @@ namespace <xsl:value-of select="$ApplicationName"/>DataStoreService
 				
 				if (security_mode == "Brokered_Auth") 
 				{
-					serviceHost = new ServiceHost(typeof(lbDMFManagerDataStore));
+					serviceHost = new ServiceHost(typeof(<xsl:value-of select="$ApplicationName"/>DataStore));
 					
 					if (IncludeExceptionDetailInFaults != null &amp;&amp; IncludeExceptionDetailInFaults.ToUpper() == "TRUE")
 					{
