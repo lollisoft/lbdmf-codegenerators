@@ -36,6 +36,11 @@ lbDMF - Distributed Multiplatform Framework
 <xsl:template name="DataStoreServiceProduct.wxs">
 <xsl:param name="ApplicationID"/><xsl:param name="ApplicationName"/><xsl:param name="ProductCode"/><xsl:param name="ProductVersion"/><xsl:param name="UpgradeCode"/>&lt;?xml version="1.0" encoding="UTF-8"?&gt;
 &lt;Wix xmlns="http://schemas.microsoft.com/wix/2006/wi"&gt;
+	&lt;!-- 
+	Please specify application parameters for the Product Id (ProductCode), UpgradeCode (UpgradeCode) and Version (ProductVersion).
+	Values in brackets are the parameter names. Do never change the UpgradeCode! If you increase the version, please create a new
+	ProductCode.
+	--&gt;
 	&lt;Product Id="<xsl:value-of select="$ProductCode"/>" Name="<xsl:value-of select="$ApplicationName"/>Service" Language="1033" Version="<xsl:value-of select="$ProductVersion"/>" Manufacturer="Lollisoft Software Development" UpgradeCode="<xsl:value-of select="$UpgradeCode"/>"&gt;
 		&lt;Package InstallerVersion="200" Compressed="yes" InstallScope="perMachine" /&gt;
 
