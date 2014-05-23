@@ -94,12 +94,12 @@ lbDMF - Distributed Multiplatform Framework
 				logMessagesAtTransportLevel="false"/&gt;
     &lt;/diagnostics&gt;
     &lt;services&gt;
-      &lt;service name="lbDMFManagerDataStoreService.lbDMFManagerDataStore" behaviorConfiguration="SampleService"&gt;
+      &lt;service name="<xsl:value-of select="$ApplicationName"/>DataStoreService.<xsl:value-of select="$ApplicationName"/>DataStore" behaviorConfiguration="SampleService"&gt;
         &lt;endpoint address="" binding="customBinding" bindingConfiguration="SampleService" contract="DevExpress.Xpo.DB.IDataStoreWarpService"/&gt;
 
         &lt;host&gt;
           &lt;baseAddresses&gt;
-            &lt;add baseAddress="net.tcp://cloud.lollisoft.de:49381/lbDMFManagerService"/&gt;
+            &lt;add baseAddress="net.tcp://cloud.lollisoft.de:49381/<xsl:value-of select="$ApplicationName"/>Service"/&gt;
           &lt;/baseAddresses&gt;
         &lt;/host&gt;
       &lt;/service&gt;
@@ -125,7 +125,13 @@ lbDMF - Distributed Multiplatform Framework
           &lt;binaryMessageEncoding&gt;
             &lt;readerQuotas maxDepth="64" maxStringContentLength="2147483647" maxArrayLength="2147483647" maxBytesPerRead="2147483647" maxNameTableCharCount="2147483647"/&gt;
           &lt;/binaryMessageEncoding&gt;
-          &lt;tcpTransport maxReceivedMessageSize="2147483647"/&gt;
+		  &lt;!-- 
+		  Warning: Think twice about port sharing, but if you can only use one port, it will be possible. Configure Net.Tcp-Portsharing service to startup on demand at least.
+		  sc.exe config NetTcpPortSharing start= demand
+		  
+		  Note: I have encountered a wrong setting how the service logs on. (http://msdn.microsoft.com/en-us/library/ms733925%28v=vs.100%29.aspx)
+		  --&gt;
+          &lt;tcpTransport maxReceivedMessageSize="2147483647" portSharingEnabled="true"/&gt;
         &lt;/binding&gt;
       &lt;/customBinding&gt;
     &lt;/bindings&gt;
