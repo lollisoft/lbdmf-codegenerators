@@ -353,6 +353,10 @@ lbDMF - Distributed Multiplatform Framework
       &lt;Project&gt;{5461523C-4DCE-4672-BC72-7F0C99501F43}&lt;/Project&gt;
       &lt;Name&gt;<xsl:value-of select="$ApplicationName"/>Common&lt;/Name&gt;
     &lt;/ProjectReference&gt;
+    &lt;ProjectReference Include="..\Security\<xsl:value-of select="$ApplicationName"/>Security.csproj"&gt;
+      &lt;Project&gt;{5461523c-4dce-4672-bc72-7f0c99501f44}&lt;/Project&gt;
+      &lt;Name><xsl:value-of select="$ApplicationName"/>Security&lt;/Name&gt;
+    &lt;/ProjectReference&gt;
   &lt;/ItemGroup&gt;
   &lt;ItemGroup&gt;
     &lt;EmbeddedResource Include="GenericDataLayoutCRUDFormView.resx"&gt;

@@ -221,14 +221,6 @@ lbDMF - Distributed Multiplatform Framework
       &lt;Project&gt;{C478E40B-A05E-4C69-9AB3-7A3BB374243F}&lt;/Project&gt;
       &lt;Name&gt;CompositeUI&lt;/Name&gt;
     &lt;/ProjectReference&gt;
-    &lt;ProjectReference Include="..\<xsl:value-of select="$ApplicationName"/>Common\<xsl:value-of select="$ApplicationName"/>Common.csproj"&gt;
-      &lt;Project&gt;{5461523C-4DCE-4672-BC72-7F0C99501F43}&lt;/Project&gt;
-      &lt;Name&gt;<xsl:value-of select="$ApplicationName"/>Common&lt;/Name&gt;
-    &lt;/ProjectReference&gt;
-    &lt;ProjectReference Include="..\<xsl:value-of select="$ApplicationName"/>Module\<xsl:value-of select="$ApplicationName"/>Module.csproj"&gt;
-      &lt;Project&gt;{F5E262B3-2535-4579-B2A6-3FC5BD45EABB}&lt;/Project&gt;
-      &lt;Name&gt;<xsl:value-of select="$ApplicationName"/>Module&lt;/Name&gt;
-    &lt;/ProjectReference&gt;
     &lt;ProjectReference Include="..\Security\<xsl:value-of select="$ApplicationName"/>Security.csproj"&gt;
       &lt;Project&gt;{5461523c-4dce-4672-bc72-7f0c99501f44}&lt;/Project&gt;
       &lt;Name&gt;<xsl:value-of select="$ApplicationName"/>Security&lt;/Name&gt;

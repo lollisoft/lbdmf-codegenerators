@@ -76,6 +76,12 @@ using System.ServiceModel.Channels;
 using System.ServiceModel.Security;
 <xsl:if test="$SUPPORT_BROKERED_AUTH='yes'">
 using System.Security.Cryptography.X509Certificates;
+using lbDMFManagerSecurity;
+using System.Security;
+using System.Runtime.InteropServices;
+using System.ServiceModel.Description;
+using System.Collections.Generic;
+using Microsoft.Practices.CompositeUI.Services;
 </xsl:if>					
 
 namespace <xsl:value-of select="$ApplicationName"/>Module
@@ -86,6 +92,9 @@ namespace <xsl:value-of select="$ApplicationName"/>Module
 
 	public class <xsl:value-of select="$ApplicationName"/>ModuleInit : ModuleInit
 	{
+        IAuthorizationProvider authorizationProvider = null;
+        IPrincipal principal = null;
+
 		protected static bool _DALInitialized = false;
 		
 		protected static Binding CreateBinding(string security_mode)
@@ -156,7 +165,21 @@ namespace <xsl:value-of select="$ApplicationName"/>Module
             return mode;
         }
 
-        public static bool InitDAL(string user, string pass)
+		protected string convertToUNSecureString(SecureString secstrPassword)
+        {
+            IntPtr unmanagedString = IntPtr.Zero;
+            try
+            {
+                unmanagedString = Marshal.SecureStringToGlobalAllocUnicode(secstrPassword);
+                return Marshal.PtrToStringUni(unmanagedString);
+            }
+            finally
+            {
+                Marshal.ZeroFreeGlobalAllocUnicode(unmanagedString);
+            }
+        }
+
+        public bool InitDAL(string user, SecureString pass)
         {
 			if (_DALInitialized)
 				return true;
@@ -168,6 +191,8 @@ namespace <xsl:value-of select="$ApplicationName"/>Module
                 string port = ConfigurationManager.AppSettings.Get("DataStorePort");
                 string security_mode = ConfigurationManager.AppSettings.Get("DataStoreSecurityMode");
                 string X509CertificateValidationMode = ConfigurationManager.AppSettings.Get("X509CertificateValidationMode");
+                string LocalMachine_My_BySubject_ClientCertificate = ConfigurationManager.AppSettings.Get("LocalMachine_My_BySubject_ClientCertificate");
+                string LocalMachine_My_BySubject_ServerCertificate = ConfigurationManager.AppSettings.Get("LocalMachine_My_BySubject_ServerCertificate");
                 string DnsIdentity = ConfigurationManager.AppSettings.Get("DnsIdentity");
 
                 string auxPath = "net.tcp://" + host + ":" + port + "/<xsl:value-of select="$ApplicationName"/>Service";
@@ -192,25 +217,42 @@ namespace <xsl:value-of select="$ApplicationName"/>Module
                 // Auth with STS
                 if (security_mode == "Brokered_Auth")
                 {
-                    dataLayer = new DevExpress.Xpo.DB.DataStoreClient("clientendpoint");
+                    dataLayer = new DevExpress.Xpo.DB.DataStoreClient("<xsl:value-of select="$ApplicationName"/>Endpoint");
                 }
                 else
                 {
                     dataLayer = new DevExpress.Xpo.DB.DataStoreClient(binding, addr);
                 }
 
+				string password = convertToUNSecureString(pass);
+
+                InMemoryIssuedTokenCache cache = new InMemoryIssuedTokenCache();
+
                 dataLayer.ClientCredentials.ServiceCertificate.Authentication.CertificateValidationMode = SetCertificateValidationMode(X509CertificateValidationMode);
 				
 <xsl:if test="$SUPPORT_BROKERED_AUTH='yes'">
                 // Auth with STS
 				if (security_mode == "Brokered_Auth") {
-                    dataLayer.ClientCredentials.ClientCertificate.SetCertificate(StoreLocation.LocalMachine, StoreName.My, X509FindType.FindBySubjectName, "cloud.lollisoft.de");
+					
+					DurableIssuedTokenClientCredentials durableCreds = new DurableIssuedTokenClientCredentials();
+                    durableCreds.IssuedTokenCache = cache;
+
+                    dataLayer.ChannelFactory.Endpoint.Behaviors.Remove&lt;ClientCredentials&gt;();
+                    dataLayer.ChannelFactory.Endpoint.Behaviors.Add(durableCreds);
+
+                    dataLayer.ClientCredentials.ServiceCertificate.Authentication.CertificateValidationMode = SetCertificateValidationMode(X509CertificateValidationMode);
+                    if (LocalMachine_My_BySubject_ServerCertificate != null &amp;&amp; LocalMachine_My_BySubject_ServerCertificate != "")
+                        dataLayer.ClientCredentials.ServiceCertificate.SetDefaultCertificate(StoreLocation.LocalMachine, StoreName.My, X509FindType.FindBySubjectName, LocalMachine_My_BySubject_ServerCertificate); //"cloud.lollisoft.de");
+                    if (LocalMachine_My_BySubject_ClientCertificate != null &amp;&amp; LocalMachine_My_BySubject_ClientCertificate != "")
+                        dataLayer.ClientCredentials.ClientCertificate.SetCertificate(StoreLocation.LocalMachine, StoreName.My, X509FindType.FindBySubjectName, LocalMachine_My_BySubject_ClientCertificate); //"cloud.lollisoft.de");
+
 					dataLayer.ChannelFactory.Credentials.UserName.UserName = user;
-					dataLayer.ChannelFactory.Credentials.UserName.Password = pass;
+					dataLayer.ChannelFactory.Credentials.UserName.Password = password;
 				}
 </xsl:if>					
 
-                DevExpress.Xpo.XpoDefault.DataLayer = new DevExpress.Xpo.SimpleDataLayer(dataLayer);
+                DevExpress.Xpo.SimpleDataLayer dtLayer = new DevExpress.Xpo.SimpleDataLayer(dataLayer);
+                DevExpress.Xpo.XpoDefault.DataLayer = dtLayer;
 				
 				if (security_mode == "Brokered_Auth")
                 {
@@ -222,7 +264,9 @@ namespace <xsl:value-of select="$ApplicationName"/>Module
 
                         uow.ExplicitBeginTransaction();
                         uow.ExplicitRollbackTransaction();
-                    }
+
+                        password = "";
+					}
                     catch (MessageSecurityException secex)
                     {
                         if (secex.InnerException != null)
@@ -271,8 +315,44 @@ namespace <xsl:value-of select="$ApplicationName"/>Module
 		[InjectionConstructor]
 		public <xsl:value-of select="$ApplicationName"/>ModuleInit([ServiceDependency] WorkItem workItem)
 		{
-            //InitDAL();
 			this.workItem = workItem;
+			
+			ISecureCredentials cred = workItem.Services.Get&lt;ISecureCredentials&gt;(true);
+
+            int retry = 3;
+
+            while (!InitDAL(cred.UserName, cred.Password))
+            {
+                if (retry == 0)
+                {
+                    return;
+                }
+
+                retry--;
+                IAuthenticationService login = workItem.Services.Get&lt;IAuthenticationService&gt;(true);
+                login.Authenticate();
+            }
+
+            if (retry == 0 &amp;&amp; !InitDAL(cred.UserName, cred.Password))
+
+            try
+            {
+                // Create a principal to use for new threads.
+                IIdentity identity = new GenericIdentity(cred.UserName);
+                IPrincipal principal = new GenericPrincipal(identity, null);
+                AppDomain.CurrentDomain.SetThreadPrincipal(principal);
+                Thread.CurrentPrincipal = principal;
+
+                authorizationProvider = AuthorizationFactory.GetAuthorizationProvider("Custom Authorization Provider");
+            }
+            catch (Exception e)
+            {
+
+            }
+            finally
+            {
+                principal = new GenericPrincipal(Thread.CurrentPrincipal.Identity, new string[] { "Manager" });
+            }
 		}
 
 		private BarButtonItem editMenuItemSave;
@@ -353,43 +433,6 @@ namespace <xsl:value-of select="$ApplicationName"/>Module
 
             try
             {
-			/*
-                RibbonPage ribbonPage = new RibbonPage(<xsl:value-of select="$ApplicationName"/>Ribbon);
-                workItem.UIExtensionSites[ExtensionSiteNames.Ribbon].Add&lt;RibbonPage&gt;(ribbonPage);
-                workItem.UIExtensionSites.RegisterSite(<xsl:value-of select="$ApplicationName"/>Ribbon, ribbonPage);
-
-                RibbonPageGroup ribbonGroup = new RibbonPageGroup(<xsl:value-of select="$ApplicationName"/>RibbonGroup);
-                workItem.UIExtensionSites[<xsl:value-of select="$ApplicationName"/>Ribbon].Add&lt;RibbonPageGroup&gt;(ribbonGroup);
-                workItem.UIExtensionSites.RegisterSite(<xsl:value-of select="$ApplicationName"/>RibbonGroup, ribbonGroup);
-
-                RibbonPageGroup ribbonCRUDGroup = new RibbonPageGroup(<xsl:value-of select="$ApplicationName"/>RibbonCRUDGroup);
-                workItem.UIExtensionSites[<xsl:value-of select="$ApplicationName"/>Ribbon].Add&lt;RibbonPageGroup&gt;(ribbonCRUDGroup);
-                workItem.UIExtensionSites.RegisterSite(<xsl:value-of select="$ApplicationName"/>RibbonCRUDGroup, ribbonCRUDGroup);
-
-                RibbonPageGroup ribbonCRUDWindowGroup = new RibbonPageGroup(<xsl:value-of select="$ApplicationName"/>RibbonCRUDWindowGroup);
-                workItem.UIExtensionSites[<xsl:value-of select="$ApplicationName"/>Ribbon].Add&lt;RibbonPageGroup&gt;(ribbonCRUDWindowGroup);
-                workItem.UIExtensionSites.RegisterSite(<xsl:value-of select="$ApplicationName"/>RibbonCRUDWindowGroup, ribbonCRUDWindowGroup);
-
-                RibbonPageGroup ribbonCRUDReportGroup = new RibbonPageGroup(<xsl:value-of select="$ApplicationName"/>RibbonCRUDReportGroup);
-                workItem.UIExtensionSites[<xsl:value-of select="$ApplicationName"/>Ribbon].Add&lt;RibbonPageGroup&gt;(ribbonCRUDReportGroup);
-                workItem.UIExtensionSites.RegisterSite(<xsl:value-of select="$ApplicationName"/>RibbonCRUDReportGroup, ribbonCRUDReportGroup);
-			*/
-
-                IAuthorizationProvider authorizationProvider = null;
-				IPrincipal principal = null;
-
-				try {
-					authorizationProvider = AuthorizationFactory.GetAuthorizationProvider("Custom Authorization Provider");
-				}
-				catch (Exception e)
-				{
-				
-				}
-				finally
-				{
-	                principal = new GenericPrincipal(Thread.CurrentPrincipal.Identity, new string[]{"Manager"});
-				}
-				
 <xsl:for-each select="formulare/formular[@applicationid=$ApplicationID][@typid='1']">
 <xsl:variable name="FormularID" select="@ID"/>
 <xsl:variable name="tempFormularName" select="@name"/>
