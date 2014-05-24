@@ -70,6 +70,13 @@ lbDMF - Distributed Multiplatform Framework
 <xsl:import href="Common/Properties/AssemblyInfo.cs.xsl"/>
 
 <xsl:import href="Security/Security.csproj.xsl"/>
+<xsl:import href="Security/DurableIssuedTokenClientCredentials.cs.xsl"/>
+<xsl:import href="Security/FileIssuedTokenCache.cs.xsl"/>
+<xsl:import href="Security/InMemoryIssuedTokenCache.cs.xsl"/>
+<xsl:import href="Security/ISecureCredentials.cs.xsl"/>
+<xsl:import href="Security/IssuedTokenCacheBase.cs.xsl"/>
+<xsl:import href="Security/IssuedTokenCache.cs.xsl"/>
+<xsl:import href="Security/SecureCredentials.cs.xsl"/>
 <xsl:import href="Security/Properties/AssemblyInfo.cs.xsl"/>
 <xsl:import href="Security/Authorization/AuthorizationRoleProvider.cs.xsl"/>
 
@@ -580,6 +587,105 @@ InternalDBName <xsl:value-of select="$InternalDBName"/>
 		<xsl:with-param name="TargetFrameworkVersion" select="$TargetFrameworkVersion"/>
 </xsl:call-template>
 </exsl:document>
+
+<exsl:document href="DevExpressSmartClient/{$ApplicationName}/Security/DurableIssuedTokenClientCredentials.cs" method="text">
+<xsl:call-template name="DurableIssuedTokenClientCredentials.cs">
+		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
+		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
+		<xsl:with-param name="USE_AUTH" select="$USE_AUTH"/>
+		<xsl:with-param name="AUTH_METHOD" select="'Enterprise Library'"/>
+		<xsl:with-param name="DevExpressVersion" select="$DEVExpressVersion"/>
+		<xsl:with-param name="DevExpressFileVersion" select="$DEVExpressFileVersion"/>
+		<xsl:with-param name="USE_XPO" select="$USE_XPO"/>
+		<xsl:with-param name="OldToolsVersion" select="$OldToolsVersion"/>
+		<xsl:with-param name="TargetFrameworkVersion" select="$TargetFrameworkVersion"/>
+</xsl:call-template>
+</exsl:document>
+
+<exsl:document href="DevExpressSmartClient/{$ApplicationName}/Security/FileIssuedTokenCache.cs" method="text">
+<xsl:call-template name="FileIssuedTokenCache.cs">
+		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
+		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
+		<xsl:with-param name="USE_AUTH" select="$USE_AUTH"/>
+		<xsl:with-param name="AUTH_METHOD" select="'Enterprise Library'"/>
+		<xsl:with-param name="DevExpressVersion" select="$DEVExpressVersion"/>
+		<xsl:with-param name="DevExpressFileVersion" select="$DEVExpressFileVersion"/>
+		<xsl:with-param name="USE_XPO" select="$USE_XPO"/>
+		<xsl:with-param name="OldToolsVersion" select="$OldToolsVersion"/>
+		<xsl:with-param name="TargetFrameworkVersion" select="$TargetFrameworkVersion"/>
+</xsl:call-template>
+</exsl:document>
+
+<exsl:document href="DevExpressSmartClient/{$ApplicationName}/Security/InMemoryIssuedTokenCache.cs" method="text">
+<xsl:call-template name="InMemoryIssuedTokenCache.cs">
+		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
+		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
+		<xsl:with-param name="USE_AUTH" select="$USE_AUTH"/>
+		<xsl:with-param name="AUTH_METHOD" select="'Enterprise Library'"/>
+		<xsl:with-param name="DevExpressVersion" select="$DEVExpressVersion"/>
+		<xsl:with-param name="DevExpressFileVersion" select="$DEVExpressFileVersion"/>
+		<xsl:with-param name="USE_XPO" select="$USE_XPO"/>
+		<xsl:with-param name="OldToolsVersion" select="$OldToolsVersion"/>
+		<xsl:with-param name="TargetFrameworkVersion" select="$TargetFrameworkVersion"/>
+</xsl:call-template>
+</exsl:document>
+
+<exsl:document href="DevExpressSmartClient/{$ApplicationName}/Security/ISecureCredentials.cs" method="text">
+<xsl:call-template name="ISecureCredentials.cs">
+		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
+		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
+		<xsl:with-param name="USE_AUTH" select="$USE_AUTH"/>
+		<xsl:with-param name="AUTH_METHOD" select="'Enterprise Library'"/>
+		<xsl:with-param name="DevExpressVersion" select="$DEVExpressVersion"/>
+		<xsl:with-param name="DevExpressFileVersion" select="$DEVExpressFileVersion"/>
+		<xsl:with-param name="USE_XPO" select="$USE_XPO"/>
+		<xsl:with-param name="OldToolsVersion" select="$OldToolsVersion"/>
+		<xsl:with-param name="TargetFrameworkVersion" select="$TargetFrameworkVersion"/>
+</xsl:call-template>
+</exsl:document>
+
+<exsl:document href="DevExpressSmartClient/{$ApplicationName}/Security/IssuedTokenCacheBase.cs" method="text">
+<xsl:call-template name="IssuedTokenCacheBase.cs">
+		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
+		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
+		<xsl:with-param name="USE_AUTH" select="$USE_AUTH"/>
+		<xsl:with-param name="AUTH_METHOD" select="'Enterprise Library'"/>
+		<xsl:with-param name="DevExpressVersion" select="$DEVExpressVersion"/>
+		<xsl:with-param name="DevExpressFileVersion" select="$DEVExpressFileVersion"/>
+		<xsl:with-param name="USE_XPO" select="$USE_XPO"/>
+		<xsl:with-param name="OldToolsVersion" select="$OldToolsVersion"/>
+		<xsl:with-param name="TargetFrameworkVersion" select="$TargetFrameworkVersion"/>
+</xsl:call-template>
+</exsl:document>
+
+<exsl:document href="DevExpressSmartClient/{$ApplicationName}/Security/IssuedTokenCache.cs" method="text">
+<xsl:call-template name="IssuedTokenCache.cs">
+		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
+		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
+		<xsl:with-param name="USE_AUTH" select="$USE_AUTH"/>
+		<xsl:with-param name="AUTH_METHOD" select="'Enterprise Library'"/>
+		<xsl:with-param name="DevExpressVersion" select="$DEVExpressVersion"/>
+		<xsl:with-param name="DevExpressFileVersion" select="$DEVExpressFileVersion"/>
+		<xsl:with-param name="USE_XPO" select="$USE_XPO"/>
+		<xsl:with-param name="OldToolsVersion" select="$OldToolsVersion"/>
+		<xsl:with-param name="TargetFrameworkVersion" select="$TargetFrameworkVersion"/>
+</xsl:call-template>
+</exsl:document>
+
+<exsl:document href="DevExpressSmartClient/{$ApplicationName}/Security/SecureCredentials.cs" method="text">
+<xsl:call-template name="SecureCredentials.cs">
+		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
+		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
+		<xsl:with-param name="USE_AUTH" select="$USE_AUTH"/>
+		<xsl:with-param name="AUTH_METHOD" select="'Enterprise Library'"/>
+		<xsl:with-param name="DevExpressVersion" select="$DEVExpressVersion"/>
+		<xsl:with-param name="DevExpressFileVersion" select="$DEVExpressFileVersion"/>
+		<xsl:with-param name="USE_XPO" select="$USE_XPO"/>
+		<xsl:with-param name="OldToolsVersion" select="$OldToolsVersion"/>
+		<xsl:with-param name="TargetFrameworkVersion" select="$TargetFrameworkVersion"/>
+</xsl:call-template>
+</exsl:document>
+
 
 <xsl:if test="$USE_AUTH='yes'">
 <exsl:document href="DevExpressSmartClient/{$ApplicationName}/Security/Authorization/{$ApplicationName}Authorization.cs" method="text">

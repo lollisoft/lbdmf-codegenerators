@@ -98,7 +98,7 @@ lbDMF - Distributed Multiplatform Framework
     &lt;/diagnostics&gt;
 
     &lt;client&gt;
-      &lt;endpoint name="clientendpoint" address="net.tcp://cloud.lollisoft.de:49381/lbDMFManagerService"
+      &lt;endpoint name="<xsl:value-of select="$ApplicationName"/>Endpoint" address="net.tcp://cloud.lollisoft.de:49381/<xsl:value-of select="$ApplicationName"/>Service"
 				binding="customBinding"
 				contract="DevExpress.Xpo.DB.IDataStoreWarpService"
 				behaviorConfiguration="ServiceBehavior"
@@ -111,7 +111,7 @@ lbDMF - Distributed Multiplatform Framework
 
         &lt;binding name="UsernameBinding"&gt;
           &lt;security authenticationMode="SecureConversation"  requireSecurityContextCancellation="true"&gt;
-            &lt;secureConversationBootstrap authenticationMode="UserNameForCertificate" /&gt;
+            &lt;secureConversationBootstrap authenticationMode="UserNameForSslNegotiated" /&gt;
           &lt;/security&gt;
           &lt;binaryMessageEncoding/&gt;
           &lt;tcpTransport/&gt;
@@ -149,13 +149,13 @@ lbDMF - Distributed Multiplatform Framework
     &lt;behaviors&gt;
       &lt;endpointBehaviors&gt;
         &lt;behavior name="ServiceBehavior"&gt;
-          &lt;clientCredentials&gt;
+          &lt;!--clientCredentials&gt;
             &lt;clientCertificate findValue="25 48 30 8a 11 01 e2 77 7b 5e f2 77 83 53 51 6a 72 2d d6 4e" storeLocation="LocalMachine" storeName="My" x509FindType="FindByThumbprint"/&gt;
             &lt;serviceCertificate&gt;
               &lt;defaultCertificate findValue="25 48 30 8a 11 01 e2 77 7b 5e f2 77 83 53 51 6a 72 2d d6 4e" storeLocation="LocalMachine" storeName="My" x509FindType="FindByThumbprint"/&gt;
               &lt;authentication revocationMode="NoCheck" certificateValidationMode="None"&gt;&lt;/authentication&gt;
             &lt;/serviceCertificate&gt;
-          &lt;/clientCredentials&gt;
+          &lt;/clientCredentials--&gt;
         &lt;/behavior&gt;
       &lt;/endpointBehaviors&gt;
     &lt;/behaviors&gt;

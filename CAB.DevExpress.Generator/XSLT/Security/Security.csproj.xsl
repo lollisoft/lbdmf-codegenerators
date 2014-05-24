@@ -102,6 +102,8 @@ lbDMF - Distributed Multiplatform Framework
     &lt;Reference Include="System.configuration" /&gt;
     &lt;Reference Include="System.Data" /&gt;
     &lt;Reference Include="System.Xml" /&gt;
+    &lt;Reference Include="System.IdentityModel" /&gt;
+    &lt;Reference Include="System.ServiceModel" /&gt;
   &lt;/ItemGroup&gt;
   &lt;ItemGroup&gt;
     &lt;Compile Include="Properties\AssemblyInfo.cs" /&gt;
@@ -112,13 +114,18 @@ lbDMF - Distributed Multiplatform Framework
 </xsl:if>
   &lt;/ItemGroup&gt;
   &lt;ItemGroup&gt;
+    &lt;Compile Include="DurableIssuedTokenClientCredentials.cs" /&gt;
+    &lt;Compile Include="FileIssuedTokenCache.cs" /&gt;
+    &lt;Compile Include="InMemoryIssuedTokenCache.cs" /&gt;
+    &lt;Compile Include="ISecureCredentials.cs" /&gt;
+    &lt;Compile Include="IssuedTokenCache.cs" /&gt;
+    &lt;Compile Include="IssuedTokenCacheBase.cs" /&gt;
+    &lt;Compile Include="SecureCredentials.cs" /&gt;
+  &lt;/ItemGroup&gt;
+  &lt;ItemGroup&gt;
     &lt;ProjectReference Include="..\Common\lbDMFManagerCommon.csproj"&gt;
       &lt;Project&gt;{5461523C-4DCE-4672-BC72-7F0C99501F43}&lt;/Project&gt;
       &lt;Name&gt;lbDMFManagerCommon&lt;/Name&gt;
-    &lt;/ProjectReference&gt;
-    &lt;ProjectReference Include="..\Module\Module.csproj"&gt;
-      &lt;Project&gt;{F5E262B3-2535-4579-B2A6-3FC5BD45EABB}&lt;/Project&gt;
-      &lt;Name&gt;Module&lt;/Name&gt;
     &lt;/ProjectReference&gt;
   &lt;/ItemGroup&gt;
   &lt;Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" /&gt;

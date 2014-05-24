@@ -62,6 +62,7 @@ using System.Security.Principal;
 using <xsl:value-of select="$ApplicationName"/>Security.Authorization;
 using System.IO;
 using System.Diagnostics;
+using lbDMFManagerSecurity;
 
 namespace <xsl:value-of select="$ApplicationName"/>Shell
 {
@@ -71,8 +72,12 @@ namespace <xsl:value-of select="$ApplicationName"/>Shell
         usersService _usersService;
 </xsl:if>
 
-        public lbDMFManagerAuthenticationService()
+        WorkItem _rootWorkItem;
+
+        public lbDMFManagerAuthenticationService(WorkItem rootWorkItem)
         {
+            _rootWorkItem = rootWorkItem;
+			
 <xsl:if test="$SUPPORT_BROKERED_AUTH!='yes'">
             <xsl:value-of select="$ApplicationName"/>Module.<xsl:value-of select="$ApplicationName"/>ModuleInit.InitDAL();
 
@@ -88,14 +93,7 @@ namespace <xsl:value-of select="$ApplicationName"/>Shell
 
 			loginForm.OnValidateLogin += ValidateLogin;
 			 
-            if (loginForm.ShowDialog() == System.Windows.Forms.DialogResult.OK)
-            {
-                // Create a principal to use for new threads.
-                IIdentity identity = new GenericIdentity(loginForm.User);
-                IPrincipal principal = new GenericPrincipal(identity, null);
-                AppDomain.CurrentDomain.SetThreadPrincipal(principal);
-			}
-            else
+            if (loginForm.ShowDialog() != System.Windows.Forms.DialogResult.OK)
             {
                 throw new Exception("Authentification cancelled");
             }
@@ -104,7 +102,11 @@ namespace <xsl:value-of select="$ApplicationName"/>Shell
 		bool ValidateLogin(string user, string pass)
         {
 <xsl:if test="$SUPPORT_BROKERED_AUTH='yes'">
-			return <xsl:value-of select="$ApplicationName"/>Module.<xsl:value-of select="$ApplicationName"/>ModuleInit.InitDAL(user, pass);
+            ISecureCredentials cred = _rootWorkItem.Services.Get&lt;ISecureCredentials&gt;(true);
+
+            cred.SetCredentials(user, pass);
+
+            return user != "";
 </xsl:if>
 <xsl:if test="$SUPPORT_BROKERED_AUTH!='yes'">
 			int count = _usersService.Count();
@@ -154,9 +156,13 @@ namespace <xsl:value-of select="$ApplicationName"/>Shell
 
 			try
             {
-				lbDMFManagerAuthenticationService lbDMFManagerAuthenticationService = new lbDMFManagerAuthenticationService();
+				lbDMFManagerAuthenticationService lbDMFManagerAuthenticationService = new lbDMFManagerAuthenticationService(RootWorkItem);
 
 				RootWorkItem.Services.Add&lt;IAuthenticationService&gt;(lbDMFManagerAuthenticationService);
+
+                SecureCredentials cred = new SecureCredentials();
+
+                RootWorkItem.Services.Add&lt;ISecureCredentials&gt;(cred);
 			}
             catch (Exception e)
             {
