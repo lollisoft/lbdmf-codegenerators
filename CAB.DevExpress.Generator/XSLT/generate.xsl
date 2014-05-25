@@ -65,6 +65,15 @@ lbDMF - Distributed Multiplatform Framework
 <xsl:import href="Shell/Config/MenuItemElementCollection.cs.xsl"/>
 <xsl:import href="Shell/Config/MenuItemElement.cs.xsl"/>
 
+<xsl:import href="ShellCommon/ShellCommon.csproj.xsl"/>
+<xsl:import href="ShellCommon/Properties/AssemblyInfo.cs.xsl"/>
+<xsl:import href="ShellCommon/DesignCollaboration.cs.xsl"/>
+<xsl:import href="ShellCommon/IDesignCollaboration.cs.xsl"/>
+<xsl:import href="ShellCommon/IScreenCaptureService.cs.xsl"/>
+<xsl:import href="ShellCommon/ScreenCapture.cs.xsl"/>
+<xsl:import href="ShellCommon/ScreenCaptureService.cs.xsl"/>
+
+
 <xsl:import href="Common/IShowInShell.cs.xsl"/>
 <xsl:import href="Common/Common.csproj.xsl"/>
 <xsl:import href="Common/Properties/AssemblyInfo.cs.xsl"/>
@@ -384,6 +393,68 @@ InternalDBName <xsl:value-of select="$InternalDBName"/>
 		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
 </xsl:call-template>
 </exsl:document>
+
+<exsl:document href="DevExpressSmartClient/{$ApplicationName}/ShellCommon/ShellCommon.csproj" method="text">
+<xsl:call-template name="ShellCommon.csproj">
+		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
+		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
+		<xsl:with-param name="DevExpressVersion" select="$DEVExpressVersion"/>
+		<xsl:with-param name="DevExpressFileVersion" select="$DEVExpressFileVersion"/>
+		<xsl:with-param name="USE_XPO" select="$USE_XPO"/>
+		<xsl:with-param name="DB_ENGINE" select="$DB_ENGINE"/>
+		<xsl:with-param name="OldToolsVersion" select="$OldToolsVersion"/>
+		<xsl:with-param name="TargetFrameworkVersion" select="$TargetFrameworkVersion"/>
+		<!--
+		<xsl:with-param name="ManifestCertificateThumbprint" select="'96E407C2AD66F9ACCEBA3505EEA776B0EDA5BC71'"/>
+		<xsl:with-param name="ManifestKeyFile" select="'..\..\..\Lollisoft_Prototypes.pfx'"/>
+		<xsl:with-param name="PublisherName" select="'Lollisoft Software Entwicklung'"/>
+		<xsl:with-param name="SupportUrl" select="'http://www.lollisoft.de'"/>
+		-->
+</xsl:call-template>
+</exsl:document>
+
+<exsl:document href="DevExpressSmartClient/{$ApplicationName}/ShellCommon/Properties/AssemblyInfo.cs" method="text">
+<xsl:call-template name="ShellCommonAssemblyInfo.cs">
+		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
+		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
+</xsl:call-template>
+</exsl:document>
+
+<exsl:document href="DevExpressSmartClient/{$ApplicationName}/ShellCommon/IDesignCollaboration.cs" method="text">
+<xsl:call-template name="IDesignCollaboration.cs">
+		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
+		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
+</xsl:call-template>
+</exsl:document>
+
+<exsl:document href="DevExpressSmartClient/{$ApplicationName}/ShellCommon/DesignCollaboration.cs" method="text">
+<xsl:call-template name="DesignCollaboration.cs">
+		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
+		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
+</xsl:call-template>
+</exsl:document>
+
+<exsl:document href="DevExpressSmartClient/{$ApplicationName}/ShellCommon/IScreenCaptureService.cs" method="text">
+<xsl:call-template name="IScreenCaptureService.cs">
+		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
+		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
+</xsl:call-template>
+</exsl:document>
+
+<exsl:document href="DevExpressSmartClient/{$ApplicationName}/ShellCommon/ScreenCapture.cs" method="text">
+<xsl:call-template name="ScreenCapture.cs">
+		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
+		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
+</xsl:call-template>
+</exsl:document>
+
+<exsl:document href="DevExpressSmartClient/{$ApplicationName}/ShellCommon/ScreenCaptureService.cs" method="text">
+<xsl:call-template name="ScreenCaptureService.cs">
+		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
+		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
+</xsl:call-template>
+</exsl:document>
+
 
 <exsl:document href="DevExpressSmartClient/{$ApplicationName}/Shell/Shell.csproj" method="text">
 <xsl:call-template name="Shell.csproj">

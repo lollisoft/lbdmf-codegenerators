@@ -53,6 +53,7 @@ using Microsoft.Practices.CompositeUI.SmartParts;
 using Microsoft.Practices.ObjectBuilder;
 using System.IO;
 using <xsl:value-of select="$ApplicationName"/>Module.Services;
+using ShellCommon;
 
 <xsl:variable name="TableName">
 <xsl:for-each select="//lbDMF/formularfields/formular[@formularid=$FormularID]">
@@ -202,10 +203,41 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 			//controller.Show<xsl:value-of select="$FormularName"/>Comments();
 		}
 
+		IDesignCollaboration collaborationClient;
+		
         private void layoutControl1_HideCustomization(object sender, EventArgs e)
         {
+			// Save layout local
             layoutControl1.SaveLayoutToXml(GetLayoutFileName());
+
+			collaborationClient = parentWorkItem.Services.Get&lt;IDesignCollaboration&gt;(true);
+
+			if (collaborationClient.IsCollaborationEnabled())
+            {
+                MemoryStream mStream = new MemoryStream();
+                layoutControl1.SaveLayoutToStream(mStream);
+
+                var buffer = mStream.GetBuffer();
+
+				collaborationClient.SetScope("<xsl:value-of select="$ApplicationName"/>", "<xsl:value-of select="$FormularName"/>");
+				collaborationClient.SetFormDesign(buffer);
+				
+				IScreenCaptureService capture = parentWorkItem.Services.Get&lt;IScreenCaptureService&gt;(true);
+
+				capture.ImageCaptured += capture_ImageCaptured;
+
+				capture.CaptureWindow(this.Handle);
+			}
         }
+
+		void capture_ImageCaptured(byte[] image)
+        {
+			collaborationClient.SetFormDesignImage(image);
+			
+			// Depending on the implementation and the user rights, this interacts is a service or uses for sample a shared web folder (Dropbox)
+			collaborationClient.ShareDesign();
+        }
+
 	}
 }
 </xsl:template>
