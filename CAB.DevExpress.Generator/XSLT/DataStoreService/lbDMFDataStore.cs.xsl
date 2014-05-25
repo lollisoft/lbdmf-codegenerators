@@ -63,16 +63,15 @@ namespace <xsl:value-of select="$ApplicationName"/>DataStoreService
             forceCreateSchema = false;
             try
             {
-                if (!Directory.Exists(@"C:\lbDMFManagerDataStoreService"))
+                if (!Directory.Exists(@"C:\<xsl:value-of select="$ApplicationName"/>DataStoreService"))
                 {
-                    Directory.CreateDirectory(@"C:\lbDMFManagerDataStoreService");
+                    Directory.CreateDirectory(@"C:\<xsl:value-of select="$ApplicationName"/>DataStoreService");
                     forceCreateSchema = true;
                 }
 
                 dataStoreSqLite = DevExpress.Xpo.XpoDefault.GetConnectionProvider(
 
-                //TODO: Fix Database file name.
-                DevExpress.Xpo.DB.SQLiteConnectionProvider.GetConnectionString(Path.Combine(@"C:\lbDMFManagerDataStoreService", @"lbDMFManager.db3")),
+                DevExpress.Xpo.DB.SQLiteConnectionProvider.GetConnectionString(Path.Combine(@"C:\<xsl:value-of select="$ApplicationName"/>DataStoreService", @"<xsl:value-of select="$ApplicationName"/>.db3")),
 
                 DevExpress.Xpo.DB.AutoCreateOption.DatabaseAndSchema);
             }

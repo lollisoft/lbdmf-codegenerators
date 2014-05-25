@@ -62,7 +62,8 @@ using System.Security.Principal;
 using <xsl:value-of select="$ApplicationName"/>Security.Authorization;
 using System.IO;
 using System.Diagnostics;
-using lbDMFManagerSecurity;
+using <xsl:value-of select="$ApplicationName"/>Security;
+using ShellCommon;
 
 namespace <xsl:value-of select="$ApplicationName"/>Shell
 {
@@ -163,6 +164,16 @@ namespace <xsl:value-of select="$ApplicationName"/>Shell
                 SecureCredentials cred = new SecureCredentials();
 
                 RootWorkItem.Services.Add&lt;ISecureCredentials&gt;(cred);
+				
+				
+                ScreenCaptureService capture = new ScreenCaptureService();
+
+                RootWorkItem.Services.Add&lt;IScreenCaptureService&gt;(capture);
+
+                DesignCollaboration designCollaboration = new DesignCollaboration();
+
+                RootWorkItem.Services.Add&lt;IDesignCollaboration&gt;(designCollaboration);
+
 			}
             catch (Exception e)
             {

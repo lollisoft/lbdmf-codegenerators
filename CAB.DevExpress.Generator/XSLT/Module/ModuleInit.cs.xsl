@@ -76,7 +76,7 @@ using System.ServiceModel.Channels;
 using System.ServiceModel.Security;
 <xsl:if test="$SUPPORT_BROKERED_AUTH='yes'">
 using System.Security.Cryptography.X509Certificates;
-using lbDMFManagerSecurity;
+using <xsl:value-of select="$ApplicationName"/>Security;
 using System.Security;
 using System.Runtime.InteropServices;
 using System.ServiceModel.Description;

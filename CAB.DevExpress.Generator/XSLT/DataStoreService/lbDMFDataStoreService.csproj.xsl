@@ -60,14 +60,14 @@ lbDMF - Distributed Multiplatform Framework
     &lt;PlatformTarget&gt;AnyCPU&lt;/PlatformTarget&gt;
     &lt;DebugType&gt;pdbonly&lt;/DebugType&gt;
     &lt;Optimize&gt;true&lt;/Optimize&gt;
-    &lt;OutputPath&gt;bin\Release\&lt;/OutputPath&gt;
+    &lt;OutputPath&gt;..\bin\&lt;/OutputPath&gt;
     &lt;DefineConstants&gt;TRACE&lt;/DefineConstants&gt;
     &lt;ErrorReport&gt;prompt&lt;/ErrorReport&gt;
     &lt;WarningLevel&gt;4&lt;/WarningLevel&gt;
   &lt;/PropertyGroup&gt;
   &lt;PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|x86'"&gt;
     &lt;DebugSymbols&gt;true&lt;/DebugSymbols&gt;
-    &lt;OutputPath&gt;bin\x86\Debug\&lt;/OutputPath&gt;
+    &lt;OutputPath&gt;..\bin\&lt;/OutputPath&gt;
     &lt;DefineConstants&gt;DEBUG;TRACE&lt;/DefineConstants&gt;
     &lt;DebugType&gt;full&lt;/DebugType&gt;
     &lt;PlatformTarget&gt;x86&lt;/PlatformTarget&gt;
@@ -75,7 +75,7 @@ lbDMF - Distributed Multiplatform Framework
     &lt;CodeAnalysisRuleSet&gt;MinimumRecommendedRules.ruleset&lt;/CodeAnalysisRuleSet&gt;
   &lt;/PropertyGroup&gt;
   &lt;PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|x86'"&gt;
-    &lt;OutputPath&gt;bin\x86\Release\&lt;/OutputPath&gt;
+    &lt;OutputPath&gt;..\bin\&lt;/OutputPath&gt;
     &lt;DefineConstants&gt;TRACE&lt;/DefineConstants&gt;
     &lt;Optimize&gt;true&lt;/Optimize&gt;
     &lt;DebugType&gt;pdbonly&lt;/DebugType&gt;
@@ -91,6 +91,7 @@ lbDMF - Distributed Multiplatform Framework
       &lt;Private&gt;True&lt;/Private&gt;
     &lt;/Reference&gt;
     &lt;Reference Include="<xsl:value-of select="$ApplicationName"/>Common"&gt;
+      &lt;HintPath&gt;..\bin\<xsl:value-of select="$ApplicationName"/>Common.dll&lt;/HintPath&gt;
     &lt;/Reference&gt;
     &lt;Reference Include="System" /&gt;
     &lt;Reference Include="System.configuration" /&gt;

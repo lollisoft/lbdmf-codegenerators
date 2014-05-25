@@ -137,6 +137,9 @@ lbDMF - Distributed Multiplatform Framework
       &lt;HintPath&gt;..\..\..\Lib\Microsoft.Practices.EnterpriseLibrary.Security.dll&lt;/HintPath&gt;
     &lt;/Reference&gt;
 </xsl:if>
+    &lt;Reference Include="ShellCommon"&gt;
+      &lt;HintPath&gt;..\bin\ShellCommon.dll&lt;/HintPath&gt;
+    &lt;/Reference&gt;
     &lt;Reference Include="System" /&gt;
     &lt;Reference Include="System.configuration" /&gt;
     &lt;Reference Include="System.ServiceModel" /&gt;
