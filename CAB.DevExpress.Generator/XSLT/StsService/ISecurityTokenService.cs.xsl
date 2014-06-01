@@ -32,7 +32,7 @@ lbDMF - Distributed Multiplatform Framework
 <xsl:import href="../exsl.xsl"/>
 
 <xsl:template name="StsISecurityTokenService.cs">
-<xsl:param name="ApplicationID"/><xsl:param name="ApplicationName"/><xsl:param name="SUPPORT_BROKERED_AUTH"/><xsl:param name="StsBaseAddress"/><xsl:param name="DataStoreBaseAddress"/>using lbDMFStsService.Properties;
+<xsl:param name="ApplicationID"/><xsl:param name="ApplicationName"/><xsl:param name="SUPPORT_BROKERED_AUTH"/><xsl:param name="StsBaseAddress"/><xsl:param name="DataStoreBaseAddress"/>using StsService.Properties;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
@@ -52,7 +52,7 @@ using System.ServiceModel.Security.Tokens;
 using System.Text;
 using System.Xml;
 
-namespace lbDMFStsService
+namespace StsService
 {
     /// &lt;summary&gt;
     /// WCF contract for a Secure Token Service

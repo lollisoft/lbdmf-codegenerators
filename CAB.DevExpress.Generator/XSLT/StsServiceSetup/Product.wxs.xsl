@@ -36,13 +36,13 @@ lbDMF - Distributed Multiplatform Framework
 <xsl:param name="StsBaseAddress"/><xsl:param name="DataStoreBaseAddress"/>
 <xsl:param name="ProductCode"/><xsl:param name="ProductVersion"/><xsl:param name="UpgradeCode"/>&lt;?xml version="1.0" encoding="UTF-8"?&gt;
 &lt;Wix xmlns="http://schemas.microsoft.com/wix/2006/wi"&gt;
-	&lt;Product Id="<xsl:value-of select="$ProductCode"/>" Name="StsService" Language="1033" Version="<xsl:value-of select="$ProductVersion"/>" Manufacturer="Lollisoft Software Development" UpgradeCode="<xsl:value-of select="$UpgradeCode"/>"&gt;
+	&lt;Product Id="<xsl:value-of select="$ProductCode"/>" Name="<xsl:value-of select="$ApplicationName"/>" Language="1033" Version="<xsl:value-of select="$ProductVersion"/>" Manufacturer="Lollisoft Software Development" UpgradeCode="<xsl:value-of select="$UpgradeCode"/>"&gt;
 		&lt;Package InstallerVersion="200" Compressed="yes" InstallScope="perMachine" /&gt;
 
 		&lt;MajorUpgrade DowngradeErrorMessage="A newer version of [ProductName] is already installed." /&gt;
     &lt;MediaTemplate EmbedCab="yes" /&gt;
     
-		&lt;Feature Id="ProductFeature" Title="StsService" Level="1"&gt;
+		&lt;Feature Id="ProductFeature" Title="<xsl:value-of select="$ApplicationName"/>" Level="1"&gt;
 			&lt;ComponentGroupRef Id="ProductComponents" /&gt;
 		&lt;/Feature&gt;
 	&lt;/Product&gt;
@@ -50,7 +50,7 @@ lbDMF - Distributed Multiplatform Framework
 	&lt;Fragment&gt;
 		&lt;Directory Id="TARGETDIR" Name="SourceDir"&gt;
 			&lt;Directory Id="ProgramFilesFolder"&gt;
-				&lt;Directory Id="INSTALLFOLDER" Name="StsService" /&gt;
+				&lt;Directory Id="INSTALLFOLDER" Name="<xsl:value-of select="$ApplicationName"/>" /&gt;
 			&lt;/Directory&gt;
 		&lt;/Directory&gt;
 	&lt;/Fragment&gt;
@@ -78,7 +78,7 @@ lbDMF - Distributed Multiplatform Framework
 					Interactive="no"
               &gt;
 				&lt;/ServiceInstall&gt;
-				&lt;ServiceControl Id="StartService" Start="install" Stop="both" Remove="uninstall" Name="lbDMFStsService" Wait="yes" /&gt;
+				&lt;ServiceControl Id="StartService" Start="install" Stop="both" Remove="uninstall" Name="<xsl:value-of select="$ApplicationName"/>" Wait="yes" /&gt;
 			&lt;/Component&gt;
 
 		&lt;/ComponentGroup&gt;
