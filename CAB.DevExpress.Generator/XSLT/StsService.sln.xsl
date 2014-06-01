@@ -1,0 +1,108 @@
+﻿<xsl:stylesheet version="1.1" xmlns:xsl="http://www.w3.org/1999/XSL/Transform" xmlns:exsl="http://exslt.org/common" extension-element-prefixes="exsl">
+<!--
+ - Distributed Multiplatform Framework
+*******************************************
+
+    DMF Distributed Multiplatform Framework (the initial goal of this library)
+    This file is part of .
+    Copyright (C) 2000-2013  Lothar Behrens (lothar.behrens@lollisoft.de)
+
+    This library is free software; you can redistribute it and/or
+    modify it under the terms of the GNU Lesser General Public
+    License as published by the Free Software Foundation; either
+    version 2.1 of the License, or (at your option) any later version.
+
+    This library is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+    Lesser General Public License for more details.
+
+    You should have received a copy of the GNU Lesser General Public
+    License along with this library; if not, write to the Free Software
+    Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
+
+
+    The author of this work will be reached by e-Mail or paper mail.
+    e-Mail: lothar.behrens@lollisoft.de
+    p-Mail: Lothar Behrens
+            Ginsterweg 4
+            
+            65760 Eschborn (germany)
+-->
+<xsl:import href="exsl.xsl"/>
+
+<xsl:template name="StsService.sln">
+<xsl:param name="ApplicationID"/><xsl:param name="ApplicationName"/>Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio 2012
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "StsServiceHost", "StsServiceHost\StsServiceHost.csproj", "{8EA71020-7770-441D-A1DF-37926892E7D8}"
+	ProjectSection(ProjectDependencies) = postProject
+		{08B88B05-85CF-407E-9C70-DE8BDDFDF4E8} = {08B88B05-85CF-407E-9C70-DE8BDDFDF4E8}
+		{922A3F5D-253A-4944-83CD-AF72AA943FE9} = {922A3F5D-253A-4944-83CD-AF72AA943FE9}
+	EndProjectSection
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "StsService", "StsService\StsService.csproj", "{08B88B05-85CF-407E-9C70-DE8BDDFDF4E8}"
+EndProject
+Project("{930C7802-8A8C-48F9-8165-68863BCCD9DD}") = "StsServiceSetup", "StsServiceSetup\StsServiceSetup.wixproj", "{39F23985-023C-472E-A1D1-9D5908C14358}"
+	ProjectSection(ProjectDependencies) = postProject
+		{8EA71020-7770-441D-A1DF-37926892E7D8} = {8EA71020-7770-441D-A1DF-37926892E7D8}
+	EndProjectSection
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "StsServiceSecurity", "StsServiceSecurity\StsSecurity.csproj", "{922A3F5D-253A-4944-83CD-AF72AA943FE9}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Debug|Mixed Platforms = Debug|Mixed Platforms
+		Debug|x86 = Debug|x86
+		Release|Any CPU = Release|Any CPU
+		Release|Mixed Platforms = Release|Mixed Platforms
+		Release|x86 = Release|x86
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{8EA71020-7770-441D-A1DF-37926892E7D8}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{8EA71020-7770-441D-A1DF-37926892E7D8}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{8EA71020-7770-441D-A1DF-37926892E7D8}.Debug|Mixed Platforms.ActiveCfg = Debug|Any CPU
+		{8EA71020-7770-441D-A1DF-37926892E7D8}.Debug|Mixed Platforms.Build.0 = Debug|Any CPU
+		{8EA71020-7770-441D-A1DF-37926892E7D8}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{8EA71020-7770-441D-A1DF-37926892E7D8}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{8EA71020-7770-441D-A1DF-37926892E7D8}.Release|Any CPU.Build.0 = Release|Any CPU
+		{8EA71020-7770-441D-A1DF-37926892E7D8}.Release|Mixed Platforms.ActiveCfg = Release|Any CPU
+		{8EA71020-7770-441D-A1DF-37926892E7D8}.Release|Mixed Platforms.Build.0 = Release|Any CPU
+		{8EA71020-7770-441D-A1DF-37926892E7D8}.Release|x86.ActiveCfg = Release|Any CPU
+		{08B88B05-85CF-407E-9C70-DE8BDDFDF4E8}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{08B88B05-85CF-407E-9C70-DE8BDDFDF4E8}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{08B88B05-85CF-407E-9C70-DE8BDDFDF4E8}.Debug|Mixed Platforms.ActiveCfg = Debug|Any CPU
+		{08B88B05-85CF-407E-9C70-DE8BDDFDF4E8}.Debug|Mixed Platforms.Build.0 = Debug|Any CPU
+		{08B88B05-85CF-407E-9C70-DE8BDDFDF4E8}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{08B88B05-85CF-407E-9C70-DE8BDDFDF4E8}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{08B88B05-85CF-407E-9C70-DE8BDDFDF4E8}.Release|Any CPU.Build.0 = Release|Any CPU
+		{08B88B05-85CF-407E-9C70-DE8BDDFDF4E8}.Release|Mixed Platforms.ActiveCfg = Release|Any CPU
+		{08B88B05-85CF-407E-9C70-DE8BDDFDF4E8}.Release|Mixed Platforms.Build.0 = Release|Any CPU
+		{08B88B05-85CF-407E-9C70-DE8BDDFDF4E8}.Release|x86.ActiveCfg = Release|Any CPU
+		{39F23985-023C-472E-A1D1-9D5908C14358}.Debug|Any CPU.ActiveCfg = Debug|x86
+		{39F23985-023C-472E-A1D1-9D5908C14358}.Debug|Mixed Platforms.ActiveCfg = Debug|x86
+		{39F23985-023C-472E-A1D1-9D5908C14358}.Debug|Mixed Platforms.Build.0 = Debug|x86
+		{39F23985-023C-472E-A1D1-9D5908C14358}.Debug|x86.ActiveCfg = Debug|x86
+		{39F23985-023C-472E-A1D1-9D5908C14358}.Debug|x86.Build.0 = Debug|x86
+		{39F23985-023C-472E-A1D1-9D5908C14358}.Release|Any CPU.ActiveCfg = Release|x86
+		{39F23985-023C-472E-A1D1-9D5908C14358}.Release|Mixed Platforms.ActiveCfg = Release|x86
+		{39F23985-023C-472E-A1D1-9D5908C14358}.Release|Mixed Platforms.Build.0 = Release|x86
+		{39F23985-023C-472E-A1D1-9D5908C14358}.Release|x86.ActiveCfg = Release|x86
+		{39F23985-023C-472E-A1D1-9D5908C14358}.Release|x86.Build.0 = Release|x86
+		{922A3F5D-253A-4944-83CD-AF72AA943FE9}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{922A3F5D-253A-4944-83CD-AF72AA943FE9}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{922A3F5D-253A-4944-83CD-AF72AA943FE9}.Debug|Mixed Platforms.ActiveCfg = Debug|Any CPU
+		{922A3F5D-253A-4944-83CD-AF72AA943FE9}.Debug|Mixed Platforms.Build.0 = Debug|Any CPU
+		{922A3F5D-253A-4944-83CD-AF72AA943FE9}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{922A3F5D-253A-4944-83CD-AF72AA943FE9}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{922A3F5D-253A-4944-83CD-AF72AA943FE9}.Release|Any CPU.Build.0 = Release|Any CPU
+		{922A3F5D-253A-4944-83CD-AF72AA943FE9}.Release|Mixed Platforms.ActiveCfg = Release|Any CPU
+		{922A3F5D-253A-4944-83CD-AF72AA943FE9}.Release|Mixed Platforms.Build.0 = Release|Any CPU
+		{922A3F5D-253A-4944-83CD-AF72AA943FE9}.Release|x86.ActiveCfg = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+EndGlobal
+</xsl:template>
+</xsl:stylesheet>

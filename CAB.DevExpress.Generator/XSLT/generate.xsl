@@ -203,6 +203,14 @@ lbDMF - Distributed Multiplatform Framework
 <xsl:import href="DataStoreService/generate.xsl"/>
 <xsl:import href="DataStoreServiceSetup/generate.xsl"/>
 
+<!-- New Sts Service -->
+<xsl:import href="StsService.sln.xsl"/>
+
+<xsl:import href="StsService/generate.xsl"/>
+<xsl:import href="StsServiceHost/generate.xsl"/>
+<xsl:import href="StsServiceSecurity/generate.xsl"/>
+<xsl:import href="StsServiceSetup/generate.xsl"/>
+
 <xsl:output method="text" indent="no"/>
 
 <xsl:variable name="USE_AUTH" select="'yes'"/>
@@ -309,6 +317,22 @@ Older version on my developer box
 <xsl:variable name="ApplicationID" select="//lbDMF/@applicationid"/>
 <xsl:variable name="DBName" select="//lbDMF/applicationparameter/parameter[@name='DBName'][@applicationid=$ApplicationID]/@value"/>
 <xsl:variable name="DBUser" select="//lbDMF/applicationparameter/parameter[@name='DBUser'][@applicationid=$ApplicationID]/@value"/>
+
+<!-- Create an application parameter where the data store service will be located. It is a typical WCF baseAddress parameter including transport selection and port. (Eg. net.tcp://your.host.com:port) -->
+<xsl:variable name="DataStoreBaseAddress" select="//lbDMF/applicationparameter/parameter[@name='DataStoreBaseAddress'][@applicationid=$ApplicationID]/@value"/>
+<!-- Create an application parameter where the security token server will be located. It is a typical WCF baseAddress parameter including transport selection and port. (Eg. net.tcp://your.host.com:port) -->
+<xsl:variable name="StsBaseAddress" select="//lbDMF/applicationparameter/parameter[@name='StsBaseAddress'][@applicationid=$ApplicationID]/@value"/>
+
+<!-- TODO: There is a need to adapt your XMI import settings to add these codes for your STS Service. It is too much work to define these settings per application. -->
+<!--
+<xsl:variable name="StsProductCode" select="//lbDMF/applicationparameter/parameter[@name='StsProductCode'][@applicationid=$ApplicationID]/@value"/>
+<xsl:variable name="StsProductVersion" select="//lbDMF/applicationparameter/parameter[@name='StsProductVersion'][@applicationid=$ApplicationID]/@value"/>
+<xsl:variable name="StsUpgradeCode" select="//lbDMF/applicationparameter/parameter[@name='StsUpgradeCode'][@applicationid=$ApplicationID]/@value"/>
+-->
+<xsl:variable name="StsProductCode" select="'9A365213-965B-44FB-B3EB-866F82909025'"/>
+<xsl:variable name="StsProductVersion" select="'1.0.0.1'"/>
+<xsl:variable name="StsUpgradeCode" select="'A27EB676-275D-43DD-88DC-325B9B8D0272'"/>
+
 <xsl:variable name="ProductCode" select="//lbDMF/applicationparameter/parameter[@name='ProductCode'][@applicationid=$ApplicationID]/@value"/>
 <xsl:variable name="ProductVersion" select="//lbDMF/applicationparameter/parameter[@name='ProductVersion'][@applicationid=$ApplicationID]/@value"/>
 <xsl:variable name="UpgradeCode" select="//lbDMF/applicationparameter/parameter[@name='UpgradeCode'][@applicationid=$ApplicationID]/@value"/>
@@ -340,12 +364,17 @@ Have application ID = <xsl:value-of select="$ApplicationID"/>
 Create <xsl:value-of select="$OrginalApplicationName"/>
 DBName <xsl:value-of select="$DBName"/>
 InternalDBName <xsl:value-of select="$InternalDBName"/>
+StsBaseAddress <xsl:value-of select="$StsBaseAddress"/>
+DataStoreBaseAddress <xsl:value-of select="$DataStoreBaseAddress"/>
+
 
 <!-- New datastore service -->
 
 <xsl:call-template name="generate.datastore.service">
 		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
 		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
+		<xsl:with-param name="DataStoreBaseAddress" select="$DataStoreBaseAddress"/>
+		<xsl:with-param name="StsBaseAddress" select="$StsBaseAddress"/>
 </xsl:call-template>
 
 <xsl:call-template name="generate.datastore.service.setup">
@@ -356,7 +385,48 @@ InternalDBName <xsl:value-of select="$InternalDBName"/>
 		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
 </xsl:call-template>
 
-<!-- -->
+<!-- New Sts Service -->
+
+<xsl:call-template name="generate.sts.service">
+		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
+		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
+		<xsl:with-param name="DataStoreBaseAddress" select="$DataStoreBaseAddress"/>
+		<xsl:with-param name="StsBaseAddress" select="$StsBaseAddress"/>
+</xsl:call-template>
+
+<xsl:call-template name="generate.sts.servicehost">
+		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
+		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
+		<xsl:with-param name="DataStoreBaseAddress" select="$DataStoreBaseAddress"/>
+		<xsl:with-param name="StsBaseAddress" select="$StsBaseAddress"/>
+</xsl:call-template>
+
+<xsl:call-template name="generate.sts.servicesecurity">
+		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
+		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
+		<xsl:with-param name="DataStoreBaseAddress" select="$DataStoreBaseAddress"/>
+		<xsl:with-param name="StsBaseAddress" select="$StsBaseAddress"/>
+</xsl:call-template>
+
+<xsl:call-template name="generate.sts.servicesetup">
+		<xsl:with-param name="ProductCode" select="$StsProductCode"/>
+		<xsl:with-param name="ProductVersion" select="$StsProductVersion"/>
+		<xsl:with-param name="UpgradeCode" select="$StsUpgradeCode"/>
+		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
+		<xsl:with-param name="ApplicationStsName" select="'lbDMFStsService'"/>
+		<xsl:with-param name="ApplicationStsDescription" select="'Provides a STS for lbDMF business application'"/>
+		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
+		<xsl:with-param name="DataStoreBaseAddress" select="$DataStoreBaseAddress"/>
+		<xsl:with-param name="StsBaseAddress" select="$StsBaseAddress"/>
+</xsl:call-template>
+
+<exsl:document href="DevExpressSmartClient/{$ApplicationName}/StsService.sln" method="text">
+<xsl:call-template name="StsService.sln">
+		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
+		<xsl:with-param name="DataStoreBaseAddress" select="$DataStoreBaseAddress"/>
+		<xsl:with-param name="StsBaseAddress" select="$StsBaseAddress"/>
+</xsl:call-template>
+</exsl:document>
 
 <exsl:document href="DevExpressSmartClient/{$ApplicationName}/CommonDefinitions/CommonDefinitions.cs" method="text">
 <xsl:call-template name="CommonDefinitions.cs">
@@ -480,6 +550,8 @@ InternalDBName <xsl:value-of select="$InternalDBName"/>
 		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
 		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
 		<xsl:with-param name="SUPPORT_BROKERED_AUTH" select="$SUPPORT_BROKERED_AUTH"/>
+		<xsl:with-param name="DataStoreBaseAddress" select="$DataStoreBaseAddress"/>
+		<xsl:with-param name="StsBaseAddress" select="$StsBaseAddress"/>
 </xsl:call-template>
 </exsl:document>
 
@@ -1532,6 +1604,8 @@ InternalDBName <xsl:value-of select="$InternalDBName"/>
 </xsl:for-each>
 
 
+StsBaseAddress <xsl:value-of select="$StsBaseAddress"/>
+DataStoreBaseAddress <xsl:value-of select="$DataStoreBaseAddress"/>
 
 </xsl:template>
 

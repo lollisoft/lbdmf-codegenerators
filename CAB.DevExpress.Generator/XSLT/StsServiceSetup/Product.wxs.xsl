@@ -1,0 +1,88 @@
+<xsl:stylesheet version="1.1" xmlns:xsl="http://www.w3.org/1999/XSL/Transform" xmlns:exsl="http://exslt.org/common" extension-element-prefixes="exsl">
+<!--
+lbDMF - Distributed Multiplatform Framework
+*******************************************
+
+    DMF Distributed Multiplatform Framework (the initial goal of this library)
+    This file is part of lbDMF.
+    Copyright (C) 2000-2013  Lothar Behrens (lothar.behrens@lollisoft.de)
+
+    This library is free software; you can redistribute it and/or
+    modify it under the terms of the GNU Lesser General Public
+    License as published by the Free Software Foundation; either
+    version 2.1 of the License, or (at your option) any later version.
+
+    This library is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+    Lesser General Public License for more details.
+
+    You should have received a copy of the GNU Lesser General Public
+    License along with this library; if not, write to the Free Software
+    Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
+
+
+    The author of this work will be reached by e-Mail or paper mail.
+    e-Mail: lothar.behrens@lollisoft.de
+    p-Mail: Lothar Behrens
+            Ginsterweg 4
+            
+            65760 Eschborn (germany)
+-->
+<xsl:import href="../exsl.xsl"/>
+
+<xsl:template name="StsProduct.wxs">
+<xsl:param name="ApplicationID"/><xsl:param name="ApplicationName"/><xsl:param name="ApplicationDescription"/><xsl:param name="SUPPORT_BROKERED_AUTH"/>
+<xsl:param name="StsBaseAddress"/><xsl:param name="DataStoreBaseAddress"/>
+<xsl:param name="ProductCode"/><xsl:param name="ProductVersion"/><xsl:param name="UpgradeCode"/>&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;Wix xmlns="http://schemas.microsoft.com/wix/2006/wi"&gt;
+	&lt;Product Id="<xsl:value-of select="$ProductCode"/>" Name="StsService" Language="1033" Version="<xsl:value-of select="$ProductVersion"/>" Manufacturer="Lollisoft Software Development" UpgradeCode="<xsl:value-of select="$UpgradeCode"/>"&gt;
+		&lt;Package InstallerVersion="200" Compressed="yes" InstallScope="perMachine" /&gt;
+
+		&lt;MajorUpgrade DowngradeErrorMessage="A newer version of [ProductName] is already installed." /&gt;
+    &lt;MediaTemplate EmbedCab="yes" /&gt;
+    
+		&lt;Feature Id="ProductFeature" Title="StsService" Level="1"&gt;
+			&lt;ComponentGroupRef Id="ProductComponents" /&gt;
+		&lt;/Feature&gt;
+	&lt;/Product&gt;
+
+	&lt;Fragment&gt;
+		&lt;Directory Id="TARGETDIR" Name="SourceDir"&gt;
+			&lt;Directory Id="ProgramFilesFolder"&gt;
+				&lt;Directory Id="INSTALLFOLDER" Name="StsService" /&gt;
+			&lt;/Directory&gt;
+		&lt;/Directory&gt;
+	&lt;/Fragment&gt;
+
+	&lt;Fragment&gt;
+		&lt;ComponentGroup Id="ProductComponents" Directory="INSTALLFOLDER"&gt;			
+			&lt;Component Id="ProductComponent" Guid="{47BA217A-D0F0-4FED-AA5E-5BD4D80C5D28}"&gt;
+				&lt;!--&lt;File Id="Insert dll name" Name="Insert dll name again" Source="Insert path to dll" Vital="yes" KeyPath="no" DiskId="1"/&gt;--&gt;
+        &lt;File Id="StsServiceHost.exe" Name="StsServiceHost.exe" Source="..\bin\StsServiceHost.exe" Vital="yes" KeyPath="yes" DiskId="1"/&gt;
+        &lt;File Id="StsServiceHost.exe.config" Name="StsServiceHost.exe.config" Source="..\bin\StsServiceHost.exe.config" Vital="yes" DiskId="1"/&gt;
+        &lt;File Id="StsService.dll" Name="StsService.dll" Source="..\bin\StsService.dll" Vital="yes" DiskId="1"/&gt;
+        &lt;File Id="StsSecurity.dll" Name="StsSecurity.dll" Source="..\bin\StsSecurity.dll" Vital="yes" DiskId="1"/&gt;
+        &lt;File Id="DevExpress.Data.v13.2.dll" Name="DevExpress.Data.v13.2.dll" Source="..\bin\DevExpress.Data.v13.2.dll" Vital="yes" DiskId="1"/&gt;
+        &lt;File Id="DevExpress.Xpo.v13.2.dll" Name="DevExpress.Xpo.v13.2.dll" Source="..\bin\DevExpress.Xpo.v13.2.dll" Vital="yes" DiskId="1"/&gt;
+        &lt;ServiceInstall
+					Id="ServiceInstaller"
+					Type="ownProcess"
+					Vital="yes"
+					Name="<xsl:value-of select="$ApplicationName"/>"
+					DisplayName="<xsl:value-of select="$ApplicationName"/>"
+					Description="<xsl:value-of select="$ApplicationDescription"/>"
+					Start="auto"
+					Account="LocalSystem"
+					ErrorControl="ignore"
+					Interactive="no"
+              &gt;
+				&lt;/ServiceInstall&gt;
+				&lt;ServiceControl Id="StartService" Start="install" Stop="both" Remove="uninstall" Name="lbDMFStsService" Wait="yes" /&gt;
+			&lt;/Component&gt;
+
+		&lt;/ComponentGroup&gt;
+	&lt;/Fragment&gt;
+&lt;/Wix&gt;
+</xsl:template>
+</xsl:stylesheet>
