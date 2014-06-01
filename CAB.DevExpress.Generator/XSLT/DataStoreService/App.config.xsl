@@ -32,7 +32,7 @@ lbDMF - Distributed Multiplatform Framework
 <xsl:import href="../exsl.xsl"/>
 
 <xsl:template name="ServiceApp.config">
-<xsl:param name="ApplicationID"/><xsl:param name="ApplicationName"/>&lt;?xml version="1.0" encoding="utf-8" ?&gt;
+<xsl:param name="ApplicationID"/><xsl:param name="ApplicationName"/><xsl:param name="DataStoreBaseAddress"/>&lt;?xml version="1.0" encoding="utf-8" ?&gt;
 &lt;configuration&gt;
   
 &lt;system.diagnostics&gt;
@@ -99,7 +99,8 @@ lbDMF - Distributed Multiplatform Framework
 
         &lt;host&gt;
           &lt;baseAddresses&gt;
-            &lt;add baseAddress="net.tcp://cloud.lollisoft.de:49381/<xsl:value-of select="$ApplicationName"/>Service"/&gt;
+            &lt;add baseAddress="<xsl:value-of select="$DataStoreBaseAddress"/>/<xsl:value-of select="$ApplicationName"/>Service"/&gt;
+            &lt;!--add baseAddress="net.tcp://cloud.lollisoft.de:49381/<xsl:value-of select="$ApplicationName"/>Service"/--&gt;
           &lt;/baseAddresses&gt;
         &lt;/host&gt;
       &lt;/service&gt;

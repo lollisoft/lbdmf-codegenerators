@@ -46,7 +46,7 @@ lbDMF - Distributed Multiplatform Framework
     &lt;WixTargetsPath Condition=" '$(WixTargetsPath)' == '' "&gt;$(MSBuildExtensionsPath)\Microsoft\WiX\v3.x\Wix.targets&lt;/WixTargetsPath&gt;
   &lt;/PropertyGroup&gt;
   &lt;PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|x86' "&gt;
-    &lt;OutputPath&gt;bin\$(Configuration)\&lt;/OutputPath&gt;
+    &lt;OutputPath&gt;..\bin&lt;/OutputPath&gt;
     &lt;IntermediateOutputPath&gt;obj\$(Configuration)\&lt;/IntermediateOutputPath&gt;
     &lt;DefineConstants&gt;Debug&lt;/DefineConstants&gt;
   &lt;/PropertyGroup&gt;

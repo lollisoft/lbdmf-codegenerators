@@ -1,0 +1,210 @@
+﻿<xsl:stylesheet version="1.1" xmlns:xsl="http://www.w3.org/1999/XSL/Transform" xmlns:exsl="http://exslt.org/common" extension-element-prefixes="exsl">
+<!--
+lbDMF - Distributed Multiplatform Framework
+*******************************************
+
+    DMF Distributed Multiplatform Framework (the initial goal of this library)
+    This file is part of lbDMF.
+    Copyright (C) 2000-2013  Lothar Behrens (lothar.behrens@lollisoft.de)
+
+    This library is free software; you can redistribute it and/or
+    modify it under the terms of the GNU Lesser General Public
+    License as published by the Free Software Foundation; either
+    version 2.1 of the License, or (at your option) any later version.
+
+    This library is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+    Lesser General Public License for more details.
+
+    You should have received a copy of the GNU Lesser General Public
+    License along with this library; if not, write to the Free Software
+    Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
+
+
+    The author of this work will be reached by e-Mail or paper mail.
+    e-Mail: lothar.behrens@lollisoft.de
+    p-Mail: Lothar Behrens
+            Ginsterweg 4
+            
+            65760 Eschborn (germany)
+-->
+<xsl:import href="../exsl.xsl"/>
+
+<xsl:template name="StsHostApp.config">
+<xsl:param name="ApplicationID"/><xsl:param name="ApplicationName"/><xsl:param name="SUPPORT_BROKERED_AUTH"/><xsl:param name="StsBaseAddress"/><xsl:param name="DataStoreBaseAddress"/>&lt;?xml version="1.0" encoding="utf-8" ?&gt;
+&lt;configuration&gt;
+  &lt;configSections&gt;
+    &lt;section name="lbDMFStsService" type="lbDMFStsService.STSConfiguration, lbDMFStsService"/&gt;
+  &lt;/configSections&gt;
+  
+  &lt;system.diagnostics&gt;
+    &lt;sources&gt;
+      &lt;source name="System.ServiceModel.MessageLogging" switchValue="Warning, ActivityTracing"&gt;
+        &lt;listeners&gt;
+          &lt;add type="System.Diagnostics.DefaultTraceListener" name="Default"/&gt;
+          &lt;add name="ServiceModelMessageLoggingListener"/&gt;
+        &lt;/listeners&gt;
+      &lt;/source&gt;
+      &lt;source name="System.ServiceModel" switchValue="Error,ActivityTracing"
+					propagateActivity="true"&gt;
+        &lt;listeners&gt;
+          &lt;add type="System.Diagnostics.DefaultTraceListener" name="Default"/&gt;
+          &lt;add name="ServiceModelTraceListener"/&gt;
+        &lt;/listeners&gt;
+      &lt;/source&gt;
+    &lt;/sources&gt;
+    &lt;sharedListeners&gt;
+      &lt;add initializeData="sts_messages.svclog"
+					type="System.Diagnostics.XmlWriterTraceListener, System, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089"
+					name="ServiceModelMessageLoggingListener" traceOutputOptions="Timestamp"&gt;
+        &lt;filter type="" /&gt;
+      &lt;/add&gt;
+      &lt;add initializeData="sts_tracelog.svclog"
+					type="System.Diagnostics.XmlWriterTraceListener, System, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089"
+					name="ServiceModelTraceListener" traceOutputOptions="Timestamp"&gt;
+        &lt;filter type="" /&gt;
+      &lt;/add&gt;
+    &lt;/sharedListeners&gt;
+    &lt;trace autoflush="true" /&gt;
+  &lt;/system.diagnostics&gt;
+
+  &lt;system.serviceModel&gt;
+    &lt;diagnostics&gt;
+      &lt;messageLogging
+				logMalformedMessages="true"
+				logMessagesAtServiceLevel="true"
+				logEntireMessage="true"
+				logMessagesAtTransportLevel="true"/&gt;
+    &lt;/diagnostics&gt;
+
+    &lt;!--
+http://weblogs.asp.net/cibrax/archive/2008/04/21/federation-over-tcp-with-wcf.aspx
+https://github.com/thinktecture
+http://stackoverflow.com/questions/6111754/possible-to-have-wcf-sts-with-username-password-and-client-certificate
+http://msdn.microsoft.com/en-us/library/dd833059%28v=vs.95%29.aspx
+http://cibrax.me/
+http://msdn.microsoft.com/en-us/library/aa347793%28v=vs.110%29.aspx
+http://www.hanselman.com/blog/BreakingAllTheRulesWithWCF.aspx
+http://msdn.microsoft.com/en-us/library/system.servicemodel.configuration.authenticationmode%28v=vs.110%29.aspx
+http://msdn.microsoft.com/en-us/library/aa749859%28v=vs.110%29.aspx
+http://msdn.microsoft.com/en-us/library/aa355062%28v=vs.100%29.aspx
+http://social.msdn.microsoft.com/Forums/en-US/eacae126-7539-4de4-81fe-4a1f923a3482/federation-over-tcp-part-2?forum=wcf
+http://blog.tonysneed.com/2012/06/18/building-scalable-and-secure-wcf-services/
+http://stackoverflow.com/questions/12828295/wcf-custom-username-authentication-using-http
+http://social.msdn.microsoft.com/Forums/vstudio/en-US/dcf8dcb1-d9d8-44c0-9415-d985b2d19300/help-me-programmatically-create-a-custom-binding?forum=wcf
+http://stackoverflow.com/questions/10978022/wcf-service-secured-by-sts-issuedtoken-configuration-issue
+http://litwarehr.codeplex.com/SourceControl/latest#litware%20-%20May%202008/solution/LitwareHR/LitwareHR.Authentication.SvcHost/Web.config
+http://social.msdn.microsoft.com/Forums/vstudio/en-US/1b99c331-9d38-447a-bb3b-64d7d5f04190/sts-with-custom-usernamepassword-validator-and-windows-integrated-authentication?forum=wcf
+http://msdn.microsoft.com/en-us/library/aa354513.aspx
+http://social.msdn.microsoft.com/Forums/vstudio/en-US/47cc69d3-c124-453f-a82c-746c95e3e526/how-to-store-soap-message-header-username-and-password-for-later-authentication-in-the-service?forum=wcf
+http://stackoverflow.com/questions/3354361/wcf-customusernamepasswordvalidatortype
+http://stackoverflow.com/questions/10144348/configuring-wcf-client-gives-the-error-the-message-could-not-be-processed-this
+
+--&gt;
+
+    &lt;services&gt;
+      &lt;service behaviorConfiguration="ServiceBehaviorWithUserName"
+							 name="lbDMFStsService.SecurityTokenService"&gt;
+        &lt;!-- Mutual X509 Endpoint --&gt;
+
+        &lt;endpoint
+					binding="customBinding"
+					address=""
+					bindingConfiguration="UsernameBinding"
+					contract="lbDMFStsService.ISecurityTokenService"&gt;
+        &lt;/endpoint&gt;
+
+        &lt;host&gt;
+          &lt;baseAddresses&gt;
+            &lt;add baseAddress ="net.tcp://cloud.lollisoft.de:8000/sts/" /&gt;
+          &lt;/baseAddresses&gt;
+        &lt;/host&gt;
+      &lt;/service&gt;
+    &lt;/services&gt;
+
+    &lt;bindings&gt;
+      &lt;customBinding&gt;
+        &lt;binding name="UsernameBinding"&gt;
+          &lt;!-- TransactionFlow, ReliableSession, Security, CompositeDuplex, OneWay, StreamSecurity, MessageEncoding, Transport. --&gt;
+          &lt;security authenticationMode="SecureConversation" requireSecurityContextCancellation="true"&gt;
+            &lt;secureConversationBootstrap
+							authenticationMode="UserNameForSslNegotiated"/&gt;
+          &lt;/security&gt;
+          &lt;binaryMessageEncoding/&gt;
+          &lt;tcpTransport/&gt;
+        &lt;/binding&gt;
+
+        &lt;binding name="MutualCertificateBinding"&gt;
+          &lt;security authenticationMode="SecureConversation" requireSecurityContextCancellation="true"&gt;
+            &lt;secureConversationBootstrap
+							authenticationMode="MutualCertificate"/&gt;
+          &lt;/security&gt;
+          &lt;binaryMessageEncoding/&gt;
+          &lt;tcpTransport /&gt;
+        &lt;/binding&gt;
+      &lt;/customBinding&gt;
+    &lt;/bindings&gt;
+
+    &lt;!--For debugging purposes set the includeExceptionDetailInFaults attribute to true--&gt;
+    &lt;behaviors &gt;
+      &lt;serviceBehaviors&gt;
+        &lt;behavior name="ServiceBehaviorWithUserName"&gt;
+          &lt;serviceCredentials&gt;
+            &lt;serviceCertificate findValue="25 48 30 8a 11 01 e2 77 7b 5e f2 77 83 53 51 6a 72 2d d6 4e" storeLocation="LocalMachine" storeName="My" x509FindType="FindByThumbprint"/&gt;
+
+            &lt;userNameAuthentication userNamePasswordValidationMode="Custom" customUserNamePasswordValidatorType="lbDMFStsService.STSUserNameValidator, lbDMFStsService"/&gt;
+
+            &lt;!-- Only for Mutual Certificate --&gt;
+            &lt;clientCertificate&gt;
+              &lt;authentication revocationMode="NoCheck"/&gt;
+            &lt;/clientCertificate&gt;
+
+          &lt;/serviceCredentials&gt;
+
+          &lt;!--&lt;serviceAuthorization principalPermissionMode="Custom" &gt;
+            &lt;authorizationPolicies&gt;
+              &lt;add policyType="Samples.Security.STS.STSAuthorizationPolicy, Samples.Security.STS"/&gt;
+            &lt;/authorizationPolicies&gt;
+          &lt;/serviceAuthorization&gt;--&gt;
+
+          &lt;serviceDebug includeExceptionDetailInFaults="true"/&gt;
+        &lt;/behavior&gt;
+
+        &lt;behavior name="ServiceBehavior"&gt;
+          &lt;serviceCredentials&gt;
+            &lt;serviceCertificate findValue="25 48 30 8a 11 01 e2 77 7b 5e f2 77 83 53 51 6a 72 2d d6 4e" storeLocation="LocalMachine" storeName="My" x509FindType="FindByThumbprint"/&gt;
+
+            &lt;!-- Only for Mutual Certificate --&gt;
+            &lt;clientCertificate&gt;
+              &lt;authentication revocationMode="NoCheck"/&gt;
+            &lt;/clientCertificate&gt;
+
+          &lt;/serviceCredentials&gt;
+
+          &lt;serviceDebug includeExceptionDetailInFaults="true"/&gt;
+        &lt;/behavior&gt;
+      &lt;/serviceBehaviors&gt;
+    &lt;/behaviors&gt;
+
+  &lt;/system.serviceModel&gt;
+
+
+  &lt;lbDMFStsService&gt;
+    &lt;samlTokenIssuer ttlInSeconds="300"&gt;
+      &lt;!-- the config for the saml token issuer, this is the only config we use. This token is used to sign the SAML token --&gt;
+      &lt;serviceTokens&gt;
+        &lt;!-- SAML Authority certificate --&gt;
+        &lt;add uri="http://schemas.xmlsoap.org/ws/2005/02/trust/RST/Issue" storeLocation="LocalMachine" storeName="My" findValue="25 48 30 8a 11 01 e2 77 7b 5e f2 77 83 53 51 6a 72 2d d6 4e" findType="FindByThumbprint"/&gt;
+        &lt;!-- Sample service --&gt;
+        &lt;add uri="net.tcp://cloud.lollisoft.de:9000/servicemodelsamples/service" storeLocation="LocalMachine" storeName="My" findValue="25 48 30 8a 11 01 e2 77 7b 5e f2 77 83 53 51 6a 72 2d d6 4e" findType="FindByThumbprint"/&gt;
+        &lt;!-- lbDMFManager service --&gt;
+        &lt;add uri="net.tcp://cloud.lollisoft.de:49381/lbDMFManagerService" storeLocation="LocalMachine" storeName="My" findValue="25 48 30 8a 11 01 e2 77 7b 5e f2 77 83 53 51 6a 72 2d d6 4e" findType="FindByThumbprint"/&gt;
+        &lt;!-- Requilizer service --&gt;
+        &lt;add uri="net.tcp://cloud.lollisoft.de:49381/RequilizerService" storeLocation="LocalMachine" storeName="My" findValue="25 48 30 8a 11 01 e2 77 7b 5e f2 77 83 53 51 6a 72 2d d6 4e" findType="FindByThumbprint"/&gt;
+      &lt;/serviceTokens&gt;
+    &lt;/samlTokenIssuer&gt;
+  &lt;/lbDMFStsService&gt;
+&lt;/configuration&gt;
+</xsl:template>
+</xsl:stylesheet>

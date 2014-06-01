@@ -32,7 +32,7 @@ lbDMF - Distributed Multiplatform Framework
 <xsl:import href="../exsl.xsl"/>
 
 <xsl:template name="ShellApp.config">
-<xsl:param name="ApplicationID"/><xsl:param name="ApplicationName"/><xsl:param name="SUPPORT_BROKERED_AUTH"/>&lt;?xml version="1.0" encoding="utf-8"?&gt;
+<xsl:param name="ApplicationID"/><xsl:param name="ApplicationName"/><xsl:param name="SUPPORT_BROKERED_AUTH"/><xsl:param name="StsBaseAddress"/><xsl:param name="DataStoreBaseAddress"/>&lt;?xml version="1.0" encoding="utf-8"?&gt;
 &lt;configuration&gt;
 	&lt;configSections&gt;
 		&lt;section name="securityConfiguration" type="Microsoft.Practices.EnterpriseLibrary.Security.Configuration.SecuritySettings, Microsoft.Practices.EnterpriseLibrary.Security, Version=3.1.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" /&gt;
@@ -98,7 +98,7 @@ lbDMF - Distributed Multiplatform Framework
     &lt;/diagnostics&gt;
 
     &lt;client&gt;
-      &lt;endpoint name="<xsl:value-of select="$ApplicationName"/>Endpoint" address="net.tcp://cloud.lollisoft.de:49381/<xsl:value-of select="$ApplicationName"/>Service"
+      &lt;endpoint name="<xsl:value-of select="$ApplicationName"/>Endpoint" address="<xsl:value-of select="$DataStoreBaseAddress"/>/<xsl:value-of select="$ApplicationName"/>Service"
 				binding="customBinding"
 				contract="DevExpress.Xpo.DB.IDataStoreWarpService"
 				behaviorConfiguration="ServiceBehavior"
@@ -130,10 +130,10 @@ lbDMF - Distributed Multiplatform Framework
           &lt;security authenticationMode="SecureConversation"&gt;
             &lt;secureConversationBootstrap authenticationMode="IssuedToken"&gt;
               &lt;issuedTokenParameters tokenType="http://docs.oasis-open.org/wss/oasis-wss-saml-token-profile-1.1#SAMLV1.1"&gt;
-                &lt;issuer address="net.tcp://cloud.lollisoft.de:8000/sts" bindingConfiguration="UsernameBinding" binding="customBinding"&gt;
-                  &lt;identity&gt;
+                &lt;issuer address="<xsl:value-of select="$StsBaseAddress"/>/sts" bindingConfiguration="UsernameBinding" binding="customBinding"&gt;
+                  &lt;!--identity&gt;
                     &lt;dns value="cloud.lollisoft.de"/&gt;
-                  &lt;/identity&gt;
+                  &lt;/identity--&gt;
                 &lt;/issuer&gt;
               &lt;/issuedTokenParameters&gt;
             &lt;/secureConversationBootstrap&gt;

@@ -1,0 +1,157 @@
+<xsl:stylesheet version="1.1" xmlns:xsl="http://www.w3.org/1999/XSL/Transform" xmlns:exsl="http://exslt.org/common" extension-element-prefixes="exsl">
+<!--
+lbDMF - Distributed Multiplatform Framework
+*******************************************
+
+    DMF Distributed Multiplatform Framework (the initial goal of this library)
+    This file is part of lbDMF.
+    Copyright (C) 2000-2013  Lothar Behrens (lothar.behrens@lollisoft.de)
+
+    This library is free software; you can redistribute it and/or
+    modify it under the terms of the GNU Lesser General Public
+    License as published by the Free Software Foundation; either
+    version 2.1 of the License, or (at your option) any later version.
+
+    This library is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+    Lesser General Public License for more details.
+
+    You should have received a copy of the GNU Lesser General Public
+    License along with this library; if not, write to the Free Software
+    Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
+
+
+    The author of this work will be reached by e-Mail or paper mail.
+    e-Mail: lothar.behrens@lollisoft.de
+    p-Mail: Lothar Behrens
+            Ginsterweg 4
+            
+            65760 Eschborn (germany)
+-->
+<xsl:import href="../exsl.xsl"/>
+
+<xsl:template name="StsSTSTokenIssuerConfiguration.cs">
+<xsl:param name="ApplicationID"/><xsl:param name="ApplicationName"/><xsl:param name="SUPPORT_BROKERED_AUTH"/><xsl:param name="StsBaseAddress"/><xsl:param name="DataStoreBaseAddress"/>using lbDMFStsService.Properties;
+using System;
+using System.Collections.Generic;
+using System.Collections.ObjectModel;
+using System.Configuration;
+using System.Globalization;
+using System.IdentityModel.Selectors;
+using System.IdentityModel.Tokens;
+using System.Linq;
+using System.Runtime.Serialization;
+using System.Security.Cryptography;
+using System.Security.Cryptography.X509Certificates;
+using System.Security.Principal;
+using System.ServiceModel;
+using System.ServiceModel.Channels;
+using System.ServiceModel.Security;
+using System.ServiceModel.Security.Tokens;
+using System.Text;
+using System.Xml;
+
+namespace lbDMFStsService
+{
+    #region STSTokenIssuerConfiguration class
+    public class STSTokenIssuerConfiguration : ConfigurationElement
+    {
+        private ConfigurationProperty _serviceTokens = new ConfigurationProperty("serviceTokens", typeof(ServiceTokenCollection), null, ConfigurationPropertyOptions.None);
+        private ConfigurationProperty _ttlInSeconds = new ConfigurationProperty("ttlInSeconds", typeof(int), 300, ConfigurationPropertyOptions.None);
+        private ConfigurationPropertyCollection _properties = new ConfigurationPropertyCollection();
+
+        private static object _lock = new object();
+
+        public STSTokenIssuerConfiguration()
+            : base()
+        {
+            _properties.Add(_serviceTokens);
+            _properties.Add(_ttlInSeconds);
+        }
+
+        protected override ConfigurationPropertyCollection Properties
+        {
+            get
+            {
+                return _properties;
+            }
+        }
+
+        public SecurityToken GetAuthorityToken()
+        {
+            EndpointAddress endpoint = new EndpointAddress(Constants.Trust.Actions.Issue);
+            return GetServiceToken(endpoint);
+        }
+
+        public List&lt;SecurityToken&gt; GetAllServiceTokens()
+        {
+            ServiceTokenCollection serviceTokens = (ServiceTokenCollection)base[_serviceTokens];
+            List&lt;SecurityToken&gt; securityTokens = new List&lt;SecurityToken&gt;();
+
+            foreach (ServiceTokenConfiguration serviceToken in serviceTokens)
+            {
+                X509SecurityToken securityToken = (X509SecurityToken)GetSecurityTokenFromDefinition(serviceToken);
+                securityTokens.Add(securityToken);
+            }
+
+            return securityTokens;
+        }
+
+        public SecurityToken GetServiceToken(EndpointAddress appliesTo)
+        {
+            if (appliesTo == null)
+                throw new ArgumentNullException("appliesTo");
+
+            if (!((ServiceTokenCollection)base[_serviceTokens]).Contains(appliesTo))
+                return null;
+
+            ServiceTokenConfiguration serviceToken = ((ServiceTokenCollection)base[_serviceTokens]).Item(appliesTo);
+
+            X509SecurityToken token = GetSecurityTokenFromDefinition(serviceToken);
+
+            return token;
+        }
+
+        public int TtlInSeconds
+        {
+            get
+            {
+                return (int)base[_ttlInSeconds];
+            }
+        }
+
+        private X509SecurityToken GetSecurityTokenFromDefinition(ServiceTokenConfiguration serviceToken)
+        {
+            X509Store store = new X509Store(serviceToken.StoreName, serviceToken.StoreLocation);
+
+            X509SecurityToken token = null;
+            try
+            {
+                store.Open(OpenFlags.OpenExistingOnly);
+                X509Certificate2Collection collection = store.Certificates.Find(serviceToken.FindType, serviceToken.FindValue, true);
+
+                X509Certificate2 certificate = null;
+                if (collection.Count &gt; 0)
+                    certificate = collection[0];
+                else
+                {
+                    throw new Exception(String.Format(Resources.CertificateNotFound, serviceToken.FindValue));
+                }
+
+                token = new X509SecurityToken(certificate);
+
+            }
+            finally
+            {
+                store.Close();
+            }
+
+            return token;
+        }
+
+    }
+    #endregion
+}
+</xsl:template>
+</xsl:stylesheet>
