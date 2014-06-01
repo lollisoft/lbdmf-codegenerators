@@ -32,7 +32,7 @@ lbDMF - Distributed Multiplatform Framework
 <xsl:import href="../exsl.xsl"/>
 
 <xsl:template name="StsHostProjectInstaller.Designer.cs">
-<xsl:param name="ApplicationID"/><xsl:param name="ApplicationName"/><xsl:param name="SUPPORT_BROKERED_AUTH"/><xsl:param name="StsBaseAddress"/><xsl:param name="DataStoreBaseAddress"/>namespace lbDMFStsServiceHost
+<xsl:param name="ApplicationID"/><xsl:param name="ApplicationName"/><xsl:param name="SUPPORT_BROKERED_AUTH"/><xsl:param name="StsBaseAddress"/><xsl:param name="DataStoreBaseAddress"/>namespace StsServiceHost
 {
     partial class ProjectInstaller
     {
@@ -74,8 +74,8 @@ lbDMF - Distributed Multiplatform Framework
             // serviceInstaller1
             // 
             this.serviceInstaller1.Description = "Provides a security token service";
-            this.serviceInstaller1.DisplayName = "lbDMFStsService";
-            this.serviceInstaller1.ServiceName = "lbDMFStsService";
+            this.serviceInstaller1.DisplayName = "<xsl:value-of select="$ApplicationName"/>";
+            this.serviceInstaller1.ServiceName = "<xsl:value-of select="$ApplicationName"/>";
             this.serviceInstaller1.StartType = System.ServiceProcess.ServiceStartMode.Automatic;
             // 
             // ProjectInstaller

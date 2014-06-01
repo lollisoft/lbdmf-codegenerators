@@ -32,7 +32,7 @@ lbDMF - Distributed Multiplatform Framework
 <xsl:import href="../exsl.xsl"/>
 
 <xsl:template name="StsSecurityTokenService.cs">
-<xsl:param name="ApplicationID"/><xsl:param name="ApplicationName"/><xsl:param name="SUPPORT_BROKERED_AUTH"/><xsl:param name="StsBaseAddress"/><xsl:param name="DataStoreBaseAddress"/>using lbDMFStsService.Properties;
+<xsl:param name="ApplicationID"/><xsl:param name="ApplicationName"/><xsl:param name="SUPPORT_BROKERED_AUTH"/><xsl:param name="StsBaseAddress"/><xsl:param name="DataStoreBaseAddress"/>using StsService.Properties;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
@@ -52,7 +52,7 @@ using System.ServiceModel.Security.Tokens;
 using System.Text;
 using System.Xml;
 
-namespace lbDMFStsService
+namespace StsService
 {
     /// &lt;summary&gt;
     /// Secure Token Service Implementation
@@ -613,7 +613,7 @@ namespace lbDMFStsService
 
             // Create SAML subject statement based on issuer member variable, confirmation string collection 
             // local variable and proof key identifier parameter
-            SamlSubject subject = new SamlSubject(null, null, "lbDMFStsService", confirmations, null, proofKeyIdentifier);
+            SamlSubject subject = new SamlSubject(null, null, "StsService", confirmations, null, proofKeyIdentifier);
 
             // Create a list of SAML attributes
             List&lt;SamlAttribute&gt; attributes = new List&lt;SamlAttribute&gt;();
@@ -639,7 +639,7 @@ namespace lbDMFStsService
             //SamlConditions conditions = new SamlConditions(validFrom, validTo);
 
             // Create the SAML assertion
-            //SamlAssertion assertion = new SamlAssertion("_" + Guid.NewGuid().ToString(), "lbDMFStsService", validFrom, conditions, null, statements);
+            //SamlAssertion assertion = new SamlAssertion("_" + Guid.NewGuid().ToString(), "StsService", validFrom, conditions, null, statements);
 
 
 

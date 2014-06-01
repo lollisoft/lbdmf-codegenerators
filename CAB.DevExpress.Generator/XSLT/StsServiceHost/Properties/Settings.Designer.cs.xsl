@@ -42,7 +42,7 @@ lbDMF - Distributed Multiplatform Framework
 // &lt;/auto-generated&gt;
 //------------------------------------------------------------------------------
 
-namespace lbDMFStsServiceHost.Properties {
+namespace StsServiceHost.Properties {
     
     
     [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]

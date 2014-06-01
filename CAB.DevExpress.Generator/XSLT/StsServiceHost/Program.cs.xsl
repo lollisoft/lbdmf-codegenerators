@@ -38,7 +38,7 @@ using System.Linq;
 using System.ServiceProcess;
 using System.Text;
 
-namespace lbDMFStsServiceHost
+namespace StsServiceHost
 {
     static class Program
     {

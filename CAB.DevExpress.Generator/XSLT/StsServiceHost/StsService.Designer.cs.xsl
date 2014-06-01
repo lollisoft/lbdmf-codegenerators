@@ -32,7 +32,7 @@ lbDMF - Distributed Multiplatform Framework
 <xsl:import href="../exsl.xsl"/>
 
 <xsl:template name="StsHostStsService.Designer.cs">
-<xsl:param name="ApplicationID"/><xsl:param name="ApplicationName"/><xsl:param name="SUPPORT_BROKERED_AUTH"/><xsl:param name="StsBaseAddress"/><xsl:param name="DataStoreBaseAddress"/>namespace lbDMFStsServiceHost
+<xsl:param name="ApplicationID"/><xsl:param name="ApplicationName"/><xsl:param name="SUPPORT_BROKERED_AUTH"/><xsl:param name="StsBaseAddress"/><xsl:param name="DataStoreBaseAddress"/>namespace StsServiceHost
 {
     partial class StsService
     {
@@ -63,7 +63,7 @@ lbDMF - Distributed Multiplatform Framework
         private void InitializeComponent()
         {
             components = new System.ComponentModel.Container();
-            this.ServiceName = "lbDMFStsService";
+            this.ServiceName = "<xsl:value-of select="$ApplicationName"/>";
         }
 
         #endregion

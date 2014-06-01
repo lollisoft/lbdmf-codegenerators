@@ -42,7 +42,7 @@ lbDMF - Distributed Multiplatform Framework
 // &lt;/auto-generated&gt;
 //------------------------------------------------------------------------------
 
-namespace lbDMFStsService.Properties {
+namespace StsService.Properties {
     using System;
     
     
@@ -73,7 +73,7 @@ namespace lbDMFStsService.Properties {
         public static global::System.Resources.ResourceManager ResourceManager {
             get {
                 if (object.ReferenceEquals(resourceMan, null)) {
-                    global::System.Resources.ResourceManager temp = new global::System.Resources.ResourceManager("lbDMFStsService.Properties.Resources", typeof(Resources).Assembly);
+                    global::System.Resources.ResourceManager temp = new global::System.Resources.ResourceManager("StsService.Properties.Resources", typeof(Resources).Assembly);
                     resourceMan = temp;
                 }
                 return resourceMan;

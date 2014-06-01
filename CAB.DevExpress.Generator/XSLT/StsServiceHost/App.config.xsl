@@ -35,7 +35,7 @@ lbDMF - Distributed Multiplatform Framework
 <xsl:param name="ApplicationID"/><xsl:param name="ApplicationName"/><xsl:param name="SUPPORT_BROKERED_AUTH"/><xsl:param name="StsBaseAddress"/><xsl:param name="DataStoreBaseAddress"/>&lt;?xml version="1.0" encoding="utf-8" ?&gt;
 &lt;configuration&gt;
   &lt;configSections&gt;
-    &lt;section name="lbDMFStsService" type="lbDMFStsService.STSConfiguration, lbDMFStsService"/&gt;
+    &lt;section name="StsService" type="StsService.STSConfiguration, StsService"/&gt;
   &lt;/configSections&gt;
   
   &lt;system.diagnostics&gt;
@@ -105,14 +105,14 @@ http://stackoverflow.com/questions/10144348/configuring-wcf-client-gives-the-err
 
     &lt;services&gt;
       &lt;service behaviorConfiguration="ServiceBehaviorWithUserName"
-							 name="lbDMFStsService.SecurityTokenService"&gt;
+							 name="StsService.SecurityTokenService"&gt;
         &lt;!-- Mutual X509 Endpoint --&gt;
 
         &lt;endpoint
 					binding="customBinding"
 					address=""
 					bindingConfiguration="UsernameBinding"
-					contract="lbDMFStsService.ISecurityTokenService"&gt;
+					contract="StsService.ISecurityTokenService"&gt;
         &lt;/endpoint&gt;
 
         &lt;host&gt;
@@ -153,7 +153,7 @@ http://stackoverflow.com/questions/10144348/configuring-wcf-client-gives-the-err
           &lt;serviceCredentials&gt;
             &lt;serviceCertificate findValue="25 48 30 8a 11 01 e2 77 7b 5e f2 77 83 53 51 6a 72 2d d6 4e" storeLocation="LocalMachine" storeName="My" x509FindType="FindByThumbprint"/&gt;
 
-            &lt;userNameAuthentication userNamePasswordValidationMode="Custom" customUserNamePasswordValidatorType="lbDMFStsService.STSUserNameValidator, lbDMFStsService"/&gt;
+            &lt;userNameAuthentication userNamePasswordValidationMode="Custom" customUserNamePasswordValidatorType="StsService.STSUserNameValidator, StsService"/&gt;
 
             &lt;!-- Only for Mutual Certificate --&gt;
             &lt;clientCertificate&gt;
@@ -190,7 +190,7 @@ http://stackoverflow.com/questions/10144348/configuring-wcf-client-gives-the-err
   &lt;/system.serviceModel&gt;
 
 
-  &lt;lbDMFStsService&gt;
+  &lt;StsService&gt;
     &lt;samlTokenIssuer ttlInSeconds="300"&gt;
       &lt;!-- the config for the saml token issuer, this is the only config we use. This token is used to sign the SAML token --&gt;
       &lt;serviceTokens&gt;
@@ -204,7 +204,7 @@ http://stackoverflow.com/questions/10144348/configuring-wcf-client-gives-the-err
         &lt;add uri="net.tcp://cloud.lollisoft.de:49381/RequilizerService" storeLocation="LocalMachine" storeName="My" findValue="25 48 30 8a 11 01 e2 77 7b 5e f2 77 83 53 51 6a 72 2d d6 4e" findType="FindByThumbprint"/&gt;
       &lt;/serviceTokens&gt;
     &lt;/samlTokenIssuer&gt;
-  &lt;/lbDMFStsService&gt;
+  &lt;/StsService&gt;
 &lt;/configuration&gt;
 </xsl:template>
 </xsl:stylesheet>
