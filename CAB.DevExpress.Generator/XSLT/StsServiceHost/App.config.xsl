@@ -202,6 +202,8 @@ http://stackoverflow.com/questions/10144348/configuring-wcf-client-gives-the-err
         &lt;add uri="net.tcp://cloud.lollisoft.de:49381/lbDMFManagerService" storeLocation="LocalMachine" storeName="My" findValue="25 48 30 8a 11 01 e2 77 7b 5e f2 77 83 53 51 6a 72 2d d6 4e" findType="FindByThumbprint"/&gt;
         &lt;!-- Requilizer service --&gt;
         &lt;add uri="net.tcp://cloud.lollisoft.de:49381/RequilizerService" storeLocation="LocalMachine" storeName="My" findValue="25 48 30 8a 11 01 e2 77 7b 5e f2 77 83 53 51 6a 72 2d d6 4e" findType="FindByThumbprint"/&gt;
+        &lt;!-- StsManagement service --&gt;
+        &lt;add uri="net.tcp://cloud.lollisoft.de:49381/StsManagementService" storeLocation="LocalMachine" storeName="My" findValue="25 48 30 8a 11 01 e2 77 7b 5e f2 77 83 53 51 6a 72 2d d6 4e" findType="FindByThumbprint"/&gt;	
       &lt;/serviceTokens&gt;
     &lt;/samlTokenIssuer&gt;
   &lt;/StsService&gt;
