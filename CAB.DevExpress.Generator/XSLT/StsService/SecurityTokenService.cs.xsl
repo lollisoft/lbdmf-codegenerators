@@ -655,7 +655,8 @@ namespace StsService
             //http://msdn.microsoft.com/en-us/library/hh568638%28v=vs.110%29.aspx
             Uri[] approvedAudiences = {
                                           new Uri("net.tcp://cloud.lollisoft.de:49381/RequilizerService"),
-                                          new Uri("net.tcp://cloud.lollisoft.de:49381/lbDMFManagerService")
+                                          new Uri("net.tcp://cloud.lollisoft.de:49381/lbDMFManagerService"),
+										  new Uri("net.tcp://cloud.lollisoft.de:49381/StsManagementService")
                                       };
             List&lt;SamlCondition&gt; conditions = new List&lt;SamlCondition&gt;();
             conditions.Add(new SamlAudienceRestrictionCondition(approvedAudiences));
