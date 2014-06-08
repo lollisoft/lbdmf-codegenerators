@@ -32,7 +32,7 @@ lbDMF - Distributed Multiplatform Framework
 <xsl:import href="../exsl.xsl"/>
 
 <xsl:template name="DataStore.cs">
-<xsl:param name="ApplicationID"/><xsl:param name="ApplicationName"/>
+<xsl:param name="ApplicationID"/><xsl:param name="ApplicationName"/><xsl:param name="CustomDataStorePath"/><xsl:param name="CustomDataStoreFile"/>
 using DevExpress.Xpo.DB;
 using DevExpress.Xpo.Metadata;
 using System;
@@ -51,27 +51,50 @@ using System.Threading;
 
 namespace <xsl:value-of select="$ApplicationName"/>DataStoreService
 {
-    //&lt;sbStartService&gt;
-    [ServiceBehaviorAttribute(InstanceContextMode = InstanceContextMode.Single)]
-    public class <xsl:value-of select="$ApplicationName"/>DataStore : DataStoreService
+    public static class DataStoreFactory
     {
-        static IDataStore dataStoreSqLite;
         static bool forceCreateSchema;
 
-		protected static IDataStore CreateDataStore()
+        public static bool ForceCreateSchema
         {
+            get
+            {
+                return DataStoreFactory.forceCreateSchema;
+            }
+            set
+            {
+                DataStoreFactory.forceCreateSchema = value;
+            }
+        }
+
+        public static IDataStore CreateDataStore()
+        {
+            IDataStore dataStoreSqLite;
             forceCreateSchema = false;
             try
             {
-                if (!Directory.Exists(@"C:\<xsl:value-of select="$ApplicationName"/>DataStoreService"))
+				<xsl:variable name="DBPath">
+				<xsl:choose>
+					<xsl:when test="$CustomDataStorePath!=''"><xsl:value-of select="$CustomDataStorePath"/></xsl:when>
+					<xsl:otherwise><xsl:value-of select="$ApplicationName"/>DataStoreService</xsl:otherwise>
+				</xsl:choose>
+				</xsl:variable>
+				<xsl:variable name="DBFile">
+				<xsl:choose>
+					<xsl:when test="$CustomDataStoreFile!=''"><xsl:value-of select="$CustomDataStoreFile"/></xsl:when>
+					<xsl:otherwise><xsl:value-of select="$ApplicationName"/></xsl:otherwise>
+				</xsl:choose>
+				</xsl:variable>
+			
+                if (!Directory.Exists(@"C:\<xsl:value-of select="$DBPath"/>"))
                 {
-                    Directory.CreateDirectory(@"C:\<xsl:value-of select="$ApplicationName"/>DataStoreService");
+                    Directory.CreateDirectory(@"C:\<xsl:value-of select="$DBPath"/>");
                     forceCreateSchema = true;
                 }
 
                 dataStoreSqLite = DevExpress.Xpo.XpoDefault.GetConnectionProvider(
 
-                DevExpress.Xpo.DB.SQLiteConnectionProvider.GetConnectionString(Path.Combine(@"C:\<xsl:value-of select="$ApplicationName"/>DataStoreService", @"<xsl:value-of select="$ApplicationName"/>.db3")),
+                DevExpress.Xpo.DB.SQLiteConnectionProvider.GetConnectionString(Path.Combine(@"C:\<xsl:value-of select="$DBPath"/>", @"<xsl:value-of select="$DBFile"/>.db3")),
 
                 DevExpress.Xpo.DB.AutoCreateOption.DatabaseAndSchema);
             }
@@ -83,16 +106,21 @@ namespace <xsl:value-of select="$ApplicationName"/>DataStoreService
 
             return dataStoreSqLite;
         }
+    }
 
+    //&lt;sbStartService&gt;
+    [ServiceBehaviorAttribute(InstanceContextMode = InstanceContextMode.Single)]
+    public class <xsl:value-of select="$ApplicationName"/>DataStore : DataStoreService
+    {
 		public <xsl:value-of select="$ApplicationName"/>DataStore(IDataStore dataStore)
             : base(dataStore)
 		{
 		}
 		
         public <xsl:value-of select="$ApplicationName"/>DataStore()
-            : base(CreateDataStore())
+            : base(DataStoreFactory.CreateDataStore())
         {
-            if (forceCreateSchema)
+            if (DataStoreFactory.ForceCreateSchema)
             {
 <xsl:for-each select="dbtables/table[@anwendungenid=$ApplicationID]">
 <xsl:variable name="TableID" select="@ID"/>
