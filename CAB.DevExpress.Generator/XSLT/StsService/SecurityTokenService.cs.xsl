@@ -51,6 +51,7 @@ using System.ServiceModel.Security;
 using System.ServiceModel.Security.Tokens;
 using System.Text;
 using System.Xml;
+using lbDMFManagerSecurity.Authentication;
 
 namespace StsService
 {
@@ -628,20 +629,6 @@ namespace StsService
 
             attributes.Add(new SamlAttribute("http://schemas.microsoft.com/xsi/2005/05/role_meins", "role", roleList));
 
-            // Create list of SAML statements
-            //List&lt;SamlStatement&gt; statements = new List&lt;SamlStatement&gt;();
-
-            // Add a SAML attribute statement to the list of statements. Attribute statement is based on 
-            // subject statement and SAML attributes resulting from claims
-            //statements.Add(new SamlAttributeStatement(subject, attributes));
-
-            // Create a valid from/until condition
-            //SamlConditions conditions = new SamlConditions(validFrom, validTo);
-
-            // Create the SAML assertion
-            //SamlAssertion assertion = new SamlAssertion("_" + Guid.NewGuid().ToString(), "StsService", validFrom, conditions, null, statements);
-
-
 
 
             //Create the SAML Assertion
@@ -651,13 +638,38 @@ namespace StsService
             assertion.Issuer = "http://cloud.lollisoft.de";
             assertion.Statements.Add(new SamlAttributeStatement(subject, attributes));
 
-            // Set up the conditions of the assertion - Not Before and Not After
-            //http://msdn.microsoft.com/en-us/library/hh568638%28v=vs.110%29.aspx
-            Uri[] approvedAudiences = {
-                                          new Uri("net.tcp://cloud.lollisoft.de:49381/RequilizerService"),
-                                          new Uri("net.tcp://cloud.lollisoft.de:49381/lbDMFManagerService"),
-										  new Uri("net.tcp://cloud.lollisoft.de:49381/StsManagementService")
-                                      };
+			usersService usersService = new usersService();
+
+            var users = usersService.Load();
+
+            var user = users.FirstOrDefault(u =&gt; u._userid == p1.Name);
+
+            var approvedAudiencesList = user.SecurityUsers_ApprovedAudiences_SecurityUsers;
+            List&lt;Uri&gt; approvedAudiences = new List&lt;Uri&gt;();
+
+            if (approvedAudiencesList != null)
+            {
+                foreach (var aa in approvedAudiencesList)
+                {
+                    var a = aa.ApprovedAudiences;
+
+                    approvedAudiences.Add(new Uri(a._uri));
+                }
+            }
+
+            // At least let the Management Service going for the builtin admin account
+            if (p1.Name == "admin" &amp;&amp; (approvedAudiencesList == null || !approvedAudiencesList.Any(a => a.ApprovedAudiences._uri == "net.tcp://cloud.lollisoft.de:49381/StsManagementService")))
+            {
+                approvedAudiences.Add(new Uri("net.tcp://cloud.lollisoft.de:49381/StsManagementService"));
+            }
+			
+            //// Set up the conditions of the assertion - Not Before and Not After
+            ////http://msdn.microsoft.com/en-us/library/hh568638%28v=vs.110%29.aspx
+            //Uri[] approvedAudiences = {
+            //                              new Uri("net.tcp://cloud.lollisoft.de:49381/RequilizerService"),
+            //                              new Uri("net.tcp://cloud.lollisoft.de:49381/lbDMFManagerService"),
+			//	  							new Uri("net.tcp://cloud.lollisoft.de:49381/StsManagementService")
+            //                          };
             List&lt;SamlCondition&gt; conditions = new List&lt;SamlCondition&gt;();
             conditions.Add(new SamlAudienceRestrictionCondition(approvedAudiences));
             assertion.Conditions = new SamlConditions(DateTime.Now, DateTime.Now.AddMinutes(5), conditions);

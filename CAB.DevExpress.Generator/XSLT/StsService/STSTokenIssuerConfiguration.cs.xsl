@@ -51,6 +51,7 @@ using System.ServiceModel.Security;
 using System.ServiceModel.Security.Tokens;
 using System.Text;
 using System.Xml;
+using lbDMFManagerSecurity.Authentication;
 
 namespace StsService
 {
@@ -98,13 +99,80 @@ namespace StsService
             return securityTokens;
         }
 
+        private X509SecurityToken GetXPOSecurityTokenFromDefinition(ApprovedAudiences serviceToken)
+        {
+            StoreName sName;
+            StoreLocation sLoc;
+            X509FindType fType;
+
+            if (serviceToken == null)
+                return null;
+
+            if (!Enum.TryParse&lt;StoreName&gt;(serviceToken._certificate_store_name, out sName))
+                return null;
+            if (!Enum.TryParse&lt;StoreLocation&gt;(serviceToken._certificate_store_location, out sLoc))
+                return null;
+            if (!Enum.TryParse&lt;X509FindType&gt;(serviceToken._certificate_find_type, out fType))
+                return null;
+
+            X509Store store = new X509Store(sName, sLoc);
+
+            X509SecurityToken token = null;
+            try
+            {
+                store.Open(OpenFlags.OpenExistingOnly);
+                X509Certificate2Collection collection = store.Certificates.Find(fType, serviceToken._certificate_find_value, true);
+
+                X509Certificate2 certificate = null;
+                if (collection.Count &gt; 0)
+                    certificate = collection[0];
+                else
+                {
+                    throw new Exception(String.Format(Resources.CertificateNotFound, serviceToken._certificate_find_value));
+                }
+
+                token = new X509SecurityToken(certificate);
+
+            }
+            finally
+            {
+                store.Close();
+            }
+
+            return token;
+        }
+		
+        protected SecurityToken GetXPOServiceToken(EndpointAddress appliesTo)
+        {
+            //TODO: Add all roles for the current ligged in user
+            IIdentity p1 = ServiceSecurityContext.Current.PrimaryIdentity;
+
+            usersService usersService = new usersService();
+
+            var users = usersService.Load();
+
+            var user = users.FirstOrDefault(u =&gt; u._userid == p1.Name);
+
+            var token_config = user.SecurityUsers_ApprovedAudiences_SecurityUsers.FirstOrDefault(t =&gt; t.ApprovedAudiences._uri == appliesTo.Uri.AbsoluteUri);
+
+
+            if (token_config == null)
+                return null;
+
+            //ServiceTokenConfiguration serviceToken = ((ServiceTokenCollection)base[_serviceTokens]).Item(appliesTo);
+
+            X509SecurityToken token = GetXPOSecurityTokenFromDefinition(token_config.ApprovedAudiences);
+
+            return token;
+        }
+
         public SecurityToken GetServiceToken(EndpointAddress appliesTo)
         {
             if (appliesTo == null)
                 throw new ArgumentNullException("appliesTo");
 
             if (!((ServiceTokenCollection)base[_serviceTokens]).Contains(appliesTo))
-                return null;
+                return GetXPOServiceToken(appliesTo);
 
             ServiceTokenConfiguration serviceToken = ((ServiceTokenCollection)base[_serviceTokens]).Item(appliesTo);
 

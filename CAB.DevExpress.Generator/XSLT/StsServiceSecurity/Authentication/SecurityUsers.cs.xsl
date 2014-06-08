@@ -40,75 +40,79 @@ using System.Text;
 
 namespace lbDMFManagerSecurity.Authentication
 {
-    public class SecurityUsers : XPLiteObject
-    {
-        public SecurityUsers()
-            : base()
-        {
-            // This constructor is used when an object is loaded from a persistent storage. 
-            // Do not place any code here. 
-        }
+    	public class SecurityUsers : XPLiteObject
+	{
+		public SecurityUsers() : base()
+		{
+			// This constructor is used when an object is loaded from a persistent storage. 
+			// Do not place any code here. 
+		}
+		
+		public SecurityUsers(Session session)
+			: base(session)
+		{
+			// This constructor is used when an object is loaded from a persistent storage. 
+			// Do not place any code here. 
+		}
 
-        public SecurityUsers(Session session)
-            : base(session)
-        {
-            // This constructor is used when an object is loaded from a persistent storage. 
-            // Do not place any code here. 
-        }
-
-        public override void AfterConstruction()
-        {
-            base.AfterConstruction();
-            // Place here your initialization code. 
-        }
+	    public override void AfterConstruction()
+		{
+			base.AfterConstruction();
+			// Place here your initialization code. 
+		}
 
         int _id;
 
+		/// &lt;summary&gt;
+		/// The unique id of the SecurityUsers.
+		/// &lt;/summary&gt;
         [Key(true)]
         public int ID
         {
-            get
-            {
-                return _id;
-            }
-            set
-            {
-                SetPropertyValue&lt;int&gt;("ID", ref _id, value);
-            }
+            get { return _id; }
+            set { SetPropertyValue&lt;int&gt;("ID", ref _id, value); }
         }
 
-        [Persistent("name")]
-        [DisplayName("Name")]
-        public string _name
-        {
-            get;
-            set;
-        }
+		
+		/// &lt;summary&gt;
+		/// name of SecurityUsers.
+		/// &lt;/summary&gt;
+		[Persistent("name")]
+		[DisplayName("Name")]
+		public string _name { get; set; }
+			
+		/// &lt;summary&gt;
+		/// vorname of SecurityUsers.
+		/// &lt;/summary&gt;
+		[Persistent("vorname")]
+		[DisplayName("Vorname")]
+		public string _vorname { get; set; }
+			
+		/// &lt;summary&gt;
+		/// userid of SecurityUsers.
+		/// &lt;/summary&gt;
+		[Persistent("userid")]
+		[DisplayName("Userid")]
+		public string _userid { get; set; }
+			
+		/// &lt;summary&gt;
+		/// passwort of SecurityUsers.
+		/// &lt;/summary&gt;
+		[Persistent("passwort")]
+		[DisplayName("Passwort")]
+		public string _passwort { get; set; }
+			
 
-        [Persistent("vorname")]
-        [DisplayName("Vorname")]
-        public string _vorname
-        {
-            get;
-            set;
-        }
+		// Relation definitions (collection side) SecurityUsers
+		[Association("SecurityUsers-SecurityUsers_ApprovedAudiences_SecurityUsers")]
+		[DisplayName("SecurityUsers_ApprovedAudiences")]
+		public XPCollection&lt;SecurityUsers_ApprovedAudiences&gt; SecurityUsers_ApprovedAudiences_SecurityUsers { get { return GetCollection&lt;SecurityUsers_ApprovedAudiences&gt;("SecurityUsers_ApprovedAudiences_SecurityUsers"); } }
+		
 
-        [Persistent("userid")]
-        [DisplayName("Userid")]
-        public string _userid
-        {
-            get;
-            set;
-        }
+		// Relation definitions (single side)
 
-        [Persistent("passwort")]
-        [DisplayName("Passwort")]
-        public string _passwort
-        {
-            get;
-            set;
-        }
-    }
+	}
+
 
     public class usersService
     {

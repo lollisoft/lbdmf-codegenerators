@@ -61,38 +61,10 @@ namespace <xsl:value-of select="$ApplicationName"/>DataStoreService
             InitializeComponent();
         }
 
-        protected static bool CreateDataStore(out bool forceCreateSchema)
-        {
-            forceCreateSchema = false;
-            try
-            {
-                if (!Directory.Exists(@"C:\<xsl:value-of select="$ApplicationName"/>DataStoreService"))
-                {
-                    Directory.CreateDirectory(@"C:\<xsl:value-of select="$ApplicationName"/>DataStoreService");
-					forceCreateSchema = true;
-                }				
-			
-                dataStoreSqLite = DevExpress.Xpo.XpoDefault.GetConnectionProvider(
-
-				//TODO: Fix Database file name.
-                DevExpress.Xpo.DB.SQLiteConnectionProvider.GetConnectionString(Path.Combine(@"C:\<xsl:value-of select="$ApplicationName"/>DataStoreService", @"<xsl:value-of select="$ApplicationName"/>.db3")),
-
-                DevExpress.Xpo.DB.AutoCreateOption.DatabaseAndSchema);
-			}
-            catch (Exception e)
-            {
-                Trace.WriteLine("GetConnectionProvider could not get created: " + e.Message);
-                return false;
-            }
-
-            return true;
-        }
-
         protected override void OnStart(string[] args)
         {
             Trace.WriteLine("Service is starting ...");
-			bool forceCreateSchema = false;
-            if (!CreateDataStore(out forceCreateSchema))
+            if (DataStoreFactory.CreateDataStore() == null)
             {
                 Trace.WriteLine("Service could not get started.");
                 throw new InvalidOperationException("Failed to open datastore");
@@ -130,7 +102,7 @@ namespace <xsl:value-of select="$ApplicationName"/>DataStoreService
 
                 dataStore = new <xsl:value-of select="$ApplicationName"/>DataStore(dataStoreSqLite);
 				
-				if (forceCreateSchema) {
+				if (DataStoreFactory.ForceCreateSchema) {
 <xsl:for-each select="dbtables/table[@anwendungenid=$ApplicationID]">
 <xsl:variable name="TableID" select="@ID"/>
 <xsl:variable name="TableName" select="@name"/>

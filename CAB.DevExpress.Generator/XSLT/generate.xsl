@@ -323,6 +323,10 @@ Older version on my developer box
 <!-- Create an application parameter where the security token server will be located. It is a typical WCF baseAddress parameter including transport selection and port. (Eg. net.tcp://your.host.com:port) -->
 <xsl:variable name="StsBaseAddress" select="//lbDMF/applicationparameter/parameter[@name='StsBaseAddress'][@applicationid=$ApplicationID]/@value"/>
 
+<!-- Optionally overridable location of database files -->
+<xsl:variable name="CustomDataStorePath" select="//lbDMF/applicationparameter/parameter[@name='CustomDataStorePath'][@applicationid=$ApplicationID]/@value"/>
+<xsl:variable name="CustomDataStoreFile" select="//lbDMF/applicationparameter/parameter[@name='CustomDataStoreFile'][@applicationid=$ApplicationID]/@value"/>
+		
 <!-- TODO: There is a need to adapt your XMI import settings to add these codes for your STS Service. It is too much work to define these settings per application. -->
 <!--
 <xsl:variable name="StsProductCode" select="//lbDMF/applicationparameter/parameter[@name='StsProductCode'][@applicationid=$ApplicationID]/@value"/>
@@ -375,6 +379,8 @@ DataStoreBaseAddress <xsl:value-of select="$DataStoreBaseAddress"/>
 		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
 		<xsl:with-param name="DataStoreBaseAddress" select="$DataStoreBaseAddress"/>
 		<xsl:with-param name="StsBaseAddress" select="$StsBaseAddress"/>
+		<xsl:with-param name="CustomDataStorePath" select="$CustomDataStorePath"/>
+		<xsl:with-param name="CustomDataStoreFile" select="$CustomDataStoreFile"/>
 </xsl:call-template>
 
 <xsl:call-template name="generate.datastore.service.setup">
