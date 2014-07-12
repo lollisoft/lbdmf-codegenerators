@@ -33,6 +33,7 @@ lbDMF - Distributed Multiplatform Framework
 
 <xsl:template name="DataStore.cs">
 <xsl:param name="ApplicationID"/><xsl:param name="ApplicationName"/><xsl:param name="CustomDataStorePath"/><xsl:param name="CustomDataStoreFile"/>
+using DevExpress.Data.Filtering;
 using DevExpress.Xpo.DB;
 using DevExpress.Xpo.Metadata;
 using System;
@@ -133,6 +134,174 @@ namespace <xsl:value-of select="$ApplicationName"/>DataStoreService
 </xsl:if>
 
 </xsl:for-each>
+            }
+        }
+		
+        // https://www.devexpress.com/Support/Center/Question/Details/Q266294
+        public override OperationResult&lt;SelectedData&gt; SelectData(SelectStatement[] selects)
+        {
+            Trace.WriteLine(string.Format("SelectData called"));
+            if (selects != null)
+            {
+                Trace.WriteLine(string.Format("SelectData for {0} statements", selects.Count()));
+
+                int AliasNumber = 0;
+
+                foreach (var sel in selects)
+                {
+                    AppendSecurityFilter(sel, ref AliasNumber);
+
+                    string select = "";
+
+                    try
+                    {
+                        select = sel.ToString();
+                    }
+                    catch (Exception e)
+                    {
+                        Trace.WriteLine(string.Format("Obtaining select statement failed: ", e));
+                    }
+
+                    Trace.WriteLine(string.Format("SelectData for statement produced SQL: {0}", select));
+                }
+            }
+
+            try
+            {
+                return base.SelectData(selects);
+            }
+            catch (Exception e)
+            {
+                Trace.WriteLine(string.Format("SelectData failed: ", e));
+                throw;
+            }
+        }
+
+        public override OperationResult&lt;byte[]&gt; WarpSelectData(SelectStatement[] selects)
+        {
+            Trace.WriteLine(string.Format("WarpSelectData called"));
+            if (selects != null)
+            {
+                Trace.WriteLine(string.Format("WarpSelectData for {0} statements", selects.Count()));
+
+                int AliasNumber = 0;
+
+                foreach (var sel in selects)
+                {
+                    AppendSecurityFilter(sel, ref AliasNumber);
+
+                    string select = "";
+
+                    try
+                    {
+                        select = sel.ToString();
+                    }
+                    catch (Exception e)
+                    {
+                        Trace.WriteLine(string.Format("Obtaining select statement failed: ", e));
+                    }
+
+                    Trace.WriteLine(string.Format("WarpSelectData for statement produced SQL: {0}", select));
+                }
+            }
+
+            try
+            {
+                return base.WarpSelectData(selects);
+            }
+            catch (Exception e)
+            {
+                Trace.WriteLine(string.Format("SelectData failed: ", e));
+                throw;
+            }
+        }
+
+        private CriteriaOperator CreateSecurityFilter(JoinNode statement, ref int AliasNumber)
+        {
+<xsl:if test="$ApplicationName='lbDMFManager'">
+            switch (tableName)
+            {
+                case "anwendungen":
+                    {
+                        string innerTableName = "user_anwendungen";
+                        string innerTableAlias = String.Format("A_{0}_{1}", statement.TableName, AliasNumber);
+                        string innerOperandColumn = "anwendungenid";
+                        string outerOperandColumn = "ID";
+                        string filterCriteriaColumn = "userid";
+                        int filterCriteriaValue = 1;
+
+                        var innerStatement = CreateInnerSelect(statement, 
+																		innerTableName, innerTableAlias, 
+																		outerOperandColumn, innerOperandColumn, 
+																		filterCriteriaColumn, filterCriteriaValue);
+                                                    
+                        CriteriaOperator additonalCondition = new QuerySubQueryContainer(innerStatement, null, Aggregate.Exists);
+
+                        AliasNumber++;
+
+                        return additonalCondition;
+                    }
+                default:
+                    return null;
+            }
+</xsl:if>
+<xsl:if test="$ApplicationName!='lbDMFManager'">
+			return null;
+</xsl:if>
+        }
+
+        private static SelectStatement CreateInnerSelect(JoinNode statement, 
+			string innerTableName, string innerTableAlias, 
+			string outerOperandColumn, string innerOperandColumn,
+			string filterCriteriaColumn, int filterCriteriaValue)
+        {
+            var innerStatement = new SelectStatement();
+
+            innerStatement.Alias = innerTableAlias;
+            innerStatement.TableName = innerTableName;
+
+            var innerOperand = new QueryOperand(innerOperandColumn, innerStatement.Alias);
+            var outerOperand = new QueryOperand(outerOperandColumn, statement.Alias);
+
+            GroupOperator innerSelectCondition = new GroupOperator(GroupOperatorType.And);
+
+            innerSelectCondition.Operands.Add(new BinaryOperator(new QueryOperand(filterCriteriaColumn, innerStatement.Alias), new ConstantValue(filterCriteriaValue), BinaryOperatorType.Equal));
+
+            innerSelectCondition.Operands.Add(new BinaryOperator(innerOperand, outerOperand, BinaryOperatorType.Equal));
+
+            innerStatement.Condition = innerSelectCondition;
+
+            return innerStatement;
+        }
+		
+        private void AppendSecurityFilter(JoinNode sel, ref int AliasNumber)
+        {
+            try
+            {
+                CriteriaOperator securityFilter = CreateSecurityFilter(sel, ref AliasNumber);
+
+                if (securityFilter != null)
+                {
+                    if (sel.Condition == null)
+                    {
+                        Trace.WriteLine(string.Format("Apply first securityFilter: {0}, JoinType: {1}", securityFilter.LegacyToString(), sel.Type));
+                        sel.Condition = securityFilter;
+                    }
+                    else
+                    {
+                        Trace.WriteLine(string.Format("Apply another securityFilter: {0}", securityFilter.LegacyToString()));
+                        sel.Condition = new GroupOperator(GroupOperatorType.And, sel.Condition, securityFilter);
+                    }
+                }
+
+                foreach (var subNode in sel.SubNodes)
+                {
+                    AppendSecurityFilter(subNode, ref AliasNumber);
+                }
+            }
+            catch (Exception e)
+            {
+                Trace.WriteLine(string.Format("AppendSecurityFilter failed: {0}", e));
             }
         }
     }
