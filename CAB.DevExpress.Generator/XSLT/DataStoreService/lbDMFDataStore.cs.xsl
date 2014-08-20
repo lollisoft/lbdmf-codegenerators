@@ -137,6 +137,61 @@ namespace <xsl:value-of select="$ApplicationName"/>DataStoreService
             }
         }
 		
+        public override OperationResult&lt;ModificationResult&gt; ModifyData(ModificationStatement[] dmlStatements)
+        {
+            List&lt;ModificationStatement&gt; interceptedStatements = new List&lt;ModificationStatement&gt;();
+
+            foreach (var stmt in dmlStatements)
+            {
+                if (stmt.TableName == "anwendungen")
+                {
+                    var result_anwendungen = base.ModifyData(new [] { stmt });
+
+                    var insertStatement_user_anwendungen = new InsertStatement();
+                    insertStatement_user_anwendungen.TableName = "user_anwendungen";
+                    insertStatement_user_anwendungen.Operands.Add(new QueryOperand
+                    {
+                        ColumnName = "userid",
+                        ColumnType = DBColumnType.Int32
+                    });
+                    insertStatement_user_anwendungen.Operands.Add(new QueryOperand
+                    {
+                        ColumnName = "anwendungenid",
+                        ColumnType = DBColumnType.Int32
+                    });
+
+                    insertStatement_user_anwendungen.Parameters.Add(new OperandValue
+                    {
+                        Value = 1,
+                        XmlValue = 1
+                    });
+
+                    insertStatement_user_anwendungen.Parameters.Add(new OperandValue
+                    {
+                        Value = result_anwendungen.Result.Identities.First().Value,
+                        XmlValue = result_anwendungen.Result.Identities.First().Value
+                    });
+
+                    insertStatement_user_anwendungen.IdentityColumn = "ID";
+                    insertStatement_user_anwendungen.IdentityColumnType = DBColumnType.Int32;
+                    insertStatement_user_anwendungen.IdentityParameter = new ParameterValue();
+                    insertStatement_user_anwendungen.IdentityParameter.Tag = 0;
+                    insertStatement_user_anwendungen.IdentityParameter.Value = null;
+
+                    interceptedStatements.Add(insertStatement_user_anwendungen);
+                }
+                else
+                {
+                    interceptedStatements.Add(stmt);
+                }
+            }
+
+            var result = base.ModifyData(interceptedStatements.ToArray());
+
+            return result;
+
+        }
+
         // https://www.devexpress.com/Support/Center/Question/Details/Q266294
         public override OperationResult&lt;SelectedData&gt; SelectData(SelectStatement[] selects)
         {
@@ -219,25 +274,91 @@ namespace <xsl:value-of select="$ApplicationName"/>DataStoreService
         private CriteriaOperator CreateSecurityFilter(JoinNode statement, ref int AliasNumber)
         {
 <xsl:if test="$ApplicationName='lbDMFManager'">
-            switch (tableName)
+            switch (statement.TableName)
             {
+                case "users":
+                    {
+                        string innerTableName = "user_anwendungen";
+                        string innerTableAlias = String.Format("A_{0}_{1}", innerTableName, AliasNumber);
+                        string innerOperandColumn = "userid";
+                        string outerOperandColumn = "ID";
+                        string filterCriteriaColumn = "userid";
+                        int filterCriteriaValue = 1;
+
+                        var innerStatement = CreateInnerSelect(statement,
+                                                                        innerTableName, innerTableAlias,
+                                                                        outerOperandColumn, innerOperandColumn,
+                                                                        filterCriteriaColumn, filterCriteriaValue);
+
+                        CriteriaOperator additonalCondition = new QuerySubQueryContainer(innerStatement, null, Aggregate.Exists);
+
+                        AliasNumber++;
+
+                        return additonalCondition;
+                    }
+                case "user_anwendungen":
+                    {
+                        string innerTableName = "users";
+                        string innerTableAlias = String.Format("A_{0}_{1}", innerTableName, AliasNumber);
+                        string innerOperandColumn = "ID";
+                        string outerOperandColumn = "anwendungenid";
+                        string filterCriteriaColumn = "userid";
+                        int filterCriteriaValue = 1;
+
+                        var innerStatement = CreateInnerSelect(statement,
+                                                                        innerTableName, innerTableAlias,
+                                                                        outerOperandColumn, innerOperandColumn,
+                                                                        filterCriteriaColumn, null);
+
+                        CriteriaOperator additonalCondition = new QuerySubQueryContainer(innerStatement, null, Aggregate.Exists);
+
+                        AliasNumber++;
+
+                        AppendSecurityFilter(innerStatement, ref AliasNumber);
+
+                        return additonalCondition;
+                    }
                 case "anwendungen":
                     {
                         string innerTableName = "user_anwendungen";
-                        string innerTableAlias = String.Format("A_{0}_{1}", statement.TableName, AliasNumber);
+                        string innerTableAlias = String.Format("A_{0}_{1}", innerTableName, AliasNumber);
                         string innerOperandColumn = "anwendungenid";
                         string outerOperandColumn = "ID";
                         string filterCriteriaColumn = "userid";
                         int filterCriteriaValue = 1;
 
-                        var innerStatement = CreateInnerSelect(statement, 
-																		innerTableName, innerTableAlias, 
-																		outerOperandColumn, innerOperandColumn, 
-																		filterCriteriaColumn, filterCriteriaValue);
-                                                    
+                        var innerStatement = CreateInnerSelect(statement,
+                                                                        innerTableName, innerTableAlias,
+                                                                        outerOperandColumn, innerOperandColumn,
+                                                                        filterCriteriaColumn, null);
+
                         CriteriaOperator additonalCondition = new QuerySubQueryContainer(innerStatement, null, Aggregate.Exists);
 
                         AliasNumber++;
+
+                        AppendSecurityFilter(innerStatement, ref AliasNumber);
+
+                        return additonalCondition;
+                    }
+                case "formulare":
+                    {
+                        string innerTableName = "anwendungen";
+                        string innerTableAlias = String.Format("A_{0}_{1}", innerTableName, AliasNumber);
+                        string innerOperandColumn = "ID";
+                        string outerOperandColumn = "anwendungid";
+                        string filterCriteriaColumn = "unused";
+                        int filterCriteriaValue = 1;
+
+                        var innerStatement = CreateInnerSelect(statement,
+                                                                        innerTableName, innerTableAlias,
+                                                                        outerOperandColumn, innerOperandColumn,
+                                                                        filterCriteriaColumn, null);
+
+                        CriteriaOperator additonalCondition = new QuerySubQueryContainer(innerStatement, null, Aggregate.Exists);
+
+                        AliasNumber++;
+
+                        AppendSecurityFilter(innerStatement, ref AliasNumber);
 
                         return additonalCondition;
                     }
@@ -253,7 +374,7 @@ namespace <xsl:value-of select="$ApplicationName"/>DataStoreService
         private static SelectStatement CreateInnerSelect(JoinNode statement, 
 			string innerTableName, string innerTableAlias, 
 			string outerOperandColumn, string innerOperandColumn,
-			string filterCriteriaColumn, int filterCriteriaValue)
+			string filterCriteriaColumn, int? filterCriteriaValue)
         {
             var innerStatement = new SelectStatement();
 
@@ -265,7 +386,10 @@ namespace <xsl:value-of select="$ApplicationName"/>DataStoreService
 
             GroupOperator innerSelectCondition = new GroupOperator(GroupOperatorType.And);
 
-            innerSelectCondition.Operands.Add(new BinaryOperator(new QueryOperand(filterCriteriaColumn, innerStatement.Alias), new ConstantValue(filterCriteriaValue), BinaryOperatorType.Equal));
+            if (filterCriteriaValue.HasValue)
+            {
+                innerSelectCondition.Operands.Add(new BinaryOperator(new QueryOperand(filterCriteriaColumn, innerStatement.Alias), new ConstantValue(filterCriteriaValue), BinaryOperatorType.Equal));
+            }
 
             innerSelectCondition.Operands.Add(new BinaryOperator(innerOperand, outerOperand, BinaryOperatorType.Equal));
 
