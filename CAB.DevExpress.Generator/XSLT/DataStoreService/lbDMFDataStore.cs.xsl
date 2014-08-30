@@ -137,46 +137,53 @@ namespace <xsl:value-of select="$ApplicationName"/>DataStoreService
             }
         }
 		
+		protected InsertStatement CreateInsertOwnershipEntryStatement(string tableName, string ownershipColumn, string linkedColumn, int ownershipId, OperationResult&lt;ModificationResult&gt; result) {
+            var insertStatement_user_anwendungen = new InsertStatement();
+            insertStatement_user_anwendungen.TableName = tableName;
+            insertStatement_user_anwendungen.Operands.Add(new QueryOperand
+            {
+                        ColumnName = ownershipColumn,
+                        ColumnType = DBColumnType.Int32
+            });
+            insertStatement_user_anwendungen.Operands.Add(new QueryOperand
+            {
+                        ColumnName = linkedColumn,
+                        ColumnType = DBColumnType.Int32
+            });
+
+            insertStatement_user_anwendungen.Parameters.Add(new OperandValue
+            {
+                        Value = ownershipId,
+                        XmlValue = ownershipId
+            });
+
+            insertStatement_user_anwendungen.Parameters.Add(new OperandValue
+            {
+                        Value = result.Result.Identities.First().Value,
+                        XmlValue = result.Result.Identities.First().Value
+            });
+
+            insertStatement_user_anwendungen.IdentityColumn = "ID";
+            insertStatement_user_anwendungen.IdentityColumnType = DBColumnType.Int32;
+            insertStatement_user_anwendungen.IdentityParameter = new ParameterValue();
+            insertStatement_user_anwendungen.IdentityParameter.Tag = 0;
+            insertStatement_user_anwendungen.IdentityParameter.Value = null;
+
+            return insertStatement_user_anwendungen;
+		}
+		
         public override OperationResult&lt;ModificationResult&gt; ModifyData(ModificationStatement[] dmlStatements)
         {
             List&lt;ModificationStatement&gt; interceptedStatements = new List&lt;ModificationStatement&gt;();
 
             foreach (var stmt in dmlStatements)
             {
+				// Ctreate links for entities who are linked directly to the ownership entity
                 if (stmt.TableName == "anwendungen")
                 {
                     var result_anwendungen = base.ModifyData(new [] { stmt });
-
-                    var insertStatement_user_anwendungen = new InsertStatement();
-                    insertStatement_user_anwendungen.TableName = "user_anwendungen";
-                    insertStatement_user_anwendungen.Operands.Add(new QueryOperand
-                    {
-                        ColumnName = "userid",
-                        ColumnType = DBColumnType.Int32
-                    });
-                    insertStatement_user_anwendungen.Operands.Add(new QueryOperand
-                    {
-                        ColumnName = "anwendungenid",
-                        ColumnType = DBColumnType.Int32
-                    });
-
-                    insertStatement_user_anwendungen.Parameters.Add(new OperandValue
-                    {
-                        Value = 1,
-                        XmlValue = 1
-                    });
-
-                    insertStatement_user_anwendungen.Parameters.Add(new OperandValue
-                    {
-                        Value = result_anwendungen.Result.Identities.First().Value,
-                        XmlValue = result_anwendungen.Result.Identities.First().Value
-                    });
-
-                    insertStatement_user_anwendungen.IdentityColumn = "ID";
-                    insertStatement_user_anwendungen.IdentityColumnType = DBColumnType.Int32;
-                    insertStatement_user_anwendungen.IdentityParameter = new ParameterValue();
-                    insertStatement_user_anwendungen.IdentityParameter.Tag = 0;
-                    insertStatement_user_anwendungen.IdentityParameter.Value = null;
+					
+					var insertStatement_user_anwendungen = CreateInsertOwnershipEntryStatement("user_anwendungen", "userid", "anwendungenid", 1, result_anwendungen);
 
                     interceptedStatements.Add(insertStatement_user_anwendungen);
                 }
@@ -239,7 +246,7 @@ namespace <xsl:value-of select="$ApplicationName"/>DataStoreService
             {
                 Trace.WriteLine(string.Format("WarpSelectData for {0} statements", selects.Count()));
 
-                int AliasNumber = 0;
+                int AliasNumber = 1;
 
                 foreach (var sel in selects)
                 {
@@ -271,97 +278,62 @@ namespace <xsl:value-of select="$ApplicationName"/>DataStoreService
             }
         }
 
+        private CriteriaOperator CreateSubQueryOwnerFilter(ref int AliasNumber, JoinNode statement, string innerTableName, string innerTableAlias, string innerOperandColumn, string outerOperandColumn, string filterCriteriaColumn = null, int? filterCriteriaValue = null)
+        {
+            var innerStatement = CreateInnerSelect(statement,
+                                                   innerTableName, innerTableAlias,
+                                                   outerOperandColumn, innerOperandColumn,
+                                                   filterCriteriaColumn, filterCriteriaValue);
+
+            CriteriaOperator additonalCondition = new QuerySubQueryContainer(innerStatement, null, Aggregate.Exists);
+
+            AliasNumber++;
+
+            if (!filterCriteriaValue.HasValue)
+                AppendSecurityFilter(innerStatement, ref AliasNumber);
+
+            return additonalCondition;
+        }
+
         private CriteriaOperator CreateSecurityFilter(JoinNode statement, ref int AliasNumber)
         {
 <xsl:if test="$ApplicationName='lbDMFManager'">
             switch (statement.TableName)
             {
+//TODO: Replace XSLT matching by anwendungenid
+<xsl:for-each select="dbtables/table[@anwendungenid=$ApplicationID]">
+<xsl:variable name="TableID" select="@ID"/>
+<xsl:variable name="TableName" select="@name"/>
+<xsl:for-each select="//dbtableparameter/parameter[@applicationid=$TableID]">
+<xsl:if test="@name='owner_match_method'">
+<xsl:if test="@value='subquery_join'">
+                case "<xsl:value-of select="$TableName"/>":
+                    return CreateSubQueryOwnerFilter(ref AliasNumber, statement, "<xsl:value-of select="//dbtableparameter/parameter[@applicationid=$TableID][@name='owner_subquery']/@value"/>", String.Format("A_{0}_{1}", "<xsl:value-of select="//dbtableparameter/parameter[@applicationid=$TableID][@name='owner_subquery']/@value"/>", AliasNumber), "<xsl:value-of select="//dbtableparameter/parameter[@applicationid=$TableID][@name='owner_match_inner']/@value"/>", "<xsl:value-of select="//dbtableparameter/parameter[@applicationid=$TableID][@name='owner_match_outer']/@value"/>");
+</xsl:if>
+<xsl:if test="@value='subquery_filter'">
+                case "<xsl:value-of select="$TableName"/>":
+                    return CreateSubQueryOwnerFilter(ref AliasNumber, statement, "<xsl:value-of select="//dbtableparameter/parameter[@applicationid=$TableID][@name='owner_subquery']/@value"/>", String.Format("A_{0}_{1}", "<xsl:value-of select="//dbtableparameter/parameter[@applicationid=$TableID][@name='owner_subquery']/@value"/>", AliasNumber), "<xsl:value-of select="//dbtableparameter/parameter[@applicationid=$TableID][@name='owner_match_inner']/@value"/>", "<xsl:value-of select="//dbtableparameter/parameter[@applicationid=$TableID][@name='owner_match_outer']/@value"/>", "<xsl:value-of select="//dbtableparameter/parameter[@applicationid=$TableID][@name='owner_match_field']/@value"/>", 1);
+</xsl:if>
+</xsl:if>
+</xsl:for-each>
+
+</xsl:for-each>
+<!--
                 case "users":
-                    {
-                        string innerTableName = "user_anwendungen";
-                        string innerTableAlias = String.Format("A_{0}_{1}", innerTableName, AliasNumber);
-                        string innerOperandColumn = "userid";
-                        string outerOperandColumn = "ID";
-                        string filterCriteriaColumn = "userid";
-                        int filterCriteriaValue = 1;
-
-                        var innerStatement = CreateInnerSelect(statement,
-                                                                        innerTableName, innerTableAlias,
-                                                                        outerOperandColumn, innerOperandColumn,
-                                                                        filterCriteriaColumn, filterCriteriaValue);
-
-                        CriteriaOperator additonalCondition = new QuerySubQueryContainer(innerStatement, null, Aggregate.Exists);
-
-                        AliasNumber++;
-
-                        return additonalCondition;
-                    }
+                    return CreateSubQueryOwnerFilter(ref AliasNumber, statement, "user_anwendungen", String.Format("A_{0}_{1}", "user_anwendungen", AliasNumber), "userid", "ID", "userid", 1);
                 case "user_anwendungen":
-                    {
-                        string innerTableName = "users";
-                        string innerTableAlias = String.Format("A_{0}_{1}", innerTableName, AliasNumber);
-                        string innerOperandColumn = "ID";
-                        string outerOperandColumn = "anwendungenid";
-                        string filterCriteriaColumn = "userid";
-                        int filterCriteriaValue = 1;
-
-                        var innerStatement = CreateInnerSelect(statement,
-                                                                        innerTableName, innerTableAlias,
-                                                                        outerOperandColumn, innerOperandColumn,
-                                                                        filterCriteriaColumn, null);
-
-                        CriteriaOperator additonalCondition = new QuerySubQueryContainer(innerStatement, null, Aggregate.Exists);
-
-                        AliasNumber++;
-
-                        AppendSecurityFilter(innerStatement, ref AliasNumber);
-
-                        return additonalCondition;
-                    }
+                    return CreateSubQueryOwnerFilter(ref AliasNumber, statement, "users", String.Format("A_{0}_{1}", "users", AliasNumber), "ID", "anwendungenid");
                 case "anwendungen":
-                    {
-                        string innerTableName = "user_anwendungen";
-                        string innerTableAlias = String.Format("A_{0}_{1}", innerTableName, AliasNumber);
-                        string innerOperandColumn = "anwendungenid";
-                        string outerOperandColumn = "ID";
-                        string filterCriteriaColumn = "userid";
-                        int filterCriteriaValue = 1;
-
-                        var innerStatement = CreateInnerSelect(statement,
-                                                                        innerTableName, innerTableAlias,
-                                                                        outerOperandColumn, innerOperandColumn,
-                                                                        filterCriteriaColumn, null);
-
-                        CriteriaOperator additonalCondition = new QuerySubQueryContainer(innerStatement, null, Aggregate.Exists);
-
-                        AliasNumber++;
-
-                        AppendSecurityFilter(innerStatement, ref AliasNumber);
-
-                        return additonalCondition;
-                    }
+                    return CreateSubQueryOwnerFilter(ref AliasNumber, statement, "user_anwendungen", String.Format("A_{0}_{1}", "user_anwendungen", AliasNumber), "anwendungenid", "ID");
                 case "formulare":
-                    {
-                        string innerTableName = "anwendungen";
-                        string innerTableAlias = String.Format("A_{0}_{1}", innerTableName, AliasNumber);
-                        string innerOperandColumn = "ID";
-                        string outerOperandColumn = "anwendungid";
-                        string filterCriteriaColumn = "unused";
-                        int filterCriteriaValue = 1;
-
-                        var innerStatement = CreateInnerSelect(statement,
-                                                                        innerTableName, innerTableAlias,
-                                                                        outerOperandColumn, innerOperandColumn,
-                                                                        filterCriteriaColumn, null);
-
-                        CriteriaOperator additonalCondition = new QuerySubQueryContainer(innerStatement, null, Aggregate.Exists);
-
-                        AliasNumber++;
-
-                        AppendSecurityFilter(innerStatement, ref AliasNumber);
-
-                        return additonalCondition;
-                    }
+                    return CreateSubQueryOwnerFilter(ref AliasNumber, statement, "anwendungen", String.Format("A_{0}_{1}", "anwendungen", AliasNumber), "ID", "anwendungid");
+                case "formularfields":
+                    return CreateSubQueryOwnerFilter(ref AliasNumber, statement, "formulare", String.Format("A_{0}_{1}", "formulare", AliasNumber), "ID", "formularid");
+                case "formular_parameters":
+                    return CreateSubQueryOwnerFilter(ref AliasNumber, statement, "formulare", String.Format("A_{0}_{1}", "formulare", AliasNumber), "ID", "formularid");
+                case "anwendungs_parameter":
+                    return CreateSubQueryOwnerFilter(ref AliasNumber, statement, "anwendungen", String.Format("A_{0}_{1}", "anwendungen", AliasNumber), "ID", "anwendungid");
+-->
                 default:
                     return null;
             }
