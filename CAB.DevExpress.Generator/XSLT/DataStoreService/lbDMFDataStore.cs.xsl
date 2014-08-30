@@ -300,19 +300,18 @@ namespace <xsl:value-of select="$ApplicationName"/>DataStoreService
 <xsl:if test="$ApplicationName='lbDMFManager'">
             switch (statement.TableName)
             {
-//TODO: Replace XSLT matching by anwendungenid
 <xsl:for-each select="dbtables/table[@anwendungenid=$ApplicationID]">
 <xsl:variable name="TableID" select="@ID"/>
 <xsl:variable name="TableName" select="@name"/>
-<xsl:for-each select="//dbtableparameter/parameter[@applicationid=$TableID]">
+<xsl:for-each select="//dbtableparameter/parameter[@tableid=$TableID]">
 <xsl:if test="@name='owner_match_method'">
 <xsl:if test="@value='subquery_join'">
                 case "<xsl:value-of select="$TableName"/>":
-                    return CreateSubQueryOwnerFilter(ref AliasNumber, statement, "<xsl:value-of select="//dbtableparameter/parameter[@applicationid=$TableID][@name='owner_subquery']/@value"/>", String.Format("A_{0}_{1}", "<xsl:value-of select="//dbtableparameter/parameter[@applicationid=$TableID][@name='owner_subquery']/@value"/>", AliasNumber), "<xsl:value-of select="//dbtableparameter/parameter[@applicationid=$TableID][@name='owner_match_inner']/@value"/>", "<xsl:value-of select="//dbtableparameter/parameter[@applicationid=$TableID][@name='owner_match_outer']/@value"/>");
+                    return CreateSubQueryOwnerFilter(ref AliasNumber, statement, "<xsl:value-of select="//dbtableparameter/parameter[@tableid=$TableID][@name='owner_subquery']/@value"/>", String.Format("A_{0}_{1}", "<xsl:value-of select="//dbtableparameter/parameter[@tableid=$TableID][@name='owner_subquery']/@value"/>", AliasNumber), "<xsl:value-of select="//dbtableparameter/parameter[@tableid=$TableID][@name='owner_match_inner']/@value"/>", "<xsl:value-of select="//dbtableparameter/parameter[@tableid=$TableID][@name='owner_match_outer']/@value"/>");
 </xsl:if>
 <xsl:if test="@value='subquery_filter'">
                 case "<xsl:value-of select="$TableName"/>":
-                    return CreateSubQueryOwnerFilter(ref AliasNumber, statement, "<xsl:value-of select="//dbtableparameter/parameter[@applicationid=$TableID][@name='owner_subquery']/@value"/>", String.Format("A_{0}_{1}", "<xsl:value-of select="//dbtableparameter/parameter[@applicationid=$TableID][@name='owner_subquery']/@value"/>", AliasNumber), "<xsl:value-of select="//dbtableparameter/parameter[@applicationid=$TableID][@name='owner_match_inner']/@value"/>", "<xsl:value-of select="//dbtableparameter/parameter[@applicationid=$TableID][@name='owner_match_outer']/@value"/>", "<xsl:value-of select="//dbtableparameter/parameter[@applicationid=$TableID][@name='owner_match_field']/@value"/>", 1);
+                    return CreateSubQueryOwnerFilter(ref AliasNumber, statement, "<xsl:value-of select="//dbtableparameter/parameter[@tableid=$TableID][@name='owner_subquery']/@value"/>", String.Format("A_{0}_{1}", "<xsl:value-of select="//dbtableparameter/parameter[@tableid=$TableID][@name='owner_subquery']/@value"/>", AliasNumber), "<xsl:value-of select="//dbtableparameter/parameter[@tableid=$TableID][@name='owner_match_inner']/@value"/>", "<xsl:value-of select="//dbtableparameter/parameter[@tableid=$TableID][@name='owner_match_outer']/@value"/>", "<xsl:value-of select="//dbtableparameter/parameter[@tableid=$TableID][@name='owner_match_field']/@value"/>", 1);
 </xsl:if>
 </xsl:if>
 </xsl:for-each>
