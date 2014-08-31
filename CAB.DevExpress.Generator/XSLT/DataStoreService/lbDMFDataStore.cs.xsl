@@ -178,14 +178,34 @@ namespace <xsl:value-of select="$ApplicationName"/>DataStoreService
 
             foreach (var stmt in dmlStatements)
             {
-				// Ctreate links for entities who are linked directly to the ownership entity
-                if (stmt.TableName == "anwendungen")
+                if (stmt is InsertStatement)
                 {
-                    var result_anwendungen = base.ModifyData(new [] { stmt });
+					// Ctreate links for entities who are linked directly to the ownership entity
+                    
+					switch (stmt.TableName)
+                    {
+<xsl:for-each select="dbtables/table[@anwendungenid=$ApplicationID]">
+<xsl:variable name="TableID" select="@ID"/>
+<xsl:variable name="TableName" select="@name"/>
+<xsl:for-each select="//dbtableparameter/parameter[@tableid=$TableID]">
+<xsl:if test="@name='action_link_to_owner'">
+						case "<xsl:value-of select="$TableName"/>":
+							var insert_result_<xsl:value-of select="$TableName"/> = base.ModifyData(new [] { stmt });
+							var action_link_to_owner_parentvalue_<xsl:value-of select="$TableName"/> = 1; //TODO: Implement real id gathering.
 					
-					var insertStatement_user_anwendungen = CreateInsertOwnershipEntryStatement("user_anwendungen", "userid", "anwendungenid", 1, result_anwendungen);
+							var insertStatement_<xsl:value-of select="$TableName"/> = CreateInsertOwnershipEntryStatement("<xsl:value-of select="//dbtableparameter/parameter[@tableid=$TableID][@name='action_link_to_owner']/@value"/>", "<xsl:value-of select="//dbtableparameter/parameter[@tableid=$TableID][@name='action_link_to_owner_link_parentfield']/@value"/>", "<xsl:value-of select="//dbtableparameter/parameter[@tableid=$TableID][@name='action_link_to_owner_link_field']/@value"/>", action_link_to_owner_parentvalue_<xsl:value-of select="$TableName"/>, insert_result_<xsl:value-of select="$TableName"/>);
 
-                    interceptedStatements.Add(insertStatement_user_anwendungen);
+							interceptedStatements.Add(insertStatement_<xsl:value-of select="$TableName"/>);
+
+							break;
+</xsl:if>
+</xsl:for-each>
+
+</xsl:for-each>
+                        default:
+                            interceptedStatements.Add(stmt);
+                            break;
+                    }
                 }
                 else
                 {
@@ -297,7 +317,6 @@ namespace <xsl:value-of select="$ApplicationName"/>DataStoreService
 
         private CriteriaOperator CreateSecurityFilter(JoinNode statement, ref int AliasNumber)
         {
-<xsl:if test="$ApplicationName='lbDMFManager'">
             switch (statement.TableName)
             {
 <xsl:for-each select="dbtables/table[@anwendungenid=$ApplicationID]">
@@ -317,29 +336,9 @@ namespace <xsl:value-of select="$ApplicationName"/>DataStoreService
 </xsl:for-each>
 
 </xsl:for-each>
-<!--
-                case "users":
-                    return CreateSubQueryOwnerFilter(ref AliasNumber, statement, "user_anwendungen", String.Format("A_{0}_{1}", "user_anwendungen", AliasNumber), "userid", "ID", "userid", 1);
-                case "user_anwendungen":
-                    return CreateSubQueryOwnerFilter(ref AliasNumber, statement, "users", String.Format("A_{0}_{1}", "users", AliasNumber), "ID", "anwendungenid");
-                case "anwendungen":
-                    return CreateSubQueryOwnerFilter(ref AliasNumber, statement, "user_anwendungen", String.Format("A_{0}_{1}", "user_anwendungen", AliasNumber), "anwendungenid", "ID");
-                case "formulare":
-                    return CreateSubQueryOwnerFilter(ref AliasNumber, statement, "anwendungen", String.Format("A_{0}_{1}", "anwendungen", AliasNumber), "ID", "anwendungid");
-                case "formularfields":
-                    return CreateSubQueryOwnerFilter(ref AliasNumber, statement, "formulare", String.Format("A_{0}_{1}", "formulare", AliasNumber), "ID", "formularid");
-                case "formular_parameters":
-                    return CreateSubQueryOwnerFilter(ref AliasNumber, statement, "formulare", String.Format("A_{0}_{1}", "formulare", AliasNumber), "ID", "formularid");
-                case "anwendungs_parameter":
-                    return CreateSubQueryOwnerFilter(ref AliasNumber, statement, "anwendungen", String.Format("A_{0}_{1}", "anwendungen", AliasNumber), "ID", "anwendungid");
--->
                 default:
                     return null;
-            }
-</xsl:if>
-<xsl:if test="$ApplicationName!='lbDMFManager'">
-			return null;
-</xsl:if>
+			}
         }
 
         private static SelectStatement CreateInnerSelect(JoinNode statement, 
