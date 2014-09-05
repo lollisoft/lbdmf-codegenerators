@@ -132,13 +132,33 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 
 	</xsl:when>
 	<xsl:otherwise>
-            this.gridColumn<xsl:value-of select="@name"/> = new DevExpress.XtraGrid.Columns.GridColumn();
 		<xsl:choose>
+			<xsl:when test="@dbtype='Bit'">
+            this.gridColumn<xsl:value-of select="@name"/> = new DevExpress.XtraGrid.Columns.GridColumn();
+			</xsl:when>
+			<xsl:when test="@dbtype='Float'">
+            this.gridColumn<xsl:value-of select="@name"/> = new DevExpress.XtraGrid.Columns.GridColumn();
+			</xsl:when>
+			<xsl:when test="@dbtype='Integer'">
+            this.gridColumn<xsl:value-of select="@name"/> = new DevExpress.XtraGrid.Columns.GridColumn();
+			</xsl:when>
+			<xsl:when test="@dbtype='String'">
+            this.gridColumn<xsl:value-of select="@name"/> = new DevExpress.XtraGrid.Columns.GridColumn();
+			</xsl:when>
 			<xsl:when test="@dbtype='PhoneNumber'">
-            // Phonenumber format
+            this.gridColumn<xsl:value-of select="@name"/> = new DevExpress.XtraGrid.Columns.GridColumn();
+			// Phonenumber format
 			this.repositoryItemTextEdit<xsl:value-of select="$FieldName"/> = new DevExpress.XtraEditors.Repository.RepositoryItemTextEdit();;
 			</xsl:when>
+			<xsl:when test="@dbtype='Binary'">
+            this.gridColumn<xsl:value-of select="@name"/> = new DevExpress.XtraGrid.Columns.GridColumn();
+			</xsl:when>
+			<xsl:when test="@dbtype='richtext'">
+            this.gridColumn<xsl:value-of select="@name"/> = new DevExpress.XtraGrid.Columns.GridColumn();
+			</xsl:when>
 			<xsl:otherwise>
+			// Unknown typ <xsl:value-of select="@dbtype"/>
+            //this.gridColumn<xsl:value-of select="@name"/> = new DevExpress.XtraGrid.Columns.GridColumn();
 			</xsl:otherwise>
 		</xsl:choose>
 	</xsl:otherwise>
@@ -490,7 +510,33 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 this.grid<xsl:value-of select="$FormularName"/>View.Columns.AddRange(new DevExpress.XtraGrid.Columns.GridColumn[] {this.gridColumn<xsl:value-of select="$FieldName"/>});
 	</xsl:when>
 	<xsl:otherwise>
+		<xsl:choose>
+			<xsl:when test="@dbtype='Bit'">
 this.grid<xsl:value-of select="$FormularName"/>View.Columns.AddRange(new DevExpress.XtraGrid.Columns.GridColumn[] {this.gridColumn<xsl:value-of select="$FieldName"/>});
+			</xsl:when>
+			<xsl:when test="@dbtype='Float'">
+this.grid<xsl:value-of select="$FormularName"/>View.Columns.AddRange(new DevExpress.XtraGrid.Columns.GridColumn[] {this.gridColumn<xsl:value-of select="$FieldName"/>});
+			</xsl:when>
+			<xsl:when test="@dbtype='Integer'">
+this.grid<xsl:value-of select="$FormularName"/>View.Columns.AddRange(new DevExpress.XtraGrid.Columns.GridColumn[] {this.gridColumn<xsl:value-of select="$FieldName"/>});
+			</xsl:when>
+			<xsl:when test="@dbtype='String'">
+this.grid<xsl:value-of select="$FormularName"/>View.Columns.AddRange(new DevExpress.XtraGrid.Columns.GridColumn[] {this.gridColumn<xsl:value-of select="$FieldName"/>});
+			</xsl:when>
+			<xsl:when test="@dbtype='PhoneNumber'">
+this.grid<xsl:value-of select="$FormularName"/>View.Columns.AddRange(new DevExpress.XtraGrid.Columns.GridColumn[] {this.gridColumn<xsl:value-of select="$FieldName"/>});
+			</xsl:when>
+			<xsl:when test="@dbtype='Binary'">
+this.grid<xsl:value-of select="$FormularName"/>View.Columns.AddRange(new DevExpress.XtraGrid.Columns.GridColumn[] {this.gridColumn<xsl:value-of select="$FieldName"/>});
+			</xsl:when>
+			<xsl:when test="@dbtype='richtext'">
+this.grid<xsl:value-of select="$FormularName"/>View.Columns.AddRange(new DevExpress.XtraGrid.Columns.GridColumn[] {this.gridColumn<xsl:value-of select="$FieldName"/>});
+			</xsl:when>
+			<xsl:otherwise>
+			// Unknown typ <xsl:value-of select="@dbtype"/>
+//this.grid<xsl:value-of select="$FormularName"/>View.Columns.AddRange(new DevExpress.XtraGrid.Columns.GridColumn[] {this.gridColumn<xsl:value-of select="$FieldName"/>});
+			</xsl:otherwise>
+		</xsl:choose>
 	</xsl:otherwise>
 </xsl:choose>
 </xsl:for-each>
@@ -684,6 +730,8 @@ this.grid<xsl:value-of select="$FormularName"/>View.Columns.AddRange(new DevExpr
 
 	</xsl:when>
 	<xsl:otherwise>
+		<xsl:choose>
+			<xsl:when test="@dbtype='Bit'">
             // 
             // gridColumn<xsl:value-of select="$FieldName"/>
             // 
@@ -692,10 +740,83 @@ this.grid<xsl:value-of select="$FormularName"/>View.Columns.AddRange(new DevExpr
             this.gridColumn<xsl:value-of select="$FieldName"/>.FieldName = "_<xsl:value-of select="$FieldName"/>";
             this.gridColumn<xsl:value-of select="$FieldName"/>.Visible = true;
             this.gridColumn<xsl:value-of select="$FieldName"/>.VisibleIndex = <xsl:value-of select="position()-1"/>;
-			<xsl:if test="@dbtype='PhoneNumber'">
+			</xsl:when>
+			<xsl:when test="@dbtype='Float'">
+            // 
+            // gridColumn<xsl:value-of select="$FieldName"/>
+            // 
+            this.gridColumn<xsl:value-of select="$FieldName"/>.Caption = "<xsl:value-of select="$FieldName"/>";
+            this.gridColumn<xsl:value-of select="$FieldName"/>.Name = "gridColumn<xsl:value-of select="$FieldName"/>";
+            this.gridColumn<xsl:value-of select="$FieldName"/>.FieldName = "_<xsl:value-of select="$FieldName"/>";
+            this.gridColumn<xsl:value-of select="$FieldName"/>.Visible = true;
+            this.gridColumn<xsl:value-of select="$FieldName"/>.VisibleIndex = <xsl:value-of select="position()-1"/>;
+			</xsl:when>
+			<xsl:when test="@dbtype='Integer'">
+            // 
+            // gridColumn<xsl:value-of select="$FieldName"/>
+            // 
+            this.gridColumn<xsl:value-of select="$FieldName"/>.Caption = "<xsl:value-of select="$FieldName"/>";
+            this.gridColumn<xsl:value-of select="$FieldName"/>.Name = "gridColumn<xsl:value-of select="$FieldName"/>";
+            this.gridColumn<xsl:value-of select="$FieldName"/>.FieldName = "_<xsl:value-of select="$FieldName"/>";
+            this.gridColumn<xsl:value-of select="$FieldName"/>.Visible = true;
+            this.gridColumn<xsl:value-of select="$FieldName"/>.VisibleIndex = <xsl:value-of select="position()-1"/>;
+			</xsl:when>
+			<xsl:when test="@dbtype='String'">
+            // 
+            // gridColumn<xsl:value-of select="$FieldName"/>
+            // 
+            this.gridColumn<xsl:value-of select="$FieldName"/>.Caption = "<xsl:value-of select="$FieldName"/>";
+            this.gridColumn<xsl:value-of select="$FieldName"/>.Name = "gridColumn<xsl:value-of select="$FieldName"/>";
+            this.gridColumn<xsl:value-of select="$FieldName"/>.FieldName = "_<xsl:value-of select="$FieldName"/>";
+            this.gridColumn<xsl:value-of select="$FieldName"/>.Visible = true;
+            this.gridColumn<xsl:value-of select="$FieldName"/>.VisibleIndex = <xsl:value-of select="position()-1"/>;
+			</xsl:when>
+			<xsl:when test="@dbtype='PhoneNumber'">
+            // 
+            // gridColumn<xsl:value-of select="$FieldName"/>
+            // 
+            this.gridColumn<xsl:value-of select="$FieldName"/>.Caption = "<xsl:value-of select="$FieldName"/>";
+            this.gridColumn<xsl:value-of select="$FieldName"/>.Name = "gridColumn<xsl:value-of select="$FieldName"/>";
+            this.gridColumn<xsl:value-of select="$FieldName"/>.FieldName = "_<xsl:value-of select="$FieldName"/>";
+            this.gridColumn<xsl:value-of select="$FieldName"/>.Visible = true;
+            this.gridColumn<xsl:value-of select="$FieldName"/>.VisibleIndex = <xsl:value-of select="position()-1"/>;
             // Phonenumber format
             this.gridColumn<xsl:value-of select="$FieldName"/>.ColumnEdit = this.repositoryItemTextEdit<xsl:value-of select="$FieldName"/>;
-			</xsl:if>
+			</xsl:when>
+			<xsl:when test="@dbtype='Binary'">
+            // 
+            // gridColumn<xsl:value-of select="$FieldName"/>
+            // 
+            this.gridColumn<xsl:value-of select="$FieldName"/>.Caption = "<xsl:value-of select="$FieldName"/>";
+            this.gridColumn<xsl:value-of select="$FieldName"/>.Name = "gridColumn<xsl:value-of select="$FieldName"/>";
+            this.gridColumn<xsl:value-of select="$FieldName"/>.FieldName = "_<xsl:value-of select="$FieldName"/>";
+            this.gridColumn<xsl:value-of select="$FieldName"/>.Visible = true;
+            this.gridColumn<xsl:value-of select="$FieldName"/>.VisibleIndex = <xsl:value-of select="position()-1"/>;
+			</xsl:when>
+			<xsl:when test="@dbtype='richtext'">
+            // 
+            // gridColumn<xsl:value-of select="$FieldName"/>
+            // 
+            this.gridColumn<xsl:value-of select="$FieldName"/>.Caption = "<xsl:value-of select="$FieldName"/>";
+            this.gridColumn<xsl:value-of select="$FieldName"/>.Name = "gridColumn<xsl:value-of select="$FieldName"/>";
+            this.gridColumn<xsl:value-of select="$FieldName"/>.FieldName = "_<xsl:value-of select="$FieldName"/>";
+            this.gridColumn<xsl:value-of select="$FieldName"/>.Visible = true;
+            this.gridColumn<xsl:value-of select="$FieldName"/>.VisibleIndex = <xsl:value-of select="position()-1"/>;
+			</xsl:when>
+			<xsl:otherwise>
+			// Unknown typ <xsl:value-of select="@dbtype"/>
+            // 
+            // gridColumn<xsl:value-of select="$FieldName"/>
+            //
+			/*
+            this.gridColumn<xsl:value-of select="$FieldName"/>.Caption = "<xsl:value-of select="$FieldName"/>";
+            this.gridColumn<xsl:value-of select="$FieldName"/>.Name = "gridColumn<xsl:value-of select="$FieldName"/>";
+            this.gridColumn<xsl:value-of select="$FieldName"/>.FieldName = "_<xsl:value-of select="$FieldName"/>";
+            this.gridColumn<xsl:value-of select="$FieldName"/>.Visible = true;
+            this.gridColumn<xsl:value-of select="$FieldName"/>.VisibleIndex = <xsl:value-of select="position()-1"/>;
+			*/
+			</xsl:otherwise>
+		</xsl:choose>
 	</xsl:otherwise>
 </xsl:choose>
 </xsl:for-each>
@@ -971,11 +1092,35 @@ this.grid<xsl:value-of select="$FormularName"/>View.Columns.AddRange(new DevExpr
 		//private System.Windows.Forms.BindingSource <xsl:value-of select="$FieldName"/>BindingSource;
 	</xsl:when>
 	<xsl:otherwise>
+		<xsl:choose>
+			<xsl:when test="@dbtype='Bit'">
         private DevExpress.XtraGrid.Columns.GridColumn gridColumn<xsl:value-of select="$FieldName"/>;
-			<xsl:if test="@dbtype='PhoneNumber'">
-            // Phonenumber format
+			</xsl:when>
+			<xsl:when test="@dbtype='Float'">
+        private DevExpress.XtraGrid.Columns.GridColumn gridColumn<xsl:value-of select="$FieldName"/>;
+			</xsl:when>
+			<xsl:when test="@dbtype='Integer'">
+        private DevExpress.XtraGrid.Columns.GridColumn gridColumn<xsl:value-of select="$FieldName"/>;
+			</xsl:when>
+			<xsl:when test="@dbtype='String'">
+        private DevExpress.XtraGrid.Columns.GridColumn gridColumn<xsl:value-of select="$FieldName"/>;
+			</xsl:when>
+			<xsl:when test="@dbtype='PhoneNumber'">
+        private DevExpress.XtraGrid.Columns.GridColumn gridColumn<xsl:value-of select="$FieldName"/>;
+		// Phonenumber format
         private DevExpress.XtraEditors.Repository.RepositoryItemTextEdit repositoryItemTextEdit<xsl:value-of select="$FieldName"/>;
-			</xsl:if>
+			</xsl:when>
+			<xsl:when test="@dbtype='Binary'">
+        private DevExpress.XtraGrid.Columns.GridColumn gridColumn<xsl:value-of select="$FieldName"/>;
+			</xsl:when>
+			<xsl:when test="@dbtype='richtext'">
+        private DevExpress.XtraGrid.Columns.GridColumn gridColumn<xsl:value-of select="$FieldName"/>;
+			</xsl:when>
+			<xsl:otherwise>
+		// Unknown typ <xsl:value-of select="@dbtype"/>
+        //private DevExpress.XtraGrid.Columns.GridColumn gridColumn<xsl:value-of select="$FieldName"/>;
+			</xsl:otherwise>
+		</xsl:choose>
 	</xsl:otherwise>
 </xsl:choose>
 </xsl:for-each>

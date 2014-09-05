@@ -142,6 +142,22 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
             this.text<xsl:value-of select="@name"/> = new DevExpress.XtraEditors.CheckEdit();
             this.layoutControlItem<xsl:value-of select="@name"/> = new DevExpress.XtraLayout.LayoutControlItem();
 	</xsl:when>
+	<xsl:when test="@dbtype='Float'">
+            this.text<xsl:value-of select="@name"/> = new DevExpress.XtraEditors.TextEdit();
+            this.layoutControlItem<xsl:value-of select="@name"/> = new DevExpress.XtraLayout.LayoutControlItem();
+	</xsl:when>
+	<xsl:when test="@dbtype='Integer'">
+            this.text<xsl:value-of select="@name"/> = new DevExpress.XtraEditors.TextEdit();
+            this.layoutControlItem<xsl:value-of select="@name"/> = new DevExpress.XtraLayout.LayoutControlItem();
+	</xsl:when>
+	<xsl:when test="@dbtype='String'">
+            this.text<xsl:value-of select="@name"/> = new DevExpress.XtraEditors.TextEdit();
+            this.layoutControlItem<xsl:value-of select="@name"/> = new DevExpress.XtraLayout.LayoutControlItem();
+	</xsl:when>
+	<xsl:when test="@dbtype='PhoneNumber'">
+            this.text<xsl:value-of select="@name"/> = new DevExpress.XtraEditors.TextEdit();
+            this.layoutControlItem<xsl:value-of select="@name"/> = new DevExpress.XtraLayout.LayoutControlItem();
+	</xsl:when>
 	<xsl:when test="@dbtype='Binary'">
             this.text<xsl:value-of select="@name"/> = new DevExpress.XtraEditors.MemoEdit();
             this.layoutControlItem<xsl:value-of select="@name"/> = new DevExpress.XtraLayout.LayoutControlItem();
@@ -151,9 +167,11 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
             this.layoutControlItem<xsl:value-of select="@name"/> = new DevExpress.XtraLayout.LayoutControlItem();
 	</xsl:when>
 	<xsl:otherwise>
-            this.text<xsl:value-of select="@name"/> = new DevExpress.XtraEditors.TextEdit();
-            this.layoutControlItem<xsl:value-of select="@name"/> = new DevExpress.XtraLayout.LayoutControlItem();
+			// Unknown typ <xsl:value-of select="@dbtype"/>
+            //this.text<xsl:value-of select="@name"/> = new DevExpress.XtraEditors.TextEdit();
+            //this.layoutControlItem<xsl:value-of select="@name"/> = new DevExpress.XtraLayout.LayoutControlItem();
 	</xsl:otherwise>
+	
 </xsl:choose>
 </xsl:for-each>
 
@@ -180,13 +198,40 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 	</xsl:when>
 	<xsl:otherwise>
 		<xsl:choose>
-			<xsl:when test="@dbtype!='richtext'">
+	<xsl:when test="@dbtype='Bit'">
             ((System.ComponentModel.ISupportInitialize)(this.text<xsl:value-of select="@name"/>.Properties)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.layoutControlItem<xsl:value-of select="@name"/>)).BeginInit();
-			</xsl:when>
-			<xsl:when test="@dbtype='richtext'">
+	</xsl:when>
+	<xsl:when test="@dbtype='Float'">
+            ((System.ComponentModel.ISupportInitialize)(this.text<xsl:value-of select="@name"/>.Properties)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.layoutControlItem<xsl:value-of select="@name"/>)).BeginInit();
-			</xsl:when>
+	</xsl:when>
+	<xsl:when test="@dbtype='Integer'">
+            ((System.ComponentModel.ISupportInitialize)(this.text<xsl:value-of select="@name"/>.Properties)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.layoutControlItem<xsl:value-of select="@name"/>)).BeginInit();
+	</xsl:when>
+	<xsl:when test="@dbtype='String'">
+            ((System.ComponentModel.ISupportInitialize)(this.text<xsl:value-of select="@name"/>.Properties)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.layoutControlItem<xsl:value-of select="@name"/>)).BeginInit();
+	</xsl:when>
+	<xsl:when test="@dbtype='PhoneNumber'">
+            ((System.ComponentModel.ISupportInitialize)(this.text<xsl:value-of select="@name"/>.Properties)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.layoutControlItem<xsl:value-of select="@name"/>)).BeginInit();
+	</xsl:when>
+	<xsl:when test="@dbtype='Binary'">
+            ((System.ComponentModel.ISupportInitialize)(this.text<xsl:value-of select="@name"/>.Properties)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.layoutControlItem<xsl:value-of select="@name"/>)).BeginInit();
+	</xsl:when>
+	<xsl:when test="@dbtype='richtext'">
+            ((System.ComponentModel.ISupportInitialize)(this.layoutControlItem<xsl:value-of select="@name"/>)).BeginInit();
+	</xsl:when>
+	<xsl:otherwise>
+			// Unknown typ <xsl:value-of select="@dbtype"/>
+            //((System.ComponentModel.ISupportInitialize)(this.text<xsl:value-of select="@name"/>.Properties)).BeginInit();
+            //((System.ComponentModel.ISupportInitialize)(this.layoutControlItem<xsl:value-of select="@name"/>)).BeginInit();
+	</xsl:otherwise>
+
+
 		</xsl:choose>	
 	</xsl:otherwise>
 </xsl:choose>
@@ -357,7 +402,7 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 	</xsl:when>
 	<xsl:otherwise>
 		<xsl:choose>
-			<xsl:when test="@dbtype!='richtext'">
+	<xsl:when test="@dbtype='Bit'">
             // 
             // text<xsl:value-of select="@name"/>
             // 
@@ -378,8 +423,118 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
             this.layoutControlItem<xsl:value-of select="@name"/>.Size = new System.Drawing.Size(130, 30);
             this.layoutControlItem<xsl:value-of select="@name"/>.Text = "<xsl:value-of select="@name"/>:";
             this.layoutControlItem<xsl:value-of select="@name"/>.TextSize = new System.Drawing.Size(60, 13);
-			</xsl:when>
-			<xsl:when test="@dbtype='richtext'">
+	</xsl:when>
+	<xsl:when test="@dbtype='Float'">
+            // 
+            // text<xsl:value-of select="@name"/>
+            // 
+            this.text<xsl:value-of select="@name"/>.DataBindings.Add(new System.Windows.Forms.Binding("EditValue", this.<xsl:value-of select="$FormularName"/>BindingSource, "_<xsl:value-of select="@name"/>", true));
+            this.text<xsl:value-of select="@name"/>.Location = new System.Drawing.Point(64, <xsl:value-of select="position()*30+40"/>);
+            this.text<xsl:value-of select="@name"/>.Name = "text<xsl:value-of select="@name"/>";
+            this.text<xsl:value-of select="@name"/>.Size = new System.Drawing.Size(122, <xsl:value-of select="position()*30+40"/>);
+            this.text<xsl:value-of select="@name"/>.StyleController = this.layoutControl1;
+            this.text<xsl:value-of select="@name"/>.TabIndex = <xsl:value-of select="position()"/>;
+            // 
+            // layoutControlItem<xsl:value-of select="@name"/>
+            // 
+            this.layoutControlItem<xsl:value-of select="@name"/>.Control = this.text<xsl:value-of select="@name"/>;
+            this.layoutControlItem<xsl:value-of select="@name"/>.CustomizationFormText = "<xsl:value-of select="@name"/>";
+            this.layoutControlItem<xsl:value-of select="@name"/>.Location = new System.Drawing.Point(64, <xsl:value-of select="position()*30+40"/>);
+            this.layoutControlItem<xsl:value-of select="@name"/>.Name = "<xsl:value-of select="@name"/>";
+            this.layoutControlItem<xsl:value-of select="@name"/>.Padding = new DevExpress.XtraLayout.Utils.Padding(5, 5, 5, 5);
+            this.layoutControlItem<xsl:value-of select="@name"/>.Size = new System.Drawing.Size(130, 30);
+            this.layoutControlItem<xsl:value-of select="@name"/>.Text = "<xsl:value-of select="@name"/>:";
+            this.layoutControlItem<xsl:value-of select="@name"/>.TextSize = new System.Drawing.Size(60, 13);
+	</xsl:when>
+	<xsl:when test="@dbtype='Integer'">
+            // 
+            // text<xsl:value-of select="@name"/>
+            // 
+            this.text<xsl:value-of select="@name"/>.DataBindings.Add(new System.Windows.Forms.Binding("EditValue", this.<xsl:value-of select="$FormularName"/>BindingSource, "_<xsl:value-of select="@name"/>", true));
+            this.text<xsl:value-of select="@name"/>.Location = new System.Drawing.Point(64, <xsl:value-of select="position()*30+40"/>);
+            this.text<xsl:value-of select="@name"/>.Name = "text<xsl:value-of select="@name"/>";
+            this.text<xsl:value-of select="@name"/>.Size = new System.Drawing.Size(122, <xsl:value-of select="position()*30+40"/>);
+            this.text<xsl:value-of select="@name"/>.StyleController = this.layoutControl1;
+            this.text<xsl:value-of select="@name"/>.TabIndex = <xsl:value-of select="position()"/>;
+            // 
+            // layoutControlItem<xsl:value-of select="@name"/>
+            // 
+            this.layoutControlItem<xsl:value-of select="@name"/>.Control = this.text<xsl:value-of select="@name"/>;
+            this.layoutControlItem<xsl:value-of select="@name"/>.CustomizationFormText = "<xsl:value-of select="@name"/>";
+            this.layoutControlItem<xsl:value-of select="@name"/>.Location = new System.Drawing.Point(64, <xsl:value-of select="position()*30+40"/>);
+            this.layoutControlItem<xsl:value-of select="@name"/>.Name = "<xsl:value-of select="@name"/>";
+            this.layoutControlItem<xsl:value-of select="@name"/>.Padding = new DevExpress.XtraLayout.Utils.Padding(5, 5, 5, 5);
+            this.layoutControlItem<xsl:value-of select="@name"/>.Size = new System.Drawing.Size(130, 30);
+            this.layoutControlItem<xsl:value-of select="@name"/>.Text = "<xsl:value-of select="@name"/>:";
+            this.layoutControlItem<xsl:value-of select="@name"/>.TextSize = new System.Drawing.Size(60, 13);
+	</xsl:when>
+	<xsl:when test="@dbtype='String'">
+            // 
+            // text<xsl:value-of select="@name"/>
+            // 
+            this.text<xsl:value-of select="@name"/>.DataBindings.Add(new System.Windows.Forms.Binding("EditValue", this.<xsl:value-of select="$FormularName"/>BindingSource, "_<xsl:value-of select="@name"/>", true));
+            this.text<xsl:value-of select="@name"/>.Location = new System.Drawing.Point(64, <xsl:value-of select="position()*30+40"/>);
+            this.text<xsl:value-of select="@name"/>.Name = "text<xsl:value-of select="@name"/>";
+            this.text<xsl:value-of select="@name"/>.Size = new System.Drawing.Size(122, <xsl:value-of select="position()*30+40"/>);
+            this.text<xsl:value-of select="@name"/>.StyleController = this.layoutControl1;
+            this.text<xsl:value-of select="@name"/>.TabIndex = <xsl:value-of select="position()"/>;
+            // 
+            // layoutControlItem<xsl:value-of select="@name"/>
+            // 
+            this.layoutControlItem<xsl:value-of select="@name"/>.Control = this.text<xsl:value-of select="@name"/>;
+            this.layoutControlItem<xsl:value-of select="@name"/>.CustomizationFormText = "<xsl:value-of select="@name"/>";
+            this.layoutControlItem<xsl:value-of select="@name"/>.Location = new System.Drawing.Point(64, <xsl:value-of select="position()*30+40"/>);
+            this.layoutControlItem<xsl:value-of select="@name"/>.Name = "<xsl:value-of select="@name"/>";
+            this.layoutControlItem<xsl:value-of select="@name"/>.Padding = new DevExpress.XtraLayout.Utils.Padding(5, 5, 5, 5);
+            this.layoutControlItem<xsl:value-of select="@name"/>.Size = new System.Drawing.Size(130, 30);
+            this.layoutControlItem<xsl:value-of select="@name"/>.Text = "<xsl:value-of select="@name"/>:";
+            this.layoutControlItem<xsl:value-of select="@name"/>.TextSize = new System.Drawing.Size(60, 13);
+	</xsl:when>
+	<xsl:when test="@dbtype='PhoneNumber'">
+            // 
+            // text<xsl:value-of select="@name"/>
+            // 
+            this.text<xsl:value-of select="@name"/>.DataBindings.Add(new System.Windows.Forms.Binding("EditValue", this.<xsl:value-of select="$FormularName"/>BindingSource, "_<xsl:value-of select="@name"/>", true));
+            this.text<xsl:value-of select="@name"/>.Location = new System.Drawing.Point(64, <xsl:value-of select="position()*30+40"/>);
+            this.text<xsl:value-of select="@name"/>.Name = "text<xsl:value-of select="@name"/>";
+            this.text<xsl:value-of select="@name"/>.Size = new System.Drawing.Size(122, <xsl:value-of select="position()*30+40"/>);
+            this.text<xsl:value-of select="@name"/>.StyleController = this.layoutControl1;
+            this.text<xsl:value-of select="@name"/>.TabIndex = <xsl:value-of select="position()"/>;
+            // 
+            // layoutControlItem<xsl:value-of select="@name"/>
+            // 
+            this.layoutControlItem<xsl:value-of select="@name"/>.Control = this.text<xsl:value-of select="@name"/>;
+            this.layoutControlItem<xsl:value-of select="@name"/>.CustomizationFormText = "<xsl:value-of select="@name"/>";
+            this.layoutControlItem<xsl:value-of select="@name"/>.Location = new System.Drawing.Point(64, <xsl:value-of select="position()*30+40"/>);
+            this.layoutControlItem<xsl:value-of select="@name"/>.Name = "<xsl:value-of select="@name"/>";
+            this.layoutControlItem<xsl:value-of select="@name"/>.Padding = new DevExpress.XtraLayout.Utils.Padding(5, 5, 5, 5);
+            this.layoutControlItem<xsl:value-of select="@name"/>.Size = new System.Drawing.Size(130, 30);
+            this.layoutControlItem<xsl:value-of select="@name"/>.Text = "<xsl:value-of select="@name"/>:";
+            this.layoutControlItem<xsl:value-of select="@name"/>.TextSize = new System.Drawing.Size(60, 13);
+	</xsl:when>
+	<xsl:when test="@dbtype='Binary'">
+            // 
+            // text<xsl:value-of select="@name"/>
+            // 
+            this.text<xsl:value-of select="@name"/>.DataBindings.Add(new System.Windows.Forms.Binding("EditValue", this.<xsl:value-of select="$FormularName"/>BindingSource, "_<xsl:value-of select="@name"/>", true));
+            this.text<xsl:value-of select="@name"/>.Location = new System.Drawing.Point(64, <xsl:value-of select="position()*30+40"/>);
+            this.text<xsl:value-of select="@name"/>.Name = "text<xsl:value-of select="@name"/>";
+            this.text<xsl:value-of select="@name"/>.Size = new System.Drawing.Size(122, <xsl:value-of select="position()*30+40"/>);
+            this.text<xsl:value-of select="@name"/>.StyleController = this.layoutControl1;
+            this.text<xsl:value-of select="@name"/>.TabIndex = <xsl:value-of select="position()"/>;
+            // 
+            // layoutControlItem<xsl:value-of select="@name"/>
+            // 
+            this.layoutControlItem<xsl:value-of select="@name"/>.Control = this.text<xsl:value-of select="@name"/>;
+            this.layoutControlItem<xsl:value-of select="@name"/>.CustomizationFormText = "<xsl:value-of select="@name"/>";
+            this.layoutControlItem<xsl:value-of select="@name"/>.Location = new System.Drawing.Point(64, <xsl:value-of select="position()*30+40"/>);
+            this.layoutControlItem<xsl:value-of select="@name"/>.Name = "<xsl:value-of select="@name"/>";
+            this.layoutControlItem<xsl:value-of select="@name"/>.Padding = new DevExpress.XtraLayout.Utils.Padding(5, 5, 5, 5);
+            this.layoutControlItem<xsl:value-of select="@name"/>.Size = new System.Drawing.Size(130, 30);
+            this.layoutControlItem<xsl:value-of select="@name"/>.Text = "<xsl:value-of select="@name"/>:";
+            this.layoutControlItem<xsl:value-of select="@name"/>.TextSize = new System.Drawing.Size(60, 13);
+	</xsl:when>
+	<xsl:when test="@dbtype='richtext'">
             // 
             // rich<xsl:value-of select="@name"/>
             // 
@@ -402,6 +557,37 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
             this.layoutControlItem<xsl:value-of select="@name"/>.Size = new System.Drawing.Size(130, 30);
             this.layoutControlItem<xsl:value-of select="@name"/>.Text = "<xsl:value-of select="@name"/>:";
             this.layoutControlItem<xsl:value-of select="@name"/>.TextSize = new System.Drawing.Size(60, 13);
+	</xsl:when>
+	<xsl:otherwise>
+			// Unknown typ <xsl:value-of select="@dbtype"/>
+            // 
+            // text<xsl:value-of select="@name"/>
+            //
+			/*
+            this.text<xsl:value-of select="@name"/>.DataBindings.Add(new System.Windows.Forms.Binding("EditValue", this.<xsl:value-of select="$FormularName"/>BindingSource, "_<xsl:value-of select="@name"/>", true));
+            this.text<xsl:value-of select="@name"/>.Location = new System.Drawing.Point(64, <xsl:value-of select="position()*30+40"/>);
+            this.text<xsl:value-of select="@name"/>.Name = "text<xsl:value-of select="@name"/>";
+            this.text<xsl:value-of select="@name"/>.Size = new System.Drawing.Size(122, <xsl:value-of select="position()*30+40"/>);
+            this.text<xsl:value-of select="@name"/>.StyleController = this.layoutControl1;
+            this.text<xsl:value-of select="@name"/>.TabIndex = <xsl:value-of select="position()"/>;
+            */
+			// 
+            // layoutControlItem<xsl:value-of select="@name"/>
+            //
+			/*
+            this.layoutControlItem<xsl:value-of select="@name"/>.Control = this.text<xsl:value-of select="@name"/>;
+            this.layoutControlItem<xsl:value-of select="@name"/>.CustomizationFormText = "<xsl:value-of select="@name"/>";
+            this.layoutControlItem<xsl:value-of select="@name"/>.Location = new System.Drawing.Point(64, <xsl:value-of select="position()*30+40"/>);
+            this.layoutControlItem<xsl:value-of select="@name"/>.Name = "<xsl:value-of select="@name"/>";
+            this.layoutControlItem<xsl:value-of select="@name"/>.Padding = new DevExpress.XtraLayout.Utils.Padding(5, 5, 5, 5);
+            this.layoutControlItem<xsl:value-of select="@name"/>.Size = new System.Drawing.Size(130, 30);
+            this.layoutControlItem<xsl:value-of select="@name"/>.Text = "<xsl:value-of select="@name"/>:";
+            this.layoutControlItem<xsl:value-of select="@name"/>.TextSize = new System.Drawing.Size(60, 13);
+			*/
+	</xsl:otherwise>
+	<xsl:when test="@dbtype!='richtext'">
+			</xsl:when>
+			<xsl:when test="@dbtype='richtext'">
 			</xsl:when>
 		</xsl:choose>
 	</xsl:otherwise>
@@ -421,7 +607,33 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 			this.layoutControlItem<xsl:value-of select="@name"/>,
 	</xsl:when>
 	<xsl:otherwise>
+<xsl:choose>
+	<xsl:when test="@dbtype='Bit'">
 			this.layoutControlItem<xsl:value-of select="@name"/>,
+	</xsl:when>
+	<xsl:when test="@dbtype='Float'">
+			this.layoutControlItem<xsl:value-of select="@name"/>,
+	</xsl:when>
+	<xsl:when test="@dbtype='Integer'">
+			this.layoutControlItem<xsl:value-of select="@name"/>,
+	</xsl:when>
+	<xsl:when test="@dbtype='String'">
+			this.layoutControlItem<xsl:value-of select="@name"/>,
+	</xsl:when>
+	<xsl:when test="@dbtype='PhoneNumber'">
+			this.layoutControlItem<xsl:value-of select="@name"/>,
+	</xsl:when>
+	<xsl:when test="@dbtype='Binary'">
+			this.layoutControlItem<xsl:value-of select="@name"/>,
+	</xsl:when>
+	<xsl:when test="@dbtype='richtext'">
+			this.layoutControlItem<xsl:value-of select="@name"/>,
+	</xsl:when>
+	<xsl:otherwise>
+	// Unknown typ <xsl:value-of select="@dbtype"/>
+			//this.layoutControlItem<xsl:value-of select="@name"/>,
+	</xsl:otherwise>
+</xsl:choose>
 	</xsl:otherwise>
 </xsl:choose>
 </xsl:for-each>
@@ -436,12 +648,38 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
             this.layoutControl1.Controls.Add(this.gridLookUpEdit<xsl:value-of select="@name"/>);
 	</xsl:when>
 	<xsl:otherwise>
+<xsl:choose>
+	<xsl:when test="@dbtype='Bit'">
+            this.layoutControl1.Controls.Add(this.text<xsl:value-of select="@name"/>);
+	</xsl:when>
+	<xsl:when test="@dbtype='Float'">
+            this.layoutControl1.Controls.Add(this.text<xsl:value-of select="@name"/>);
+	</xsl:when>
+	<xsl:when test="@dbtype='Integer'">
+            this.layoutControl1.Controls.Add(this.text<xsl:value-of select="@name"/>);
+	</xsl:when>
+	<xsl:when test="@dbtype='String'">
+            this.layoutControl1.Controls.Add(this.text<xsl:value-of select="@name"/>);
+	</xsl:when>
+	<xsl:when test="@dbtype='PhoneNumber'">
+            this.layoutControl1.Controls.Add(this.text<xsl:value-of select="@name"/>);
+	</xsl:when>
+	<xsl:when test="@dbtype='Binary'">
+            this.layoutControl1.Controls.Add(this.text<xsl:value-of select="@name"/>);
+	</xsl:when>
+	<xsl:when test="@dbtype='richtext'">
+            this.layoutControl1.Controls.Add(this.rich<xsl:value-of select="@name"/>);
+	</xsl:when>
+	<xsl:otherwise>
+			// Unknown typ <xsl:value-of select="@dbtype"/>
+            //this.layoutControl1.Controls.Add(this.text<xsl:value-of select="@name"/>);
+	</xsl:otherwise>
+</xsl:choose>
+
 		<xsl:choose>
 			<xsl:when test="@dbtype!='richtext'">
-            this.layoutControl1.Controls.Add(this.text<xsl:value-of select="@name"/>);
 			</xsl:when>
 			<xsl:when test="@dbtype='richtext'">
-            this.layoutControl1.Controls.Add(this.rich<xsl:value-of select="@name"/>);
 			</xsl:when>
 		</xsl:choose>
 	</xsl:otherwise>
@@ -511,15 +749,40 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
             ((System.ComponentModel.ISupportInitialize)(this.layoutControlItem<xsl:value-of select="@name"/>)).EndInit();
 	</xsl:when>
 	<xsl:otherwise>
-		<xsl:choose>
-			<xsl:when test="@dbtype!='richtext'">
+<xsl:choose>
+	<xsl:when test="@dbtype='Bit'">
             ((System.ComponentModel.ISupportInitialize)(this.text<xsl:value-of select="@name"/>.Properties)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.layoutControlItem<xsl:value-of select="@name"/>)).EndInit();
-			</xsl:when>
-			<xsl:when test="@dbtype='richtext'">
+	</xsl:when>
+	<xsl:when test="@dbtype='Float'">
+            ((System.ComponentModel.ISupportInitialize)(this.text<xsl:value-of select="@name"/>.Properties)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.layoutControlItem<xsl:value-of select="@name"/>)).EndInit();
-			</xsl:when>
-		</xsl:choose>	
+	</xsl:when>
+	<xsl:when test="@dbtype='Integer'">
+            ((System.ComponentModel.ISupportInitialize)(this.text<xsl:value-of select="@name"/>.Properties)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.layoutControlItem<xsl:value-of select="@name"/>)).EndInit();
+	</xsl:when>
+	<xsl:when test="@dbtype='String'">
+            ((System.ComponentModel.ISupportInitialize)(this.text<xsl:value-of select="@name"/>.Properties)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.layoutControlItem<xsl:value-of select="@name"/>)).EndInit();
+	</xsl:when>
+	<xsl:when test="@dbtype='PhoneNumber'">
+            ((System.ComponentModel.ISupportInitialize)(this.text<xsl:value-of select="@name"/>.Properties)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.layoutControlItem<xsl:value-of select="@name"/>)).EndInit();
+	</xsl:when>
+	<xsl:when test="@dbtype='Binary'">
+            ((System.ComponentModel.ISupportInitialize)(this.text<xsl:value-of select="@name"/>.Properties)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.layoutControlItem<xsl:value-of select="@name"/>)).EndInit();
+	</xsl:when>
+	<xsl:when test="@dbtype='richtext'">
+            ((System.ComponentModel.ISupportInitialize)(this.layoutControlItem<xsl:value-of select="@name"/>)).EndInit();
+	</xsl:when>
+	<xsl:otherwise>
+			// Unknown typ <xsl:value-of select="@dbtype"/>
+            //((System.ComponentModel.ISupportInitialize)(this.text<xsl:value-of select="@name"/>.Properties)).EndInit();
+            //((System.ComponentModel.ISupportInitialize)(this.layoutControlItem<xsl:value-of select="@name"/>)).EndInit();
+	</xsl:otherwise>
+</xsl:choose>
 	</xsl:otherwise>
 </xsl:choose>
 </xsl:for-each>
