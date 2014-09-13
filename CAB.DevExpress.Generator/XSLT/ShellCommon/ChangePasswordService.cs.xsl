@@ -45,10 +45,14 @@ lbDMF - Distributed Multiplatform Framework
 <xsl:param name="DevExpressVersion"/><xsl:param name="USE_XPO"/><xsl:param name="DB_ENGINE"/>using DevExpress.XtraEditors;
 using lbDMFManagerSecurity;
 using StsServiceInterfaces;
+using Microsoft.Practices.CompositeUI;
+using Microsoft.Practices.ObjectBuilder;
 using System;
 using System.Collections.Generic;
 using System.Configuration;
 using System.Linq;
+using System.Runtime.InteropServices;
+using System.Security;
 using System.Security.Cryptography.X509Certificates;
 using System.ServiceModel;
 using System.ServiceModel.Description;
@@ -59,6 +63,29 @@ namespace ShellCommon
 {
     public class ChangePasswordService : IChangePasswordService
     {
+        private readonly WorkItem workItem;
+
+        [InjectionConstructor]
+        public ChangePasswordService([ServiceDependency] WorkItem workItem)
+		{
+			this.workItem = workItem;
+        }
+
+
+		protected string convertToUNSecureString(SecureString secstrPassword)
+        {
+            IntPtr unmanagedString = IntPtr.Zero;
+            try
+            {
+                unmanagedString = Marshal.SecureStringToGlobalAllocUnicode(secstrPassword);
+                return Marshal.PtrToStringUni(unmanagedString);
+            }
+            finally
+            {
+                Marshal.ZeroFreeGlobalAllocUnicode(unmanagedString);
+            }
+        }
+		
         protected static X509CertificateValidationMode SetCertificateValidationMode(string X509CertificateValidationMode)
         {
             X509CertificateValidationMode mode = System.ServiceModel.Security.X509CertificateValidationMode.ChainTrust;
@@ -110,8 +137,12 @@ namespace ShellCommon
                     if (LocalMachine_My_BySubject_ClientCertificate != null &amp;&amp; LocalMachine_My_BySubject_ClientCertificate != "")
                         credentialBehaviour.ClientCertificate.SetCertificate(StoreLocation.LocalMachine, StoreName.My, X509FindType.FindBySubjectName, LocalMachine_My_BySubject_ClientCertificate); //"cloud.lollisoft.de");
                     
-                    serviceFactory.Credentials.UserName.UserName = "admin";
-                    serviceFactory.Credentials.UserName.Password = "Ko$rFu%n";
+                    ISecureCredentials cred = workItem.Services.Get&lt;ISecureCredentials&gt;(true);
+
+                    string password = convertToUNSecureString(cred.Password);
+
+                    serviceFactory.Credentials.UserName.UserName = cred.UserName;
+                    serviceFactory.Credentials.UserName.Password = password;
 
                     IUserProfileService profileService = serviceFactory.CreateChannel();
 
