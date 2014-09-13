@@ -48,6 +48,7 @@ namespace StsServiceHost
 {
     public partial class StsService : ServiceBase
     {
+        ServiceHost userProfileServiceHost;
         ServiceHost serviceHost;
         public StsService()
         {
@@ -98,12 +99,18 @@ namespace StsServiceHost
 
             serviceHost = new ServiceHost(typeof(SecurityTokenService));
             serviceHost.Open();
-        }
+
+            userProfileServiceHost = new ServiceHost(typeof(UserProfileService));
+            userProfileServiceHost.Open();
+		}
 
         protected override void OnStop()
         {
             if (serviceHost != null)
                 serviceHost.Close();
+				
+            if (userProfileServiceHost != null)
+                userProfileServiceHost.Close();
         }
     }
 }

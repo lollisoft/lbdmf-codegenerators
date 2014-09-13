@@ -116,6 +116,10 @@ lbDMF - Distributed Multiplatform Framework
     &lt;/None&gt;
   &lt;/ItemGroup&gt;
   &lt;ItemGroup&gt;
+    &lt;ProjectReference Include="..\StsServiceInterfaces\StsServiceInterfaces.csproj"&gt;
+      &lt;Project&gt;{ff1a3b50-3ba1-4a71-8f6b-5012b3e91f85}&lt;/Project&gt;
+      &lt;Name&gt;StsServiceInterfaces&lt;/Name&gt;
+    &lt;/ProjectReference&gt;
     &lt;ProjectReference Include="..\StsService\StsService.csproj"&gt;
       &lt;Project&gt;{08b88b05-85cf-407e-9c70-de8bddfdf4e8}&lt;/Project&gt;
       &lt;Name&gt;StsService&lt;/Name&gt;

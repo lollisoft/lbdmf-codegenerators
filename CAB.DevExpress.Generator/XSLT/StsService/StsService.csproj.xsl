@@ -103,6 +103,9 @@ lbDMF - Distributed Multiplatform Framework
     &lt;Compile Include="STSUserNameValidator.cs" /&gt;
   &lt;/ItemGroup&gt;
   &lt;ItemGroup&gt;
+    &lt;Compile Include="UserProfileService.cs" /&gt;
+  &lt;/ItemGroup&gt;
+  &lt;ItemGroup&gt;
     &lt;EmbeddedResource Include="Properties\Resources.resx"&gt;
       &lt;Generator&gt;PublicResXFileCodeGenerator&lt;/Generator&gt;
       &lt;LastGenOutput&gt;Resources.Designer.cs&lt;/LastGenOutput&gt;
@@ -113,6 +116,10 @@ lbDMF - Distributed Multiplatform Framework
     &lt;ProjectReference Include="..\StsSecurity\StsSecurity.csproj"&gt;
       &lt;Project&gt;{922a3f5d-253a-4944-83cd-af72aa943fe9}&lt;/Project&gt;
       &lt;Name&gt;StsSecurity&lt;/Name&gt;
+    &lt;/ProjectReference&gt;
+    &lt;ProjectReference Include="..\StsServiceInterfaces\StsServiceInterfaces.csproj"&gt;
+      &lt;Project&gt;{ff1a3b50-3ba1-4a71-8f6b-5012b3e91f85}&lt;/Project&gt;
+      &lt;Name&gt;StsServiceInterfaces&lt;/Name&gt;
     &lt;/ProjectReference&gt;
   &lt;/ItemGroup&gt;
   &lt;Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" /&gt;

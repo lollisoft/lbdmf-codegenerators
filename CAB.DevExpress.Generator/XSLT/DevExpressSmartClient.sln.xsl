@@ -36,8 +36,10 @@ lbDMF - Distributed Multiplatform Framework
 # Visual Studio 2008
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Shell", "Shell\Shell.csproj", "{62B89443-7C08-4753-9C43-F53DABF7549D}"
 	ProjectSection(ProjectDependencies) = postProject
+		{5461523C-4DCE-4672-BC72-7F0C99501F43} = {5461523C-4DCE-4672-BC72-7F0C99501F43}
 		{5461523C-4DCE-4672-BC72-7F0C99501F44} = {5461523C-4DCE-4672-BC72-7F0C99501F44}
 		{D054E6A8-4358-4899-90AF-D0EBC3159B61} = {D054E6A8-4358-4899-90AF-D0EBC3159B61}
+		{F5E262B3-2535-4579-B2A6-3FC5BD45EABB} = {F5E262B3-2535-4579-B2A6-3FC5BD45EABB}
 	EndProjectSection
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ShellCommon", "ShellCommon\ShellCommon.csproj", "{D054E6A8-4358-4899-90AF-D0EBC3159B61}"
@@ -58,6 +60,9 @@ EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "<xsl:value-of select="$ApplicationName"/>Common", "Common\<xsl:value-of select="$ApplicationName"/>Common.csproj", "{5461523C-4DCE-4672-BC72-7F0C99501F43}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "<xsl:value-of select="$ApplicationName"/>Module", "Module\Module.csproj", "{F5E262B3-2535-4579-B2A6-3FC5BD45EABB}"
+	ProjectSection(ProjectDependencies) = postProject
+		{D054E6A8-4358-4899-90AF-D0EBC3159B61} = {D054E6A8-4358-4899-90AF-D0EBC3159B61}
+	EndProjectSection
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "<xsl:value-of select="$ApplicationName"/>DataStoreService", "DataStoreService\<xsl:value-of select="$ApplicationName"/>DataStoreService.csproj", "{943A8233-7603-4970-AD13-FB46866718E5}"
 	ProjectSection(ProjectDependencies) = postProject

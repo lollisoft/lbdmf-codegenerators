@@ -49,6 +49,8 @@ Project("{930C7802-8A8C-48F9-8165-68863BCCD9DD}") = "StsServiceSetup", "StsServi
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "StsServiceSecurity", "StsServiceSecurity\StsSecurity.csproj", "{922A3F5D-253A-4944-83CD-AF72AA943FE9}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "StsServiceInterfaces", "StsServiceInterfaces\StsServiceInterfaces.csproj", "{FF1A3B50-3BA1-4A71-8F6B-5012B3E91F85}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -99,6 +101,16 @@ Global
 		{922A3F5D-253A-4944-83CD-AF72AA943FE9}.Release|Mixed Platforms.ActiveCfg = Release|Any CPU
 		{922A3F5D-253A-4944-83CD-AF72AA943FE9}.Release|Mixed Platforms.Build.0 = Release|Any CPU
 		{922A3F5D-253A-4944-83CD-AF72AA943FE9}.Release|x86.ActiveCfg = Release|Any CPU
+		{FF1A3B50-3BA1-4A71-8F6B-5012B3E91F85}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{FF1A3B50-3BA1-4A71-8F6B-5012B3E91F85}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{FF1A3B50-3BA1-4A71-8F6B-5012B3E91F85}.Debug|Mixed Platforms.ActiveCfg = Debug|Any CPU
+		{FF1A3B50-3BA1-4A71-8F6B-5012B3E91F85}.Debug|Mixed Platforms.Build.0 = Debug|Any CPU
+		{FF1A3B50-3BA1-4A71-8F6B-5012B3E91F85}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{FF1A3B50-3BA1-4A71-8F6B-5012B3E91F85}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{FF1A3B50-3BA1-4A71-8F6B-5012B3E91F85}.Release|Any CPU.Build.0 = Release|Any CPU
+		{FF1A3B50-3BA1-4A71-8F6B-5012B3E91F85}.Release|Mixed Platforms.ActiveCfg = Release|Any CPU
+		{FF1A3B50-3BA1-4A71-8F6B-5012B3E91F85}.Release|Mixed Platforms.Build.0 = Release|Any CPU
+		{FF1A3B50-3BA1-4A71-8F6B-5012B3E91F85}.Release|x86.ActiveCfg = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

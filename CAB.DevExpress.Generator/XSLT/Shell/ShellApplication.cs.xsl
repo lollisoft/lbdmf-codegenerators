@@ -174,6 +174,9 @@ namespace <xsl:value-of select="$ApplicationName"/>Shell
 
                 RootWorkItem.Services.Add&lt;IDesignCollaboration&gt;(designCollaboration);
 
+                ChangePasswordService changePasswordService = new ChangePasswordService();
+
+                RootWorkItem.Services.Add&lt;IChangePasswordService&gt;(changePasswordService);
 			}
             catch (Exception e)
             {
