@@ -76,10 +76,18 @@ lbDMF - Distributed Multiplatform Framework
   &lt;ItemGroup&gt;
     &lt;Reference Include="DevExpress.XtraEditors.<xsl:value-of select="$DevExpressFileVersion"/>, Version=<xsl:value-of select="$DevExpressVersion"/>, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" /&gt;
     &lt;Reference Include="DevExpress.Utils.<xsl:value-of select="$DevExpressFileVersion"/>, Version=<xsl:value-of select="$DevExpressVersion"/>, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" /&gt;
+    &lt;Reference Include="Microsoft.Practices.ObjectBuilder, Version=1.0.51206.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL"&gt;
+      &lt;SpecificVersion&gt;False&lt;/SpecificVersion&gt;
+      &lt;HintPath&gt;..\..\..\Lib\Microsoft.Practices.ObjectBuilder.dll&lt;/HintPath&gt;
+    &lt;/Reference&gt;
     &lt;Reference Include="StsServiceInterfaces, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL"&gt;
       &lt;SpecificVersion&gt;False&lt;/SpecificVersion&gt;
       &lt;HintPath&gt;..\bin\StsServiceInterfaces.dll&lt;/HintPath&gt;
     &lt;/Reference&gt;
+    &lt;ProjectReference Include="..\..\..\Blocks\CAB\CS\Source\CompositeUI\CompositeUI.csproj"&gt;
+      &lt;Project&gt;{C478E40B-A05E-4C69-9AB3-7A3BB374243F}&lt;/Project&gt;
+      &lt;Name&gt;CompositeUI&lt;/Name&gt;
+    &lt;/ProjectReference&gt;
     &lt;Reference Include="System" /&gt;
     &lt;Reference Include="System.Core" /&gt;
     &lt;Reference Include="System.Drawing" /&gt;
