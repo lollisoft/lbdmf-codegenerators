@@ -89,6 +89,7 @@ using DevExpress.XtraEditors;
 using <xsl:value-of select="$ApplicationName"/>Module.Reports;
 using DevExpress.XtraReports.UI;
 using System.IO;
+using ShellCommon;
 
 namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-of select="$ApplicationName"/>
 {
@@ -455,6 +456,13 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
             workItem.Show(contentWorkspace);
         }
 </xsl:for-each>
+
+        [CommandHandler(CommandNames.ChangePassword)]
+        public void OnChangePassword(object sender, EventArgs e)
+        {
+            IChangePasswordService changePasswordService = RootWorkItem.Services.Get&lt;IChangePasswordService&gt;(true);
+            changePasswordService.ChangePassword();
+        }
 
 		[CommandHandler(CommandNames.HelpAbout)]
 		public void OnHelpAbout(object sender, EventArgs e)

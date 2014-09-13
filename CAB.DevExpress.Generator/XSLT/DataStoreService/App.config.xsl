@@ -32,7 +32,7 @@ lbDMF - Distributed Multiplatform Framework
 <xsl:import href="../exsl.xsl"/>
 
 <xsl:template name="ServiceApp.config">
-<xsl:param name="ApplicationID"/><xsl:param name="ApplicationName"/><xsl:param name="DataStoreBaseAddress"/>&lt;?xml version="1.0" encoding="utf-8" ?&gt;
+<xsl:param name="ApplicationID"/><xsl:param name="ApplicationName"/><xsl:param name="DataStoreBaseAddress"/><xsl:param name="ServiceCertFingerPrint"/>&lt;?xml version="1.0" encoding="utf-8" ?&gt;
 &lt;configuration&gt;
   
 &lt;system.diagnostics&gt;
@@ -78,7 +78,7 @@ lbDMF - Distributed Multiplatform Framework
     &lt;add key="IncludeExceptionDetailInFaults" value="false"/&gt;
     &lt;add key="CertLoc" value="LocalComputer"/&gt;
     &lt;add key="CertGroup" value="My"/&gt;
-    &lt;add key="Fingerprint" value="25 48 30 8a 11 01 e2 77 7b 5e f2 77 83 53 51 6a 72 2d d6 4e"/&gt;
+    &lt;add key="Fingerprint" value="<xsl:value-of select="$ServiceCertFingerPrint"/>"/&gt;
   &lt;/appSettings&gt;
 
   &lt;startup useLegacyV2RuntimeActivationPolicy="true"&gt;
@@ -149,8 +149,7 @@ lbDMF - Distributed Multiplatform Framework
             --&gt;
             &lt;issuedTokenAuthentication allowUntrustedRsaIssuers="true" audienceUriMode="Always" revocationMode="NoCheck" certificateValidationMode="None"&gt;
               &lt;knownCertificates&gt;
-                &lt;add storeLocation="LocalMachine" storeName="My" findValue="25 48 30 8a 11 01 e2 77 7b 5e f2 77 83 53 51 6a 72 2d d6 4e" x509FindType="FindByThumbprint"/&gt;
-                &lt;add storeLocation="LocalMachine" storeName="My" findValue="25 48 30 8a 11 01 e2 77 7b 5e f2 77 83 53 51 6a 72 2d d6 4e" x509FindType="FindByThumbprint"/&gt;
+                &lt;add storeLocation="LocalMachine" storeName="My" findValue="<xsl:value-of select="$ServiceCertFingerPrint"/>" x509FindType="FindByThumbprint"/&gt;
               &lt;/knownCertificates&gt;
 
               &lt;allowedAudienceUris&gt;

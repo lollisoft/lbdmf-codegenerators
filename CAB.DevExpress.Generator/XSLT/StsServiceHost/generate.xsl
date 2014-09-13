@@ -45,7 +45,7 @@ lbDMF - Distributed Multiplatform Framework
 <xsl:import href="StsService.Designer.cs.xsl"/>
 
 <xsl:template name="generate.sts.servicehost">
-<xsl:param name="ApplicationID"/><xsl:param name="ApplicationName"/><xsl:param name="DataStoreBaseAddress"/><xsl:param name="StsBaseAddress"/>
+<xsl:param name="ApplicationID"/><xsl:param name="ApplicationName"/><xsl:param name="DataStoreBaseAddress"/><xsl:param name="StsBaseAddress"/><xsl:param name="ServiceCertFingerPrint"/>
 
 <exsl:document href="DevExpressSmartClient/{$ApplicationName}/StsServiceHost/Properties/AssemblyInfo.cs" method="text">
 <xsl:call-template name="StsHostAssemblyInfo.cs">
@@ -74,6 +74,7 @@ lbDMF - Distributed Multiplatform Framework
 		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
 		<xsl:with-param name="DataStoreBaseAddress" select="$DataStoreBaseAddress"/>
 		<xsl:with-param name="StsBaseAddress" select="$StsBaseAddress"/>
+		<xsl:with-param name="ServiceCertFingerPrint" select="$ServiceCertFingerPrint"/>
 </xsl:call-template>
 </exsl:document>
 

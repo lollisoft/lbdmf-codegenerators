@@ -32,7 +32,7 @@ lbDMF - Distributed Multiplatform Framework
 <xsl:import href="../exsl.xsl"/>
 
 <xsl:template name="ShellApp.config">
-<xsl:param name="ApplicationID"/><xsl:param name="ApplicationName"/><xsl:param name="SUPPORT_BROKERED_AUTH"/><xsl:param name="StsBaseAddress"/><xsl:param name="DataStoreBaseAddress"/>&lt;?xml version="1.0" encoding="utf-8"?&gt;
+<xsl:param name="ApplicationID"/><xsl:param name="ApplicationName"/><xsl:param name="SUPPORT_BROKERED_AUTH"/><xsl:param name="StsBaseAddress"/><xsl:param name="DataStoreBaseAddress"/><xsl:param name="ServiceCertFingerPrint"/>&lt;?xml version="1.0" encoding="utf-8"?&gt;
 &lt;configuration&gt;
 	&lt;configSections&gt;
 		&lt;section name="securityConfiguration" type="Microsoft.Practices.EnterpriseLibrary.Security.Configuration.SecuritySettings, Microsoft.Practices.EnterpriseLibrary.Security, Version=3.1.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" /&gt;
@@ -104,6 +104,13 @@ lbDMF - Distributed Multiplatform Framework
 				behaviorConfiguration="ServiceBehavior"
 				bindingConfiguration="ServiceBinding"&gt;
       &lt;/endpoint&gt;
+
+      &lt;endpoint name="UserProfileEndpoint" address="net.tcp://cloud.lollisoft.de:8000/userprofile"
+				binding="customBinding"
+				contract="StsServiceInterfaces.IUserProfileService"
+				behaviorConfiguration="ServiceBehavior"
+				bindingConfiguration="ServiceBinding"&gt;
+      &lt;/endpoint&gt;
     &lt;/client&gt;
 
     &lt;bindings&gt;
@@ -150,9 +157,9 @@ lbDMF - Distributed Multiplatform Framework
       &lt;endpointBehaviors&gt;
         &lt;behavior name="ServiceBehavior"&gt;
           &lt;!--clientCredentials&gt;
-            &lt;clientCertificate findValue="25 48 30 8a 11 01 e2 77 7b 5e f2 77 83 53 51 6a 72 2d d6 4e" storeLocation="LocalMachine" storeName="My" x509FindType="FindByThumbprint"/&gt;
+            &lt;clientCertificate findValue="<xsl:value-of select="$ServiceCertFingerPrint"/>" storeLocation="LocalMachine" storeName="My" x509FindType="FindByThumbprint"/&gt;
             &lt;serviceCertificate&gt;
-              &lt;defaultCertificate findValue="25 48 30 8a 11 01 e2 77 7b 5e f2 77 83 53 51 6a 72 2d d6 4e" storeLocation="LocalMachine" storeName="My" x509FindType="FindByThumbprint"/&gt;
+              &lt;defaultCertificate findValue="<xsl:value-of select="$ServiceCertFingerPrint"/>" storeLocation="LocalMachine" storeName="My" x509FindType="FindByThumbprint"/&gt;
               &lt;authentication revocationMode="NoCheck" certificateValidationMode="None"&gt;&lt;/authentication&gt;
             &lt;/serviceCertificate&gt;
           &lt;/clientCredentials--&gt;

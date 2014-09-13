@@ -70,6 +70,8 @@ lbDMF - Distributed Multiplatform Framework
 <xsl:import href="ShellCommon/DesignCollaboration.cs.xsl"/>
 <xsl:import href="ShellCommon/IDesignCollaboration.cs.xsl"/>
 <xsl:import href="ShellCommon/IScreenCaptureService.cs.xsl"/>
+<xsl:import href="ShellCommon/IChangePasswordService.cs.xsl"/>
+<xsl:import href="ShellCommon/ChangePasswordService.cs.xsl"/>
 <xsl:import href="ShellCommon/ScreenCapture.cs.xsl"/>
 <xsl:import href="ShellCommon/ScreenCaptureService.cs.xsl"/>
 
@@ -207,6 +209,7 @@ lbDMF - Distributed Multiplatform Framework
 <xsl:import href="StsService.sln.xsl"/>
 
 <xsl:import href="StsService/generate.xsl"/>
+<xsl:import href="StsServiceInterface/generate.xsl"/>
 <xsl:import href="StsServiceHost/generate.xsl"/>
 <xsl:import href="StsServiceSecurity/generate.xsl"/>
 <xsl:import href="StsServiceSetup/generate.xsl"/>
@@ -279,6 +282,9 @@ Here I also use the pattern name to not be platform specific.
 
 <xsl:variable name="USE_XPO" select="'yes'"/>
 
+<!-- Common service certificate used for all generated services. There may be the need to use separate per service, but one common for sts. -->
+<xsl:variable name="ServiceCertFingerPrint" select="'8f b4 3c 14 75 e8 ca dd 1d 20 46 c4 46 2e 19 ee d3 91 b1 55'"/>
+
 <!-- 
 	Using XPOLight means that the backend will expect an existing database. 
 	Not using it means an optional schema creation. The schema creation must
@@ -333,8 +339,8 @@ Older version on my developer box
 <xsl:variable name="StsProductVersion" select="//lbDMF/applicationparameter/parameter[@name='StsProductVersion'][@applicationid=$ApplicationID]/@value"/>
 <xsl:variable name="StsUpgradeCode" select="//lbDMF/applicationparameter/parameter[@name='StsUpgradeCode'][@applicationid=$ApplicationID]/@value"/>
 -->
-<xsl:variable name="StsProductCode" select="'9A365213-965B-44FB-B3EB-866F82909025'"/>
-<xsl:variable name="StsProductVersion" select="'1.0.0.1'"/>
+<xsl:variable name="StsProductCode" select="'8FF8064F-641C-4ACA-B197-503B19E2F525'"/>
+<xsl:variable name="StsProductVersion" select="'1.0.0.2'"/>
 <xsl:variable name="StsUpgradeCode" select="'A27EB676-275D-43DD-88DC-325B9B8D0272'"/>
 
 <xsl:variable name="ProductCode" select="//lbDMF/applicationparameter/parameter[@name='ProductCode'][@applicationid=$ApplicationID]/@value"/>
@@ -381,6 +387,7 @@ DataStoreBaseAddress <xsl:value-of select="$DataStoreBaseAddress"/>
 		<xsl:with-param name="StsBaseAddress" select="$StsBaseAddress"/>
 		<xsl:with-param name="CustomDataStorePath" select="$CustomDataStorePath"/>
 		<xsl:with-param name="CustomDataStoreFile" select="$CustomDataStoreFile"/>
+		<xsl:with-param name="ServiceCertFingerPrint" select="$ServiceCertFingerPrint"/>
 </xsl:call-template>
 
 <xsl:call-template name="generate.datastore.service.setup">
@@ -392,6 +399,14 @@ DataStoreBaseAddress <xsl:value-of select="$DataStoreBaseAddress"/>
 </xsl:call-template>
 
 <!-- New Sts Service -->
+
+<xsl:call-template name="generate.sts.service.interfaces">
+		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
+		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
+		<xsl:with-param name="DataStoreBaseAddress" select="$DataStoreBaseAddress"/>
+		<xsl:with-param name="StsBaseAddress" select="$StsBaseAddress"/>
+		<xsl:with-param name="ServiceNamespace" select="'http://cloud.lollisoft.de'"/>	
+</xsl:call-template>
 
 <xsl:call-template name="generate.sts.service">
 		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
@@ -405,6 +420,7 @@ DataStoreBaseAddress <xsl:value-of select="$DataStoreBaseAddress"/>
 		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
 		<xsl:with-param name="DataStoreBaseAddress" select="$DataStoreBaseAddress"/>
 		<xsl:with-param name="StsBaseAddress" select="$StsBaseAddress"/>
+		<xsl:with-param name="ServiceCertFingerPrint" select="$ServiceCertFingerPrint"/>
 </xsl:call-template>
 
 <xsl:call-template name="generate.sts.servicesecurity">
@@ -517,6 +533,20 @@ DataStoreBaseAddress <xsl:value-of select="$DataStoreBaseAddress"/>
 </xsl:call-template>
 </exsl:document>
 
+<exsl:document href="DevExpressSmartClient/{$ApplicationName}/ShellCommon/ChangePasswordService.cs" method="text">
+<xsl:call-template name="ChangePasswordService.cs">
+		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
+		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
+</xsl:call-template>
+</exsl:document>
+
+<exsl:document href="DevExpressSmartClient/{$ApplicationName}/ShellCommon/IChangePasswordService.cs" method="text">
+<xsl:call-template name="IChangePasswordService.cs">
+		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
+		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
+</xsl:call-template>
+</exsl:document>
+
 <exsl:document href="DevExpressSmartClient/{$ApplicationName}/ShellCommon/ScreenCapture.cs" method="text">
 <xsl:call-template name="ScreenCapture.cs">
 		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
@@ -558,6 +588,7 @@ DataStoreBaseAddress <xsl:value-of select="$DataStoreBaseAddress"/>
 		<xsl:with-param name="SUPPORT_BROKERED_AUTH" select="$SUPPORT_BROKERED_AUTH"/>
 		<xsl:with-param name="DataStoreBaseAddress" select="$DataStoreBaseAddress"/>
 		<xsl:with-param name="StsBaseAddress" select="$StsBaseAddress"/>
+		<xsl:with-param name="ServiceCertFingerPrint" select="$ServiceCertFingerPrint"/>
 </xsl:call-template>
 </exsl:document>
 

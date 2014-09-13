@@ -62,9 +62,11 @@ lbDMF - Distributed Multiplatform Framework
         &lt;File Id="StsServiceHost.exe" Name="StsServiceHost.exe" Source="..\bin\StsServiceHost.exe" Vital="yes" KeyPath="yes" DiskId="1"/&gt;
         &lt;File Id="StsServiceHost.exe.config" Name="StsServiceHost.exe.config" Source="..\bin\StsServiceHost.exe.config" Vital="yes" DiskId="1"/&gt;
         &lt;File Id="StsService.dll" Name="StsService.dll" Source="..\bin\StsService.dll" Vital="yes" DiskId="1"/&gt;
+        &lt;File Id="StsServiceInterfaces.dll" Name="StsServiceInterfaces.dll" Source="..\bin\StsServiceInterfaces.dll" Vital="yes" DiskId="1"/&gt;
         &lt;File Id="StsSecurity.dll" Name="StsSecurity.dll" Source="..\bin\StsSecurity.dll" Vital="yes" DiskId="1"/&gt;
         &lt;File Id="DevExpress.Data.v13.2.dll" Name="DevExpress.Data.v13.2.dll" Source="..\bin\DevExpress.Data.v13.2.dll" Vital="yes" DiskId="1"/&gt;
         &lt;File Id="DevExpress.Xpo.v13.2.dll" Name="DevExpress.Xpo.v13.2.dll" Source="..\bin\DevExpress.Xpo.v13.2.dll" Vital="yes" DiskId="1"/&gt;
+        &lt;File Id="System.Data.SQLite.dll" Name="System.Data.SQLite.dll" Source="..\..\..\Lib\System.Data.SQLite.dll" Vital="yes" DiskId="1"/&gt;
         &lt;ServiceInstall
 					Id="ServiceInstaller"
 					Type="ownProcess"
