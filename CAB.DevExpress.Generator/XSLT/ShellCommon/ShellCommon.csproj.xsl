@@ -84,6 +84,10 @@ lbDMF - Distributed Multiplatform Framework
       &lt;SpecificVersion&gt;False&lt;/SpecificVersion&gt;
       &lt;HintPath&gt;..\bin\StsServiceInterfaces.dll&lt;/HintPath&gt;
     &lt;/Reference&gt;
+    &lt;ProjectReference Include="..\..\..\Blocks\CABDevExpress.ExtensionKit\CABDevExpress.ExtensionKit.csproj"&gt;
+      &lt;Project&gt;{811DD8C8-6696-4566-A142-8ED28759D7A5}&lt;/Project&gt;
+      &lt;Name&gt;CABDevExpress.ExtensionKit&lt;/Name&gt;
+    &lt;/ProjectReference&gt;
     &lt;ProjectReference Include="..\..\..\Blocks\CAB\CS\Source\CompositeUI\CompositeUI.csproj"&gt;
       &lt;Project&gt;{C478E40B-A05E-4C69-9AB3-7A3BB374243F}&lt;/Project&gt;
       &lt;Name&gt;CompositeUI&lt;/Name&gt;

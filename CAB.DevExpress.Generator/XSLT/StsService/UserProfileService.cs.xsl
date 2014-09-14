@@ -85,13 +85,29 @@ namespace StsService
             {
                 var reply = new ChangePasswordReply();
 
+                usersService usersService = new usersService();
+
+                var users = usersService.Load();
+
+                if (users.Any(u =&gt; u._userid == request.UserId &amp;&amp; u._passwort == request.OldPassword))
+                {
+                    var user = users.FirstOrDefault(u =&gt; u._userid == request.UserId &amp;&amp; u._passwort == request.OldPassword);
+
+                    if (user != null)
+                    {
+                        user._passwort = request.NewPassword;
+                        user.Save();
+                        reply.PasswordChanged = true;
+                    }
+                }
+
                 return reply;
             }
             catch (Exception ex)
             {
                 // Do exception sanity check
 
-                throw;
+                throw new FaultException("Failed to change the password.");
             }
         }
 

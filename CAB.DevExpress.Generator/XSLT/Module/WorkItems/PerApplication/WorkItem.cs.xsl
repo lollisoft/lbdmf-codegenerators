@@ -461,7 +461,10 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
         public void OnChangePassword(object sender, EventArgs e)
         {
             IChangePasswordService changePasswordService = RootWorkItem.Services.Get&lt;IChangePasswordService&gt;(true);
-            changePasswordService.ChangePassword();
+            if (!changePasswordService.ChangePassword())
+            {
+                XtraMessageBox.Show("Your password was not changed. Maybe your provided old one was not correct.", "Error");
+            }
         }
 
 		[CommandHandler(CommandNames.HelpAbout)]
