@@ -202,6 +202,7 @@
             this.ClientSize = new System.Drawing.Size(292, 118);
             this.Controls.Add(this.layoutControl1);
             this.Name = "ChangePasswordForm";
+            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
             this.Text = "Change password";
             ((System.ComponentModel.ISupportInitialize)(this.layoutControl1)).EndInit();
             this.layoutControl1.ResumeLayout(false);
