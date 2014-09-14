@@ -58,6 +58,7 @@ using System.ServiceModel;
 using System.ServiceModel.Description;
 using System.ServiceModel.Security;
 using System.Text;
+using CABDevExpress;
 
 namespace ShellCommon
 {
@@ -140,41 +141,53 @@ namespace ShellCommon
 
         public bool ChangePassword()
         {
-            XtraMessageBox.Show("Change password not implemented", "Info");
+            ChangePasswordForm chPw = new ChangePasswordForm();
 
-
-            using (var serviceFactory = new ChannelFactory&lt;IUserProfileService&gt;("UserProfileEndpoint"))
+            if (chPw.ShowDialog() == System.Windows.Forms.DialogResult.OK)
             {
-                try
+                using (var serviceFactory = new ChannelFactory&lt;IUserProfileService&gt;("UserProfileEndpoint"))
                 {
-                    SetupTokenAuthorization(serviceFactory);
-
-                    IUserProfileService profileService = serviceFactory.CreateChannel();
-
-                    profileService.ChangePassword(new ChangePasswordRequest
+                    try
                     {
-                        NewPassword = "",
-                        OldPassword = ""
-                    });
+                        SetupTokenAuthorization(serviceFactory);
 
-                    serviceFactory.Close();
-                }
-                catch (Exception e)
-                {
-                    XtraMessageBox.Show("Change password failed: " + e.Message, "Error");
-                }
-				finally
-                {
-					// SOA with .NET &amp; Windows Azure - ISBN 0-13-158231-3, page 817
-					// Close may also throw, thus finally cleanup with Abort.
-                    if (serviceFactory.State != CommunicationState.Closed)
+                        IUserProfileService profileService = serviceFactory.CreateChannel();
+
+                        var cred = workItem.Services.Get&lt;ISecureCredentials&gt;(true);
+
+                        var reply = profileService.ChangePassword(new ChangePasswordRequest
+                        {
+                            UserId = cred.UserName,
+                            NewPassword = chPw.NewPassword,
+                            OldPassword = chPw.OldPassword
+                        });
+
+                        serviceFactory.Close();
+
+                        if (reply.PasswordChanged)
+                        {
+                            cred.SetCredentials(cred.UserName, chPw.NewPassword);
+                        }
+
+                        return reply.PasswordChanged;
+                    }
+                    catch (Exception e)
                     {
-                        serviceFactory.Abort();
+                        XtraMessageBox.Show("Change password failed: " + e.Message, "Error");
+                    }
+                    finally
+                    {
+                        // SOA with .NET &amp; Windows Azure - ISBN 0-13-158231-3, page 817
+                        // Close may also throw, thus finally cleanup with Abort.
+                        if (serviceFactory.State != CommunicationState.Closed)
+                        {
+                            serviceFactory.Abort();
+                        }
                     }
                 }
-			}
+            }
 
-            return true;
+            return false;
         }
     }
 }
