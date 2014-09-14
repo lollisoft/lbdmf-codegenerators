@@ -109,6 +109,35 @@ namespace ShellCommon
             return mode;
         }
 
+        private void SetupTokenAuthorization(ChannelFactory&lt;IUserProfileService&gt; serviceFactory)
+        {
+            InMemoryIssuedTokenCache cache = new InMemoryIssuedTokenCache();
+
+            DurableIssuedTokenClientCredentials durableCreds = new DurableIssuedTokenClientCredentials();
+            durableCreds.IssuedTokenCache = cache;
+
+            serviceFactory.Endpoint.Behaviors.Remove&lt;ClientCredentials&gt;();
+            serviceFactory.Endpoint.Behaviors.Add(durableCreds);
+
+            var credentialBehaviour = serviceFactory.Endpoint.Behaviors.Find&lt;ClientCredentials&gt;();
+            string LocalMachine_My_BySubject_ClientCertificate = ConfigurationManager.AppSettings.Get("LocalMachine_My_BySubject_ClientCertificate");
+            string LocalMachine_My_BySubject_ServerCertificate = ConfigurationManager.AppSettings.Get("LocalMachine_My_BySubject_ServerCertificate");
+            string X509CertificateValidationMode = ConfigurationManager.AppSettings.Get("X509CertificateValidationMode");
+
+            credentialBehaviour.ServiceCertificate.Authentication.CertificateValidationMode = SetCertificateValidationMode(X509CertificateValidationMode);
+            if (LocalMachine_My_BySubject_ServerCertificate != null &amp;&amp; LocalMachine_My_BySubject_ServerCertificate != "")
+                credentialBehaviour.ServiceCertificate.SetDefaultCertificate(StoreLocation.LocalMachine, StoreName.My, X509FindType.FindBySubjectName, LocalMachine_My_BySubject_ServerCertificate); //"cloud.lollisoft.de");
+            if (LocalMachine_My_BySubject_ClientCertificate != null &amp;&amp; LocalMachine_My_BySubject_ClientCertificate != "")
+                credentialBehaviour.ClientCertificate.SetCertificate(StoreLocation.LocalMachine, StoreName.My, X509FindType.FindBySubjectName, LocalMachine_My_BySubject_ClientCertificate); //"cloud.lollisoft.de");
+
+            var cred = workItem.Services.Get&lt;ISecureCredentials&gt;(true);
+
+            string password = convertToUNSecureString(cred.Password);
+
+            serviceFactory.Credentials.UserName.UserName = cred.UserName;
+            serviceFactory.Credentials.UserName.Password = password;
+        }
+
         public bool ChangePassword()
         {
             XtraMessageBox.Show("Change password not implemented", "Info");
@@ -118,31 +147,7 @@ namespace ShellCommon
             {
                 try
                 {
-                    InMemoryIssuedTokenCache cache = new InMemoryIssuedTokenCache();
-                    
-                    DurableIssuedTokenClientCredentials durableCreds = new DurableIssuedTokenClientCredentials();
-                    durableCreds.IssuedTokenCache = cache;
-
-                    serviceFactory.Endpoint.Behaviors.Remove&lt;ClientCredentials&gt;();
-                    serviceFactory.Endpoint.Behaviors.Add(durableCreds);
-
-                    var credentialBehaviour = serviceFactory.Endpoint.Behaviors.Find&lt;ClientCredentials&gt;();
-                    string LocalMachine_My_BySubject_ClientCertificate = ConfigurationManager.AppSettings.Get("LocalMachine_My_BySubject_ClientCertificate");
-                    string LocalMachine_My_BySubject_ServerCertificate = ConfigurationManager.AppSettings.Get("LocalMachine_My_BySubject_ServerCertificate");
-                    string X509CertificateValidationMode = ConfigurationManager.AppSettings.Get("X509CertificateValidationMode");
-
-                    credentialBehaviour.ServiceCertificate.Authentication.CertificateValidationMode = SetCertificateValidationMode(X509CertificateValidationMode);
-                    if (LocalMachine_My_BySubject_ServerCertificate != null &amp;&amp; LocalMachine_My_BySubject_ServerCertificate != "")
-                        credentialBehaviour.ServiceCertificate.SetDefaultCertificate(StoreLocation.LocalMachine, StoreName.My, X509FindType.FindBySubjectName, LocalMachine_My_BySubject_ServerCertificate); //"cloud.lollisoft.de");
-                    if (LocalMachine_My_BySubject_ClientCertificate != null &amp;&amp; LocalMachine_My_BySubject_ClientCertificate != "")
-                        credentialBehaviour.ClientCertificate.SetCertificate(StoreLocation.LocalMachine, StoreName.My, X509FindType.FindBySubjectName, LocalMachine_My_BySubject_ClientCertificate); //"cloud.lollisoft.de");
-                    
-                    ISecureCredentials cred = workItem.Services.Get&lt;ISecureCredentials&gt;(true);
-
-                    string password = convertToUNSecureString(cred.Password);
-
-                    serviceFactory.Credentials.UserName.UserName = cred.UserName;
-                    serviceFactory.Credentials.UserName.Password = password;
+                    SetupTokenAuthorization(serviceFactory);
 
                     IUserProfileService profileService = serviceFactory.CreateChannel();
 
@@ -151,12 +156,23 @@ namespace ShellCommon
                         NewPassword = "",
                         OldPassword = ""
                     });
+
+                    serviceFactory.Close();
                 }
                 catch (Exception e)
                 {
                     XtraMessageBox.Show("Change password failed: " + e.Message, "Error");
                 }
-            }
+				finally
+                {
+					// SOA with .NET &amp; Windows Azure - ISBN 0-13-158231-3, page 817
+					// Close may also throw, thus finally cleanup with Abort.
+                    if (serviceFactory.State != CommunicationState.Closed)
+                    {
+                        serviceFactory.Abort();
+                    }
+                }
+			}
 
             return true;
         }
