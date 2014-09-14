@@ -169,7 +169,6 @@
             // 
             // btnOk
             // 
-            this.btnOk.DialogResult = System.Windows.Forms.DialogResult.OK;
             this.btnOk.Location = new System.Drawing.Point(148, 84);
             this.btnOk.Name = "btnOk";
             this.btnOk.Size = new System.Drawing.Size(132, 22);

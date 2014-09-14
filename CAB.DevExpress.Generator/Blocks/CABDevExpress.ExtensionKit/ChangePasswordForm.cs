@@ -41,6 +41,8 @@ namespace CABDevExpress
             else
             {
                 dxErrorProvider1.SetError(txtRepeadPassword, "");
+                DialogResult = System.Windows.Forms.DialogResult.OK;
+                Close();
             }
         }
     }
