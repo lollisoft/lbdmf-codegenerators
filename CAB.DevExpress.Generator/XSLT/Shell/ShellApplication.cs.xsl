@@ -93,12 +93,44 @@ namespace <xsl:value-of select="$ApplicationName"/>Shell
 			LoginForm loginForm = new LoginForm();
 
 			loginForm.OnValidateLogin += ValidateLogin;
-			 
+
+            loginForm.OnRequestAccount += OnRequestAccount;
+
+            loginForm.OnResetPassword += OnResetPassword;
+
             if (loginForm.ShowDialog() != System.Windows.Forms.DialogResult.OK)
             {
                 throw new Exception("Authentification cancelled");
             }
 		}
+
+        private bool OnResetPassword()
+        {
+            var resetPasswordForm = new ResetPasswordForm();
+
+            if (resetPasswordForm.ShowDialog() == System.Windows.Forms.DialogResult.OK)
+            {
+                IResetPasswordService resetPasswordService = _rootWorkItem.Services.Get&lt;IResetPasswordService&gt;(true);
+
+                return resetPasswordService.ResetPassword(resetPasswordForm.IsResetRequest, resetPasswordForm.IsResetComplete, resetPasswordForm.LoginName, resetPasswordForm.EMail, resetPasswordForm.Token, resetPasswordForm.Password);
+            }
+
+            return false;
+        }
+
+        bool OnRequestAccount()
+        {
+            var requestAccountForm = new RequestAccountForm();
+
+            if (requestAccountForm.ShowDialog() == System.Windows.Forms.DialogResult.OK)
+            {
+                IRequestAccountService requestAccountService = _rootWorkItem.Services.Get&lt;IRequestAccountService&gt;(true);
+
+                return requestAccountService.RequestAccount(requestAccountForm.UserId, requestAccountForm.EMail, "lbDMFManager");
+            }
+
+            return false;
+        }
 		
 		bool ValidateLogin(string user, string pass)
         {
@@ -177,6 +209,14 @@ namespace <xsl:value-of select="$ApplicationName"/>Shell
                 ChangePasswordService changePasswordService = new ChangePasswordService(RootWorkItem);
 
                 RootWorkItem.Services.Add&lt;IChangePasswordService&gt;(changePasswordService);
+
+                RequestAccountService requestAccountService = new RequestAccountService(RootWorkItem);
+
+                RootWorkItem.Services.Add&lt;IRequestAccountService&gt;(requestAccountService);
+
+                ResetPasswordService resetPasswordService = new ResetPasswordService(RootWorkItem);
+
+                RootWorkItem.Services.Add&lt;IResetPasswordService&gt;(resetPasswordService);
 			}
             catch (Exception e)
             {

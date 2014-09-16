@@ -40,6 +40,8 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.Constants
 		public const string Exit = "ExitCommand";				// string is repeated in config
 		public const string HelpAbout = "HelpAboutCommand";		// string is repeated in config
         public const string ChangePassword = "Change password"; // string is repeated in config
+        public const string RequestAccount = "Request account"; // string is repeated in config
+        public const string ResetPassword = "Reset password"; // string is repeated in config
 <xsl:for-each select="formulare/formular[@applicationid=$ApplicationID][@typid='1']">
 <xsl:variable name="FormularID" select="@ID"/>
 <xsl:variable name="tempFormularName" select="@name"/>

@@ -89,6 +89,10 @@ lbDMF - Distributed Multiplatform Framework
     &lt;Compile Include="IUserProfileService.cs" /&gt;
     &lt;Compile Include="ChangePasswordRequest.cs" /&gt;
     &lt;Compile Include="ChangePasswordReply.cs" /&gt;
+    &lt;Compile Include="ResetPasswordRequest.cs" /&gt;
+    &lt;Compile Include="ResetPasswordReply.cs" /&gt;
+    &lt;Compile Include="RequestAccountRequest.cs" /&gt;
+    &lt;Compile Include="RequestAccountReply.cs" /&gt;
   &lt;/ItemGroup&gt;
   &lt;ItemGroup&gt;
     &lt;EmbeddedResource Include="Properties\Resources.resx"&gt;

@@ -72,6 +72,10 @@ lbDMF - Distributed Multiplatform Framework
 <xsl:import href="ShellCommon/IScreenCaptureService.cs.xsl"/>
 <xsl:import href="ShellCommon/IChangePasswordService.cs.xsl"/>
 <xsl:import href="ShellCommon/ChangePasswordService.cs.xsl"/>
+<xsl:import href="ShellCommon/IResetPasswordService.cs.xsl"/>
+<xsl:import href="ShellCommon/ResetPasswordService.cs.xsl"/>
+<xsl:import href="ShellCommon/IRequestAccountService.cs.xsl"/>
+<xsl:import href="ShellCommon/RequestAccountService.cs.xsl"/>
 <xsl:import href="ShellCommon/ScreenCapture.cs.xsl"/>
 <xsl:import href="ShellCommon/ScreenCaptureService.cs.xsl"/>
 
@@ -542,6 +546,34 @@ DataStoreBaseAddress <xsl:value-of select="$DataStoreBaseAddress"/>
 
 <exsl:document href="DevExpressSmartClient/{$ApplicationName}/ShellCommon/IChangePasswordService.cs" method="text">
 <xsl:call-template name="IChangePasswordService.cs">
+		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
+		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
+</xsl:call-template>
+</exsl:document>
+
+<exsl:document href="DevExpressSmartClient/{$ApplicationName}/ShellCommon/ResetPasswordService.cs" method="text">
+<xsl:call-template name="ResetPasswordService.cs">
+		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
+		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
+</xsl:call-template>
+</exsl:document>
+
+<exsl:document href="DevExpressSmartClient/{$ApplicationName}/ShellCommon/IResetPasswordService.cs" method="text">
+<xsl:call-template name="IResetPasswordService.cs">
+		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
+		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
+</xsl:call-template>
+</exsl:document>
+
+<exsl:document href="DevExpressSmartClient/{$ApplicationName}/ShellCommon/RequestAccountService.cs" method="text">
+<xsl:call-template name="RequestAccountService.cs">
+		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
+		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
+</xsl:call-template>
+</exsl:document>
+
+<exsl:document href="DevExpressSmartClient/{$ApplicationName}/ShellCommon/IRequestAccountService.cs" method="text">
+<xsl:call-template name="IRequestAccountService.cs">
 		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
 		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
 </xsl:call-template>

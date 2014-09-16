@@ -41,6 +41,12 @@ lbDMF - Distributed Multiplatform Framework
 <xsl:import href="ChangePasswordRequest.cs.xsl"/>
 <xsl:import href="ChangePasswordReply.cs.xsl"/>
 
+<xsl:import href="RequestAccountRequest.cs.xsl"/>
+<xsl:import href="RequestAccountReply.cs.xsl"/>
+
+<xsl:import href="ResetPasswordRequest.cs.xsl"/>
+<xsl:import href="ResetPasswordReply.cs.xsl"/>
+
 <xsl:template name="generate.sts.service.interfaces">
 <xsl:param name="ApplicationID"/><xsl:param name="ApplicationName"/><xsl:param name="DataStoreBaseAddress"/><xsl:param name="StsBaseAddress"/><xsl:param name="ServiceNamespace"/>
 
@@ -70,6 +76,34 @@ lbDMF - Distributed Multiplatform Framework
 		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
 		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
 		<xsl:with-param name="ServiceNamespace" select="$ServiceNamespace"/>	
+</xsl:call-template>
+</exsl:document>
+
+<exsl:document href="DevExpressSmartClient/{$ApplicationName}/StsServiceInterfaces/RequestAccountRequest.cs" method="text">
+<xsl:call-template name="RequestAccountRequest.cs">
+		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
+		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
+</xsl:call-template>
+</exsl:document>
+
+<exsl:document href="DevExpressSmartClient/{$ApplicationName}/StsServiceInterfaces/RequestAccountReply.cs" method="text">
+<xsl:call-template name="RequestAccountReply.cs">
+		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
+		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
+</xsl:call-template>
+</exsl:document>
+
+<exsl:document href="DevExpressSmartClient/{$ApplicationName}/StsServiceInterfaces/ResetPasswordRequest.cs" method="text">
+<xsl:call-template name="ResetPasswordRequest.cs">
+		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
+		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
+</xsl:call-template>
+</exsl:document>
+
+<exsl:document href="DevExpressSmartClient/{$ApplicationName}/StsServiceInterfaces/ResetPasswordReply.cs" method="text">
+<xsl:call-template name="ResetPasswordReply.cs">
+		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
+		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
 </xsl:call-template>
 </exsl:document>
 

@@ -104,7 +104,7 @@ http://stackoverflow.com/questions/10144348/configuring-wcf-client-gives-the-err
 --&gt;
 
     &lt;services&gt;
-      &lt;service behaviorConfiguration="SampleService"
+      &lt;service behaviorConfiguration="PublicSampleService"
                name="StsService.UserProfileService"&gt;
 
         &lt;!-- Mutual X509 Endpoint --&gt;
@@ -112,7 +112,7 @@ http://stackoverflow.com/questions/10144348/configuring-wcf-client-gives-the-err
         &lt;endpoint
 					binding="customBinding"
 					address=""
-					bindingConfiguration="SampleService"
+					bindingConfiguration="PublicSampleService"
 					contract="StsServiceInterfaces.IUserProfileService"&gt;
         &lt;/endpoint&gt;
 
@@ -143,6 +143,33 @@ http://stackoverflow.com/questions/10144348/configuring-wcf-client-gives-the-err
 
     &lt;bindings&gt;
       &lt;customBinding&gt;
+        &lt;binding name="PublicSampleService"&gt;
+          &lt;security authenticationMode="SecureConversation" requireSecurityContextCancellation="true"&gt;
+            &lt;secureConversationBootstrap authenticationMode="AnonymousForSslNegotiated"&gt;
+              &lt;!-- secureConversationBootstrap UserNameForCertificate --&gt;
+              &lt;issuedTokenParameters tokenType="http://docs.oasis-open.org/wss/oasis-wss-saml-token-profile-1.1#SAMLV1.1"&gt;
+
+                &lt;claimTypeRequirements&gt;
+                  &lt;add claimType="http://schemas.microsoft.com/ws/2005/05/identity/claims/UserName" isOptional="false"/&gt;
+                  &lt;add claimType="http://schemas.microsoft.com/ws/2005/05/identity/claims/Role" isOptional="false"/&gt;
+                  &lt;add claimType="MyClaimType" isOptional="false"/&gt;
+                &lt;/claimTypeRequirements&gt;
+
+              &lt;/issuedTokenParameters&gt;
+            &lt;/secureConversationBootstrap&gt;
+
+          &lt;/security&gt;
+          &lt;binaryMessageEncoding&gt;
+            &lt;readerQuotas maxDepth="64" maxStringContentLength="2147483647" maxArrayLength="2147483647" maxBytesPerRead="2147483647" maxNameTableCharCount="2147483647"/&gt;
+          &lt;/binaryMessageEncoding&gt;
+		  &lt;!-- 
+		  Warning: Think twice about port sharing, but if you can only use one port, it will be possible. Configure Net.Tcp-Portsharing service to startup on demand at least.
+		  sc.exe config NetTcpPortSharing start= demand
+		  
+		  Note: I have encountered a wrong setting how the service logs on. (http://msdn.microsoft.com/en-us/library/ms733925%28v=vs.100%29.aspx)
+		  --&gt;
+          &lt;tcpTransport maxReceivedMessageSize="2147483647" portSharingEnabled="true"/&gt;
+        &lt;/binding&gt;
         &lt;binding name="SampleService"&gt;
           &lt;security authenticationMode="SecureConversation" requireSecurityContextCancellation="true"&gt;
             &lt;secureConversationBootstrap authenticationMode="IssuedToken"&gt;
@@ -194,6 +221,25 @@ http://stackoverflow.com/questions/10144348/configuring-wcf-client-gives-the-err
     &lt;!--For debugging purposes set the includeExceptionDetailInFaults attribute to true--&gt;
     &lt;behaviors &gt;
       &lt;serviceBehaviors&gt;
+        &lt;behavior name="PublicSampleService" returnUnknownExceptionsAsFaults="false"&gt;
+          &lt;serviceCredentials&gt;
+            &lt;serviceCertificate findValue="<xsl:value-of select="$ServiceCertFingerPrint"/>" storeLocation="LocalMachine" storeName="My" x509FindType="FindByThumbprint"/&gt;
+            &lt;!--
+            http://social.msdn.microsoft.com/Forums/en-US/d5d0f452-f413-46fb-8308-a79a1ef68414/multiple-values-for-audience-uris
+            http://msdn.microsoft.com/en-us/library/hh568638%28v=vs.110%29.aspx
+            --&gt;
+            &lt;issuedTokenAuthentication allowUntrustedRsaIssuers="true" audienceUriMode="Always" revocationMode="NoCheck" certificateValidationMode="None"&gt;
+              &lt;knownCertificates&gt;
+                &lt;add storeLocation="LocalMachine" storeName="My" findValue="<xsl:value-of select="$ServiceCertFingerPrint"/>" x509FindType="FindByThumbprint"/&gt;
+              &lt;/knownCertificates&gt;
+
+              &lt;allowedAudienceUris&gt;
+                &lt;add allowedAudienceUri="net.tcp://cloud.lollisoft.de:8000/sts/"/&gt;
+              &lt;/allowedAudienceUris&gt;
+
+            &lt;/issuedTokenAuthentication&gt;
+          &lt;/serviceCredentials&gt;
+        &lt;/behavior&gt;
         &lt;behavior name="SampleService" returnUnknownExceptionsAsFaults="false"&gt;
           &lt;serviceAuthorization principalPermissionMode="Custom" serviceAuthorizationManagerType="StsService.StsServiceAuthorizationManager, StsService"&gt;
 

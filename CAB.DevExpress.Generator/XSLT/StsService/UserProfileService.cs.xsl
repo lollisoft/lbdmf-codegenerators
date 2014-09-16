@@ -110,6 +110,20 @@ namespace StsService
                 throw new FaultException("Failed to change the password.");
             }
         }
+		
+        public RequestAccountReply RequestAccount(RequestAccountRequest request)
+        {
+            RequestAccountReply reply = new RequestAccountReply();
+
+            return reply;
+        }
+
+        public ResetPasswordReply ResetPassword(ResetPasswordRequest request)
+        {
+            ResetPasswordReply reply = new ResetPasswordReply();
+
+            return reply;
+        }
 
         #endregion
     }
