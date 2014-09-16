@@ -106,11 +106,15 @@ lbDMF - Distributed Multiplatform Framework
   &lt;/ItemGroup&gt;
   &lt;ItemGroup&gt;
     &lt;Compile Include="IChangePasswordService.cs" /&gt;
+    &lt;Compile Include="IResetPasswordService.cs" /&gt;
+    &lt;Compile Include="IRequestAccountService.cs" /&gt;
     &lt;Compile Include="IDesignCollaboration.cs" /&gt;
     &lt;Compile Include="IScreenCaptureService.cs" /&gt;
     &lt;Compile Include="Properties\AssemblyInfo.cs" /&gt;
     &lt;Compile Include="ScreenCapture.cs" /&gt;
     &lt;Compile Include="ChangePasswordService.cs" /&gt;
+    &lt;Compile Include="ResetPasswordService.cs" /&gt;
+    &lt;Compile Include="RequestAccountService.cs" /&gt;
     &lt;Compile Include="ScreenCaptureService.cs" /&gt;
     &lt;Compile Include="DesignCollaboration.cs" /&gt;
   &lt;/ItemGroup&gt;

@@ -1,0 +1,186 @@
+<xsl:stylesheet version="1.1" xmlns:xsl="http://www.w3.org/1999/XSL/Transform" xmlns:exsl="http://exslt.org/common" extension-element-prefixes="exsl">
+<!--
+lbDMF - Distributed Multiplatform Framework
+*******************************************
+
+    DMF Distributed Multiplatform Framework (the initial goal of this library)
+    This file is part of lbDMF.
+    Copyright (C) 2000-2013  Lothar Behrens (lothar.behrens@lollisoft.de)
+
+    This library is free software; you can redistribute it and/or
+    modify it under the terms of the GNU Lesser General Public
+    License as published by the Free Software Foundation; either
+    version 2.1 of the License, or (at your option) any later version.
+
+    This library is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+    Lesser General Public License for more details.
+
+    You should have received a copy of the GNU Lesser General Public
+    License along with this library; if not, write to the Free Software
+    Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
+
+
+    The author of this work will be reached by e-Mail or paper mail.
+    e-Mail: lothar.behrens@lollisoft.de
+    p-Mail: Lothar Behrens
+            Ginsterweg 4
+            
+            65760 Eschborn (germany)
+-->
+<xsl:import href="../exsl.xsl"/>
+
+<xsl:template name="ResetPasswordService.cs">
+<xsl:param name="ApplicationID"/>
+<xsl:param name="ApplicationName"/>
+<xsl:param name="OldToolsVersion"/>
+<xsl:param name="TargetFrameworkVersion"/>
+<xsl:param name="LastPublishVersion"/>
+<xsl:param name="PublisherName"/>
+<xsl:param name="SupportUrl"/>
+<xsl:param name="ManifestCertificateThumbprint"/>
+<xsl:param name="ManifestKeyFile"/>
+<xsl:param name="DevExpressFileVersion"/>
+<xsl:param name="DevExpressVersion"/><xsl:param name="USE_XPO"/><xsl:param name="DB_ENGINE"/>using DevExpress.XtraEditors;
+using lbDMFManagerSecurity;
+using StsServiceInterfaces;
+using Microsoft.Practices.CompositeUI;
+using Microsoft.Practices.ObjectBuilder;
+using System;
+using System.Collections.Generic;
+using System.Configuration;
+using System.Linq;
+using System.Runtime.InteropServices;
+using System.Security;
+using System.Security.Cryptography.X509Certificates;
+using System.ServiceModel;
+using System.ServiceModel.Description;
+using System.ServiceModel.Security;
+using System.Text;
+using CABDevExpress;
+
+namespace ShellCommon
+{
+    public class ResetPasswordService : IResetPasswordService
+    {
+        private readonly WorkItem workItem;
+
+        [InjectionConstructor]
+        public ResetPasswordService([ServiceDependency] WorkItem workItem)
+		{
+			this.workItem = workItem;
+        }
+
+
+		protected string convertToUNSecureString(SecureString secstrPassword)
+        {
+            IntPtr unmanagedString = IntPtr.Zero;
+            try
+            {
+                unmanagedString = Marshal.SecureStringToGlobalAllocUnicode(secstrPassword);
+                return Marshal.PtrToStringUni(unmanagedString);
+            }
+            finally
+            {
+                Marshal.ZeroFreeGlobalAllocUnicode(unmanagedString);
+            }
+        }
+		
+        protected static X509CertificateValidationMode SetCertificateValidationMode(string X509CertificateValidationMode)
+        {
+            X509CertificateValidationMode mode = System.ServiceModel.Security.X509CertificateValidationMode.ChainTrust;
+
+            switch (X509CertificateValidationMode)
+            {
+                case "None":
+                    mode = System.ServiceModel.Security.X509CertificateValidationMode.None;
+                    break;
+                case "PeerTrust":
+                    mode = System.ServiceModel.Security.X509CertificateValidationMode.PeerTrust;
+                    break;
+                case "PeerOrChainTrust":
+                    mode = System.ServiceModel.Security.X509CertificateValidationMode.PeerOrChainTrust;
+                    break;
+                case "ChainTrust":
+                    mode = System.ServiceModel.Security.X509CertificateValidationMode.ChainTrust;
+                    break;
+            }
+
+            return mode;
+        }
+
+        private void SetupTokenAuthorization(ChannelFactory&lt;IUserProfileService&gt; serviceFactory)
+        {
+            InMemoryIssuedTokenCache cache = new InMemoryIssuedTokenCache();
+
+            DurableIssuedTokenClientCredentials durableCreds = new DurableIssuedTokenClientCredentials();
+            durableCreds.IssuedTokenCache = cache;
+
+            serviceFactory.Endpoint.Behaviors.Remove&lt;ClientCredentials&gt;();
+            serviceFactory.Endpoint.Behaviors.Add(durableCreds);
+
+            var credentialBehaviour = serviceFactory.Endpoint.Behaviors.Find&lt;ClientCredentials&gt;();
+            string LocalMachine_My_BySubject_ClientCertificate = ConfigurationManager.AppSettings.Get("LocalMachine_My_BySubject_ClientCertificate");
+            string LocalMachine_My_BySubject_ServerCertificate = ConfigurationManager.AppSettings.Get("LocalMachine_My_BySubject_ServerCertificate");
+            string X509CertificateValidationMode = ConfigurationManager.AppSettings.Get("X509CertificateValidationMode");
+
+            credentialBehaviour.ServiceCertificate.Authentication.CertificateValidationMode = SetCertificateValidationMode(X509CertificateValidationMode);
+            if (LocalMachine_My_BySubject_ServerCertificate != null &amp;&amp; LocalMachine_My_BySubject_ServerCertificate != "")
+                credentialBehaviour.ServiceCertificate.SetDefaultCertificate(StoreLocation.LocalMachine, StoreName.My, X509FindType.FindBySubjectName, LocalMachine_My_BySubject_ServerCertificate); //"cloud.lollisoft.de");
+            if (LocalMachine_My_BySubject_ClientCertificate != null &amp;&amp; LocalMachine_My_BySubject_ClientCertificate != "")
+                credentialBehaviour.ClientCertificate.SetCertificate(StoreLocation.LocalMachine, StoreName.My, X509FindType.FindBySubjectName, LocalMachine_My_BySubject_ClientCertificate); //"cloud.lollisoft.de");
+
+            serviceFactory.Credentials.UserName.UserName = "Anonymous";
+            serviceFactory.Credentials.UserName.Password = "password";
+        }
+
+        public bool ResetPassword(bool isResetRequest, bool isResetComplete, string loginName, string eMail, string token, string password)
+        {
+            using (var serviceFactory = new ChannelFactory&lt;IUserProfileService&gt;("UserProfileEndpoint"))
+            {
+                try
+                {
+                    SetupTokenAuthorization(serviceFactory);
+
+                    IUserProfileService profileService = serviceFactory.CreateChannel();
+
+                    var reply = profileService.ResetPassword(new ResetPasswordRequest
+                    {
+                        IsResetRequest = isResetRequest,
+                        IsResetComplete = isResetComplete,
+                        UserId = loginName,
+                        EMailAddress = eMail,
+                        ResetPasswordToken = token,
+                        NewPassword = password
+                    });
+
+                    serviceFactory.Close();
+
+                    if (reply.PasswordReset)
+                    {
+                        //TODO: Handle positive
+                    }
+
+                    return reply.PasswordReset;
+                }
+                catch (Exception e)
+                {
+                    XtraMessageBox.Show("Reset password failed: " + e.Message, "Error");
+                }
+                finally
+                {
+                    // SOA with .NET &amp; Windows Azure - ISBN 0-13-158231-3, page 817
+                    // Close may also throw, thus finally cleanup with Abort.
+                    if (serviceFactory.State != CommunicationState.Closed)
+                    {
+                        serviceFactory.Abort();
+                    }
+                }
+            }
+            return false;
+
+        }    }
+}
+</xsl:template>
+</xsl:stylesheet>

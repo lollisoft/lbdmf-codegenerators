@@ -61,6 +61,12 @@ namespace StsServiceInterfaces
     [ServiceContract(Namespace="<xsl:value-of select="$ServiceNamespace"/>")]
     public interface IUserProfileService
     {
+        [OperationContract(Action = "RequestAccountRequest", ReplyAction = "RequestAccountReply")]
+        RequestAccountReply RequestAccount(RequestAccountRequest request);
+        
+        [OperationContract(Action = "ResetPasswordRequest", ReplyAction = "ResetPasswordReply")]
+        ResetPasswordReply ResetPassword(ResetPasswordRequest request);
+        
         [OperationContract(Action = "ChangePasswordRequest", ReplyAction = "ChangePasswordReply")]
         ChangePasswordReply ChangePassword(ChangePasswordRequest request);
     }

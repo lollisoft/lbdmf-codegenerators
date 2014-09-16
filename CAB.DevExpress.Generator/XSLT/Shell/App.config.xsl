@@ -109,7 +109,7 @@ lbDMF - Distributed Multiplatform Framework
 				binding="customBinding"
 				contract="StsServiceInterfaces.IUserProfileService"
 				behaviorConfiguration="ServiceBehavior"
-				bindingConfiguration="ServiceBinding"&gt;
+				bindingConfiguration="PublicServiceBinding"&gt;
       &lt;/endpoint&gt;
     &lt;/client&gt;
 
@@ -150,6 +150,25 @@ lbDMF - Distributed Multiplatform Framework
           &lt;/binaryMessageEncoding&gt;
           &lt;tcpTransport maxReceivedMessageSize="2147483647"/&gt;
         &lt;/binding&gt;
+		
+        &lt;binding name="PublicServiceBinding"&gt;
+          &lt;security authenticationMode="SecureConversation"&gt;
+            &lt;secureConversationBootstrap authenticationMode="AnonymousForSslNegotiated"&gt;
+              &lt;issuedTokenParameters tokenType="http://docs.oasis-open.org/wss/oasis-wss-saml-token-profile-1.1#SAMLV1.1"&gt;
+                &lt;issuer address="net.tcp://cloud.lollisoft.de:8000/sts" bindingConfiguration="UsernameBinding" binding="customBinding"&gt;
+                  &lt;!--identity&gt;
+                    &lt;dns value="cloud.lollisoft.de"/&gt;
+                  &lt;/identity--&gt;
+                &lt;/issuer&gt;
+              &lt;/issuedTokenParameters&gt;
+            &lt;/secureConversationBootstrap&gt;
+          &lt;/security&gt;
+          &lt;binaryMessageEncoding&gt;
+            &lt;readerQuotas maxDepth="64" maxStringContentLength="2147483647" maxArrayLength="2147483647" maxBytesPerRead="2147483647" maxNameTableCharCount="2147483647"/&gt;
+          &lt;/binaryMessageEncoding&gt;
+          &lt;tcpTransport maxReceivedMessageSize="2147483647"/&gt;
+        &lt;/binding&gt;
+		
       &lt;/customBinding&gt;
     &lt;/bindings&gt;
 
