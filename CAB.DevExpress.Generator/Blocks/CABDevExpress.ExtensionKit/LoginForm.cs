@@ -10,10 +10,17 @@ using DevExpress.XtraEditors;
 namespace CABDevExpress
 {
     public delegate bool ValidateLogin(string user, string pass);
+    public delegate bool ResetPasswordDelegate();
+    public delegate bool RequestAccountDelegate();
+
+
 
     public partial class LoginForm : DevExpress.XtraEditors.XtraForm
     {
         public ValidateLogin OnValidateLogin;
+
+        public ResetPasswordDelegate OnResetPassword;
+        public RequestAccountDelegate OnRequestAccount;
 
         public string User
         {
@@ -48,6 +55,22 @@ namespace CABDevExpress
             {
                 DialogResult = DialogResult.OK;
                 Close();
+            }
+        }
+
+        private void txtLogin_ButtonClick(object sender, DevExpress.XtraEditors.Controls.ButtonPressedEventArgs e)
+        {
+            if (OnRequestAccount != null)
+            {
+                OnRequestAccount();
+            }
+        }
+
+        private void txtPassword_ButtonClick(object sender, DevExpress.XtraEditors.Controls.ButtonPressedEventArgs e)
+        {
+            if (OnResetPassword != null)
+            {
+                OnResetPassword();
             }
         }
     }
