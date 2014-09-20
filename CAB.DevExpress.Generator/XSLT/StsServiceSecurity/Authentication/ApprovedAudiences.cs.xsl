@@ -119,11 +119,14 @@ namespace lbDMFManagerSecurity.Authentication
 		[DisplayName("SecurityUsers_ApprovedAudiences")]
 		public XPCollection&lt;SecurityUsers_ApprovedAudiences&gt; SecurityUsers_ApprovedAudiences_ApprovedAudiences { get { return GetCollection&lt;SecurityUsers_ApprovedAudiences&gt;("SecurityUsers_ApprovedAudiences_ApprovedAudiences"); } }
 		
+		[Association("ApprovedAudiences-Applications_ApprovedAudiences_ApprovedAudiences")]
+		[DisplayName("Applications_ApprovedAudiences")]
+		public XPCollection&lt;Applications_ApprovedAudiences&gt; Applications_ApprovedAudiences_ApprovedAudiences { get { return GetCollection&lt;Applications_ApprovedAudiences&gt;("Applications_ApprovedAudiences_ApprovedAudiences"); } }
+		
 
 		// Relation definitions (single side)
 
 	}
-
 }
 </xsl:template>
 </xsl:stylesheet>

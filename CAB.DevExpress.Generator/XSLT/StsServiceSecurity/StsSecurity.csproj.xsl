@@ -79,6 +79,8 @@ lbDMF - Distributed Multiplatform Framework
     &lt;Reference Include="System.Xml" /&gt;
   &lt;/ItemGroup&gt;
   &lt;ItemGroup&gt;
+    &lt;Compile Include="Authentication\Applications.cs" /&gt;
+    &lt;Compile Include="Authentication\Applications_ApprovedAudiences.cs" /&gt;
     &lt;Compile Include="Authentication\ApprovedAudiences.cs" /&gt;
     &lt;Compile Include="Authentication\SecurityUsers_ApprovedAudiences.cs" /&gt;
     &lt;Compile Include="Authentication\SecurityUsers.cs" /&gt;
