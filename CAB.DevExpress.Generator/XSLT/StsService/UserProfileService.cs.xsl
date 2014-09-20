@@ -56,6 +56,8 @@ using StsServiceInterfaces;
 using System.Threading;
 using System.IdentityModel.Policy;
 using System.IdentityModel.Claims;
+using System.Net.Mail;
+using System.Net;
 
 namespace StsService
 {
@@ -113,16 +115,148 @@ namespace StsService
 		
         public RequestAccountReply RequestAccount(RequestAccountRequest request)
         {
-            RequestAccountReply reply = new RequestAccountReply();
+            try
+            {
+                var reply = new RequestAccountReply();
 
-            return reply;
+                usersService usersService = new usersService();
+
+                ApplicationsService appService = new ApplicationsService();
+
+                var apps = appService.Load();
+
+                if (!apps.Any(a => a._name == request.ApplicationId &amp;&amp; a._enablerequestaccount == true))
+                {
+                    return reply;
+                }
+
+                var users = usersService.Load();
+
+                if (users.Any(u =&gt; u._userid == request.UserId || u._email == request.EMailAddress))
+                {
+                    return reply;
+                }
+
+                if (!users.Any(u =&gt; u._userid == request.UserId &amp;&amp; u._email == request.EMailAddress))
+                {
+                    SecurityUsers user = new SecurityUsers
+                    {
+                        _email = request.EMailAddress,
+                        _userid = request.UserId,
+                        _passwort = Guid.NewGuid().ToString()
+                    };
+
+                    user.Save();
+
+                    foreach (var app in apps)
+                    {
+                        foreach (var app_audiences in app.Applications_ApprovedAudiences_Applications)
+                        {
+                            SecurityUsers_ApprovedAudiences sa = new SecurityUsers_ApprovedAudiences
+                            {
+                                _name = "Autolinked " + app_audiences.Applications._name,
+                                ApprovedAudiences = app_audiences.ApprovedAudiences,
+                                SecurityUsers = user
+                            };
+
+                            sa.Save();
+                        }
+                    }
+					
+                    CreateResetPasswordEMail(user);
+				}
+
+                return reply;
+            }
+            catch (Exception ex)
+            {
+                // Do exception sanity check
+
+                throw new FaultException("Failed to request an account: " + ex.Message);
+            }
         }
-
+		
         public ResetPasswordReply ResetPassword(ResetPasswordRequest request)
         {
-            ResetPasswordReply reply = new ResetPasswordReply();
+            try
+            {
+                ResetPasswordReply reply = new ResetPasswordReply();
 
-            return reply;
+                if (request.IsResetRequest)
+                {
+                    usersService usersService = new usersService();
+
+                    var users = usersService.Load();
+                    var user = users.FirstOrDefault(u =&gt; u._email == request.EMailAddress);
+
+                    if (user != null)
+                    {
+                        CreateResetPasswordEMail(user);
+                    }
+                }
+                else if (request.IsResetComplete)
+                {    
+                    usersService usersService = new usersService();
+
+                    var date = DateTime.Now;
+
+                    var users = usersService.Load();
+                    var user = users.FirstOrDefault(u =&gt; u._email == request.EMailAddress &amp;&amp; u._userid == request.UserId &amp;&amp; u._passwordresettoken == request.ResetPasswordToken &amp;&amp; u._passwordreset &gt;= date);
+
+                    if (user != null)
+                    {
+                        user._passwort = request.NewPassword;
+                        user._passwordreset = date;
+                        user._passwordresettoken = null;
+                        user.Save();
+                    }
+                }
+
+                return reply;
+            }
+            catch (Exception ex)
+            {
+                // Do exception sanity check
+
+                throw new FaultException("Failed to reset the password.");
+            }
+        }
+
+		private static void CreateResetPasswordEMail(SecurityUsers user)
+        {
+			//TODO: Get these values from app configuration
+            using (MailMessage message = new MailMessage(new MailAddress("mailbox@email.server"), new MailAddress(user._email)))
+            {
+                Guid resetToken = Guid.NewGuid();
+                message.Subject = "Password reset requested";
+                message.Body = string.Format(
+                    "You may have requested a new password either for a new account or your lost password.\n" +
+                    "If you are really the initiator, then proceed the reset process.\n\n" +
+                    "Please enter the following token into the token field: {0}\n" +
+                    "Also repeat your userId ({1}) and eMail ({2}) address to proceed the reset password procedure.", resetToken, user._userid, user._email);
+
+                using (SmtpClient client = new SmtpClient())
+                {
+                    try
+                    {
+						//TODO: Get these values from app configuration
+                        client.Host = "email.server";
+                        client.Port = 25;
+                        client.UseDefaultCredentials = false;
+                        client.Credentials = new NetworkCredential("user", "wrongpassword");
+
+                        client.Send(message);
+
+                        user._passwordreset = DateTime.Now.AddDays(1);
+                        user._passwordresettoken = resetToken.ToString();
+                        user.Save();
+                    }
+                    catch (Exception e)
+                    {
+
+                    }
+                }
+            }
         }
 
         #endregion

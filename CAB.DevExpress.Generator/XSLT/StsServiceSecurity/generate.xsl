@@ -32,6 +32,8 @@ lbDMF - Distributed Multiplatform Framework
 <xsl:import href="../exsl.xsl"/>
 
 <xsl:import href="Properties/AssemblyInfo.cs.xsl"/>
+<xsl:import href="Authentication/Applications.cs.xsl"/>
+<xsl:import href="Authentication/Applications_ApprovedAudiences.cs.xsl"/>
 <xsl:import href="Authentication/SecurityUsers.cs.xsl"/>
 <xsl:import href="Authentication/SecurityUsers_ApprovedAudiences.cs.xsl"/>
 <xsl:import href="Authentication/ApprovedAudiences.cs.xsl"/>
@@ -55,6 +57,26 @@ lbDMF - Distributed Multiplatform Framework
 		<xsl:with-param name="StsBaseAddress" select="$StsBaseAddress"/>
 </xsl:call-template>
 </exsl:document>
+
+
+
+
+<exsl:document href="DevExpressSmartClient/{$ApplicationName}/StsServiceSecurity/Authentication/Applications.cs" method="text">
+<xsl:call-template name="StsApplications.cs">
+		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
+		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
+</xsl:call-template>
+</exsl:document>
+
+<exsl:document href="DevExpressSmartClient/{$ApplicationName}/StsServiceSecurity/Authentication/Applications_ApprovedAudiences.cs" method="text">
+<xsl:call-template name="StsApplications_ApprovedAudiences.cs">
+		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
+		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
+</xsl:call-template>
+</exsl:document>
+
+
+
 
 <exsl:document href="DevExpressSmartClient/{$ApplicationName}/StsServiceSecurity/Authentication/SecurityUsers.cs" method="text">
 <xsl:call-template name="StsSecurityUsers.cs">

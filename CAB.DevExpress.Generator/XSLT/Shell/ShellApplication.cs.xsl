@@ -126,7 +126,7 @@ namespace <xsl:value-of select="$ApplicationName"/>Shell
             {
                 IRequestAccountService requestAccountService = _rootWorkItem.Services.Get&lt;IRequestAccountService&gt;(true);
 
-                return requestAccountService.RequestAccount(requestAccountForm.UserId, requestAccountForm.EMail, "lbDMFManager");
+                return requestAccountService.RequestAccount(requestAccountForm.UserId, requestAccountForm.EMail, "<xsl:value-of select="$ApplicationName"/>");
             }
 
             return false;

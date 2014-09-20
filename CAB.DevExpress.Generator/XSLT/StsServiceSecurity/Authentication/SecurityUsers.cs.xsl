@@ -36,11 +36,10 @@ lbDMF - Distributed Multiplatform Framework
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Text;
 
 namespace lbDMFManagerSecurity.Authentication
 {
-    	public class SecurityUsers : XPLiteObject
+    public class SecurityUsers : XPLiteObject
 	{
 		public SecurityUsers() : base()
 		{
@@ -87,15 +86,44 @@ namespace lbDMFManagerSecurity.Authentication
 		[Persistent("vorname")]
 		[DisplayName("Vorname")]
 		public string _vorname { get; set; }
-			
-		/// &lt;summary&gt;
-		/// userid of SecurityUsers.
-		/// &lt;/summary&gt;
-		[Persistent("userid")]
-		[DisplayName("Userid")]
-		public string _userid { get; set; }
-			
-		/// &lt;summary&gt;
+
+        /// &lt;summary&gt;
+        /// userid of SecurityUsers.
+        /// &lt;/summary&gt;
+        [Persistent("userid")]
+        [DisplayName("Userid")]
+        public string _userid { get; set; }
+
+        /// &lt;summary&gt;
+        /// userid of SecurityUsers.
+        /// &lt;/summary&gt;
+        [Persistent("email")]
+        [DisplayName("Email")]
+        public string _email { get; set; }
+
+        /// &lt;summary&gt;
+        /// userid of SecurityUsers.
+        /// &lt;/summary&gt;
+        [Persistent("passwordreset")]
+        [DisplayName("Passwordreset")]
+        public DateTime _passwordreset
+        {
+            get;
+            set;
+        }
+
+        /// &lt;summary&gt;
+        /// userid of SecurityUsers.
+        /// &lt;/summary&gt;
+        [Persistent("passwordresettoken")]
+        [DisplayName("Passwordresettoken")]
+        public string _passwordresettoken
+        {
+            get;
+            set;
+        }
+
+        /// &lt;summary&gt;
 		/// passwort of SecurityUsers.
 		/// &lt;/summary&gt;
 		[Persistent("passwort")]

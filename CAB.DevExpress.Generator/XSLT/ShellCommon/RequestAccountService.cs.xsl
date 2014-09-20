@@ -43,7 +43,7 @@ lbDMF - Distributed Multiplatform Framework
 <xsl:param name="ManifestKeyFile"/>
 <xsl:param name="DevExpressFileVersion"/>
 <xsl:param name="DevExpressVersion"/><xsl:param name="USE_XPO"/><xsl:param name="DB_ENGINE"/>using DevExpress.XtraEditors;
-using lbDMFManagerSecurity;
+using <xsl:value-of select="$ApplicationName"/>Security;
 using StsServiceInterfaces;
 using Microsoft.Practices.CompositeUI;
 using Microsoft.Practices.ObjectBuilder;
