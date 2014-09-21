@@ -118,6 +118,9 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="toolTipItem1.Text" xml:space="preserve">
+    <value>If you do not yet have an account, here you will be able to create one by providing an account name and an eMail address. If both are available, you will get an email to reset your password. After that, you get access the the application if allowed.</value>
+  </data>
+  <data name="toolTipItem2.Text" xml:space="preserve">
     <value>If you have forgotten your password, request a new one. You need to provide an eMail address for this procedure. If you have an account with that eMail in our system, wou will get further instructions on how to reset the password.</value>
   </data>
 </root>
