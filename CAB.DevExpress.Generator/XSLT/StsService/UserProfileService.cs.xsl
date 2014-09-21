@@ -148,7 +148,7 @@ namespace StsService
 
                     user.Save();
 
-                    foreach (var app in apps)
+                    foreach (var app in apps.Where(a =&gt; a._name == request.ApplicationId &amp;&amp; a._enablerequestaccount == true).ToList())
                     {
                         foreach (var app_audiences in app.Applications_ApprovedAudiences_Applications)
                         {
@@ -225,7 +225,7 @@ namespace StsService
 		private static void CreateResetPasswordEMail(SecurityUsers user)
         {
 			//TODO: Get these values from app configuration
-            using (MailMessage message = new MailMessage(new MailAddress("mailbox@email.server"), new MailAddress(user._email)))
+            using (MailMessage message = new MailMessage(new MailAddress(ConfigurationManager.AppSettings["EMailAddress"]), new MailAddress(user._email)))
             {
                 Guid resetToken = Guid.NewGuid();
                 message.Subject = "Password reset requested";
@@ -240,10 +240,10 @@ namespace StsService
                     try
                     {
 						//TODO: Get these values from app configuration
-                        client.Host = "email.server";
+                        client.Host = ConfigurationManager.AppSettings["EMailServer"];
                         client.Port = 25;
                         client.UseDefaultCredentials = false;
-                        client.Credentials = new NetworkCredential("user", "wrongpassword");
+                        client.Credentials = new NetworkCredential(ConfigurationManager.AppSettings["EMailUser"], ConfigurationManager.AppSettings["EMailPass"]);
 
                         client.Send(message);
 

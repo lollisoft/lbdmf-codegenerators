@@ -313,6 +313,16 @@ http://stackoverflow.com/questions/10144348/configuring-wcf-client-gives-the-err
       &lt;/serviceTokens&gt;
     &lt;/samlTokenIssuer&gt;
   &lt;/StsService&gt;
+
+  &lt;appSettings&gt;
+    &lt;!-- TODO: Set your email server values --&gt;
+    &lt;add key="EMailAddress" value="lothar.behrens@lollisoft.de"/&gt;
+    &lt;add key="EMailServer" value="jedi.behrens.de"/&gt;
+    &lt;add key="EMailUser" value="lothar"/&gt;
+    &lt;add key="EMailPass" value=""/&gt;
+  &lt;/appSettings&gt;
+ 
+  
 &lt;/configuration&gt;
 </xsl:template>
 </xsl:stylesheet>
