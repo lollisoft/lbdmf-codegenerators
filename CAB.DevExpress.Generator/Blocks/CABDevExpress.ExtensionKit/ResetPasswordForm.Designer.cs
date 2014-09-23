@@ -39,14 +39,14 @@
             this.txtUserId = new DevExpress.XtraEditors.TextEdit();
             this.txtEMail = new DevExpress.XtraEditors.TextEdit();
             this.layoutControlGroup1 = new DevExpress.XtraLayout.LayoutControlGroup();
+            this.lciUserId = new DevExpress.XtraLayout.LayoutControlItem();
+            this.lciRequestResetEMail = new DevExpress.XtraLayout.LayoutControlItem();
+            this.layoutControlItem2 = new DevExpress.XtraLayout.LayoutControlItem();
             this.lciToken = new DevExpress.XtraLayout.LayoutControlItem();
             this.lciPassword = new DevExpress.XtraLayout.LayoutControlItem();
             this.layoutControlItem3 = new DevExpress.XtraLayout.LayoutControlItem();
-            this.lciCancelCR = new DevExpress.XtraLayout.LayoutControlItem();
             this.lciCompleteCR = new DevExpress.XtraLayout.LayoutControlItem();
-            this.lciRequestResetEMail = new DevExpress.XtraLayout.LayoutControlItem();
-            this.lciUserId = new DevExpress.XtraLayout.LayoutControlItem();
-            this.layoutControlItem2 = new DevExpress.XtraLayout.LayoutControlItem();
+            this.lciCancelCR = new DevExpress.XtraLayout.LayoutControlItem();
             this.dxErrorProvider1 = new DevExpress.XtraEditors.DXErrorProvider.DXErrorProvider(this.components);
             ((System.ComponentModel.ISupportInitialize)(this.layoutControl1)).BeginInit();
             this.layoutControl1.SuspendLayout();
@@ -56,14 +56,14 @@
             ((System.ComponentModel.ISupportInitialize)(this.txtUserId.Properties)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtEMail.Properties)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.layoutControlGroup1)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.lciUserId)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.lciRequestResetEMail)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.layoutControlItem2)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.lciToken)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.lciPassword)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.layoutControlItem3)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.lciCancelCR)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.lciCompleteCR)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.lciRequestResetEMail)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.lciUserId)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.layoutControlItem2)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.lciCancelCR)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.dxErrorProvider1)).BeginInit();
             this.SuspendLayout();
             // 
@@ -98,6 +98,7 @@
             // 
             // btnCancelCR
             // 
+            this.btnCancelCR.DialogResult = System.Windows.Forms.DialogResult.Cancel;
             this.btnCancelCR.Location = new System.Drawing.Point(12, 158);
             this.btnCancelCR.Name = "btnCancelCR";
             this.btnCancelCR.Size = new System.Drawing.Size(128, 22);
@@ -175,6 +176,38 @@
             this.layoutControlGroup1.Text = "layoutControlGroup1";
             this.layoutControlGroup1.TextVisible = false;
             // 
+            // lciUserId
+            // 
+            this.lciUserId.Control = this.txtUserId;
+            this.lciUserId.CustomizationFormText = "Login name";
+            this.lciUserId.Location = new System.Drawing.Point(0, 0);
+            this.lciUserId.Name = "lciUserId";
+            this.lciUserId.Size = new System.Drawing.Size(264, 24);
+            this.lciUserId.Text = "Login name";
+            this.lciUserId.TextSize = new System.Drawing.Size(84, 13);
+            // 
+            // lciRequestResetEMail
+            // 
+            this.lciRequestResetEMail.Control = this.txtEMail;
+            this.lciRequestResetEMail.CustomizationFormText = "EMail";
+            this.lciRequestResetEMail.Location = new System.Drawing.Point(0, 24);
+            this.lciRequestResetEMail.Name = "lciRequestResetEMail";
+            this.lciRequestResetEMail.Size = new System.Drawing.Size(264, 24);
+            this.lciRequestResetEMail.Text = "EMail";
+            this.lciRequestResetEMail.TextSize = new System.Drawing.Size(84, 13);
+            // 
+            // layoutControlItem2
+            // 
+            this.layoutControlItem2.Control = this.btnReset;
+            this.layoutControlItem2.CustomizationFormText = "layoutControlItem2";
+            this.layoutControlItem2.Location = new System.Drawing.Point(0, 48);
+            this.layoutControlItem2.Name = "layoutControlItem2";
+            this.layoutControlItem2.Size = new System.Drawing.Size(264, 26);
+            this.layoutControlItem2.Text = "layoutControlItem2";
+            this.layoutControlItem2.TextSize = new System.Drawing.Size(0, 0);
+            this.layoutControlItem2.TextToControlDistance = 0;
+            this.layoutControlItem2.TextVisible = false;
+            // 
             // lciToken
             // 
             this.lciToken.Control = this.txtToken;
@@ -205,18 +238,6 @@
             this.layoutControlItem3.Text = "Repeat password";
             this.layoutControlItem3.TextSize = new System.Drawing.Size(84, 13);
             // 
-            // lciCancelCR
-            // 
-            this.lciCancelCR.Control = this.btnCancelCR;
-            this.lciCancelCR.CustomizationFormText = "lciCancelCR";
-            this.lciCancelCR.Location = new System.Drawing.Point(0, 146);
-            this.lciCancelCR.Name = "lciCancelCR";
-            this.lciCancelCR.Size = new System.Drawing.Size(132, 26);
-            this.lciCancelCR.Text = "lciCancelCR";
-            this.lciCancelCR.TextSize = new System.Drawing.Size(0, 0);
-            this.lciCancelCR.TextToControlDistance = 0;
-            this.lciCancelCR.TextVisible = false;
-            // 
             // lciCompleteCR
             // 
             this.lciCompleteCR.Control = this.btnComplete;
@@ -229,37 +250,17 @@
             this.lciCompleteCR.TextToControlDistance = 0;
             this.lciCompleteCR.TextVisible = false;
             // 
-            // lciRequestResetEMail
+            // lciCancelCR
             // 
-            this.lciRequestResetEMail.Control = this.txtEMail;
-            this.lciRequestResetEMail.CustomizationFormText = "EMail";
-            this.lciRequestResetEMail.Location = new System.Drawing.Point(0, 24);
-            this.lciRequestResetEMail.Name = "lciRequestResetEMail";
-            this.lciRequestResetEMail.Size = new System.Drawing.Size(264, 24);
-            this.lciRequestResetEMail.Text = "EMail";
-            this.lciRequestResetEMail.TextSize = new System.Drawing.Size(84, 13);
-            // 
-            // lciUserId
-            // 
-            this.lciUserId.Control = this.txtUserId;
-            this.lciUserId.CustomizationFormText = "Login name";
-            this.lciUserId.Location = new System.Drawing.Point(0, 0);
-            this.lciUserId.Name = "lciUserId";
-            this.lciUserId.Size = new System.Drawing.Size(264, 24);
-            this.lciUserId.Text = "Login name";
-            this.lciUserId.TextSize = new System.Drawing.Size(84, 13);
-            // 
-            // layoutControlItem2
-            // 
-            this.layoutControlItem2.Control = this.btnReset;
-            this.layoutControlItem2.CustomizationFormText = "layoutControlItem2";
-            this.layoutControlItem2.Location = new System.Drawing.Point(0, 48);
-            this.layoutControlItem2.Name = "layoutControlItem2";
-            this.layoutControlItem2.Size = new System.Drawing.Size(264, 26);
-            this.layoutControlItem2.Text = "layoutControlItem2";
-            this.layoutControlItem2.TextSize = new System.Drawing.Size(0, 0);
-            this.layoutControlItem2.TextToControlDistance = 0;
-            this.layoutControlItem2.TextVisible = false;
+            this.lciCancelCR.Control = this.btnCancelCR;
+            this.lciCancelCR.CustomizationFormText = "lciCancelCR";
+            this.lciCancelCR.Location = new System.Drawing.Point(0, 146);
+            this.lciCancelCR.Name = "lciCancelCR";
+            this.lciCancelCR.Size = new System.Drawing.Size(132, 26);
+            this.lciCancelCR.Text = "lciCancelCR";
+            this.lciCancelCR.TextSize = new System.Drawing.Size(0, 0);
+            this.lciCancelCR.TextToControlDistance = 0;
+            this.lciCancelCR.TextVisible = false;
             // 
             // dxErrorProvider1
             // 
@@ -269,6 +270,7 @@
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.CancelButton = this.btnCancelCR;
             this.ClientSize = new System.Drawing.Size(284, 192);
             this.Controls.Add(this.layoutControl1);
             this.Name = "ResetPasswordForm";
@@ -282,14 +284,14 @@
             ((System.ComponentModel.ISupportInitialize)(this.txtUserId.Properties)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtEMail.Properties)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.layoutControlGroup1)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.lciUserId)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.lciRequestResetEMail)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.layoutControlItem2)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.lciToken)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.lciPassword)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.layoutControlItem3)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.lciCancelCR)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.lciCompleteCR)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.lciRequestResetEMail)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.lciUserId)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.layoutControlItem2)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.lciCancelCR)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.dxErrorProvider1)).EndInit();
             this.ResumeLayout(false);
 
