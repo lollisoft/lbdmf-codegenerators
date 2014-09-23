@@ -200,7 +200,7 @@
             this.Controls.Add(this.layoutControl1);
             this.Name = "RequestAccount";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
-            this.Text = "RequestAccount";
+            this.Text = "Request Account";
             ((System.ComponentModel.ISupportInitialize)(this.layoutControl1)).EndInit();
             this.layoutControl1.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.layoutControlGroup1)).EndInit();
