@@ -63,9 +63,22 @@ namespace StsService
 
             var users = usersService.Load();
 
-            if (users.Any(u =&gt; u._userid == userName &amp;&amp; u._passwort == password))
+            var user = users.FirstOrDefault(u =&gt; u._userid == userName);
+            
+            if (user != null &amp;&amp; user._userid == userName &amp;&amp; user._passwort == password)
+            {
+                user._passwort = PasswordHash.CreateHash(user._passwort);
+				user.Save();
+				
                 return;
+			}
 
+            if (user != null &amp;&amp; PasswordHash.ValidatePassword(password, user._passwort))
+            {
+				return;
+			}
+			
+			
             throw new FaultException("Not authenticated");
         }
     }

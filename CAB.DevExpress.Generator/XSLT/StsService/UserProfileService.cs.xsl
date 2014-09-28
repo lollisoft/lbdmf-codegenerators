@@ -48,6 +48,7 @@ using System.Security.Principal;
 using System.ServiceModel;
 using System.ServiceModel.Channels;
 using System.ServiceModel.Security;
+
 using System.ServiceModel.Security.Tokens;
 using System.Text;
 using System.Xml;
@@ -63,7 +64,7 @@ namespace StsService
 {
     /// &lt;summary&gt;
     /// This service provides basic user self service functionality, such as changing the password and
-	/// editing the profile data.
+    /// editing the profile data.
     /// &lt;/summary&gt;
     public class UserProfileService : IUserProfileService
     {
@@ -87,20 +88,25 @@ namespace StsService
             {
                 var reply = new ChangePasswordReply();
 
+                STSUserNameValidator validator = new STSUserNameValidator();
+
+                validator.Validate(request.UserId, request.OldPassword);
+
                 usersService usersService = new usersService();
 
                 var users = usersService.Load();
 
-                if (users.Any(u =&gt; u._userid == request.UserId &amp;&amp; u._passwort == request.OldPassword))
-                {
-                    var user = users.FirstOrDefault(u =&gt; u._userid == request.UserId &amp;&amp; u._passwort == request.OldPassword);
+                var user = users.FirstOrDefault(u =&gt; u._userid == request.UserId);
 
-                    if (user != null)
-                    {
-                        user._passwort = request.NewPassword;
-                        user.Save();
-                        reply.PasswordChanged = true;
-                    }
+                if (user != null)
+                {
+                    //TODO: Password rules must be applied before any change.
+                    user._passwort = request.NewPassword;
+                    user.Save();
+                    
+                    validator.Validate(request.UserId, request.NewPassword);
+
+                    reply.PasswordChanged = true;
                 }
 
                 return reply;
@@ -112,7 +118,7 @@ namespace StsService
                 throw new FaultException("Failed to change the password.");
             }
         }
-		
+
         public RequestAccountReply RequestAccount(RequestAccountRequest request)
         {
             try
@@ -125,7 +131,7 @@ namespace StsService
 
                 var apps = appService.Load();
 
-                if (!apps.Any(a => a._name == request.ApplicationId &amp;&amp; a._enablerequestaccount == true))
+                if (!apps.Any(a =&gt; a._name == request.ApplicationId &amp;&amp; a._enablerequestaccount == true))
                 {
                     return reply;
                 }
@@ -162,9 +168,9 @@ namespace StsService
                             sa.Save();
                         }
                     }
-					
+
                     CreateResetPasswordEMail(user);
-				}
+                }
 
                 return reply;
             }
@@ -175,7 +181,7 @@ namespace StsService
                 throw new FaultException("Failed to request an account: " + ex.Message);
             }
         }
-		
+
         public ResetPasswordReply ResetPassword(ResetPasswordRequest request)
         {
             try
@@ -195,7 +201,7 @@ namespace StsService
                     }
                 }
                 else if (request.IsResetComplete)
-                {    
+                {
                     usersService usersService = new usersService();
 
                     var date = DateTime.Now;
@@ -209,6 +215,10 @@ namespace StsService
                         user._passwordreset = date;
                         user._passwordresettoken = null;
                         user.Save();
+
+                        STSUserNameValidator validator = new STSUserNameValidator();
+
+                        validator.Validate(request.UserId, request.NewPassword);
                     }
                 }
 
@@ -222,9 +232,9 @@ namespace StsService
             }
         }
 
-		private static void CreateResetPasswordEMail(SecurityUsers user)
+        private static void CreateResetPasswordEMail(SecurityUsers user)
         {
-			//TODO: Get these values from app configuration
+            //TODO: Get these values from app configuration
             using (MailMessage message = new MailMessage(new MailAddress(ConfigurationManager.AppSettings["EMailAddress"]), new MailAddress(user._email)))
             {
                 Guid resetToken = Guid.NewGuid();
@@ -239,7 +249,7 @@ namespace StsService
                 {
                     try
                     {
-						//TODO: Get these values from app configuration
+                        //TODO: Get these values from app configuration
                         client.Host = ConfigurationManager.AppSettings["EMailServer"];
                         client.Port = 25;
                         client.UseDefaultCredentials = false;
@@ -261,8 +271,8 @@ namespace StsService
 
         #endregion
     }
-	
-	public class StsServiceAuthorizationManager : ServiceAuthorizationManager
+
+    public class StsServiceAuthorizationManager : ServiceAuthorizationManager
     {
         // Override AccessCheck to enforce access control requirements.
         public override bool CheckAccess(OperationContext operationContext)
