@@ -101,6 +101,7 @@ lbDMF - Distributed Multiplatform Framework
     &lt;Compile Include="STSConfiguration.cs" /&gt;
     &lt;Compile Include="STSTokenIssuerConfiguration.cs" /&gt;
     &lt;Compile Include="STSUserNameValidator.cs" /&gt;
+    &lt;Compile Include="PasswordHash.cs" /&gt;
   &lt;/ItemGroup&gt;
   &lt;ItemGroup&gt;
     &lt;Compile Include="UserProfileService.cs" /&gt;

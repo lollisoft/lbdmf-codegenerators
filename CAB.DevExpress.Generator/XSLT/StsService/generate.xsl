@@ -49,6 +49,8 @@ lbDMF - Distributed Multiplatform Framework
 <xsl:import href="SecurityTokenService.cs.xsl"/>
 <xsl:import href="UserProfileService.cs.xsl"/>
 
+<xsl:import href="PasswordHash.cs.xsl"/>
+
 <xsl:template name="generate.sts.service">
 <xsl:param name="ApplicationID"/><xsl:param name="ApplicationName"/><xsl:param name="DataStoreBaseAddress"/><xsl:param name="StsBaseAddress"/>
 
@@ -119,6 +121,13 @@ lbDMF - Distributed Multiplatform Framework
 
 <exsl:document href="DevExpressSmartClient/{$ApplicationName}/StsService/UserProfileService.cs" method="text">
 <xsl:call-template name="StsUserProfileService.cs">
+		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
+		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
+</xsl:call-template>
+</exsl:document>
+
+<exsl:document href="DevExpressSmartClient/{$ApplicationName}/StsService/PasswordHash.cs" method="text">
+<xsl:call-template name="StsPasswordHash.cs">
 		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
 		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
 </xsl:call-template>
