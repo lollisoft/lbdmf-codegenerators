@@ -117,6 +117,8 @@ lbDMF - Distributed Multiplatform Framework
     &lt;Compile Include="RequestAccountService.cs" /&gt;
     &lt;Compile Include="ScreenCaptureService.cs" /&gt;
     &lt;Compile Include="DesignCollaboration.cs" /&gt;
+    &lt;Compile Include="PerformanceMeasurePoint.cs" /&gt;
+    &lt;Compile Include="MessagePerformanceMonitor.cs" /&gt;
   &lt;/ItemGroup&gt;
   &lt;ItemGroup&gt;
     &lt;ProjectReference Include="..\Security\lbDMFManagerSecurity.csproj"&gt;
