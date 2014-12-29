@@ -83,6 +83,8 @@ using System.ServiceModel.Description;
 using System.Collections.Generic;
 using Microsoft.Practices.CompositeUI.Services;
 </xsl:if>					
+//TODO: Performance measurement at the right place?
+using ShellCommon;
 
 namespace <xsl:value-of select="$ApplicationName"/>Module
 {
@@ -250,6 +252,8 @@ namespace <xsl:value-of select="$ApplicationName"/>Module
 					dataLayer.ChannelFactory.Credentials.UserName.Password = password;
 				}
 </xsl:if>					
+
+                dataLayer.Endpoint.Behaviors.Add(new MessagePerformanceMonitoring());
 
                 DevExpress.Xpo.SimpleDataLayer dtLayer = new DevExpress.Xpo.SimpleDataLayer(dataLayer);
                 DevExpress.Xpo.XpoDefault.DataLayer = dtLayer;
