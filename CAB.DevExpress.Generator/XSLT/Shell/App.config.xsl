@@ -80,6 +80,11 @@ lbDMF - Distributed Multiplatform Framework
 <xsl:if test="$SUPPORT_BROKERED_AUTH='yes'">
       &lt;add key="DataStoreSecurityMode" value="Brokered_Auth"/&gt;
 </xsl:if>					
+		
+      &lt;!-- To enable performance measurements, set the value to true. --/&gt;
+      &lt;!-- Inspect ShellCommon.MessagePerformanceMonitor class for collected values (PerformanceMeasures). --/&gt;
+      &lt;!-- TODO: Implement grid view to display and export the values. --/&gt;
+      &lt;add key="EnablePerformanceMeasurement" value="false"/&gt;
 
       &lt;add key="DataStoreHost" value="cloud.lollisoft.de"/&gt;
       &lt;add key="DataStorePort" value="49381"/&gt;

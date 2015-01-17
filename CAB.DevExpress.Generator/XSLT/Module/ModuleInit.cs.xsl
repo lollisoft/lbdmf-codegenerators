@@ -253,7 +253,9 @@ namespace <xsl:value-of select="$ApplicationName"/>Module
 				}
 </xsl:if>					
 
-                dataLayer.Endpoint.Behaviors.Add(new MessagePerformanceMonitoring());
+				// Performance measurement
+				string measurement = ConfigurationManager.AppSettings.Get("EnablePerformanceMeasurement");
+				if (measurement != null &amp;&amp; measurement.ToUpper() == "TRUE") dataLayer.Endpoint.Behaviors.Add(new MessagePerformanceMonitoring());
 
                 DevExpress.Xpo.SimpleDataLayer dtLayer = new DevExpress.Xpo.SimpleDataLayer(dataLayer);
                 DevExpress.Xpo.XpoDefault.DataLayer = dtLayer;
