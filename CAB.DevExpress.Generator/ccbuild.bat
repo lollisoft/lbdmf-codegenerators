@@ -7,4 +7,6 @@ echo ---------------------------------------------------------------------------
 
 call %WORKSPACE%\Products\CAB.DevExpress.Generator\watcomenv.bat none JENKINS
 
-%WORKSPACE%\make_product.bat
+cd %WORKSPACE%\Products\CAB.DevExpress.Generator
+
+%WORKSPACE%\Products\CAB.DevExpress.Generator\make_product.bat
