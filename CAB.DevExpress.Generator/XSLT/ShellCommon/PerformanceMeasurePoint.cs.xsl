@@ -31,7 +31,7 @@ lbDMF - Distributed Multiplatform Framework
 -->
 <xsl:import href="../exsl.xsl"/>
 
-<xsl:template name="RequestAccountService.cs">
+<xsl:template name="PerformanceMeasurePoint.cs">
 <xsl:param name="ApplicationID"/>
 <xsl:param name="ApplicationName"/>
 <xsl:param name="OldToolsVersion"/>

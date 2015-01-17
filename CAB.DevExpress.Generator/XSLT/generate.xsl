@@ -79,6 +79,9 @@ lbDMF - Distributed Multiplatform Framework
 <xsl:import href="ShellCommon/ScreenCapture.cs.xsl"/>
 <xsl:import href="ShellCommon/ScreenCaptureService.cs.xsl"/>
 
+<xsl:import href="ShellCommon/PerformanceMeasurePoint.cs.xsl"/>
+<xsl:import href="ShellCommon/MessagePerformanceMonitor.cs.xsl"/>
+
 
 <xsl:import href="Common/IShowInShell.cs.xsl"/>
 <xsl:import href="Common/Common.csproj.xsl"/>
@@ -588,6 +591,20 @@ DataStoreBaseAddress <xsl:value-of select="$DataStoreBaseAddress"/>
 
 <exsl:document href="DevExpressSmartClient/{$ApplicationName}/ShellCommon/ScreenCaptureService.cs" method="text">
 <xsl:call-template name="ScreenCaptureService.cs">
+		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
+		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
+</xsl:call-template>
+</exsl:document>
+
+<exsl:document href="DevExpressSmartClient/{$ApplicationName}/ShellCommon/PerformanceMeasurePoint.cs" method="text">
+<xsl:call-template name="PerformanceMeasurePoint.cs">
+		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
+		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
+</xsl:call-template>
+</exsl:document>
+
+<exsl:document href="DevExpressSmartClient/{$ApplicationName}/ShellCommon/MessagePerformanceMonitor.cs" method="text">
+<xsl:call-template name="MessagePerformanceMonitor.cs">
 		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
 		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
 </xsl:call-template>
