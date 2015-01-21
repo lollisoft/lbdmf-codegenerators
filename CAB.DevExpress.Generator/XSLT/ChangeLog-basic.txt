@@ -1,0 +1,4 @@
+2014-12-20 08:03  lollisoft
+
+	* Initial reference for changelog generation from last release. 
+
