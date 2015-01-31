@@ -53,8 +53,7 @@ lbDMF - Distributed Multiplatform Framework
           &lt;add name="ServiceModelTraceListener"/&gt;
         &lt;/listeners&gt;
       &lt;/source&gt;
-      &lt;source name="StsService" switchValue="Information"
-					propagateActivity="true"&gt;
+      &lt;source name="StsService" switchValue="Information"&gt;
         &lt;listeners&gt;
           &lt;add name="ServiceModelTextTraceListener"/&gt;
         &lt;/listeners&gt;

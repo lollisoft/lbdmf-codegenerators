@@ -52,6 +52,7 @@ using System.ServiceModel.Security.Tokens;
 using System.Text;
 using System.Xml;
 using lbDMFManagerSecurity.Authentication;
+using System.Diagnostics;
 
 namespace StsService
 {
@@ -81,6 +82,22 @@ namespace StsService
                 // if request is null, we're toast
                 if (request == null)
                     throw new ArgumentNullException("request");
+
+				try
+                {
+                    TraceSource trace = new TraceSource("StsService");
+
+                    OperationContext context = OperationContext.Current;
+                    MessageProperties properties = context.IncomingMessageProperties;
+                    RemoteEndpointMessageProperty endpoint = properties[RemoteEndpointMessageProperty.Name] as RemoteEndpointMessageProperty;
+                    string address = endpoint.Address;
+
+                    trace.TraceInformation(string.Format("SecurityTokenService.IssueToken() Called. Client IP = {0}", address));
+                }
+                catch (Exception e)
+                {
+
+                }
 
                 // Create an RST object from the request message
                 RequestSecurityToken rst = RequestSecurityToken.CreateFrom(request.GetReaderAtBodyContents());
@@ -661,6 +678,12 @@ namespace StsService
             if (p1.Name == "admin" &amp;&amp; (approvedAudiencesList == null || !approvedAudiencesList.Any(a => a.ApprovedAudiences._uri == "net.tcp://cloud.lollisoft.de:49381/StsManagementService")))
             {
                 approvedAudiences.Add(new Uri("net.tcp://cloud.lollisoft.de:49381/StsManagementService"));
+            }
+
+            // At least let the Management Service going for the builtin admin account (development port)
+            if (p1.Name == "admin" &amp;&amp; (approvedAudiencesList == null || !approvedAudiencesList.Any(a => a.ApprovedAudiences._uri == "net.tcp://cloud.lollisoft.de:49382/StsManagementService")))
+            {
+                approvedAudiences.Add(new Uri("net.tcp://cloud.lollisoft.de:49382/StsManagementService"));
             }
 			
             //// Set up the conditions of the assertion - Not Before and Not After

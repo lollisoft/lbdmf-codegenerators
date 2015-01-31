@@ -50,6 +50,11 @@ lbDMF - Distributed Multiplatform Framework
         &lt;add name="ServiceModelTraceListener"/&gt;
       &lt;/listeners&gt;
     &lt;/source&gt;
+    &lt;source name="<xsl:value-of select="$ApplicationName"/>DataStoreService" switchValue="Information"&gt;
+      &lt;listeners&gt;
+        &lt;add name="ServiceModelTextTraceListener"/&gt;
+      &lt;/listeners&gt;
+    &lt;/source&gt;
   &lt;/sources&gt;
   &lt;sharedListeners&gt;
     &lt;add initializeData="sts_messages.svclog"
@@ -60,6 +65,11 @@ lbDMF - Distributed Multiplatform Framework
     &lt;add initializeData="sts_tracelog.svclog"
         type="System.Diagnostics.XmlWriterTraceListener, System, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089"
         name="ServiceModelTraceListener" traceOutputOptions="Timestamp"&gt;
+      &lt;filter type="" /&gt;
+    &lt;/add&gt;
+    &lt;add initializeData="stsAuth.log"
+		type="System.Diagnostics.TextWriterTraceListener, System, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089"
+		name="ServiceModelTextTraceListener" traceOutputOptions="DateTime"&gt;
       &lt;filter type="" /&gt;
     &lt;/add&gt;
   &lt;/sharedListeners&gt;
