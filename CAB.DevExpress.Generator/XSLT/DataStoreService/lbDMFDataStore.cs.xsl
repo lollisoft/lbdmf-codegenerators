@@ -46,6 +46,7 @@ using System.IdentityModel.Policy;
 using System.IO;
 using System.Linq;
 using System.ServiceModel;
+using System.ServiceModel.Channels;
 using System.ServiceProcess;
 using System.Text;
 using System.Threading;
