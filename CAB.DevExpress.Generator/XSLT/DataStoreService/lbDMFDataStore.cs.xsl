@@ -407,6 +407,20 @@ namespace <xsl:value-of select="$ApplicationName"/>DataStoreService
         {
             AuthorizationContext authContext =
             operationContext.ServiceSecurityContext.AuthorizationContext;
+
+			try {
+				TraceSource trace = new TraceSource("<xsl:value-of select="$ApplicationName"/>DataStoreService");
+				OperationContext context = OperationContext.Current;
+				MessageProperties properties = context.IncomingMessageProperties;
+				RemoteEndpointMessageProperty endpoint = properties[RemoteEndpointMessageProperty.Name] as RemoteEndpointMessageProperty;
+				string address = endpoint.Address;
+
+				trace.TraceInformation(string.Format("<xsl:value-of select="$ApplicationName"/>DataStoreServiceAuthorizationManager.CheckAccess() Called. Client IP = {0}", address));
+            }
+			catch (Exception e) {
+			
+			}
+
             if (authContext.ClaimSets == null)
                 return false;
             //if (authContext.ClaimSets.Count != 1)

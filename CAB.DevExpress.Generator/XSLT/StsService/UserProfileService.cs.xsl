@@ -278,12 +278,11 @@ namespace StsService
         // Override AccessCheck to enforce access control requirements.
         public override bool CheckAccess(OperationContext operationContext)
         {
-            TraceSource trace = new TraceSource("StsService");
-
             AuthorizationContext authContext =
             operationContext.ServiceSecurityContext.AuthorizationContext;
 
 			try {
+				TraceSource trace = new TraceSource("StsService");
 				OperationContext context = OperationContext.Current;
 				MessageProperties properties = context.IncomingMessageProperties;
 				RemoteEndpointMessageProperty endpoint = properties[RemoteEndpointMessageProperty.Name] as RemoteEndpointMessageProperty;
