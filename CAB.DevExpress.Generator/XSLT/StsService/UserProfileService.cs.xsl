@@ -59,6 +59,7 @@ using System.IdentityModel.Policy;
 using System.IdentityModel.Claims;
 using System.Net.Mail;
 using System.Net;
+using System.Diagnostics;
 
 namespace StsService
 {
@@ -277,8 +278,23 @@ namespace StsService
         // Override AccessCheck to enforce access control requirements.
         public override bool CheckAccess(OperationContext operationContext)
         {
+            TraceSource trace = new TraceSource("StsService");
+
             AuthorizationContext authContext =
             operationContext.ServiceSecurityContext.AuthorizationContext;
+
+			try {
+				OperationContext context = OperationContext.Current;
+				MessageProperties properties = context.IncomingMessageProperties;
+				RemoteEndpointMessageProperty endpoint = properties[RemoteEndpointMessageProperty.Name] as RemoteEndpointMessageProperty;
+				string address = endpoint.Address;
+
+				trace.TraceInformation(string.Format("StsServiceAuthorizationManager.CheckAccess() Called. Client IP = {0}", address));
+            }
+			catch (Exception e) {
+			
+			}
+			
             if (authContext.ClaimSets == null)
                 return false;
             //if (authContext.ClaimSets.Count != 1)
