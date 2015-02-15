@@ -87,7 +87,11 @@ lbDMF - Distributed Multiplatform Framework
   &lt;/ItemGroup&gt;
   &lt;ItemGroup&gt;
     &lt;Compile Include="Properties\AssemblyInfo.cs" /&gt;
-    &lt;Compile Include="Services\anwendungenService.cs" /&gt;
+<xsl:for-each select="dbtables/table[@anwendungenid=$ApplicationID]">
+<xsl:variable name="TableID" select="@ID"/>
+<xsl:variable name="TableName" select="@name"/>
+    &lt;Compile Include="Services\<xsl:value-of select="$TableName"/>Service.cs" /&gt;
+</xsl:for-each>
     &lt;Compile Include="Services\ServiceBase.cs" /&gt;
   &lt;/ItemGroup&gt;
   &lt;ItemGroup&gt;

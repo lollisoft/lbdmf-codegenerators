@@ -60,19 +60,44 @@ namespace lbDMFManager.Module.WorkItems
             Activate();
         }
 
-        [CommandHandler("Anwendungen verwalten")]
-        public void OnAnwendungen(object sender, EventArgs e)
+<xsl:for-each select="formulare/formular[@applicationid=$ApplicationID][@typid='1']">
+<xsl:variable name="FormularID" select="@ID"/>
+<xsl:variable name="tempFormularName" select="@name"/>
+<xsl:variable name="FormularName">
+	<xsl:call-template name="SubstringReplace">
+		<xsl:with-param name="stringIn">
+	<xsl:call-template name="SubstringReplace">
+		<xsl:with-param name="stringIn">
+	<xsl:call-template name="SubstringReplace">
+		<xsl:with-param name="stringIn">
+			<xsl:value-of select="$tempFormularName"/>
+		</xsl:with-param>
+		<xsl:with-param name="substringIn" select="'-'"/>
+		<xsl:with-param name="substringOut" select="''"/>
+	</xsl:call-template>
+		</xsl:with-param>
+		<xsl:with-param name="substringIn" select="'>'"/>
+		<xsl:with-param name="substringOut" select="''"/>
+	</xsl:call-template>
+		</xsl:with-param>
+		<xsl:with-param name="substringIn" select="' '"/>
+		<xsl:with-param name="substringOut" select="''"/>
+	</xsl:call-template>
+</xsl:variable>		
+        [CommandHandler("<xsl:value-of select="@menuname"/>")]
+        public void On<xsl:value-of select="$FormularName"/>(object sender, EventArgs e)
         {
-            var workItem = WorkItems.Get&lt;AnwendungenCRUDWorkItem&gt;("Anwendungen_" + viewMode);
+            var workItem = WorkItems.Get&lt;<xsl:value-of select="$FormularName"/>CRUDWorkItem&gt;("<xsl:value-of select="$FormularName"/>_" + viewMode);
 
             if (workItem == null)
             {
-                workItem = WorkItems.AddNew&lt;AnwendungenCRUDWorkItem&gt;("Anwendungen_" + viewMode);
+                workItem = WorkItems.AddNew&lt;<xsl:value-of select="$FormularName"/>CRUDWorkItem&gt;("<xsl:value-of select="$FormularName"/>_" + viewMode);
             }
 
-            workItem.ViewMode = viewMode;
+			workItem.ViewMode = viewMode;
             workItem.Show(contentWorkspace);
         }
+</xsl:for-each>
     }
 
 }

@@ -32,7 +32,7 @@ lbDMF - Distributed Multiplatform Framework
 <xsl:import href="../exsl.xsl"/>
 
 <xsl:template name="Entity.cs">
-<xsl:param name="ApplicationID"/><xsl:param name="ApplicationName"/>using System;
+<xsl:param name="ApplicationID"/><xsl:param name="ApplicationName"/><xsl:param name="TableName"/><xsl:param name="TableID"/>using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Linq;
@@ -41,85 +41,143 @@ using System.Threading.Tasks;
 
 namespace lbDMFManager.Common
 {
-    public class anwendungen : NotifyPropertyChangedBase
+    public class <xsl:value-of select="$TableName"/> : NotifyPropertyChangedBase
     {
-        private int _idField;
+		<xsl:for-each select="//lbDMF/dbcolumns/column[@tablename=$TableName]">
+<xsl:variable name="FieldName" select="@name"/>
+	<xsl:choose>
+			<xsl:when test="@typ='Bit'">
+        private bool _<xsl:value-of select="@name"/>Field;
+			</xsl:when>
+			<xsl:when test="@typ='BIT'">
+        private bool _<xsl:value-of select="@name"/>Field;
+			</xsl:when>
+			<xsl:when test="@typ='BOOLEAN'">
+        private bool _<xsl:value-of select="@name"/>Field;
+			</xsl:when>
+			<xsl:when test="@typ='Float'">
+        private float _<xsl:value-of select="@name"/>Field;
+			</xsl:when>
+			<xsl:when test="@typ='FLOAT'">
+        private float _<xsl:value-of select="@name"/>Field;
+			</xsl:when>
+			<xsl:when test="@typ='int4'">
+        private int _<xsl:value-of select="@name"/>Field;
+			</xsl:when>
+			<xsl:when test="@typ='bpchar'">
+        private string _<xsl:value-of select="@name"/>Field;
+			</xsl:when>
+			<xsl:when test="@typ='richtext'">
+        private string _<xsl:value-of select="@name"/>Field;
+			</xsl:when>
+			<xsl:when test="@typ='DATETIME'">
+        private DateTime _<xsl:value-of select="@name"/>Field;
+			</xsl:when>
+			<xsl:when test="@typ='TEXT'">
+        private string _<xsl:value-of select="@name"/>Field;
+			</xsl:when>
+			<xsl:when test="@typ='Binary'">
+        //private binary _<xsl:value-of select="@name"/>Field;
+			</xsl:when>
+			<xsl:otherwise>
+		/// &lt;summary&gt;
+		/// <xsl:value-of select="@name"/> of <xsl:value-of select="$TableName"/>.
+		/// &lt;/summary&gt;
+		//[Persistent("<xsl:value-of select="@name"/>")]
+		//public _<xsl:value-of select="@typ"/>  <xsl:value-of select="@name"/> { get; set; }
+			</xsl:otherwise>
+</xsl:choose>
+</xsl:for-each>
 
-        private string _nameField;
-
-        private string _titelField;
-
-        private string _modulenameField;
-
-        private string _functorField;
-
-        private string _interfaceField;
-
-        private string _requirementsField;
-
-        private string _backgroundField;
-
-        private bool _model_completeField;
-
-        public anwendungen()
+        public <xsl:value-of select="$TableName"/>()
         {
         }
 
-        public virtual int _id
+		<xsl:for-each select="//lbDMF/dbcolumns/column[@tablename=$TableName]">
+<xsl:variable name="FieldName" select="@name"/>
+	<xsl:choose>
+			<xsl:when test="@typ='Bit'">
+        public virtual bool _<xsl:value-of select="@name"/>
         {
-            get { return _idField; }
-            set { SetField(ref _idField, value, "_idField"); }
+            get { return _<xsl:value-of select="@name"/>Field; }
+            set { SetField(ref _<xsl:value-of select="@name"/>Field, value, "_<xsl:value-of select="@name"/>Field"); }
         }
-
-        public virtual string _name
+			</xsl:when>
+			<xsl:when test="@typ='BIT'">
+        public virtual bool _<xsl:value-of select="@name"/>
         {
-            get { return _nameField; }
-            set { SetField(ref _nameField, value, "_nameField"); }
+            get { return _<xsl:value-of select="@name"/>Field; }
+            set { SetField(ref _<xsl:value-of select="@name"/>Field, value, "_<xsl:value-of select="@name"/>Field"); }
         }
-
-        public virtual string _titel
+			</xsl:when>
+			<xsl:when test="@typ='BOOLEAN'">
+        public virtual bool _<xsl:value-of select="@name"/>
         {
-            get { return _titelField; }
-            set { SetField(ref _titelField, value, "_titelField"); }
+            get { return _<xsl:value-of select="@name"/>Field; }
+            set { SetField(ref _<xsl:value-of select="@name"/>Field, value, "_<xsl:value-of select="@name"/>Field"); }
         }
-
-        public virtual string _modulename
+			</xsl:when>
+			<xsl:when test="@typ='Float'">
+        public virtual float _<xsl:value-of select="@name"/>
         {
-            get { return _modulenameField; }
-            set { SetField(ref _modulenameField, value, "_modulenameField"); }
+            get { return _<xsl:value-of select="@name"/>Field; }
+            set { SetField(ref _<xsl:value-of select="@name"/>Field, value, "_<xsl:value-of select="@name"/>Field"); }
         }
-
-        public virtual string _functor
+			</xsl:when>
+			<xsl:when test="@typ='FLOAT'">
+        public virtual float _<xsl:value-of select="@name"/>
         {
-            get { return _functorField; }
-            set { SetField(ref _functorField, value, "_functorField"); }
+            get { return _<xsl:value-of select="@name"/>Field; }
+            set { SetField(ref _<xsl:value-of select="@name"/>Field, value, "_<xsl:value-of select="@name"/>Field"); }
         }
-
-        public virtual string _interface
+			</xsl:when>
+			<xsl:when test="@typ='int4'">
+        public virtual int _<xsl:value-of select="@name"/>
         {
-            get { return _interfaceField; }
-            set { SetField(ref _interfaceField, value, "_interfaceField"); }
+            get { return _<xsl:value-of select="@name"/>Field; }
+            set { SetField(ref _<xsl:value-of select="@name"/>Field, value, "_<xsl:value-of select="@name"/>Field"); }
         }
-
-        public virtual string _requirements
+			</xsl:when>
+			<xsl:when test="@typ='bpchar'">
+        public virtual string _<xsl:value-of select="@name"/>
         {
-            get { return _requirementsField; }
-            set { SetField(ref _requirementsField, value, "_requirementsField"); }
+            get { return _<xsl:value-of select="@name"/>Field; }
+            set { SetField(ref _<xsl:value-of select="@name"/>Field, value, "_<xsl:value-of select="@name"/>Field"); }
         }
-
-        public virtual string _background
+			</xsl:when>
+			<xsl:when test="@typ='richtext'">
+        public virtual string _<xsl:value-of select="@name"/>
         {
-            get { return _backgroundField; }
-            set { SetField(ref _backgroundField, value, "_backgroundField"); }
+            get { return _<xsl:value-of select="@name"/>Field; }
+            set { SetField(ref _<xsl:value-of select="@name"/>Field, value, "_<xsl:value-of select="@name"/>Field"); }
         }
-
-        public virtual bool _model_complete
+			</xsl:when>
+			<xsl:when test="@typ='DATETIME'">
+        private DateTime _<xsl:value-of select="@name"/>Field;
+			</xsl:when>
+			<xsl:when test="@typ='TEXT'">
+        public virtual string _<xsl:value-of select="@name"/>
         {
-            get { return _model_completeField; }
-            set { SetField(ref _model_completeField, value, "_model_completeField"); }
+            get { return _<xsl:value-of select="@name"/>Field; }
+            set { SetField(ref _<xsl:value-of select="@name"/>Field, value, "_<xsl:value-of select="@name"/>Field"); }
         }
-
-
+			</xsl:when>
+			<xsl:when test="@typ='Binary'">
+        //public virtual binary _<xsl:value-of select="@name"/>
+        //{
+        //    get { return _<xsl:value-of select="@name"/>Field; }
+        //    set { SetField(ref _<xsl:value-of select="@name"/>Field, value, "_<xsl:value-of select="@name"/>Field"); }
+        //}
+			</xsl:when>
+			<xsl:otherwise>
+        //public virtual <xsl:value-of select="@typ"/> _<xsl:value-of select="@name"/>
+        //{
+        //    get { return _<xsl:value-of select="@name"/>Field; }
+        //    set { SetField(ref _<xsl:value-of select="@name"/>Field, value, "_<xsl:value-of select="@name"/>Field"); }
+        //}
+			</xsl:otherwise>
+</xsl:choose>
+</xsl:for-each>
     }
 }
 </xsl:template>

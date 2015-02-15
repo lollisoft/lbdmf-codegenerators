@@ -32,7 +32,7 @@ lbDMF - Distributed Multiplatform Framework
 <xsl:import href="../../exsl.xsl"/>
 
 <xsl:template name="EntityPerFormGridView.cs">
-<xsl:param name="ApplicationID"/><xsl:param name="ApplicationName"/>using System;
+<xsl:param name="ApplicationID"/><xsl:param name="ApplicationName"/><xsl:param name="FormularName"/><xsl:param name="FormularID"/>using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Windows.Forms;
@@ -40,26 +40,34 @@ using Microsoft.Practices.CompositeUI;
 using lbDMFManager.Common;
 using lbDMFManager.Services;
 
+<xsl:variable name="TableName">
+<xsl:for-each select="//lbDMF/formularfields/formular[@formularid=$FormularID]">
+<xsl:if test="position()=1">
+<xsl:value-of select="@tablename"/>
+</xsl:if>
+</xsl:for-each>
+</xsl:variable>
+
 namespace lbDMFManager.Module.Views
 {
-    public partial class AnwendungenPerFormGridView : UserControl
+    public partial class <xsl:value-of select="$FormularName"/>PerFormGridView : UserControl
     {
         bool dataChanged;
 
-        private anwendungen _Anwendungen;
-        private anwendungenService _anwendungenService;
+        private <xsl:value-of select="$TableName"/> _<xsl:value-of select="$FormularName"/>;
+        private <xsl:value-of select="$TableName"/>Service _<xsl:value-of select="$TableName"/>Service;
         
 
 
-        public anwendungen Anwendungen
+        public <xsl:value-of select="$TableName"/><xsl:value-of select="' '"/><xsl:value-of select="$FormularName"/>
         {
             get
             {
-                return _Anwendungen;
+                return _<xsl:value-of select="$FormularName"/>;
             }
             set
             {
-                _Anwendungen = value;
+                _<xsl:value-of select="$FormularName"/> = value;
             }
         }
 
@@ -70,41 +78,41 @@ namespace lbDMFManager.Module.Views
             position = _position;
         }
 
-        // Make sure our required anwendungenService is available
+        // Make sure our required <xsl:value-of select="$TableName"/>Service is available
         [ServiceDependency]
-        public anwendungenService anwendungenService
+        public <xsl:value-of select="$TableName"/>Service <xsl:value-of select="$TableName"/>Service
         {
             set
             {
-                _anwendungenService = value;
+                _<xsl:value-of select="$TableName"/>Service = value;
             }
         }
 
-        private System.Windows.Forms.BindingSource anwendungenBindingSource = new System.Windows.Forms.BindingSource();
+        private System.Windows.Forms.BindingSource <xsl:value-of select="$TableName"/>BindingSource = new System.Windows.Forms.BindingSource();
 
 
         public void Refresh()
         {
-            anwendungenBindingSource.DataSource = _anwendungenService.Load();
-            gridGroupingControl1.DataSource = anwendungenBindingSource;
-            anwendungenBindingSource.Position = position;
+            <xsl:value-of select="$TableName"/>BindingSource.DataSource = _<xsl:value-of select="$TableName"/>Service.Load();
+            gridGroupingControl1.DataSource = <xsl:value-of select="$TableName"/>BindingSource;
+            <xsl:value-of select="$TableName"/>BindingSource.Position = position;
             
-            //gridAnwendungenView.SelectRow(gridAnwendungenView.GetRowHandle(position));
+            //grid<xsl:value-of select="$FormularName"/>View.SelectRow(grid<xsl:value-of select="$FormularName"/>View.GetRowHandle(position));
 
             //gridGroupingControl1.TableControl.Model.ColWidths.ResizeToFit(GridRangeInfo.Table());
         }
 
         public void EndEdit()
         {
-            anwendungenBindingSource.EndEdit();
+            <xsl:value-of select="$TableName"/>BindingSource.EndEdit();
         }
 
-        public AnwendungenPerFormGridView()
+        public <xsl:value-of select="$FormularName"/>PerFormGridView()
         {
             InitializeComponent();
         }
 
-        private void AnwendungenPerFormGridView_Load(object sender, EventArgs e)
+        private void <xsl:value-of select="$FormularName"/>PerFormGridView_Load(object sender, EventArgs e)
         {
             Refresh();
         }

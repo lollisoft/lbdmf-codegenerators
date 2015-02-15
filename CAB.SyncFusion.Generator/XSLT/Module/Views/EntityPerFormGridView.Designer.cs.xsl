@@ -32,9 +32,9 @@ lbDMF - Distributed Multiplatform Framework
 <xsl:import href="../../exsl.xsl"/>
 
 <xsl:template name="EntityPerFormGridView.Designer.cs">
-<xsl:param name="ApplicationID"/><xsl:param name="ApplicationName"/>namespace lbDMFManager.Module.Views
+<xsl:param name="ApplicationID"/><xsl:param name="ApplicationName"/><xsl:param name="FormularName"/><xsl:param name="FormularID"/>namespace lbDMFManager.Module.Views
 {
-    partial class AnwendungenPerFormGridView
+    partial class <xsl:value-of select="$FormularName"/>PerFormGridView
     {
         /// &lt;summary&gt; 
         /// Erforderliche Designervariable.
@@ -62,14 +62,53 @@ lbDMF - Distributed Multiplatform Framework
         /// &lt;/summary&gt;
         private void InitializeComponent()
         {
-            Syncfusion.Windows.Forms.Grid.Grouping.GridColumnDescriptor gridColumnDescriptor1 = new Syncfusion.Windows.Forms.Grid.Grouping.GridColumnDescriptor();
-            Syncfusion.Windows.Forms.Grid.Grouping.GridColumnDescriptor gridColumnDescriptor2 = new Syncfusion.Windows.Forms.Grid.Grouping.GridColumnDescriptor();
-            Syncfusion.Windows.Forms.Grid.Grouping.GridColumnDescriptor gridColumnDescriptor3 = new Syncfusion.Windows.Forms.Grid.Grouping.GridColumnDescriptor();
-            Syncfusion.Windows.Forms.Grid.Grouping.GridColumnDescriptor gridColumnDescriptor4 = new Syncfusion.Windows.Forms.Grid.Grouping.GridColumnDescriptor();
-            Syncfusion.Windows.Forms.Grid.Grouping.GridColumnDescriptor gridColumnDescriptor5 = new Syncfusion.Windows.Forms.Grid.Grouping.GridColumnDescriptor();
-            Syncfusion.Windows.Forms.Grid.Grouping.GridColumnDescriptor gridColumnDescriptor6 = new Syncfusion.Windows.Forms.Grid.Grouping.GridColumnDescriptor();
-            Syncfusion.Windows.Forms.Grid.Grouping.GridColumnDescriptor gridColumnDescriptor7 = new Syncfusion.Windows.Forms.Grid.Grouping.GridColumnDescriptor();
-            Syncfusion.Windows.Forms.Grid.Grouping.GridColumnDescriptor gridColumnDescriptor8 = new Syncfusion.Windows.Forms.Grid.Grouping.GridColumnDescriptor();
+<xsl:for-each select="//lbDMF/formularfields/formular[@formularid=$FormularID]">
+<xsl:variable name="FieldName" select="@name"/> 
+<xsl:variable name="TableName" select="@tablename"/>
+<xsl:choose>
+	<xsl:when test="@isfk='1'">
+<!-- Generate columns for the lookup grid based on the fktable column as filter for all formularfields entries. If found, they are used.-->			
+
+<xsl:variable name="FKTable" select="@fktable"/>
+<xsl:variable name="FKColumn" select="@name"/>
+<xsl:for-each select="//lbDMF/formularfields/formular[@tablename=$FKTable]">
+<xsl:choose>
+	<xsl:when test="@isfk='1'">
+	</xsl:when>
+</xsl:choose>
+</xsl:for-each>
+
+	</xsl:when>
+	<xsl:otherwise>
+		<xsl:choose>
+			<xsl:when test="@dbtype='Bit'">
+            Syncfusion.Windows.Forms.Grid.Grouping.GridColumnDescriptor gridColumnDescriptor<xsl:value-of select="@name"/> = new Syncfusion.Windows.Forms.Grid.Grouping.GridColumnDescriptor();
+			</xsl:when>
+			<xsl:when test="@dbtype='Float'">
+            Syncfusion.Windows.Forms.Grid.Grouping.GridColumnDescriptor gridColumnDescriptor<xsl:value-of select="@name"/> = new Syncfusion.Windows.Forms.Grid.Grouping.GridColumnDescriptor();
+			</xsl:when>
+			<xsl:when test="@dbtype='Integer'">
+            Syncfusion.Windows.Forms.Grid.Grouping.GridColumnDescriptor gridColumnDescriptor<xsl:value-of select="@name"/> = new Syncfusion.Windows.Forms.Grid.Grouping.GridColumnDescriptor();
+			</xsl:when>
+			<xsl:when test="@dbtype='String'">
+            Syncfusion.Windows.Forms.Grid.Grouping.GridColumnDescriptor gridColumnDescriptor<xsl:value-of select="@name"/> = new Syncfusion.Windows.Forms.Grid.Grouping.GridColumnDescriptor();
+			</xsl:when>
+			<xsl:when test="@dbtype='PhoneNumber'">
+            Syncfusion.Windows.Forms.Grid.Grouping.GridColumnDescriptor gridColumnDescriptor<xsl:value-of select="@name"/> = new Syncfusion.Windows.Forms.Grid.Grouping.GridColumnDescriptor();
+			</xsl:when>
+			<xsl:when test="@dbtype='Binary'">
+            Syncfusion.Windows.Forms.Grid.Grouping.GridColumnDescriptor gridColumnDescriptor<xsl:value-of select="@name"/> = new Syncfusion.Windows.Forms.Grid.Grouping.GridColumnDescriptor();
+			</xsl:when>
+			<xsl:when test="@dbtype='richtext'">
+            Syncfusion.Windows.Forms.Grid.Grouping.GridColumnDescriptor gridColumnDescriptor<xsl:value-of select="@name"/> = new Syncfusion.Windows.Forms.Grid.Grouping.GridColumnDescriptor();
+			</xsl:when>
+			<xsl:otherwise>
+			</xsl:otherwise>
+		</xsl:choose>
+	</xsl:otherwise>
+</xsl:choose>
+</xsl:for-each>
+
             this.gridGroupingControl1 = new Syncfusion.Windows.Forms.Grid.Grouping.GridGroupingControl();
             ((System.ComponentModel.ISupportInitialize)(this.gridGroupingControl1)).BeginInit();
             this.SuspendLayout();
@@ -84,55 +123,88 @@ lbDMF - Distributed Multiplatform Framework
             this.gridGroupingControl1.Name = "gridGroupingControl1";
             this.gridGroupingControl1.Size = new System.Drawing.Size(540, 244);
             this.gridGroupingControl1.TabIndex = 0;
-            gridColumnDescriptor1.HeaderImage = null;
-            gridColumnDescriptor1.HeaderImageAlignment = Syncfusion.Windows.Forms.Grid.Grouping.HeaderImageAlignment.Left;
-            gridColumnDescriptor1.MappingName = "_name";
-            gridColumnDescriptor1.Name = "_name";
-            gridColumnDescriptor1.SerializedImageArray = "";
-            gridColumnDescriptor2.HeaderImage = null;
-            gridColumnDescriptor2.HeaderImageAlignment = Syncfusion.Windows.Forms.Grid.Grouping.HeaderImageAlignment.Left;
-            gridColumnDescriptor2.MappingName = "_titel";
-            gridColumnDescriptor2.Name = "_titel";
-            gridColumnDescriptor2.SerializedImageArray = "";
-            gridColumnDescriptor3.HeaderImage = null;
-            gridColumnDescriptor3.HeaderImageAlignment = Syncfusion.Windows.Forms.Grid.Grouping.HeaderImageAlignment.Left;
-            gridColumnDescriptor3.MappingName = "_modulename";
-            gridColumnDescriptor3.Name = "_modulename";
-            gridColumnDescriptor3.SerializedImageArray = "";
-            gridColumnDescriptor4.HeaderImage = null;
-            gridColumnDescriptor4.HeaderImageAlignment = Syncfusion.Windows.Forms.Grid.Grouping.HeaderImageAlignment.Left;
-            gridColumnDescriptor4.MappingName = "_functor";
-            gridColumnDescriptor4.Name = "_functor";
-            gridColumnDescriptor4.SerializedImageArray = "";
-            gridColumnDescriptor5.HeaderImage = null;
-            gridColumnDescriptor5.HeaderImageAlignment = Syncfusion.Windows.Forms.Grid.Grouping.HeaderImageAlignment.Left;
-            gridColumnDescriptor5.MappingName = "_interface";
-            gridColumnDescriptor5.Name = "_interface";
-            gridColumnDescriptor5.SerializedImageArray = "";
-            gridColumnDescriptor6.HeaderImage = null;
-            gridColumnDescriptor6.HeaderImageAlignment = Syncfusion.Windows.Forms.Grid.Grouping.HeaderImageAlignment.Left;
-            gridColumnDescriptor6.MappingName = "_requirements";
-            gridColumnDescriptor6.Name = "_requirements";
-            gridColumnDescriptor6.SerializedImageArray = "";
-            gridColumnDescriptor7.HeaderImage = null;
-            gridColumnDescriptor7.HeaderImageAlignment = Syncfusion.Windows.Forms.Grid.Grouping.HeaderImageAlignment.Left;
-            gridColumnDescriptor7.MappingName = "_background";
-            gridColumnDescriptor7.Name = "_background";
-            gridColumnDescriptor7.SerializedImageArray = "";
-            gridColumnDescriptor8.HeaderImage = null;
-            gridColumnDescriptor8.HeaderImageAlignment = Syncfusion.Windows.Forms.Grid.Grouping.HeaderImageAlignment.Left;
-            gridColumnDescriptor8.MappingName = "_model_complete";
-            gridColumnDescriptor8.Name = "_model_complete";
-            gridColumnDescriptor8.SerializedImageArray = "";
-            this.gridGroupingControl1.TableDescriptor.Columns.AddRange(new Syncfusion.Windows.Forms.Grid.Grouping.GridColumnDescriptor[] {
-            gridColumnDescriptor1,
-            gridColumnDescriptor2,
-            gridColumnDescriptor3,
-            gridColumnDescriptor4,
-            gridColumnDescriptor5,
-            gridColumnDescriptor6,
-            gridColumnDescriptor7,
-            gridColumnDescriptor8});
+<xsl:for-each select="//lbDMF/formularfields/formular[@formularid=$FormularID]">
+<xsl:variable name="FieldName" select="@name"/> 
+<xsl:variable name="TableName" select="@tablename"/>
+<xsl:choose>
+	<xsl:when test="@isfk='1'">
+<!-- Generate columns for the lookup grid based on the fktable column as filter for all formularfields entries. If found, they are used.-->			
+
+<xsl:variable name="FKTable" select="@fktable"/>
+<xsl:variable name="FKColumn" select="@name"/>
+<xsl:for-each select="//lbDMF/formularfields/formular[@tablename=$FKTable]">
+<xsl:choose>
+	<xsl:when test="@isfk='1'">
+	</xsl:when>
+</xsl:choose>
+</xsl:for-each>
+
+	</xsl:when>
+	<xsl:otherwise>
+		<xsl:choose>
+			<xsl:when test="@dbtype='Bit'">
+            gridColumnDescriptor<xsl:value-of select="@name"/>.HeaderImage = null;
+            gridColumnDescriptor<xsl:value-of select="@name"/>.HeaderImageAlignment = Syncfusion.Windows.Forms.Grid.Grouping.HeaderImageAlignment.Left;
+            gridColumnDescriptor<xsl:value-of select="@name"/>.MappingName = "_<xsl:value-of select="@name"/>";
+            gridColumnDescriptor<xsl:value-of select="@name"/>.Name = "_<xsl:value-of select="@name"/>";
+            gridColumnDescriptor<xsl:value-of select="@name"/>.SerializedImageArray = "";
+            this.gridGroupingControl1.TableDescriptor.Columns.Add(gridColumnDescriptor<xsl:value-of select="@name"/>);
+			</xsl:when>
+			<xsl:when test="@dbtype='Float'">
+            gridColumnDescriptor<xsl:value-of select="@name"/>.HeaderImage = null;
+            gridColumnDescriptor<xsl:value-of select="@name"/>.HeaderImageAlignment = Syncfusion.Windows.Forms.Grid.Grouping.HeaderImageAlignment.Left;
+            gridColumnDescriptor<xsl:value-of select="@name"/>.MappingName = "_<xsl:value-of select="@name"/>";
+            gridColumnDescriptor<xsl:value-of select="@name"/>.Name = "_<xsl:value-of select="@name"/>";
+            gridColumnDescriptor<xsl:value-of select="@name"/>.SerializedImageArray = "";
+            this.gridGroupingControl1.TableDescriptor.Columns.Add(gridColumnDescriptor<xsl:value-of select="@name"/>);
+			</xsl:when>
+			<xsl:when test="@dbtype='Integer'">
+            gridColumnDescriptor<xsl:value-of select="@name"/>.HeaderImage = null;
+            gridColumnDescriptor<xsl:value-of select="@name"/>.HeaderImageAlignment = Syncfusion.Windows.Forms.Grid.Grouping.HeaderImageAlignment.Left;
+            gridColumnDescriptor<xsl:value-of select="@name"/>.MappingName = "_<xsl:value-of select="@name"/>";
+            gridColumnDescriptor<xsl:value-of select="@name"/>.Name = "_<xsl:value-of select="@name"/>";
+            gridColumnDescriptor<xsl:value-of select="@name"/>.SerializedImageArray = "";
+            this.gridGroupingControl1.TableDescriptor.Columns.Add(gridColumnDescriptor<xsl:value-of select="@name"/>);
+			</xsl:when>
+			<xsl:when test="@dbtype='String'">
+            gridColumnDescriptor<xsl:value-of select="@name"/>.HeaderImage = null;
+            gridColumnDescriptor<xsl:value-of select="@name"/>.HeaderImageAlignment = Syncfusion.Windows.Forms.Grid.Grouping.HeaderImageAlignment.Left;
+            gridColumnDescriptor<xsl:value-of select="@name"/>.MappingName = "_<xsl:value-of select="@name"/>";
+            gridColumnDescriptor<xsl:value-of select="@name"/>.Name = "_<xsl:value-of select="@name"/>";
+            gridColumnDescriptor<xsl:value-of select="@name"/>.SerializedImageArray = "";
+            this.gridGroupingControl1.TableDescriptor.Columns.Add(gridColumnDescriptor<xsl:value-of select="@name"/>);
+			</xsl:when>
+			<xsl:when test="@dbtype='PhoneNumber'">
+            gridColumnDescriptor<xsl:value-of select="@name"/>.HeaderImage = null;
+            gridColumnDescriptor<xsl:value-of select="@name"/>.HeaderImageAlignment = Syncfusion.Windows.Forms.Grid.Grouping.HeaderImageAlignment.Left;
+            gridColumnDescriptor<xsl:value-of select="@name"/>.MappingName = "_<xsl:value-of select="@name"/>";
+            gridColumnDescriptor<xsl:value-of select="@name"/>.Name = "_<xsl:value-of select="@name"/>";
+            gridColumnDescriptor<xsl:value-of select="@name"/>.SerializedImageArray = "";
+            this.gridGroupingControl1.TableDescriptor.Columns.Add(gridColumnDescriptor<xsl:value-of select="@name"/>);
+			</xsl:when>
+			<xsl:when test="@dbtype='Binary'">
+            gridColumnDescriptor<xsl:value-of select="@name"/>.HeaderImage = null;
+            gridColumnDescriptor<xsl:value-of select="@name"/>.HeaderImageAlignment = Syncfusion.Windows.Forms.Grid.Grouping.HeaderImageAlignment.Left;
+            gridColumnDescriptor<xsl:value-of select="@name"/>.MappingName = "_<xsl:value-of select="@name"/>";
+            gridColumnDescriptor<xsl:value-of select="@name"/>.Name = "_<xsl:value-of select="@name"/>";
+            gridColumnDescriptor<xsl:value-of select="@name"/>.SerializedImageArray = "";
+            this.gridGroupingControl1.TableDescriptor.Columns.Add(gridColumnDescriptor<xsl:value-of select="@name"/>);
+			</xsl:when>
+			<xsl:when test="@dbtype='richtext'">
+            gridColumnDescriptor<xsl:value-of select="@name"/>.HeaderImage = null;
+            gridColumnDescriptor<xsl:value-of select="@name"/>.HeaderImageAlignment = Syncfusion.Windows.Forms.Grid.Grouping.HeaderImageAlignment.Left;
+            gridColumnDescriptor<xsl:value-of select="@name"/>.MappingName = "_<xsl:value-of select="@name"/>";
+            gridColumnDescriptor<xsl:value-of select="@name"/>.Name = "_<xsl:value-of select="@name"/>";
+            gridColumnDescriptor<xsl:value-of select="@name"/>.SerializedImageArray = "";
+            this.gridGroupingControl1.TableDescriptor.Columns.Add(gridColumnDescriptor<xsl:value-of select="@name"/>);
+			</xsl:when>
+			<xsl:otherwise>
+			</xsl:otherwise>
+		</xsl:choose>
+	</xsl:otherwise>
+</xsl:choose>
+</xsl:for-each>
+
             this.gridGroupingControl1.TableDescriptor.SortedColumns.AddRange(new Syncfusion.Grouping.SortColumnDescriptor[] {
             new Syncfusion.Grouping.SortColumnDescriptor("Name", System.ComponentModel.ListSortDirection.Ascending)});
             this.gridGroupingControl1.Text = "gridGroupingControl1";
@@ -143,9 +215,9 @@ lbDMF - Distributed Multiplatform Framework
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.Controls.Add(this.gridGroupingControl1);
-            this.Name = "AnwendungenPerFormGridView";
+            this.Name = "<xsl:value-of select="$FormularName"/>PerFormGridView";
             this.Size = new System.Drawing.Size(540, 244);
-            this.Load += new System.EventHandler(this.AnwendungenPerFormGridView_Load);
+            this.Load += new System.EventHandler(this.<xsl:value-of select="$FormularName"/>PerFormGridView_Load);
             ((System.ComponentModel.ISupportInitialize)(this.gridGroupingControl1)).EndInit();
             this.ResumeLayout(false);
 
@@ -154,7 +226,6 @@ lbDMF - Distributed Multiplatform Framework
         #endregion
 
         private Syncfusion.Windows.Forms.Grid.Grouping.GridGroupingControl gridGroupingControl1;
-
     }
 }
 </xsl:template>

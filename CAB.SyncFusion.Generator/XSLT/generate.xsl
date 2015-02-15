@@ -205,12 +205,18 @@ DBName <xsl:value-of select="$DBName"/>
 </xsl:call-template>
 </exsl:document>
 
-<exsl:document href="SyncFusionSmartClient/{$ApplicationName}/{$ApplicationName}.Common/anwendungen.cs" method="text">
+<xsl:for-each select="dbtables/table[@anwendungenid=$ApplicationID]">
+<xsl:variable name="TableID" select="@ID"/>
+<xsl:variable name="TableName" select="@name"/>
+<exsl:document href="SyncFusionSmartClient/{$ApplicationName}/{$ApplicationName}.Common/{$TableName}.cs" method="text">
 <xsl:call-template name="Entity.cs">
 		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
 		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
+		<xsl:with-param name="TableID" select="$TableID"/>
+		<xsl:with-param name="TableName" select="$TableName"/>
 </xsl:call-template>
 </exsl:document>
+</xsl:for-each>
 
 <exsl:document href="SyncFusionSmartClient/{$ApplicationName}/{$ApplicationName}.Common/mapping/lbDMFManager.hbm.xml" method="text">
 <xsl:call-template name="NHibernate.hbm.xml">
@@ -240,13 +246,6 @@ DBName <xsl:value-of select="$DBName"/>
 </xsl:call-template>
 </exsl:document>
 
-<exsl:document href="SyncFusionSmartClient/{$ApplicationName}/{$ApplicationName}.Module/WorkItems/anwendungenCRUDWorkItem.cs" method="text">
-<xsl:call-template name="EntityCRUDWorkItem.cs">
-		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
-		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
-</xsl:call-template>
-</exsl:document>
-
 <exsl:document href="SyncFusionSmartClient/{$ApplicationName}/{$ApplicationName}.Module/WorkItems/lbDMFManagerWorkItem.cs" method="text">
 <xsl:call-template name="WorkItem.cs">
 		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
@@ -254,26 +253,68 @@ DBName <xsl:value-of select="$DBName"/>
 </xsl:call-template>
 </exsl:document>
 
-<exsl:document href="SyncFusionSmartClient/{$ApplicationName}/{$ApplicationName}.Module/Views/anwendungenPerFormGridView.cs" method="text">
+<xsl:for-each select="formulare/formular[@applicationid=$ApplicationID][@typid='1']">
+<xsl:variable name="FormularID" select="@ID"/>
+<xsl:variable name="tempFormularName" select="@name"/>
+<xsl:variable name="FormularName">
+	<xsl:call-template name="SubstringReplace">
+		<xsl:with-param name="stringIn">
+	<xsl:call-template name="SubstringReplace">
+		<xsl:with-param name="stringIn">
+	<xsl:call-template name="SubstringReplace">
+		<xsl:with-param name="stringIn">
+			<xsl:value-of select="$tempFormularName"/>
+		</xsl:with-param>
+		<xsl:with-param name="substringIn" select="'-'"/>
+		<xsl:with-param name="substringOut" select="''"/>
+	</xsl:call-template>
+		</xsl:with-param>
+		<xsl:with-param name="substringIn" select="'>'"/>
+		<xsl:with-param name="substringOut" select="''"/>
+	</xsl:call-template>
+		</xsl:with-param>
+		<xsl:with-param name="substringIn" select="' '"/>
+		<xsl:with-param name="substringOut" select="''"/>
+	</xsl:call-template>
+</xsl:variable>
+
+<exsl:document href="SyncFusionSmartClient/{$ApplicationName}/{$ApplicationName}.Module/WorkItems/{$FormularName}CRUDWorkItem.cs" method="text">
+<xsl:call-template name="EntityCRUDWorkItem.cs">
+		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
+		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
+		<xsl:with-param name="FormularID" select="$FormularID"/>
+		<xsl:with-param name="FormularName" select="$FormularName"/>
+</xsl:call-template>
+</exsl:document>
+
+<exsl:document href="SyncFusionSmartClient/{$ApplicationName}/{$ApplicationName}.Module/Views/{$FormularName}PerFormGridView.cs" method="text">
 <xsl:call-template name="EntityPerFormGridView.cs">
 		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
 		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
+		<xsl:with-param name="FormularID" select="$FormularID"/>
+		<xsl:with-param name="FormularName" select="$FormularName"/>
 </xsl:call-template>
 </exsl:document>
 
-<exsl:document href="SyncFusionSmartClient/{$ApplicationName}/{$ApplicationName}.Module/Views/anwendungenPerFormGridView.Designer.cs" method="text">
+<exsl:document href="SyncFusionSmartClient/{$ApplicationName}/{$ApplicationName}.Module/Views/{$FormularName}PerFormGridView.Designer.cs" method="text">
 <xsl:call-template name="EntityPerFormGridView.Designer.cs">
 		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
 		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
+		<xsl:with-param name="FormularID" select="$FormularID"/>
+		<xsl:with-param name="FormularName" select="$FormularName"/>
 </xsl:call-template>
 </exsl:document>
 
-<exsl:document href="SyncFusionSmartClient/{$ApplicationName}/{$ApplicationName}.Module/Views/anwendungenPerFormGridView.resx" method="text">
+<exsl:document href="SyncFusionSmartClient/{$ApplicationName}/{$ApplicationName}.Module/Views/{$FormularName}PerFormGridView.resx" method="text">
 <xsl:call-template name="EntityPerFormGridView.resx">
 		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
 		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
+		<xsl:with-param name="FormularID" select="$FormularID"/>
+		<xsl:with-param name="FormularName" select="$FormularName"/>
 </xsl:call-template>
 </exsl:document>
+
+</xsl:for-each>
 
 <exsl:document href="SyncFusionSmartClient/{$ApplicationName}/{$ApplicationName}.Module/Views/ViewMode.cs" method="text">
 <xsl:call-template name="ViewMode.cs">
@@ -317,12 +358,18 @@ DBName <xsl:value-of select="$DBName"/>
 </xsl:call-template>
 </exsl:document>
 
-<exsl:document href="SyncFusionSmartClient/{$ApplicationName}/{$ApplicationName}.Service/Services/anwendungenService.cs" method="text">
+<xsl:for-each select="dbtables/table[@anwendungenid=$ApplicationID]">
+<xsl:variable name="TableID" select="@ID"/>
+<xsl:variable name="TableName" select="@name"/>
+<exsl:document href="SyncFusionSmartClient/{$ApplicationName}/{$ApplicationName}.Service/Services/{$TableName}Service.cs" method="text">
 <xsl:call-template name="EntityService.cs">
 		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
 		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
+		<xsl:with-param name="TableID" select="$TableID"/>
+		<xsl:with-param name="TableName" select="$TableName"/>
 </xsl:call-template>
 </exsl:document>
+</xsl:for-each>
 
 <exsl:document href="SyncFusionSmartClient/{$ApplicationName}/{$ApplicationName}.Service/Services/ServiceBase.cs" method="text">
 <xsl:call-template name="ServiceBase.cs">

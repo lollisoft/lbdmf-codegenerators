@@ -106,13 +106,38 @@ lbDMF - Distributed Multiplatform Framework
   &lt;/ItemGroup&gt;
   &lt;ItemGroup&gt;
     &lt;Compile Include="lbDMFManagerModuleInit.cs" /&gt;
-    &lt;Compile Include="WorkItems\AnwendungenCRUDWorkItem.cs" /&gt;
-    &lt;Compile Include="Views\AnwendungenPerFormGridView.cs"&gt;
+<xsl:for-each select="formulare/formular[@applicationid=$ApplicationID][@typid='1']">
+<xsl:variable name="FormularID" select="@ID"/>
+<xsl:variable name="tempFormularName" select="@name"/>
+<xsl:variable name="FormularName">
+	<xsl:call-template name="SubstringReplace">
+		<xsl:with-param name="stringIn">
+	<xsl:call-template name="SubstringReplace">
+		<xsl:with-param name="stringIn">
+	<xsl:call-template name="SubstringReplace">
+		<xsl:with-param name="stringIn">
+			<xsl:value-of select="$tempFormularName"/>
+		</xsl:with-param>
+		<xsl:with-param name="substringIn" select="'-'"/>
+		<xsl:with-param name="substringOut" select="''"/>
+	</xsl:call-template>
+		</xsl:with-param>
+		<xsl:with-param name="substringIn" select="'>'"/>
+		<xsl:with-param name="substringOut" select="''"/>
+	</xsl:call-template>
+		</xsl:with-param>
+		<xsl:with-param name="substringIn" select="' '"/>
+		<xsl:with-param name="substringOut" select="''"/>
+	</xsl:call-template>
+</xsl:variable>
+    &lt;Compile Include="WorkItems\<xsl:value-of select="$FormularName"/>CRUDWorkItem.cs" /&gt;
+   &lt;Compile Include="Views\<xsl:value-of select="$FormularName"/>PerFormGridView.cs"&gt;
       &lt;SubType&gt;UserControl&lt;/SubType&gt;
     &lt;/Compile&gt;
-    &lt;Compile Include="Views\AnwendungenPerFormGridView.Designer.cs"&gt;
-      &lt;DependentUpon&gt;AnwendungenPerFormGridView.cs&lt;/DependentUpon&gt;
+    &lt;Compile Include="Views\<xsl:value-of select="$FormularName"/>PerFormGridView.Designer.cs"&gt;
+      &lt;DependentUpon&gt;<xsl:value-of select="$FormularName"/>PerFormGridView.cs&lt;/DependentUpon&gt;
     &lt;/Compile&gt;
+</xsl:for-each>
     &lt;Compile Include="WorkItems\lbDMFManagerWorkItem.cs" /&gt;
     &lt;Compile Include="Properties\AssemblyInfo.cs" /&gt;
     &lt;Compile Include="Properties\Resources.Designer.cs"&gt;
@@ -141,9 +166,34 @@ lbDMF - Distributed Multiplatform Framework
     &lt;/ProjectReference&gt;
   &lt;/ItemGroup&gt;
   &lt;ItemGroup&gt;
-    &lt;EmbeddedResource Include="Views\AnwendungenPerFormGridView.resx"&gt;
-      &lt;DependentUpon&gt;AnwendungenPerFormGridView.cs&lt;/DependentUpon&gt;
+<xsl:for-each select="formulare/formular[@applicationid=$ApplicationID][@typid='1']">
+<xsl:variable name="FormularID" select="@ID"/>
+<xsl:variable name="tempFormularName" select="@name"/>
+<xsl:variable name="FormularName">
+	<xsl:call-template name="SubstringReplace">
+		<xsl:with-param name="stringIn">
+	<xsl:call-template name="SubstringReplace">
+		<xsl:with-param name="stringIn">
+	<xsl:call-template name="SubstringReplace">
+		<xsl:with-param name="stringIn">
+			<xsl:value-of select="$tempFormularName"/>
+		</xsl:with-param>
+		<xsl:with-param name="substringIn" select="'-'"/>
+		<xsl:with-param name="substringOut" select="''"/>
+	</xsl:call-template>
+		</xsl:with-param>
+		<xsl:with-param name="substringIn" select="'>'"/>
+		<xsl:with-param name="substringOut" select="''"/>
+	</xsl:call-template>
+		</xsl:with-param>
+		<xsl:with-param name="substringIn" select="' '"/>
+		<xsl:with-param name="substringOut" select="''"/>
+	</xsl:call-template>
+</xsl:variable> 
+    &lt;EmbeddedResource Include="Views\<xsl:value-of select="$FormularName"/>PerFormGridView.resx"&gt;
+      &lt;DependentUpon&gt;<xsl:value-of select="$FormularName"/>PerFormGridView.cs&lt;/DependentUpon&gt;
     &lt;/EmbeddedResource&gt;
+</xsl:for-each>
     &lt;EmbeddedResource Include="Properties\Resources.resx"&gt;
       &lt;Generator&gt;ResXFileCodeGenerator&lt;/Generator&gt;
       &lt;LastGenOutput&gt;Resources.Designer.cs&lt;/LastGenOutput&gt;
