@@ -74,7 +74,7 @@ namespace <xsl:value-of select="$ApplicationName"/>.Module.Properties
         internal static global::System.Resources.ResourceManager ResourceManager {
             get {
                 if (object.ReferenceEquals(resourceMan, null)) {
-                    global::System.Resources.ResourceManager temp = new global::System.Resources.ResourceManager("<xsl:value-of select="$ApplicationName"/>Module.Properties.Resources", typeof(Resources).Assembly);
+                    global::System.Resources.ResourceManager temp = new global::System.Resources.ResourceManager("<xsl:value-of select="$ApplicationName"/>.Module.Properties.Resources", typeof(Resources).Assembly);
                     resourceMan = temp;
                 }
                 return resourceMan;
@@ -219,7 +219,7 @@ namespace <xsl:value-of select="$ApplicationName"/>.Module.Properties
 </xsl:for-each>
 
         /// &lt;summary&gt;
-        ///   Looks up a localized string similar to <xsl:value-of select="$ApplicationName"/>Module.CustomerMenu.
+        ///   Looks up a localized string similar to <xsl:value-of select="$ApplicationName"/>.Module.CustomerMenu.
         /// &lt;/summary&gt;
         internal static string CustomerMenuExtensionSite {
             get {
