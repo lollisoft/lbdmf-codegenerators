@@ -45,46 +45,94 @@ lbDMF - Distributed Multiplatform Framework
 	An OrderLine belongs to an Order
 	An OrderLine belongs to a Product
 --&gt;
-  &lt;class name="anwendungen" table="anwendungen" lazy="false"&gt;
+
+<xsl:for-each select="dbtables/table[@anwendungenid=$ApplicationID]">
+<xsl:variable name="TableID" select="@ID"/>
+<xsl:variable name="TableName" select="@name"/>
+
+  &lt;class name="<xsl:value-of select="$TableName"/>" table="<xsl:value-of select="$TableName"/>" lazy="false"&gt;
 
     &lt;id name="_id"&gt;
       &lt;column name="ID" /&gt;
       &lt;generator class="native" /&gt;
     &lt;/id&gt;
-
-    &lt;property name="_name" not-null="true" length="250"&gt;
-      &lt;column name="name"/&gt;
+	
+		<xsl:for-each select="//lbDMF/dbcolumns/column[@tablename=$TableName]">
+<xsl:variable name="FieldName" select="@name"/>
+	<xsl:choose>
+			<xsl:when test="@typ='Bit'">
+    &lt;property name="_<xsl:value-of select="@name"/>" not-null="true" &gt;
+      &lt;column name="<xsl:value-of select="@name"/>"/&gt;
     &lt;/property&gt;
-
-    &lt;property name="_titel" not-null="true" length="250"&gt;
-      &lt;column name="titel"/&gt;
+			</xsl:when>
+			<xsl:when test="@typ='BIT'">
+    &lt;property name="_<xsl:value-of select="@name"/>" not-null="true" &gt;
+      &lt;column name="<xsl:value-of select="@name"/>"/&gt;
     &lt;/property&gt;
-
-    &lt;property name="_modulename" not-null="true" length="250"&gt;
-      &lt;column name="modulename"/&gt;
+			</xsl:when>
+			<xsl:when test="@typ='BOOLEAN'">
+    &lt;property name="_<xsl:value-of select="@name"/>" not-null="true" &gt;
+      &lt;column name="<xsl:value-of select="@name"/>"/&gt;
     &lt;/property&gt;
-
-    &lt;property name="_functor" not-null="true" length="250"&gt;
-      &lt;column name="functor"/&gt;
+			</xsl:when>
+			<xsl:when test="@typ='Float'">
+    &lt;property name="_<xsl:value-of select="@name"/>" not-null="true" &gt;
+      &lt;column name="<xsl:value-of select="@name"/>"/&gt;
     &lt;/property&gt;
-
-    &lt;property name="_interface" not-null="true" length="250"&gt;
-      &lt;column name="interface"/&gt;
+			</xsl:when>
+			<xsl:when test="@typ='FLOAT'">
+    &lt;property name="_<xsl:value-of select="@name"/>" not-null="true" &gt;
+      &lt;column name="<xsl:value-of select="@name"/>"/&gt;
     &lt;/property&gt;
-
-    &lt;property name="_requirements" not-null="true" length="250"&gt;
-      &lt;column name="requirements"/&gt;
+			</xsl:when>
+			<xsl:when test="@typ='int4'">
+<xsl:variable name="PK" select="//lbDMF/primarykeys/primarykey[@pkcolumn=$FieldName]/@pkcolumn"/>
+<xsl:variable name="Key" select="//lbDMF/foreignkeys/foreignkey[@fktable=$TableName][@fkcolumn=$FieldName]/@fktable"/>
+<!-- Ignore primary key definitions as defined above using an explicite aggregated field -->
+<xsl:if test="not($PK)">
+<!-- Ignore foreign keys as they are represented by object references and not their foreign key value -->
+<xsl:if test="$Key!=$TableName">
+    &lt;property name="_<xsl:value-of select="@name"/>" not-null="true" &gt;
+      &lt;column name="<xsl:value-of select="@name"/>"/&gt;
     &lt;/property&gt;
-
-    &lt;property name="_background" not-null="true" length="250"&gt;
-      &lt;column name="background"/&gt;
+</xsl:if>
+<xsl:if test="not($Key)">
+    &lt;property name="_<xsl:value-of select="@name"/>" not-null="true" &gt;
+      &lt;column name="<xsl:value-of select="@name"/>"/&gt;
     &lt;/property&gt;
-
-    &lt;property name="_model_complete" not-null="true" length="250"&gt;
-      &lt;column name="model_complete"/&gt;
+</xsl:if>
+</xsl:if>
+			</xsl:when>
+			<xsl:when test="@typ='bpchar'">
+    &lt;property name="_<xsl:value-of select="@name"/>" not-null="true" &gt;
+      &lt;column name="<xsl:value-of select="@name"/>"/&gt;
     &lt;/property&gt;
+			</xsl:when>
+			<xsl:when test="@typ='richtext'">
+    &lt;property name="_<xsl:value-of select="@name"/>" not-null="true" &gt;
+      &lt;column name="<xsl:value-of select="@name"/>"/&gt;
+    &lt;/property&gt;
+			</xsl:when>
+			<xsl:when test="@typ='DATETIME'">
+    &lt;property name="_<xsl:value-of select="@name"/>" not-null="true" &gt;
+      &lt;column name="<xsl:value-of select="@name"/>"/&gt;
+    &lt;/property&gt;
+			</xsl:when>
+			<xsl:when test="@typ='TEXT'">
+    &lt;property name="_<xsl:value-of select="@name"/>" not-null="true" &gt;
+      &lt;column name="<xsl:value-of select="@name"/>"/&gt;
+    &lt;/property&gt;
+			</xsl:when>
+			<xsl:when test="@typ='Binary'">
+			</xsl:when>
+			<xsl:otherwise>
+			</xsl:otherwise>
+</xsl:choose>
+</xsl:for-each>
 
   &lt;/class&gt;
+
+</xsl:for-each>
 
 &lt;/hibernate-mapping&gt;
 </xsl:template>

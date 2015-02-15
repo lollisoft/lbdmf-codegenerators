@@ -94,7 +94,11 @@ lbDMF - Distributed Multiplatform Framework
     &lt;Reference Include="System.Xml" /&gt;
   &lt;/ItemGroup&gt;
   &lt;ItemGroup&gt;
-    &lt;Compile Include="anwendungen.cs" /&gt;
+<xsl:for-each select="dbtables/table[@anwendungenid=$ApplicationID]">
+<xsl:variable name="TableID" select="@ID"/>
+<xsl:variable name="TableName" select="@name"/>
+    &lt;Compile Include="<xsl:value-of select="$TableName"/>.cs" /&gt;
+</xsl:for-each>
     &lt;Compile Include="NotifyPropertyChangedBase.cs" /&gt;
     &lt;Compile Include="NHibernateWrapper.cs" /&gt;
     &lt;Compile Include="IShowInShell.cs" /&gt;

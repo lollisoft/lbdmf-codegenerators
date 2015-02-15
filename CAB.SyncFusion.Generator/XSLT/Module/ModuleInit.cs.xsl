@@ -83,12 +83,43 @@ namespace lbDMFManager.Module
         
         private void AddModuleRibbonPage()
         {
-            string lbDMFManagerRibbonGroup = "lbDMFManager Group";
+            string <xsl:value-of select="$ApplicationName"/>Ribbon = "<xsl:value-of select="$ApplicationName"/>";
+            string <xsl:value-of select="$ApplicationName"/>RibbonGroup = "<xsl:value-of select="$ApplicationName"/> Group";
+            string <xsl:value-of select="$ApplicationName"/>RibbonCRUDGroup = "<xsl:value-of select="$ApplicationName"/> CRUD Group";
+            string <xsl:value-of select="$ApplicationName"/>RibbonCRUDWindowGroup = "<xsl:value-of select="$ApplicationName"/> Window Group";
             string lbDMFManagerRibbonCRUDReportGroup = "lbDMFManager Report Group";
 
             try
             {
-                CreateLargeRibbonItem(lbDMFManagerRibbonGroup, "Anwendungen verwalten", "Home", "Application", Resources.Anwendungen, Resources.Anwendungen);
+<xsl:for-each select="formulare/formular[@applicationid=$ApplicationID][@typid='1']">
+<xsl:variable name="FormularID" select="@ID"/>
+<xsl:variable name="tempFormularName" select="@name"/>
+<xsl:variable name="FormularName">
+	<xsl:call-template name="SubstringReplace">
+		<xsl:with-param name="stringIn">
+	<xsl:call-template name="SubstringReplace">
+		<xsl:with-param name="stringIn">
+	<xsl:call-template name="SubstringReplace">
+		<xsl:with-param name="stringIn">
+			<xsl:value-of select="$tempFormularName"/>
+		</xsl:with-param>
+		<xsl:with-param name="substringIn" select="'-'"/>
+		<xsl:with-param name="substringOut" select="''"/>
+	</xsl:call-template>
+		</xsl:with-param>
+		<xsl:with-param name="substringIn" select="'>'"/>
+		<xsl:with-param name="substringOut" select="''"/>
+	</xsl:call-template>
+		</xsl:with-param>
+		<xsl:with-param name="substringIn" select="' '"/>
+		<xsl:with-param name="substringOut" select="''"/>
+	</xsl:call-template>
+</xsl:variable>
+
+<xsl:variable name="RibbonPageName"><xsl:call-template name="GetRibbonPageName"><xsl:with-param name="FormularID"><xsl:value-of select="$FormularID"/></xsl:with-param></xsl:call-template></xsl:variable>
+<xsl:variable name="RibbonGroupName"><xsl:call-template name="GetRibbonGroupName"><xsl:with-param name="FormularID"><xsl:value-of select="$FormularID"/></xsl:with-param></xsl:call-template></xsl:variable>
+                CreateLargeRibbonItem(<xsl:value-of select="$ApplicationName"/>RibbonGroup, "<xsl:value-of select="@menuname"/>", "<xsl:value-of select="$RibbonPageName"/>", "<xsl:value-of select="$RibbonGroupName"/>", Resources.<xsl:value-of select="$FormularName"/>, Resources.<xsl:value-of select="$FormularName"/>);
+</xsl:for-each>
             }
             catch (Exception e)
             {

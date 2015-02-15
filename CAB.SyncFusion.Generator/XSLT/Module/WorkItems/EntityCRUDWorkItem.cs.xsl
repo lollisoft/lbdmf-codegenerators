@@ -32,7 +32,7 @@ lbDMF - Distributed Multiplatform Framework
 <xsl:import href="../../exsl.xsl"/>
 
 <xsl:template name="EntityCRUDWorkItem.cs">
-<xsl:param name="ApplicationID"/><xsl:param name="ApplicationName"/>using Microsoft.Practices.CompositeUI;
+<xsl:param name="ApplicationID"/><xsl:param name="ApplicationName"/><xsl:param name="FormularName"/><xsl:param name="FormularID"/>using Microsoft.Practices.CompositeUI;
 using Microsoft.Practices.CompositeUI.Commands;
 using Microsoft.Practices.CompositeUI.EventBroker;
 using Microsoft.Practices.CompositeUI.SmartParts;
@@ -47,9 +47,17 @@ using lbDMFManager.Common;
 using lbDMFManager.Services;
 using lbDMFManager.Module.Views;
 
+<xsl:variable name="TableName">
+<xsl:for-each select="//lbDMF/formularfields/formular[@formularid=$FormularID]">
+<xsl:if test="position()=1">
+<xsl:value-of select="@tablename"/>
+</xsl:if>
+</xsl:for-each>
+</xsl:variable>
+
 namespace lbDMFManager.Module.WorkItems
 {
-    public class AnwendungenCRUDWorkItem : WorkItem
+    public class <xsl:value-of select="$FormularName"/>CRUDWorkItem : WorkItem
     {
         ViewMode viewMode;
 
@@ -66,19 +74,19 @@ namespace lbDMFManager.Module.WorkItems
         }
 
         private WorkItem parentWorkItem;
-        private anwendungenService _AnwendungenService;
-        private anwendungen currentAnwendungen;
+        private <xsl:value-of select="$TableName"/>Service _<xsl:value-of select="$FormularName"/>Service;
+        private <xsl:value-of select="$TableName"/> current<xsl:value-of select="$FormularName"/>;
         private int index;
 
         // React upon CRUD events only when active
         bool EnableSharedCRUDEvents;
 
         [ServiceDependency]
-        public Services.anwendungenService AnwendungenService
+        public Services.<xsl:value-of select="$TableName"/>Service <xsl:value-of select="$FormularName"/>Service
         {
             set
             {
-                _AnwendungenService = value;
+                _<xsl:value-of select="$FormularName"/>Service = value;
                 index = 0;
             }
         }
@@ -93,7 +101,7 @@ namespace lbDMFManager.Module.WorkItems
         }
 
 
-        private AnwendungenPerFormGridView AnwendungenGridCRUDFormView;
+        private <xsl:value-of select="$FormularName"/>PerFormGridView <xsl:value-of select="$FormularName"/>GridCRUDFormView;
 
         // This event is published to indicate that the module would like to
         // "update status". The only subscriber to this event today is the shell
@@ -107,34 +115,34 @@ namespace lbDMFManager.Module.WorkItems
 
         protected void ShowGrid()
         {
-            if (AnwendungenGridCRUDFormView != null &amp;&amp; AnwendungenGridCRUDFormView.IsDisposed)
-                AnwendungenGridCRUDFormView = Items.AddNew&lt;AnwendungenPerFormGridView&gt;();
-            else if (AnwendungenGridCRUDFormView == null)
-                AnwendungenGridCRUDFormView = Items.AddNew&lt;AnwendungenPerFormGridView&gt;();
+            if (<xsl:value-of select="$FormularName"/>GridCRUDFormView != null &amp;&amp; <xsl:value-of select="$FormularName"/>GridCRUDFormView.IsDisposed)
+                <xsl:value-of select="$FormularName"/>GridCRUDFormView = Items.AddNew&lt;<xsl:value-of select="$FormularName"/>PerFormGridView&gt;();
+            else if (<xsl:value-of select="$FormularName"/>GridCRUDFormView == null)
+                <xsl:value-of select="$FormularName"/>GridCRUDFormView = Items.AddNew&lt;<xsl:value-of select="$FormularName"/>PerFormGridView&gt;();
         }
 
         protected void ShowSimple()
         {
-            //if (AnwendungenSimpleCRUDFormView != null &amp;&amp; AnwendungenSimpleCRUDFormView.IsDisposed)
-            //    AnwendungenSimpleCRUDFormView = Items.AddNew&lt;AnwendungenSimpleCRUDFormView&gt;();
-            //else if (AnwendungenSimpleCRUDFormView == null)
-            //    AnwendungenSimpleCRUDFormView = Items.AddNew&lt;AnwendungenSimpleCRUDFormView&gt;();
+            //if (<xsl:value-of select="$FormularName"/>SimpleCRUDFormView != null &amp;&amp; <xsl:value-of select="$FormularName"/>SimpleCRUDFormView.IsDisposed)
+            //    <xsl:value-of select="$FormularName"/>SimpleCRUDFormView = Items.AddNew&lt;<xsl:value-of select="$FormularName"/>SimpleCRUDFormView&gt;();
+            //else if (<xsl:value-of select="$FormularName"/>SimpleCRUDFormView == null)
+            //    <xsl:value-of select="$FormularName"/>SimpleCRUDFormView = Items.AddNew&lt;<xsl:value-of select="$FormularName"/>SimpleCRUDFormView&gt;();
         }
 
         protected void ShowLayout()
         {
-            //if (AnwendungenLayoutCRUDFormView != null &amp;&amp; AnwendungenLayoutCRUDFormView.IsDisposed)
-            //    AnwendungenLayoutCRUDFormView = Items.AddNew&lt;AnwendungenLayoutCRUDFormView&gt;();
-            //else if (AnwendungenLayoutCRUDFormView == null)
-            //    AnwendungenLayoutCRUDFormView = Items.AddNew&lt;AnwendungenLayoutCRUDFormView&gt;();
+            //if (<xsl:value-of select="$FormularName"/>LayoutCRUDFormView != null &amp;&amp; <xsl:value-of select="$FormularName"/>LayoutCRUDFormView.IsDisposed)
+            //    <xsl:value-of select="$FormularName"/>LayoutCRUDFormView = Items.AddNew&lt;<xsl:value-of select="$FormularName"/>LayoutCRUDFormView&gt;();
+            //else if (<xsl:value-of select="$FormularName"/>LayoutCRUDFormView == null)
+            //    <xsl:value-of select="$FormularName"/>LayoutCRUDFormView = Items.AddNew&lt;<xsl:value-of select="$FormularName"/>LayoutCRUDFormView&gt;();
         }
 
         protected void ShowGenericDataLayout()
         {
-            //if (AnwendungenGenericDataLayoutCRUDFormView != null &amp;&amp; AnwendungenGenericDataLayoutCRUDFormView.IsDisposed)
-            //    AnwendungenGenericDataLayoutCRUDFormView = Items.AddNew&lt;lbDMFManagerModule.Forms.GenericDataLayoutCRUDFormView&lt;lbDMFManagerCommon.XPO.anwendungen&gt;&gt;();
-            //else if (AnwendungenGenericDataLayoutCRUDFormView == null)
-            //    AnwendungenGenericDataLayoutCRUDFormView = Items.AddNew&lt;lbDMFManagerModule.Forms.GenericDataLayoutCRUDFormView&lt;lbDMFManagerCommon.XPO.anwendungen&gt;&gt;();
+            //if (<xsl:value-of select="$FormularName"/>GenericDataLayoutCRUDFormView != null &amp;&amp; <xsl:value-of select="$FormularName"/>GenericDataLayoutCRUDFormView.IsDisposed)
+            //    <xsl:value-of select="$FormularName"/>GenericDataLayoutCRUDFormView = Items.AddNew&lt;lbDMFManagerModule.Forms.GenericDataLayoutCRUDFormView&lt;lbDMFManagerCommon.XPO.<xsl:value-of select="$FormularName"/>&gt;&gt;();
+            //else if (<xsl:value-of select="$FormularName"/>GenericDataLayoutCRUDFormView == null)
+            //    <xsl:value-of select="$FormularName"/>GenericDataLayoutCRUDFormView = Items.AddNew&lt;lbDMFManagerModule.Forms.GenericDataLayoutCRUDFormView&lt;lbDMFManagerCommon.XPO.<xsl:value-of select="$FormularName"/>&gt;&gt;();
         }
 
         public void Show(IWorkspace parentWorkspace)
@@ -150,72 +158,70 @@ namespace lbDMFManager.Module.WorkItems
 
             AddMenuItems();
 
-            var Anwendungen = (anwendungen)State[WorkItemStates.Anwendungen];
+            var <xsl:value-of select="$FormularName"/> = (<xsl:value-of select="$TableName"/>)State[WorkItemStates.<xsl:value-of select="$FormularName"/>];
 
-            //OnStatusTextUpdate(string.Format("Editing {0}", Anwendungen.ToString()));
+            //OnStatusTextUpdate(string.Format("Editing {0}", <xsl:value-of select="$FormularName"/>.ToString()));
             var smartPartInfo = new DockingClientPanelSmartPartInfo
             {
-                Title = "Anwendungen"//,
-                //Icon = Icon.FromHandle(Resources.Anwendungen.GetHicon())
+                Title = "<xsl:value-of select="$FormularName"/>"//,
+                //Icon = Icon.FromHandle(Resources.<xsl:value-of select="$FormularName"/>.GetHicon())
             };
 
             //if (viewMode == ViewMode.ViewDesignableForm)
             //{
-            //    AnwendungenLayoutCRUDFormView.Dock = DockStyle.Fill;
-            //    parentWorkspace.Show(AnwendungenLayoutCRUDFormView, smartPartInfo);
+            //    <xsl:value-of select="$FormularName"/>LayoutCRUDFormView.Dock = DockStyle.Fill;
+            //    parentWorkspace.Show(<xsl:value-of select="$FormularName"/>LayoutCRUDFormView, smartPartInfo);
             //}
 
             //if (viewMode == ViewMode.ViewGenericDataLayoutForm)
             //{
-            //    AnwendungenGenericDataLayoutCRUDFormView.Dock = DockStyle.Fill;
-            //    parentWorkspace.Show(AnwendungenGenericDataLayoutCRUDFormView, smartPartInfo);
+            //    <xsl:value-of select="$FormularName"/>GenericDataLayoutCRUDFormView.Dock = DockStyle.Fill;
+            //    parentWorkspace.Show(<xsl:value-of select="$FormularName"/>GenericDataLayoutCRUDFormView, smartPartInfo);
             //}
 
             //if (viewMode == ViewMode.ViewFixedForm)
             //{
-            //    AnwendungenSimpleCRUDFormView.Dock = DockStyle.Fill;
-            //    parentWorkspace.Show(AnwendungenSimpleCRUDFormView, smartPartInfo);
+            //    <xsl:value-of select="$FormularName"/>SimpleCRUDFormView.Dock = DockStyle.Fill;
+            //    parentWorkspace.Show(<xsl:value-of select="$FormularName"/>SimpleCRUDFormView, smartPartInfo);
             //}
 
             if (viewMode == ViewMode.ViewGrid)
             {
-                AnwendungenGridCRUDFormView.Dock = DockStyle.Fill;
-                parentWorkspace.Show(AnwendungenGridCRUDFormView, smartPartInfo);
+                <xsl:value-of select="$FormularName"/>GridCRUDFormView.Dock = DockStyle.Fill;
+                parentWorkspace.Show(<xsl:value-of select="$FormularName"/>GridCRUDFormView, smartPartInfo);
             }
-
-            //UpdateUserAddressLabel(Anwendungen);
 
             Activate();
             parentWorkspace.SmartPartActivated += new EventHandler&lt;WorkspaceEventArgs&gt;(parentWorkspace_SmartPartActivated);
 
             // When activating, force focus on the first tab in the view.
             // Extensions may have added stuff at the end of the tab.
-            //AnwendungenSimpleCRUDFormView.FocusFirstTab();
+            //<xsl:value-of select="$FormularName"/>SimpleCRUDFormView.FocusFirstTab();
         }
 
         void parentWorkspace_SmartPartActivated(object sender, WorkspaceEventArgs e)
         {
             //if (viewMode == lbDMFManagerModule.WorkItems.lbDMFManager.ViewMode.ViewDesignableForm)
             //{
-            //    if ((e.SmartPart == AnwendungenLayoutCRUDFormView) &amp;&amp; (this.Status == WorkItemStatus.Inactive))
+            //    if ((e.SmartPart == <xsl:value-of select="$FormularName"/>LayoutCRUDFormView) &amp;&amp; (this.Status == WorkItemStatus.Inactive))
             //        this.Activate();
             //}
 
             //if (viewMode == lbDMFManagerModule.WorkItems.lbDMFManager.ViewMode.ViewGenericDataLayoutForm)
             //{
-            //    if ((e.SmartPart == AnwendungenGenericDataLayoutCRUDFormView) &amp;&amp; (this.Status == WorkItemStatus.Inactive))
+            //    if ((e.SmartPart == <xsl:value-of select="$FormularName"/>GenericDataLayoutCRUDFormView) &amp;&amp; (this.Status == WorkItemStatus.Inactive))
             //        this.Activate();
             //}
 
             //if (viewMode == lbDMFManagerModule.WorkItems.lbDMFManager.ViewMode.ViewFixedForm)
             //{
-            //    if ((e.SmartPart == AnwendungenSimpleCRUDFormView) &amp;&amp; (this.Status == WorkItemStatus.Inactive))
+            //    if ((e.SmartPart == <xsl:value-of select="$FormularName"/>SimpleCRUDFormView) &amp;&amp; (this.Status == WorkItemStatus.Inactive))
             //        this.Activate();
             //}
 
             if (viewMode == ViewMode.ViewGrid)
             {
-                if ((e.SmartPart == AnwendungenGridCRUDFormView) &amp;&amp; (this.Status == WorkItemStatus.Inactive))
+                if ((e.SmartPart == <xsl:value-of select="$FormularName"/>GridCRUDFormView) &amp;&amp; (this.Status == WorkItemStatus.Inactive))
                     this.Activate();
             }
 
@@ -224,16 +230,16 @@ namespace lbDMFManager.Module.WorkItems
         protected void Refresh()
         {
             //if (viewMode == ViewMode.ViewDesignableForm)
-            //    AnwendungenLayoutCRUDFormView.Refresh();
+            //    <xsl:value-of select="$FormularName"/>LayoutCRUDFormView.Refresh();
             //if (viewMode == lbDMFManagerModule.WorkItems.lbDMFManager.ViewMode.ViewGenericDataLayoutForm)
-            //    AnwendungenGenericDataLayoutCRUDFormView.Refresh();
+            //    <xsl:value-of select="$FormularName"/>GenericDataLayoutCRUDFormView.Refresh();
             //if (viewMode == lbDMFManagerModule.WorkItems.lbDMFManager.ViewMode.ViewFixedForm)
-            //    AnwendungenSimpleCRUDFormView.Refresh();
+            //    <xsl:value-of select="$FormularName"/>SimpleCRUDFormView.Refresh();
             if (viewMode == ViewMode.ViewGrid)
-                AnwendungenGridCRUDFormView.Refresh();
+                <xsl:value-of select="$FormularName"/>GridCRUDFormView.Refresh();
         }
 
-        public void WorkWithAnwendungen(anwendungen _Anwendungen)
+        public void WorkWith<xsl:value-of select="$FormularName"/>(<xsl:value-of select="$TableName"/> _<xsl:value-of select="$FormularName"/>)
         {
 
         }
@@ -242,39 +248,39 @@ namespace lbDMFManager.Module.WorkItems
         protected void SetViewEntity(int index)
         {
             //if (viewMode == lbDMFManagerModule.WorkItems.lbDMFManager.ViewMode.ViewDesignableForm)
-            //    AnwendungenLayoutCRUDFormView.Position(index);
+            //    <xsl:value-of select="$FormularName"/>LayoutCRUDFormView.Position(index);
             //if (viewMode == lbDMFManagerModule.WorkItems.lbDMFManager.ViewMode.ViewGenericDataLayoutForm)
-            //    AnwendungenGenericDataLayoutCRUDFormView.Position(index);
+            //    <xsl:value-of select="$FormularName"/>GenericDataLayoutCRUDFormView.Position(index);
             //if (viewMode == lbDMFManagerModule.WorkItems.lbDMFManager.ViewMode.ViewFixedForm)
-            //    AnwendungenSimpleCRUDFormView.Position(index);
+            //    <xsl:value-of select="$FormularName"/>SimpleCRUDFormView.Position(index);
             if (viewMode == ViewMode.ViewGrid)
-                AnwendungenGridCRUDFormView.Position(index);
+                <xsl:value-of select="$FormularName"/>GridCRUDFormView.Position(index);
 
             Refresh();
         }
 
-        protected anwendungen GetViewEntity()
+        protected <xsl:value-of select="$TableName"/> GetViewEntity()
         {
             //if (viewMode == lbDMFManagerModule.WorkItems.lbDMFManager.ViewMode.ViewDesignableForm)
-            //    return AnwendungenLayoutCRUDFormView.Anwendungen;
+            //    return <xsl:value-of select="$FormularName"/>LayoutCRUDFormView.<xsl:value-of select="$FormularName"/>;
             //if (viewMode == lbDMFManagerModule.WorkItems.lbDMFManager.ViewMode.ViewGenericDataLayoutForm)
-            //    return AnwendungenGenericDataLayoutCRUDFormView.TItem;
+            //    return <xsl:value-of select="$FormularName"/>GenericDataLayoutCRUDFormView.TItem;
             //if (viewMode == lbDMFManagerModule.WorkItems.lbDMFManager.ViewMode.ViewFixedForm)
-            //    return AnwendungenSimpleCRUDFormView.Anwendungen;
+            //    return <xsl:value-of select="$FormularName"/>SimpleCRUDFormView.<xsl:value-of select="$FormularName"/>;
             if (viewMode == ViewMode.ViewGrid)
-                return AnwendungenGridCRUDFormView.Anwendungen;
+                return <xsl:value-of select="$FormularName"/>GridCRUDFormView.<xsl:value-of select="$FormularName"/>;
             throw new Exception("View mode not supported");
         }
 
         protected bool IsViewDisposed()
         {
-            //if (viewMode == lbDMFManagerModule.WorkItems.lbDMFManager.ViewMode.ViewDesignableForm &amp;&amp; AnwendungenLayoutCRUDFormView.IsDisposed)
+            //if (viewMode == lbDMFManagerModule.WorkItems.lbDMFManager.ViewMode.ViewDesignableForm &amp;&amp; <xsl:value-of select="$FormularName"/>LayoutCRUDFormView.IsDisposed)
             //    return true;
-            //if (viewMode == lbDMFManagerModule.WorkItems.lbDMFManager.ViewMode.ViewGenericDataLayoutForm &amp;&amp; AnwendungenGenericDataLayoutCRUDFormView.IsDisposed)
+            //if (viewMode == lbDMFManagerModule.WorkItems.lbDMFManager.ViewMode.ViewGenericDataLayoutForm &amp;&amp; <xsl:value-of select="$FormularName"/>GenericDataLayoutCRUDFormView.IsDisposed)
             //    return true;
-            //if (viewMode == lbDMFManagerModule.WorkItems.lbDMFManager.ViewMode.ViewFixedForm &amp;&amp; AnwendungenSimpleCRUDFormView.IsDisposed)
+            //if (viewMode == lbDMFManagerModule.WorkItems.lbDMFManager.ViewMode.ViewFixedForm &amp;&amp; <xsl:value-of select="$FormularName"/>SimpleCRUDFormView.IsDisposed)
             //    return true;
-            if (viewMode == ViewMode.ViewGrid &amp;&amp; AnwendungenGridCRUDFormView.IsDisposed)
+            if (viewMode == ViewMode.ViewGrid &amp;&amp; <xsl:value-of select="$FormularName"/>GridCRUDFormView.IsDisposed)
                 return true;
             return false;
         }
@@ -288,15 +294,15 @@ namespace lbDMFManager.Module.WorkItems
                 return;
 
             //if (viewMode == lbDMFManagerModule.WorkItems.lbDMFManager.ViewMode.ViewDesignableForm)
-            //    AnwendungenLayoutCRUDFormView.EndEdit();
+            //    <xsl:value-of select="$FormularName"/>LayoutCRUDFormView.EndEdit();
             //if (viewMode == lbDMFManagerModule.WorkItems.lbDMFManager.ViewMode.ViewGenericDataLayoutForm)
-            //    AnwendungenGenericDataLayoutCRUDFormView.EndEdit();
+            //    <xsl:value-of select="$FormularName"/>GenericDataLayoutCRUDFormView.EndEdit();
             //if (viewMode == lbDMFManagerModule.WorkItems.lbDMFManager.ViewMode.ViewFixedForm)
-            //    AnwendungenSimpleCRUDFormView.EndEdit();
+            //    <xsl:value-of select="$FormularName"/>SimpleCRUDFormView.EndEdit();
             if (viewMode == ViewMode.ViewGrid)
-                AnwendungenGridCRUDFormView.EndEdit();
+                <xsl:value-of select="$FormularName"/>GridCRUDFormView.EndEdit();
 
-            _AnwendungenService.Save(currentAnwendungen);
+            _<xsl:value-of select="$FormularName"/>Service.Save(current<xsl:value-of select="$FormularName"/>);
         }
 
         [CommandHandler("Delete")]
@@ -306,12 +312,12 @@ namespace lbDMFManager.Module.WorkItems
                 return;
             if (IsViewDisposed())
                 return;
-            _AnwendungenService.Delete(currentAnwendungen);
+            _<xsl:value-of select="$FormularName"/>Service.Delete(current<xsl:value-of select="$FormularName"/>);
 
-            if (index &gt; _AnwendungenService.Count() - 1)
+            if (index &gt; _<xsl:value-of select="$FormularName"/>Service.Count() - 1)
                 index--;
-            if (_AnwendungenService.Count() == 0)
-                currentAnwendungen = null;
+            if (_<xsl:value-of select="$FormularName"/>Service.Count() == 0)
+                current<xsl:value-of select="$FormularName"/> = null;
             SetViewEntity(index);
         }
 
@@ -322,9 +328,9 @@ namespace lbDMFManager.Module.WorkItems
                 return;
             if (IsViewDisposed())
                 return;
-            _AnwendungenService.Save(currentAnwendungen);
-            currentAnwendungen = new anwendungen();
-            _AnwendungenService.Add(currentAnwendungen);
+            _<xsl:value-of select="$FormularName"/>Service.Save(current<xsl:value-of select="$FormularName"/>);
+            current<xsl:value-of select="$FormularName"/> = new <xsl:value-of select="$TableName"/>();
+            _<xsl:value-of select="$FormularName"/>Service.Add(current<xsl:value-of select="$FormularName"/>);
             SetViewEntity(index);
         }
 
@@ -337,17 +343,17 @@ namespace lbDMFManager.Module.WorkItems
                 return;
 
             //if (viewMode == lbDMFManagerModule.WorkItems.lbDMFManager.ViewMode.ViewDesignableForm)
-            //    AnwendungenLayoutCRUDFormView.EndEdit();
+            //    <xsl:value-of select="$FormularName"/>LayoutCRUDFormView.EndEdit();
             //if (viewMode == lbDMFManagerModule.WorkItems.lbDMFManager.ViewMode.ViewGenericDataLayoutForm)
-            //    AnwendungenGenericDataLayoutCRUDFormView.EndEdit();
+            //    <xsl:value-of select="$FormularName"/>GenericDataLayoutCRUDFormView.EndEdit();
             //if (viewMode == lbDMFManagerModule.WorkItems.lbDMFManager.ViewMode.ViewFixedForm)
-            //    AnwendungenSimpleCRUDFormView.EndEdit();
+            //    <xsl:value-of select="$FormularName"/>SimpleCRUDFormView.EndEdit();
             if (viewMode == ViewMode.ViewGrid)
-                AnwendungenGridCRUDFormView.EndEdit();
+                <xsl:value-of select="$FormularName"/>GridCRUDFormView.EndEdit();
 
-            _AnwendungenService.Save(currentAnwendungen);
+            _<xsl:value-of select="$FormularName"/>Service.Save(current<xsl:value-of select="$FormularName"/>);
             index = 0;
-            currentAnwendungen = _AnwendungenService.GetByIndex(index);
+            current<xsl:value-of select="$FormularName"/> = _<xsl:value-of select="$FormularName"/>Service.GetByIndex(index);
             SetViewEntity(index);
         }
 
@@ -362,16 +368,16 @@ namespace lbDMFManager.Module.WorkItems
                 index--;
 
             //if (viewMode == lbDMFManagerModule.WorkItems.lbDMFManager.ViewMode.ViewDesignableForm)
-            //    AnwendungenLayoutCRUDFormView.EndEdit();
+            //    <xsl:value-of select="$FormularName"/>LayoutCRUDFormView.EndEdit();
             //if (viewMode == lbDMFManagerModule.WorkItems.lbDMFManager.ViewMode.ViewGenericDataLayoutForm)
-            //    AnwendungenGenericDataLayoutCRUDFormView.EndEdit();
+            //    <xsl:value-of select="$FormularName"/>GenericDataLayoutCRUDFormView.EndEdit();
             //if (viewMode == lbDMFManagerModule.WorkItems.lbDMFManager.ViewMode.ViewFixedForm)
-            //    AnwendungenSimpleCRUDFormView.EndEdit();
+            //    <xsl:value-of select="$FormularName"/>SimpleCRUDFormView.EndEdit();
             if (viewMode == ViewMode.ViewGrid)
-                AnwendungenGridCRUDFormView.EndEdit();
+                <xsl:value-of select="$FormularName"/>GridCRUDFormView.EndEdit();
 
-            _AnwendungenService.Save(currentAnwendungen);
-            currentAnwendungen = _AnwendungenService.GetByIndex(index);
+            _<xsl:value-of select="$FormularName"/>Service.Save(current<xsl:value-of select="$FormularName"/>);
+            current<xsl:value-of select="$FormularName"/> = _<xsl:value-of select="$FormularName"/>Service.GetByIndex(index);
             SetViewEntity(index);
         }
 
@@ -382,21 +388,21 @@ namespace lbDMFManager.Module.WorkItems
                 return;
             if (IsViewDisposed())
                 return;
-            if (index &lt; _AnwendungenService.Count() - 1)
+            if (index &lt; _<xsl:value-of select="$FormularName"/>Service.Count() - 1)
                 index++;
 
 
             //if (viewMode == lbDMFManagerModule.WorkItems.lbDMFManager.ViewMode.ViewDesignableForm)
-            //    AnwendungenLayoutCRUDFormView.EndEdit();
+            //    <xsl:value-of select="$FormularName"/>LayoutCRUDFormView.EndEdit();
             //if (viewMode == lbDMFManagerModule.WorkItems.lbDMFManager.ViewMode.ViewGenericDataLayoutForm)
-            //    AnwendungenGenericDataLayoutCRUDFormView.EndEdit();
+            //    <xsl:value-of select="$FormularName"/>GenericDataLayoutCRUDFormView.EndEdit();
             //if (viewMode == lbDMFManagerModule.WorkItems.lbDMFManager.ViewMode.ViewFixedForm)
-            //    AnwendungenSimpleCRUDFormView.EndEdit();
+            //    <xsl:value-of select="$FormularName"/>SimpleCRUDFormView.EndEdit();
             if (viewMode == ViewMode.ViewGrid)
-                AnwendungenGridCRUDFormView.EndEdit();
+                <xsl:value-of select="$FormularName"/>GridCRUDFormView.EndEdit();
 
-            _AnwendungenService.Save(currentAnwendungen);
-            currentAnwendungen = _AnwendungenService.GetByIndex(index);
+            _<xsl:value-of select="$FormularName"/>Service.Save(current<xsl:value-of select="$FormularName"/>);
+            current<xsl:value-of select="$FormularName"/> = _<xsl:value-of select="$FormularName"/>Service.GetByIndex(index);
             SetViewEntity(index);
         }
 
@@ -407,57 +413,21 @@ namespace lbDMFManager.Module.WorkItems
                 return;
             if (IsViewDisposed())
                 return;
-            index = _AnwendungenService.Count() - 1;
+            index = _<xsl:value-of select="$FormularName"/>Service.Count() - 1;
 
             //if (viewMode == lbDMFManagerModule.WorkItems.lbDMFManager.ViewMode.ViewDesignableForm)
-            //    AnwendungenLayoutCRUDFormView.EndEdit();
+            //    <xsl:value-of select="$FormularName"/>LayoutCRUDFormView.EndEdit();
             //if (viewMode == lbDMFManagerModule.WorkItems.lbDMFManager.ViewMode.ViewGenericDataLayoutForm)
-            //    AnwendungenGenericDataLayoutCRUDFormView.EndEdit();
+            //    <xsl:value-of select="$FormularName"/>GenericDataLayoutCRUDFormView.EndEdit();
             //if (viewMode == lbDMFManagerModule.WorkItems.lbDMFManager.ViewMode.ViewFixedForm)
-            //    AnwendungenSimpleCRUDFormView.EndEdit();
+            //    <xsl:value-of select="$FormularName"/>SimpleCRUDFormView.EndEdit();
             if (viewMode == ViewMode.ViewGrid)
-                AnwendungenGridCRUDFormView.EndEdit();
+                <xsl:value-of select="$FormularName"/>GridCRUDFormView.EndEdit();
 
-            _AnwendungenService.Save(currentAnwendungen);
-            currentAnwendungen = _AnwendungenService.GetByIndex(index);
+            _<xsl:value-of select="$FormularName"/>Service.Save(current<xsl:value-of select="$FormularName"/>);
+            current<xsl:value-of select="$FormularName"/> = _<xsl:value-of select="$FormularName"/>Service.GetByIndex(index);
             SetViewEntity(index);
         }
-
-        private void UpdateUserAddressLabel(anwendungen Anwendungen)
-        {
-            //if (addressLabel != null)
-            //    return;
-
-            //addressLabel = new BarStaticItem();
-            //UIExtensionSites[ExtensionSiteNames.MainStatus].Add(addressLabel);
-            //addressLabel.Caption = Anwendungen.ToString(); //Anwendungen.Address1;
-        }
-
-        //private void createCommand(string lbDMFManagerRibbonGroup, string Caption, BarItem command1, string extensionSite)
-        //{
-        //    //extensionSite = ExtensionSiteNames.File;
-        //    // add also the the Quick Access Toolbar and to the ApplicationMenu
-        //    parentWorkItem.UIExtensionSites[ExtensionSiteNames.RibbonQuickAccessToolbar].Add(command1);
-        //    parentWorkItem.UIExtensionSites[lbDMFManagerRibbonGroup].Add(command1);
-
-        //    parentWorkItem.Commands[Caption].AddInvoker(command1, "ItemClick");
-        //}
-
-        //private void CreateBarButtonItem(string lbDMFManagerRibbonGroup, string extensionSite, string Caption, Bitmap icon, ref BarItem item)
-        //{
-        //    if (item == null)
-        //    {
-        //        item = new BarButtonItem
-        //        {
-        //            Caption = Caption,
-        //            Hint = Caption,
-        //            Glyph = icon,
-        //            LargeGlyph = icon
-        //        };
-        //        //UIExtensionSites[ExtensionSiteNames.File].Add(item);
-        //        createCommand(lbDMFManagerRibbonGroup, Caption, item, extensionSite);
-        //    }
-        //}
 
         private void AddMenuItems()
         {
@@ -467,8 +437,8 @@ namespace lbDMFManager.Module.WorkItems
         {
             EnableSharedCRUDEvents = visible;
 
-            //if (editAnwendungenMenuItem1 != null)
-            //    editAnwendungenMenuItem1.Visibility = visible ? BarItemVisibility.Always : BarItemVisibility.Never;
+            //if (edit<xsl:value-of select="$FormularName"/>MenuItem1 != null)
+            //    edit<xsl:value-of select="$FormularName"/>MenuItem1.Visibility = visible ? BarItemVisibility.Always : BarItemVisibility.Never;
 
             //if (addressLabel != null)
             //    addressLabel.Visibility = visible ? BarItemVisibility.Always : BarItemVisibility.Never;
@@ -500,14 +470,14 @@ namespace lbDMFManager.Module.WorkItems
         }
 
         //note let this string constant server to inform that it's not defined anywhere else in code
-        //[CommandHandler("AnwendungenMouseOver")]
-        //public void OnAnwendungenEdit(object sender, EventArgs args)
+        //[CommandHandler("<xsl:value-of select="$FormularName"/>MouseOver")]
+        //public void On<xsl:value-of select="$FormularName"/>Edit(object sender, EventArgs args)
         //{
         //    if (Status != WorkItemStatus.Active)
         //        return;
 
-        //    Form form = AnwendungenSimpleCRUDFormView.ParentForm;
-        //    string tooltipText = "This is Anwendungen work item " + ID;
+        //    Form form = <xsl:value-of select="$FormularName"/>SimpleCRUDFormView.ParentForm;
+        //    string tooltipText = "This is <xsl:value-of select="$FormularName"/> work item " + ID;
         //    var toolTip = new ToolTip
         //    {
         //        IsBalloon = true
