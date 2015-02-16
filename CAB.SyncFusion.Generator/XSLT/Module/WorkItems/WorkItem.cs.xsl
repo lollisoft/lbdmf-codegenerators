@@ -32,8 +32,8 @@ lbDMF - Distributed Multiplatform Framework
 <xsl:import href="../../exsl.xsl"/>
 
 <xsl:template name="WorkItem.cs">
-<xsl:param name="ApplicationID"/><xsl:param name="ApplicationName"/>using lbDMFManager.Common;
-using lbDMFManager.Module.Views;
+<xsl:param name="ApplicationID"/><xsl:param name="ApplicationName"/>using <xsl:value-of select="$ApplicationName"/>.Common;
+using <xsl:value-of select="$ApplicationName"/>.Module.Views;
 using Microsoft.Practices.CompositeUI;
 using Microsoft.Practices.CompositeUI.Commands;
 using Microsoft.Practices.CompositeUI.SmartParts;
@@ -41,14 +41,14 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 
-namespace lbDMFManager.Module.WorkItems
+namespace <xsl:value-of select="$ApplicationName"/>.Module.WorkItems
 {
-    public class lbDMFManagerWorkItem : WorkItem, IShowInShell
+    public class <xsl:value-of select="$ApplicationName"/>WorkItem : WorkItem, IShowInShell
     {
         private ViewMode viewMode = ViewMode.ViewGrid;
         private IWorkspace contentWorkspace;
 
-        public lbDMFManagerWorkItem()
+        public <xsl:value-of select="$ApplicationName"/>WorkItem()
         {
 
         }

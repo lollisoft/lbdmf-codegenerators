@@ -42,8 +42,8 @@ lbDMF - Distributed Multiplatform Framework
 <xsl:param name="USE_DATASTORECLIENT"/>
 <xsl:param name="DATASTORECLIENT_BINDING"/>
 <xsl:param name="DATASTORECLIENT_SECURITY_MODE"/>
-<xsl:param name="DB_ENGINE"/>using lbDMFManager.Module.Properties;
-using lbDMFManager.Module.WorkItems;
+<xsl:param name="DB_ENGINE"/>using <xsl:value-of select="$ApplicationName"/>.Module.Properties;
+using <xsl:value-of select="$ApplicationName"/>.Module.WorkItems;
 using Microsoft.Practices.CompositeUI;
 using Microsoft.Practices.CompositeUI.SmartParts;
 using Microsoft.Practices.ObjectBuilder;
@@ -56,15 +56,15 @@ using System.Linq;
 using Syncfusion.Windows.Forms.Tools;
 using System.Windows.Forms;
 
-namespace lbDMFManager.Module
+namespace <xsl:value-of select="$ApplicationName"/>.Module
 {
-    public class lbDMFManagerModuleInit : ModuleInit
+    public class <xsl:value-of select="$ApplicationName"/>ModuleInit : ModuleInit
     {
         private readonly WorkItem workItem;
         private ToolStripBuilder tb;
 
         [InjectionConstructor]
-        public lbDMFManagerModuleInit([ServiceDependency] WorkItem workItem)
+        public <xsl:value-of select="$ApplicationName"/>ModuleInit([ServiceDependency] WorkItem workItem)
         {
             this.workItem = workItem;
             tb = new ToolStripBuilder();
@@ -77,8 +77,8 @@ namespace lbDMFManager.Module
             //Retrieve well known workspaces
             IWorkspace contentWorkspace = workItem.Workspaces[WorkspaceNames.LayoutWorkspace];
 
-            lbDMFManagerWorkItem lbDMFManagerWorkItem = workItem.WorkItems.AddNew&lt;lbDMFManagerWorkItem&gt;();
-            lbDMFManagerWorkItem.Show(null, contentWorkspace);
+            <xsl:value-of select="$ApplicationName"/>WorkItem <xsl:value-of select="$ApplicationName"/>WorkItem = workItem.WorkItems.AddNew&lt;<xsl:value-of select="$ApplicationName"/>WorkItem&gt;();
+            <xsl:value-of select="$ApplicationName"/>WorkItem.Show(null, contentWorkspace);
         }
         
         private void AddModuleRibbonPage()
@@ -87,7 +87,7 @@ namespace lbDMFManager.Module
             string <xsl:value-of select="$ApplicationName"/>RibbonGroup = "<xsl:value-of select="$ApplicationName"/> Group";
             string <xsl:value-of select="$ApplicationName"/>RibbonCRUDGroup = "<xsl:value-of select="$ApplicationName"/> CRUD Group";
             string <xsl:value-of select="$ApplicationName"/>RibbonCRUDWindowGroup = "<xsl:value-of select="$ApplicationName"/> Window Group";
-            string lbDMFManagerRibbonCRUDReportGroup = "lbDMFManager Report Group";
+            string <xsl:value-of select="$ApplicationName"/>RibbonCRUDReportGroup = "<xsl:value-of select="$ApplicationName"/> Report Group";
 
             try
             {
@@ -127,19 +127,19 @@ namespace lbDMFManager.Module
             }
         }
 
-        private void CreateLargeRibbonItem(string lbDMFManagerRibbonGroup, string caption, string ribbonPage, string ribbonGroup, Bitmap smallImage, Bitmap largeImage, System.Windows.Forms.Keys keys = System.Windows.Forms.Keys.None)
+        private void CreateLargeRibbonItem(string <xsl:value-of select="$ApplicationName"/>RibbonGroup, string caption, string ribbonPage, string ribbonGroup, Bitmap smallImage, Bitmap largeImage, System.Windows.Forms.Keys keys = System.Windows.Forms.Keys.None)
         {
             var btnAnwendungen = tb.AddToolStripButton(caption, largeImage, TextImageRelation.ImageAboveText, false);
             
-            createCommandButton(lbDMFManagerRibbonGroup, caption, btnAnwendungen, ribbonPage, ribbonGroup);
+            createCommandButton(<xsl:value-of select="$ApplicationName"/>RibbonGroup, caption, btnAnwendungen, ribbonPage, ribbonGroup);
         }
 
-        private void createCommandButton(string lbDMFManagerRibbonGroup, string acceptCustomerCaption, object command1, string ribbonPageName, string ribbonGroupName)
+        private void createCommandButton(string <xsl:value-of select="$ApplicationName"/>RibbonGroup, string acceptCustomerCaption, object command1, string ribbonPageName, string ribbonGroupName)
         {
             if (ribbonGroupName == null || ribbonGroupName.Trim() == "")
             {
                 ribbonPageName = "Application";
-                ribbonGroupName = lbDMFManagerRibbonGroup;
+                ribbonGroupName = <xsl:value-of select="$ApplicationName"/>RibbonGroup;
             }
 			
 			string pageTitle = ribbonPageName;

@@ -47,8 +47,8 @@ lbDMF - Distributed Multiplatform Framework
     &lt;ProjectGuid&gt;{81A0BA84-D20A-4786-8B5C-ACE9BE5E6EFE}&lt;/ProjectGuid&gt;
     &lt;OutputType&gt;Library&lt;/OutputType&gt;
     &lt;AppDesignerFolder&gt;Properties&lt;/AppDesignerFolder&gt;
-    &lt;RootNamespace&gt;lbDMFManager.Service&lt;/RootNamespace&gt;
-    &lt;AssemblyName&gt;lbDMFManager.Service&lt;/AssemblyName&gt;
+    &lt;RootNamespace&gt;<xsl:value-of select="$ApplicationName"/>.Service&lt;/RootNamespace&gt;
+    &lt;AssemblyName&gt;<xsl:value-of select="$ApplicationName"/>.Service&lt;/AssemblyName&gt;
     &lt;TargetFrameworkVersion&gt;v4.0&lt;/TargetFrameworkVersion&gt;
     &lt;FileAlignment&gt;512&lt;/FileAlignment&gt;
     &lt;TargetFrameworkProfile /&gt;
@@ -95,9 +95,9 @@ lbDMF - Distributed Multiplatform Framework
     &lt;Compile Include="Services\ServiceBase.cs" /&gt;
   &lt;/ItemGroup&gt;
   &lt;ItemGroup&gt;
-    &lt;ProjectReference Include="..\lbDMFManager.Common\lbDMFManager.Common.csproj"&gt;
+    &lt;ProjectReference Include="..\<xsl:value-of select="$ApplicationName"/>.Common\<xsl:value-of select="$ApplicationName"/>.Common.csproj"&gt;
       &lt;Project&gt;{94e49ff0-4973-482e-9956-4d163090ae90}&lt;/Project&gt;
-      &lt;Name&gt;lbDMFManager.Common&lt;/Name&gt;
+      &lt;Name&gt;<xsl:value-of select="$ApplicationName"/>.Common&lt;/Name&gt;
     &lt;/ProjectReference&gt;
   &lt;/ItemGroup&gt;
   &lt;Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" /&gt;

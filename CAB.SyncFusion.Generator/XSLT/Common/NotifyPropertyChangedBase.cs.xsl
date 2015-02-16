@@ -39,7 +39,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace lbDMFManager.Common
+namespace <xsl:value-of select="$ApplicationName"/>.Common
 {
     public class NotifyPropertyChangedBase : INotifyPropertyChanged
     {

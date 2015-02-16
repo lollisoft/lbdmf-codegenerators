@@ -32,13 +32,13 @@ lbDMF - Distributed Multiplatform Framework
 <xsl:import href="../../exsl.xsl"/>
 
 <xsl:template name="ServiceBase.cs">
-<xsl:param name="ApplicationID"/><xsl:param name="ApplicationName"/>using lbDMFManager.Common;
+<xsl:param name="ApplicationID"/><xsl:param name="ApplicationName"/>using <xsl:value-of select="$ApplicationName"/>.Common;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Linq;
 
-namespace lbDMFManager.Services
+namespace <xsl:value-of select="$ApplicationName"/>.Services
 {
     public class ServiceBase&lt;T&gt;
     {
@@ -81,6 +81,8 @@ namespace lbDMFManager.Services
                 using (var _session = NHibernateWrapper.GetSessionFactory().OpenSession())
                 {
                     _session.Save(current);
+
+                    _session.Flush();
                 }
             }
             catch (Exception e)
@@ -96,6 +98,8 @@ namespace lbDMFManager.Services
                 using (var _session = NHibernateWrapper.GetSessionFactory().OpenSession())
                 {
                     _session.Delete(current);
+
+                    _session.Flush();
                 }
             }
             catch (Exception e)
@@ -132,7 +136,7 @@ namespace lbDMFManager.Services
 
         public T GetByIndex(int index)
         {
-            return collanwendungen[0];
+            return collanwendungen[index];
         }
     }
 }

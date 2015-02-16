@@ -34,8 +34,8 @@ lbDMF - Distributed Multiplatform Framework
 <xsl:template name="NHibernate.hbm.xml">
 <xsl:param name="ApplicationID"/><xsl:param name="ApplicationName"/>&lt;?xml version="1.0"?&gt;
 &lt;hibernate-mapping xmlns="urn:nhibernate-mapping-2.2"
-                   namespace="lbDMFManager.Common"
-                   assembly="lbDMFManager.Common"&gt;
+                   namespace="<xsl:value-of select="$ApplicationName"/>.Common"
+                   assembly="<xsl:value-of select="$ApplicationName"/>.Common"&gt;
   &lt;!--
 	Relationships overview
 	=========================================

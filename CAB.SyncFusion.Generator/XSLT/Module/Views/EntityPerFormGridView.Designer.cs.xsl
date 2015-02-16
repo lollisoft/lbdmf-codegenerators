@@ -32,7 +32,7 @@ lbDMF - Distributed Multiplatform Framework
 <xsl:import href="../../exsl.xsl"/>
 
 <xsl:template name="EntityPerFormGridView.Designer.cs">
-<xsl:param name="ApplicationID"/><xsl:param name="ApplicationName"/><xsl:param name="FormularName"/><xsl:param name="FormularID"/>namespace lbDMFManager.Module.Views
+<xsl:param name="ApplicationID"/><xsl:param name="ApplicationName"/><xsl:param name="FormularName"/><xsl:param name="FormularID"/>namespace <xsl:value-of select="$ApplicationName"/>.Module.Views
 {
     partial class <xsl:value-of select="$FormularName"/>PerFormGridView
     {

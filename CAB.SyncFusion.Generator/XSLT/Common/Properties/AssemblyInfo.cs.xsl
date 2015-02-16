@@ -39,11 +39,11 @@ using System.Runtime.InteropServices;
 // General Information about an assembly is controlled through the following 
 // set of attributes. Change these attribute values to modify the information
 // associated with an assembly.
-[assembly: AssemblyTitle("lbDMFManager.Common")]
+[assembly: AssemblyTitle("<xsl:value-of select="$ApplicationName"/>.Common")]
 [assembly: AssemblyDescription("")]
 [assembly: AssemblyConfiguration("")]
 [assembly: AssemblyCompany("")]
-[assembly: AssemblyProduct("lbDMFManager.Common")]
+[assembly: AssemblyProduct("<xsl:value-of select="$ApplicationName"/>.Common")]
 [assembly: AssemblyCopyright("Copyright (c)  2015")]
 [assembly: AssemblyTrademark("")]
 [assembly: AssemblyCulture("")]
