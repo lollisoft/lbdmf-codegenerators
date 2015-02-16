@@ -43,9 +43,9 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Windows.Forms;
-using lbDMFManager.Common;
-using lbDMFManager.Services;
-using lbDMFManager.Module.Views;
+using <xsl:value-of select="$ApplicationName"/>.Common;
+using <xsl:value-of select="$ApplicationName"/>.Services;
+using <xsl:value-of select="$ApplicationName"/>.Module.Views;
 
 <xsl:variable name="TableName">
 <xsl:for-each select="//lbDMF/formularfields/formular[@formularid=$FormularID]">
@@ -55,7 +55,7 @@ using lbDMFManager.Module.Views;
 </xsl:for-each>
 </xsl:variable>
 
-namespace lbDMFManager.Module.WorkItems
+namespace <xsl:value-of select="$ApplicationName"/>.Module.WorkItems
 {
     public class <xsl:value-of select="$FormularName"/>CRUDWorkItem : WorkItem
     {
@@ -140,9 +140,9 @@ namespace lbDMFManager.Module.WorkItems
         protected void ShowGenericDataLayout()
         {
             //if (<xsl:value-of select="$FormularName"/>GenericDataLayoutCRUDFormView != null &amp;&amp; <xsl:value-of select="$FormularName"/>GenericDataLayoutCRUDFormView.IsDisposed)
-            //    <xsl:value-of select="$FormularName"/>GenericDataLayoutCRUDFormView = Items.AddNew&lt;lbDMFManagerModule.Forms.GenericDataLayoutCRUDFormView&lt;lbDMFManagerCommon.XPO.<xsl:value-of select="$FormularName"/>&gt;&gt;();
+            //    <xsl:value-of select="$FormularName"/>GenericDataLayoutCRUDFormView = Items.AddNew&lt;<xsl:value-of select="$ApplicationName"/>Module.Forms.GenericDataLayoutCRUDFormView&lt;<xsl:value-of select="$ApplicationName"/>Common.XPO.<xsl:value-of select="$FormularName"/>&gt;&gt;();
             //else if (<xsl:value-of select="$FormularName"/>GenericDataLayoutCRUDFormView == null)
-            //    <xsl:value-of select="$FormularName"/>GenericDataLayoutCRUDFormView = Items.AddNew&lt;lbDMFManagerModule.Forms.GenericDataLayoutCRUDFormView&lt;lbDMFManagerCommon.XPO.<xsl:value-of select="$FormularName"/>&gt;&gt;();
+            //    <xsl:value-of select="$FormularName"/>GenericDataLayoutCRUDFormView = Items.AddNew&lt;<xsl:value-of select="$ApplicationName"/>Module.Forms.GenericDataLayoutCRUDFormView&lt;<xsl:value-of select="$ApplicationName"/>Common.XPO.<xsl:value-of select="$FormularName"/>&gt;&gt;();
         }
 
         public void Show(IWorkspace parentWorkspace)
@@ -201,19 +201,19 @@ namespace lbDMFManager.Module.WorkItems
 
         void parentWorkspace_SmartPartActivated(object sender, WorkspaceEventArgs e)
         {
-            //if (viewMode == lbDMFManagerModule.WorkItems.lbDMFManager.ViewMode.ViewDesignableForm)
+            //if (viewMode == <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-of select="$ApplicationName"/>.ViewMode.ViewDesignableForm)
             //{
             //    if ((e.SmartPart == <xsl:value-of select="$FormularName"/>LayoutCRUDFormView) &amp;&amp; (this.Status == WorkItemStatus.Inactive))
             //        this.Activate();
             //}
 
-            //if (viewMode == lbDMFManagerModule.WorkItems.lbDMFManager.ViewMode.ViewGenericDataLayoutForm)
+            //if (viewMode == <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-of select="$ApplicationName"/>.ViewMode.ViewGenericDataLayoutForm)
             //{
             //    if ((e.SmartPart == <xsl:value-of select="$FormularName"/>GenericDataLayoutCRUDFormView) &amp;&amp; (this.Status == WorkItemStatus.Inactive))
             //        this.Activate();
             //}
 
-            //if (viewMode == lbDMFManagerModule.WorkItems.lbDMFManager.ViewMode.ViewFixedForm)
+            //if (viewMode == <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-of select="$ApplicationName"/>.ViewMode.ViewFixedForm)
             //{
             //    if ((e.SmartPart == <xsl:value-of select="$FormularName"/>SimpleCRUDFormView) &amp;&amp; (this.Status == WorkItemStatus.Inactive))
             //        this.Activate();
@@ -231,9 +231,9 @@ namespace lbDMFManager.Module.WorkItems
         {
             //if (viewMode == ViewMode.ViewDesignableForm)
             //    <xsl:value-of select="$FormularName"/>LayoutCRUDFormView.Refresh();
-            //if (viewMode == lbDMFManagerModule.WorkItems.lbDMFManager.ViewMode.ViewGenericDataLayoutForm)
+            //if (viewMode == <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-of select="$ApplicationName"/>.ViewMode.ViewGenericDataLayoutForm)
             //    <xsl:value-of select="$FormularName"/>GenericDataLayoutCRUDFormView.Refresh();
-            //if (viewMode == lbDMFManagerModule.WorkItems.lbDMFManager.ViewMode.ViewFixedForm)
+            //if (viewMode == <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-of select="$ApplicationName"/>.ViewMode.ViewFixedForm)
             //    <xsl:value-of select="$FormularName"/>SimpleCRUDFormView.Refresh();
             if (viewMode == ViewMode.ViewGrid)
                 <xsl:value-of select="$FormularName"/>GridCRUDFormView.Refresh();
@@ -247,11 +247,11 @@ namespace lbDMFManager.Module.WorkItems
         // Move to position
         protected void SetViewEntity(int index)
         {
-            //if (viewMode == lbDMFManagerModule.WorkItems.lbDMFManager.ViewMode.ViewDesignableForm)
+            //if (viewMode == <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-of select="$ApplicationName"/>.ViewMode.ViewDesignableForm)
             //    <xsl:value-of select="$FormularName"/>LayoutCRUDFormView.Position(index);
-            //if (viewMode == lbDMFManagerModule.WorkItems.lbDMFManager.ViewMode.ViewGenericDataLayoutForm)
+            //if (viewMode == <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-of select="$ApplicationName"/>.ViewMode.ViewGenericDataLayoutForm)
             //    <xsl:value-of select="$FormularName"/>GenericDataLayoutCRUDFormView.Position(index);
-            //if (viewMode == lbDMFManagerModule.WorkItems.lbDMFManager.ViewMode.ViewFixedForm)
+            //if (viewMode == <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-of select="$ApplicationName"/>.ViewMode.ViewFixedForm)
             //    <xsl:value-of select="$FormularName"/>SimpleCRUDFormView.Position(index);
             if (viewMode == ViewMode.ViewGrid)
                 <xsl:value-of select="$FormularName"/>GridCRUDFormView.Position(index);
@@ -261,11 +261,11 @@ namespace lbDMFManager.Module.WorkItems
 
         protected <xsl:value-of select="$TableName"/> GetViewEntity()
         {
-            //if (viewMode == lbDMFManagerModule.WorkItems.lbDMFManager.ViewMode.ViewDesignableForm)
+            //if (viewMode == <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-of select="$ApplicationName"/>.ViewMode.ViewDesignableForm)
             //    return <xsl:value-of select="$FormularName"/>LayoutCRUDFormView.<xsl:value-of select="$FormularName"/>;
-            //if (viewMode == lbDMFManagerModule.WorkItems.lbDMFManager.ViewMode.ViewGenericDataLayoutForm)
+            //if (viewMode == <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-of select="$ApplicationName"/>.ViewMode.ViewGenericDataLayoutForm)
             //    return <xsl:value-of select="$FormularName"/>GenericDataLayoutCRUDFormView.TItem;
-            //if (viewMode == lbDMFManagerModule.WorkItems.lbDMFManager.ViewMode.ViewFixedForm)
+            //if (viewMode == <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-of select="$ApplicationName"/>.ViewMode.ViewFixedForm)
             //    return <xsl:value-of select="$FormularName"/>SimpleCRUDFormView.<xsl:value-of select="$FormularName"/>;
             if (viewMode == ViewMode.ViewGrid)
                 return <xsl:value-of select="$FormularName"/>GridCRUDFormView.<xsl:value-of select="$FormularName"/>;
@@ -274,11 +274,11 @@ namespace lbDMFManager.Module.WorkItems
 
         protected bool IsViewDisposed()
         {
-            //if (viewMode == lbDMFManagerModule.WorkItems.lbDMFManager.ViewMode.ViewDesignableForm &amp;&amp; <xsl:value-of select="$FormularName"/>LayoutCRUDFormView.IsDisposed)
+            //if (viewMode == <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-of select="$ApplicationName"/>.ViewMode.ViewDesignableForm &amp;&amp; <xsl:value-of select="$FormularName"/>LayoutCRUDFormView.IsDisposed)
             //    return true;
-            //if (viewMode == lbDMFManagerModule.WorkItems.lbDMFManager.ViewMode.ViewGenericDataLayoutForm &amp;&amp; <xsl:value-of select="$FormularName"/>GenericDataLayoutCRUDFormView.IsDisposed)
+            //if (viewMode == <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-of select="$ApplicationName"/>.ViewMode.ViewGenericDataLayoutForm &amp;&amp; <xsl:value-of select="$FormularName"/>GenericDataLayoutCRUDFormView.IsDisposed)
             //    return true;
-            //if (viewMode == lbDMFManagerModule.WorkItems.lbDMFManager.ViewMode.ViewFixedForm &amp;&amp; <xsl:value-of select="$FormularName"/>SimpleCRUDFormView.IsDisposed)
+            //if (viewMode == <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-of select="$ApplicationName"/>.ViewMode.ViewFixedForm &amp;&amp; <xsl:value-of select="$FormularName"/>SimpleCRUDFormView.IsDisposed)
             //    return true;
             if (viewMode == ViewMode.ViewGrid &amp;&amp; <xsl:value-of select="$FormularName"/>GridCRUDFormView.IsDisposed)
                 return true;
@@ -293,11 +293,11 @@ namespace lbDMFManager.Module.WorkItems
             if (IsViewDisposed())
                 return;
 
-            //if (viewMode == lbDMFManagerModule.WorkItems.lbDMFManager.ViewMode.ViewDesignableForm)
+            //if (viewMode == <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-of select="$ApplicationName"/>.ViewMode.ViewDesignableForm)
             //    <xsl:value-of select="$FormularName"/>LayoutCRUDFormView.EndEdit();
-            //if (viewMode == lbDMFManagerModule.WorkItems.lbDMFManager.ViewMode.ViewGenericDataLayoutForm)
+            //if (viewMode == <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-of select="$ApplicationName"/>.ViewMode.ViewGenericDataLayoutForm)
             //    <xsl:value-of select="$FormularName"/>GenericDataLayoutCRUDFormView.EndEdit();
-            //if (viewMode == lbDMFManagerModule.WorkItems.lbDMFManager.ViewMode.ViewFixedForm)
+            //if (viewMode == <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-of select="$ApplicationName"/>.ViewMode.ViewFixedForm)
             //    <xsl:value-of select="$FormularName"/>SimpleCRUDFormView.EndEdit();
             if (viewMode == ViewMode.ViewGrid)
                 <xsl:value-of select="$FormularName"/>GridCRUDFormView.EndEdit();
@@ -342,11 +342,11 @@ namespace lbDMFManager.Module.WorkItems
             if (IsViewDisposed())
                 return;
 
-            //if (viewMode == lbDMFManagerModule.WorkItems.lbDMFManager.ViewMode.ViewDesignableForm)
+            //if (viewMode == <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-of select="$ApplicationName"/>.ViewMode.ViewDesignableForm)
             //    <xsl:value-of select="$FormularName"/>LayoutCRUDFormView.EndEdit();
-            //if (viewMode == lbDMFManagerModule.WorkItems.lbDMFManager.ViewMode.ViewGenericDataLayoutForm)
+            //if (viewMode == <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-of select="$ApplicationName"/>.ViewMode.ViewGenericDataLayoutForm)
             //    <xsl:value-of select="$FormularName"/>GenericDataLayoutCRUDFormView.EndEdit();
-            //if (viewMode == lbDMFManagerModule.WorkItems.lbDMFManager.ViewMode.ViewFixedForm)
+            //if (viewMode == <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-of select="$ApplicationName"/>.ViewMode.ViewFixedForm)
             //    <xsl:value-of select="$FormularName"/>SimpleCRUDFormView.EndEdit();
             if (viewMode == ViewMode.ViewGrid)
                 <xsl:value-of select="$FormularName"/>GridCRUDFormView.EndEdit();
@@ -367,11 +367,11 @@ namespace lbDMFManager.Module.WorkItems
             if (index &gt; 0)
                 index--;
 
-            //if (viewMode == lbDMFManagerModule.WorkItems.lbDMFManager.ViewMode.ViewDesignableForm)
+            //if (viewMode == <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-of select="$ApplicationName"/>.ViewMode.ViewDesignableForm)
             //    <xsl:value-of select="$FormularName"/>LayoutCRUDFormView.EndEdit();
-            //if (viewMode == lbDMFManagerModule.WorkItems.lbDMFManager.ViewMode.ViewGenericDataLayoutForm)
+            //if (viewMode == <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-of select="$ApplicationName"/>.ViewMode.ViewGenericDataLayoutForm)
             //    <xsl:value-of select="$FormularName"/>GenericDataLayoutCRUDFormView.EndEdit();
-            //if (viewMode == lbDMFManagerModule.WorkItems.lbDMFManager.ViewMode.ViewFixedForm)
+            //if (viewMode == <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-of select="$ApplicationName"/>.ViewMode.ViewFixedForm)
             //    <xsl:value-of select="$FormularName"/>SimpleCRUDFormView.EndEdit();
             if (viewMode == ViewMode.ViewGrid)
                 <xsl:value-of select="$FormularName"/>GridCRUDFormView.EndEdit();
@@ -392,11 +392,11 @@ namespace lbDMFManager.Module.WorkItems
                 index++;
 
 
-            //if (viewMode == lbDMFManagerModule.WorkItems.lbDMFManager.ViewMode.ViewDesignableForm)
+            //if (viewMode == <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-of select="$ApplicationName"/>.ViewMode.ViewDesignableForm)
             //    <xsl:value-of select="$FormularName"/>LayoutCRUDFormView.EndEdit();
-            //if (viewMode == lbDMFManagerModule.WorkItems.lbDMFManager.ViewMode.ViewGenericDataLayoutForm)
+            //if (viewMode == <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-of select="$ApplicationName"/>.ViewMode.ViewGenericDataLayoutForm)
             //    <xsl:value-of select="$FormularName"/>GenericDataLayoutCRUDFormView.EndEdit();
-            //if (viewMode == lbDMFManagerModule.WorkItems.lbDMFManager.ViewMode.ViewFixedForm)
+            //if (viewMode == <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-of select="$ApplicationName"/>.ViewMode.ViewFixedForm)
             //    <xsl:value-of select="$FormularName"/>SimpleCRUDFormView.EndEdit();
             if (viewMode == ViewMode.ViewGrid)
                 <xsl:value-of select="$FormularName"/>GridCRUDFormView.EndEdit();
@@ -415,11 +415,11 @@ namespace lbDMFManager.Module.WorkItems
                 return;
             index = _<xsl:value-of select="$FormularName"/>Service.Count() - 1;
 
-            //if (viewMode == lbDMFManagerModule.WorkItems.lbDMFManager.ViewMode.ViewDesignableForm)
+            //if (viewMode == <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-of select="$ApplicationName"/>.ViewMode.ViewDesignableForm)
             //    <xsl:value-of select="$FormularName"/>LayoutCRUDFormView.EndEdit();
-            //if (viewMode == lbDMFManagerModule.WorkItems.lbDMFManager.ViewMode.ViewGenericDataLayoutForm)
+            //if (viewMode == <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-of select="$ApplicationName"/>.ViewMode.ViewGenericDataLayoutForm)
             //    <xsl:value-of select="$FormularName"/>GenericDataLayoutCRUDFormView.EndEdit();
-            //if (viewMode == lbDMFManagerModule.WorkItems.lbDMFManager.ViewMode.ViewFixedForm)
+            //if (viewMode == <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-of select="$ApplicationName"/>.ViewMode.ViewFixedForm)
             //    <xsl:value-of select="$FormularName"/>SimpleCRUDFormView.EndEdit();
             if (viewMode == ViewMode.ViewGrid)
                 <xsl:value-of select="$FormularName"/>GridCRUDFormView.EndEdit();

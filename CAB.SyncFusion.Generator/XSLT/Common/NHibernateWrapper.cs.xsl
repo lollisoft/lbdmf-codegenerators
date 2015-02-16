@@ -32,7 +32,7 @@ lbDMF - Distributed Multiplatform Framework
 <xsl:import href="../exsl.xsl"/>
 
 <xsl:template name="NHibernateWrapper.cs">
-<xsl:param name="ApplicationID"/><xsl:param name="ApplicationName"/>using lbDMFManager.Common;
+<xsl:param name="ApplicationID"/><xsl:param name="ApplicationName"/>using <xsl:value-of select="$ApplicationName"/>.Common;
 using NHibernate;
 using NHibernate.Cfg;
 using System;
@@ -40,8 +40,15 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 
-namespace lbDMFManager.Common
+namespace <xsl:value-of select="$ApplicationName"/>.Common
 {
+<xsl:variable name="TableName">
+<xsl:for-each select="dbtables/table[@anwendungenid=$ApplicationID]">
+<xsl:if test="position()=1">
+<xsl:value-of select="@name"/>
+</xsl:if>
+</xsl:for-each>
+</xsl:variable>
     public static class NHibernateWrapper
     {
         static Configuration _cfg = null;
@@ -54,7 +61,7 @@ namespace lbDMFManager.Common
             // config file. See the &lt;hibernate-configuration &gt; section in app.config.
             _cfg = new Configuration();
             _cfg.Configure();
-            _cfg.AddAssembly(typeof(anwendungen).Assembly);
+            _cfg.AddAssembly(typeof(<xsl:value-of select="$TableName"/>).Assembly);
             _sessionFactory = _cfg.BuildSessionFactory();
         }
 

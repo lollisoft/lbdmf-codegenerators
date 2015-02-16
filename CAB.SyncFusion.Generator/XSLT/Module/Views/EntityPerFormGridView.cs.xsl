@@ -37,8 +37,8 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Windows.Forms;
 using Microsoft.Practices.CompositeUI;
-using lbDMFManager.Common;
-using lbDMFManager.Services;
+using <xsl:value-of select="$ApplicationName"/>.Common;
+using <xsl:value-of select="$ApplicationName"/>.Services;
 
 <xsl:variable name="TableName">
 <xsl:for-each select="//lbDMF/formularfields/formular[@formularid=$FormularID]">
@@ -48,7 +48,7 @@ using lbDMFManager.Services;
 </xsl:for-each>
 </xsl:variable>
 
-namespace lbDMFManager.Module.Views
+namespace <xsl:value-of select="$ApplicationName"/>.Module.Views
 {
     public partial class <xsl:value-of select="$FormularName"/>PerFormGridView : UserControl
     {

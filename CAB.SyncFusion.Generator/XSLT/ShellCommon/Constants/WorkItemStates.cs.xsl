@@ -42,49 +42,32 @@ namespace ShellCommon.Constants
 {
     public class WorkItemStates
     {
-
-        public const string Anwendungen = "AnwendungenState";
-
-        public const string Formulare = "FormulareState";
-
-        public const string FormularFields = "FormularFieldsState";
-
-        public const string Benutzer = "BenutzerState";
-
-        public const string DBType = "DBTypeState";
-
-        public const string Formular_Parameter = "Formular_ParameterState";
-
-        public const string AnwendungenBenutzer = "AnwendungenBenutzerState";
-
-        public const string FormulareAnwendung = "FormulareAnwendungState";
-
-        public const string Aktionen = "AktionenState";
-
-        public const string Uebersetzungen = "UebersetzungenState";
-
-        public const string Formularaktionenzuordnen = "FormularaktionenzuordnenState";
-
-        public const string Anwendungsparameter = "AnwendungsparameterState";
-
-        public const string Aktionsschrittezuordnen = "AktionsschrittezuordnenState";
-
-        public const string Reportdefinitionen = "ReportdefinitionenState";
-
-        public const string Reportparameter = "ReportparameterState";
-
-        public const string FormularTypen = "FormularTypenState";
-
-        public const string Tables = "TablesState";
-
-        public const string Columns = "ColumnsState";
-
-        public const string PrimaryKeys = "PrimaryKeysState";
-
-        public const string ForeignKeys = "ForeignKeysState";
-
-        public const string TableParameter = "TableParameterState";
-
+<xsl:for-each select="formulare/formular[@applicationid=$ApplicationID][@typid='1']">
+<xsl:variable name="FormularID" select="@ID"/>
+<xsl:variable name="tempFormularName" select="@name"/>
+<xsl:variable name="FormularName">
+	<xsl:call-template name="SubstringReplace">
+		<xsl:with-param name="stringIn">
+	<xsl:call-template name="SubstringReplace">
+		<xsl:with-param name="stringIn">
+	<xsl:call-template name="SubstringReplace">
+		<xsl:with-param name="stringIn">
+			<xsl:value-of select="$tempFormularName"/>
+		</xsl:with-param>
+		<xsl:with-param name="substringIn" select="'-'"/>
+		<xsl:with-param name="substringOut" select="''"/>
+	</xsl:call-template>
+		</xsl:with-param>
+		<xsl:with-param name="substringIn" select="'>'"/>
+		<xsl:with-param name="substringOut" select="''"/>
+	</xsl:call-template>
+		</xsl:with-param>
+		<xsl:with-param name="substringIn" select="' '"/>
+		<xsl:with-param name="substringOut" select="''"/>
+	</xsl:call-template>
+</xsl:variable>
+        public const string <xsl:value-of select="$FormularName"/> = "<xsl:value-of select="$FormularName"/>State";
+</xsl:for-each>
     }
 }
 </xsl:template>

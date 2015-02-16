@@ -115,6 +115,10 @@ lbDMF - Distributed Multiplatform Framework
 	</xsl:call-template>
 </xsl:variable>
 
+<!-- Optionally overridable location of database files -->
+<xsl:variable name="CustomDataStorePath" select="//lbDMF/applicationparameter/parameter[@name='CustomDataStorePath'][@applicationid=$ApplicationID]/@value"/>
+<xsl:variable name="CustomDataStoreFile" select="//lbDMF/applicationparameter/parameter[@name='CustomDataStoreFile'][@applicationid=$ApplicationID]/@value"/>
+
 Have application ID = <xsl:value-of select="$ApplicationID"/>
 Create <xsl:value-of select="$OrginalApplicationName"/>
 DBName <xsl:value-of select="$DBName"/>
@@ -218,7 +222,7 @@ DBName <xsl:value-of select="$DBName"/>
 </exsl:document>
 </xsl:for-each>
 
-<exsl:document href="SyncFusionSmartClient/{$ApplicationName}/{$ApplicationName}.Common/mapping/lbDMFManager.hbm.xml" method="text">
+<exsl:document href="SyncFusionSmartClient/{$ApplicationName}/{$ApplicationName}.Common/mapping/{$ApplicationName}.hbm.xml" method="text">
 <xsl:call-template name="NHibernate.hbm.xml">
 		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
 		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
@@ -239,14 +243,14 @@ DBName <xsl:value-of select="$DBName"/>
 </xsl:call-template>
 </exsl:document>
 
-<exsl:document href="SyncFusionSmartClient/{$ApplicationName}/{$ApplicationName}.Module/lbDMFManagerModuleInit.cs" method="text">
+<exsl:document href="SyncFusionSmartClient/{$ApplicationName}/{$ApplicationName}.Module/{$ApplicationName}ModuleInit.cs" method="text">
 <xsl:call-template name="ModuleInit.cs">
 		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
 		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
 </xsl:call-template>
 </exsl:document>
 
-<exsl:document href="SyncFusionSmartClient/{$ApplicationName}/{$ApplicationName}.Module/WorkItems/lbDMFManagerWorkItem.cs" method="text">
+<exsl:document href="SyncFusionSmartClient/{$ApplicationName}/{$ApplicationName}.Module/WorkItems/{$ApplicationName}WorkItem.cs" method="text">
 <xsl:call-template name="WorkItem.cs">
 		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
 		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
@@ -420,12 +424,29 @@ DBName <xsl:value-of select="$DBName"/>
 </xsl:call-template>
 </exsl:document>
 
+<!-- Only support local files yet. Ignore the CustomDataStorePath and CustomDataStoreFile from the model. -->
+<xsl:if test="$ApplicationName='lbDMFManager'">
 <exsl:document href="SyncFusionSmartClient/{$ApplicationName}/Shell/App.config" method="text">
 <xsl:call-template name="App.config">
 		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
 		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
+		<xsl:with-param name="CustomDataStorePath" select="'lbDMF'"/>
+		<xsl:with-param name="CustomDataStoreFile" select="'lbDMF'"/>
 </xsl:call-template>
 </exsl:document>
+</xsl:if>
+
+<!-- Only support local files yet. Ignore the CustomDataStorePath and CustomDataStoreFile from the model. -->
+<xsl:if test="$ApplicationName!='lbDMFManager'">
+<exsl:document href="SyncFusionSmartClient/{$ApplicationName}/Shell/App.config" method="text">
+<xsl:call-template name="App.config">
+		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
+		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
+		<xsl:with-param name="CustomDataStorePath" select="'lbDMF'"/>
+		<xsl:with-param name="CustomDataStoreFile" select="$ApplicationName"/>
+</xsl:call-template>
+</exsl:document>
+</xsl:if>
 
 <exsl:document href="SyncFusionSmartClient/{$ApplicationName}/Shell/ProfileCatalog.xml" method="text">
 <xsl:call-template name="ProfileCatalog.xml">

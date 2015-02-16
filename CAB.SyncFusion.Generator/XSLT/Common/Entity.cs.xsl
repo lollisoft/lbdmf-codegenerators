@@ -39,7 +39,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace lbDMFManager.Common
+namespace <xsl:value-of select="$ApplicationName"/>.Common
 {
     public class <xsl:value-of select="$TableName"/> : NotifyPropertyChangedBase
     {
@@ -153,7 +153,11 @@ namespace lbDMFManager.Common
         }
 			</xsl:when>
 			<xsl:when test="@typ='DATETIME'">
-        private DateTime _<xsl:value-of select="@name"/>Field;
+        public virtual DateTime _<xsl:value-of select="@name"/>
+        {
+            get { return _<xsl:value-of select="@name"/>Field; }
+            set { SetField(ref _<xsl:value-of select="@name"/>Field, value, "_<xsl:value-of select="@name"/>Field"); }
+        }
 			</xsl:when>
 			<xsl:when test="@typ='TEXT'">
         public virtual string _<xsl:value-of select="@name"/>

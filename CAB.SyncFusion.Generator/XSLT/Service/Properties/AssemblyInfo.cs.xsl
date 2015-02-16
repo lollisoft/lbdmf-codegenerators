@@ -36,11 +36,11 @@ lbDMF - Distributed Multiplatform Framework
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 
-[assembly: AssemblyTitle("lbDMFManager.Service")]
+[assembly: AssemblyTitle("<xsl:value-of select="$ApplicationName"/>.Service")]
 [assembly: AssemblyDescription("")]
 [assembly: AssemblyConfiguration("")]
 [assembly: AssemblyCompany("")]
-[assembly: AssemblyProduct("lbDMFManager.Service")]
+[assembly: AssemblyProduct("<xsl:value-of select="$ApplicationName"/>.Service")]
 [assembly: AssemblyCopyright("Copyright (c)  2015")]
 [assembly: AssemblyTrademark("")]
 [assembly: AssemblyCulture("")]

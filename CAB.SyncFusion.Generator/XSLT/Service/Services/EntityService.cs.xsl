@@ -32,13 +32,13 @@ lbDMF - Distributed Multiplatform Framework
 <xsl:import href="../../exsl.xsl"/>
 
 <xsl:template name="EntityService.cs">
-<xsl:param name="ApplicationID"/><xsl:param name="ApplicationName"/><xsl:param name="TableName"/><xsl:param name="TableID"/>using lbDMFManager.Common;
+<xsl:param name="ApplicationID"/><xsl:param name="ApplicationName"/><xsl:param name="TableName"/><xsl:param name="TableID"/>using <xsl:value-of select="$ApplicationName"/>.Common;
 using Microsoft.Practices.CompositeUI;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 
-namespace lbDMFManager.Services
+namespace <xsl:value-of select="$ApplicationName"/>.Services
 {
     [Service] public class <xsl:value-of select="$TableName"/>Service : ServiceBase&lt;<xsl:value-of select="$TableName"/>&gt; {  }
 }

@@ -47,8 +47,8 @@ lbDMF - Distributed Multiplatform Framework
     &lt;ProjectGuid&gt;{F0556DE5-6176-4CCE-A4F9-C55C6CCDC6C5}&lt;/ProjectGuid&gt;
     &lt;OutputType&gt;Library&lt;/OutputType&gt;
     &lt;AppDesignerFolder&gt;Properties&lt;/AppDesignerFolder&gt;
-    &lt;RootNamespace&gt;lbDMFManager.Module&lt;/RootNamespace&gt;
-    &lt;AssemblyName&gt;lbDMFManager.Module&lt;/AssemblyName&gt;
+    &lt;RootNamespace&gt;<xsl:value-of select="$ApplicationName"/>.Module&lt;/RootNamespace&gt;
+    &lt;AssemblyName&gt;<xsl:value-of select="$ApplicationName"/>.Module&lt;/AssemblyName&gt;
     &lt;TargetFrameworkVersion&gt;v4.0&lt;/TargetFrameworkVersion&gt;
     &lt;FileAlignment&gt;512&lt;/FileAlignment&gt;
     &lt;TargetFrameworkProfile /&gt;
@@ -105,7 +105,7 @@ lbDMF - Distributed Multiplatform Framework
     &lt;Reference Include="System.Xml" /&gt;
   &lt;/ItemGroup&gt;
   &lt;ItemGroup&gt;
-    &lt;Compile Include="lbDMFManagerModuleInit.cs" /&gt;
+    &lt;Compile Include="<xsl:value-of select="$ApplicationName"/>ModuleInit.cs" /&gt;
 <xsl:for-each select="formulare/formular[@applicationid=$ApplicationID][@typid='1']">
 <xsl:variable name="FormularID" select="@ID"/>
 <xsl:variable name="tempFormularName" select="@name"/>
@@ -138,7 +138,7 @@ lbDMF - Distributed Multiplatform Framework
       &lt;DependentUpon&gt;<xsl:value-of select="$FormularName"/>PerFormGridView.cs&lt;/DependentUpon&gt;
     &lt;/Compile&gt;
 </xsl:for-each>
-    &lt;Compile Include="WorkItems\lbDMFManagerWorkItem.cs" /&gt;
+    &lt;Compile Include="WorkItems\<xsl:value-of select="$ApplicationName"/>WorkItem.cs" /&gt;
     &lt;Compile Include="Properties\AssemblyInfo.cs" /&gt;
     &lt;Compile Include="Properties\Resources.Designer.cs"&gt;
       &lt;AutoGen&gt;True&lt;/AutoGen&gt;
@@ -152,13 +152,13 @@ lbDMF - Distributed Multiplatform Framework
       &lt;Project&gt;{f90df0e6-dbf9-49d7-9e52-41d895dee1c5}&lt;/Project&gt;
       &lt;Name&gt;Syncfusion.CAB.WinForms_2012&lt;/Name&gt;
     &lt;/ProjectReference&gt;
-    &lt;ProjectReference Include="..\lbDMFManager.Common\lbDMFManager.Common.csproj"&gt;
+    &lt;ProjectReference Include="..\<xsl:value-of select="$ApplicationName"/>.Common\<xsl:value-of select="$ApplicationName"/>.Common.csproj"&gt;
       &lt;Project&gt;{94e49ff0-4973-482e-9956-4d163090ae90}&lt;/Project&gt;
-      &lt;Name&gt;lbDMFManager.Common&lt;/Name&gt;
+      &lt;Name&gt;<xsl:value-of select="$ApplicationName"/>.Common&lt;/Name&gt;
     &lt;/ProjectReference&gt;
-    &lt;ProjectReference Include="..\lbDMFManager.Service\lbDMFManager.Service.csproj"&gt;
+    &lt;ProjectReference Include="..\<xsl:value-of select="$ApplicationName"/>.Service\<xsl:value-of select="$ApplicationName"/>.Service.csproj"&gt;
       &lt;Project&gt;{81a0ba84-d20a-4786-8b5c-ace9be5e6efe}&lt;/Project&gt;
-      &lt;Name&gt;lbDMFManager.Service&lt;/Name&gt;
+      &lt;Name&gt;<xsl:value-of select="$ApplicationName"/>.Service&lt;/Name&gt;
     &lt;/ProjectReference&gt;
     &lt;ProjectReference Include="..\ShellCommon\ShellCommon.csproj"&gt;
       &lt;Project&gt;{68dfd63f-8052-4a7d-bcc5-d442cbefaf05}&lt;/Project&gt;

@@ -38,8 +38,8 @@ lbDMF - Distributed Multiplatform Framework
 <xsl:param name="TargetFrameworkVersion"/>&lt;?xml version="1.0" encoding="utf-8" ?&gt;
 &lt;SolutionProfile xmlns="http://schemas.microsoft.com/pag/cab-profile" &gt;
   &lt;Modules&gt;
-    &lt;ModuleInfo AssemblyFile="lbDMFManager.Service.dll" /&gt;
-    &lt;ModuleInfo AssemblyFile="lbDMFManager.Module.dll" /&gt;
+    &lt;ModuleInfo AssemblyFile="<xsl:value-of select="$ApplicationName"/>.Service.dll" /&gt;
+    &lt;ModuleInfo AssemblyFile="<xsl:value-of select="$ApplicationName"/>.Module.dll" /&gt;
   &lt;/Modules&gt;
 &lt;/SolutionProfile&gt;
 </xsl:template>

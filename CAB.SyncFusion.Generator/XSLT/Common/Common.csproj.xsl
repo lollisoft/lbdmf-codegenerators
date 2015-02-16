@@ -43,8 +43,8 @@ lbDMF - Distributed Multiplatform Framework
     &lt;ProjectGuid&gt;{94E49FF0-4973-482E-9956-4D163090AE90}&lt;/ProjectGuid&gt;
     &lt;OutputType&gt;Library&lt;/OutputType&gt;
     &lt;AppDesignerFolder&gt;Properties&lt;/AppDesignerFolder&gt;
-    &lt;RootNamespace&gt;lbDMFManager.Common&lt;/RootNamespace&gt;
-    &lt;AssemblyName&gt;lbDMFManager.Common&lt;/AssemblyName&gt;
+    &lt;RootNamespace&gt;<xsl:value-of select="$ApplicationName"/>.Common&lt;/RootNamespace&gt;
+    &lt;AssemblyName&gt;<xsl:value-of select="$ApplicationName"/>.Common&lt;/AssemblyName&gt;
     &lt;TargetFrameworkVersion&gt;v4.0&lt;/TargetFrameworkVersion&gt;
     &lt;FileAlignment&gt;512&lt;/FileAlignment&gt;
     &lt;TargetFrameworkProfile /&gt;
@@ -106,7 +106,7 @@ lbDMF - Distributed Multiplatform Framework
   &lt;/ItemGroup&gt;
   &lt;ItemGroup /&gt;
   &lt;ItemGroup&gt;
-    &lt;EmbeddedResource Include="mapping\lbDMFManager.hbm.xml" /&gt;
+    &lt;EmbeddedResource Include="mapping\<xsl:value-of select="$ApplicationName"/>.hbm.xml" /&gt;
   &lt;/ItemGroup&gt;
   &lt;Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" /&gt;
   &lt;!-- To modify your build process, add your task inside one of the targets below and uncomment it. 

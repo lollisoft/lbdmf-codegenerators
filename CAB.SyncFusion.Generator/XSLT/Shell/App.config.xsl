@@ -35,13 +35,27 @@ lbDMF - Distributed Multiplatform Framework
 <xsl:param name="ApplicationID"/>
 <xsl:param name="ApplicationName"/>
 <xsl:param name="OldToolsVersion"/>
-<xsl:param name="TargetFrameworkVersion"/>&lt;?xml version="1.0"?&gt;
+<xsl:param name="TargetFrameworkVersion"/>
+<xsl:param name="CustomDataStorePath"/>
+<xsl:param name="CustomDataStoreFile"/>&lt;?xml version="1.0"?&gt;
 &lt;configuration&gt;
   &lt;configSections&gt;
     &lt;section name="hibernate-configuration" type="NHibernate.Cfg.ConfigurationSectionHandler,NHibernate"/&gt;
     &lt;section name="log4net" type="log4net.Config.Log4NetConfigurationSectionHandler, log4net"/&gt;
   &lt;/configSections&gt;
-
+<xsl:variable name="DBPath">
+				<xsl:choose>
+					<xsl:when test="$CustomDataStorePath!=''"><xsl:value-of select="$CustomDataStorePath"/></xsl:when>
+					<xsl:otherwise><xsl:value-of select="$ApplicationName"/>DataStoreService</xsl:otherwise>
+				</xsl:choose>
+				</xsl:variable>
+				<xsl:variable name="DBFile">
+				<xsl:choose>
+					<xsl:when test="$CustomDataStoreFile!=''"><xsl:value-of select="$CustomDataStoreFile"/></xsl:when>
+					<xsl:otherwise><xsl:value-of select="$ApplicationName"/></xsl:otherwise>
+				</xsl:choose>
+</xsl:variable>
+				
   &lt;appSettings file="appSettings.config"&gt;&lt;/appSettings&gt;
   &lt;connectionStrings&gt;&lt;/connectionStrings&gt;
 
@@ -53,7 +67,7 @@ lbDMF - Distributed Multiplatform Framework
 			For web applications, use like this
 			&lt;property name="connection.connection_string"&gt;Data Source=|DataDirectory|data_file.db;Version=3&lt;/property&gt;
 			--&gt;
-      &lt;property name="connection.connection_string"&gt;Data Source=c:\lbDMF\lbDMF.db3;Version=3&lt;/property&gt;
+      &lt;property name="connection.connection_string"&gt;Data Source=c:\<xsl:value-of select="$DBPath"/>\<xsl:value-of select="$DBFile"/>.db3;Version=3&lt;/property&gt;
       &lt;property name="show_sql"&gt;false&lt;/property&gt;
       &lt;property name="dialect"&gt;NHibernate.Dialect.SQLiteDialect&lt;/property&gt;
       &lt;property name="query.substitutions"&gt;true=1;false=0&lt;/property&gt;
