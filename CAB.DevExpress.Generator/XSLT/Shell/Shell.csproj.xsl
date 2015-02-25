@@ -38,6 +38,9 @@ lbDMF - Distributed Multiplatform Framework
 <xsl:param name="TargetFrameworkVersion"/>
 <xsl:param name="LastPublishVersion"/>
 <xsl:param name="PublisherName"/>
+<xsl:param name="PublisherBaseUrl"/>
+<xsl:param name="InstallBaseUrl"/>
+<xsl:param name="ApplicationSuffix"/>
 <xsl:param name="SupportUrl"/>
 <xsl:param name="ManifestCertificateThumbprint"/>
 <xsl:param name="ManifestKeyFile"/>
@@ -68,7 +71,7 @@ lbDMF - Distributed Multiplatform Framework
     &lt;TargetFrameworkProfile /&gt;
     &lt;UpgradeBackupLocation&gt;
     &lt;/UpgradeBackupLocation&gt;
-    &lt;IsWebBootstrapper&gt;false&lt;/IsWebBootstrapper&gt;
+    &lt;IsWebBootstrapper&gt;true&lt;/IsWebBootstrapper&gt;
 <xsl:if test="$ManifestKeyFile!=''">
     &lt;ManifestCertificateThumbprint&gt;<xsl:value-of select="$ManifestCertificateThumbprint"/>&lt;/ManifestCertificateThumbprint&gt;
     &lt;ManifestKeyFile&gt;<xsl:value-of select="$ManifestKeyFile"/>&lt;/ManifestKeyFile&gt;
@@ -76,7 +79,8 @@ lbDMF - Distributed Multiplatform Framework
     &lt;SignManifests&gt;true&lt;/SignManifests&gt;
 </xsl:if>
 <xsl:if test="$PublisherName!=''">
-    &lt;PublishUrl&gt;\\Vmhost.behrens.de\lothar\ClickOncePublish\<xsl:value-of select="$ApplicationName"/>\&lt;/PublishUrl&gt;
+    &lt;PublishUrl&gt;<xsl:value-of select="$PublisherBaseUrl"/>\<xsl:value-of select="$ApplicationName"/><xsl:value-of select="$ApplicationSuffix"/>\&lt;/PublishUrl&gt;
+    &lt;InstallUrl&gt;<xsl:value-of select="$InstallBaseUrl"/>/<xsl:value-of select="$ApplicationName"/><xsl:value-of select="$ApplicationSuffix"/>/&lt;/InstallUrl&gt;
     &lt;Install&gt;true&lt;/Install&gt;
     &lt;InstallFrom&gt;Unc&lt;/InstallFrom&gt;
     &lt;UpdateEnabled&gt;true&lt;/UpdateEnabled&gt;
@@ -291,7 +295,7 @@ lbDMF - Distributed Multiplatform Framework
   &lt;/ItemGroup&gt;
   &lt;ItemGroup&gt;
 <xsl:if test="$USE_XPO='yes'">
-    &lt;PublishFile Include="DevExpress.XPO.<xsl:value-of select="$DevExpressFileVersion"/>"&gt;
+    &lt;PublishFile Include="DevExpress.Xpo.<xsl:value-of select="$DevExpressFileVersion"/>"&gt;
       &lt;Visible&gt;False&lt;/Visible&gt;
       &lt;Group&gt;
       &lt;/Group&gt;
@@ -302,6 +306,66 @@ lbDMF - Distributed Multiplatform Framework
       &lt;FileType&gt;Assembly&lt;/FileType&gt;
     &lt;/PublishFile&gt;
 </xsl:if>
+    &lt;PublishFile Include="DevExpress.DataAccess.<xsl:value-of select="$DevExpressFileVersion"/>"&gt;
+      &lt;Visible&gt;False&lt;/Visible&gt;
+      &lt;Group&gt;
+      &lt;/Group&gt;
+      &lt;TargetPath&gt;
+      &lt;/TargetPath&gt;
+      &lt;PublishState&gt;Include&lt;/PublishState&gt;
+      &lt;IncludeHash&gt;True&lt;/IncludeHash&gt;
+      &lt;FileType&gt;Assembly&lt;/FileType&gt;
+    &lt;/PublishFile&gt;
+    &lt;PublishFile Include="DevExpress.DataAccess.<xsl:value-of select="$DevExpressFileVersion"/>.UI"&gt;
+      &lt;Visible&gt;False&lt;/Visible&gt;
+      &lt;Group&gt;
+      &lt;/Group&gt;
+      &lt;TargetPath&gt;
+      &lt;/TargetPath&gt;
+      &lt;PublishState&gt;Include&lt;/PublishState&gt;
+      &lt;IncludeHash&gt;True&lt;/IncludeHash&gt;
+      &lt;FileType&gt;Assembly&lt;/FileType&gt;
+    &lt;/PublishFile&gt;
+    &lt;PublishFile Include="DevExpress.Office.<xsl:value-of select="$DevExpressFileVersion"/>.Core"&gt;
+      &lt;Visible&gt;False&lt;/Visible&gt;
+      &lt;Group&gt;
+      &lt;/Group&gt;
+      &lt;TargetPath&gt;
+      &lt;/TargetPath&gt;
+      &lt;PublishState&gt;Include&lt;/PublishState&gt;
+      &lt;IncludeHash&gt;True&lt;/IncludeHash&gt;
+      &lt;FileType&gt;Assembly&lt;/FileType&gt;
+    &lt;/PublishFile&gt;
+    &lt;PublishFile Include="DevExpress.Sparkline.<xsl:value-of select="$DevExpressFileVersion"/>.Core"&gt;
+      &lt;Visible&gt;False&lt;/Visible&gt;
+      &lt;Group&gt;
+      &lt;/Group&gt;
+      &lt;TargetPath&gt;
+      &lt;/TargetPath&gt;
+      &lt;PublishState&gt;Include&lt;/PublishState&gt;
+      &lt;IncludeHash&gt;True&lt;/IncludeHash&gt;
+      &lt;FileType&gt;Assembly&lt;/FileType&gt;
+    &lt;/PublishFile&gt;
+    &lt;PublishFile Include="DevExpress.Utils.<xsl:value-of select="$DevExpressFileVersion"/>.UI"&gt;
+      &lt;Visible&gt;False&lt;/Visible&gt;
+      &lt;Group&gt;
+      &lt;/Group&gt;
+      &lt;TargetPath&gt;
+      &lt;/TargetPath&gt;
+      &lt;PublishState&gt;Include&lt;/PublishState&gt;
+      &lt;IncludeHash&gt;True&lt;/IncludeHash&gt;
+      &lt;FileType&gt;Assembly&lt;/FileType&gt;
+    &lt;/PublishFile&gt;
+    &lt;PublishFile Include="DevExpress.XtraWizard.<xsl:value-of select="$DevExpressFileVersion"/>"&gt;
+      &lt;Visible&gt;False&lt;/Visible&gt;
+      &lt;Group&gt;
+      &lt;/Group&gt;
+      &lt;TargetPath&gt;
+      &lt;/TargetPath&gt;
+      &lt;PublishState&gt;Include&lt;/PublishState&gt;
+      &lt;IncludeHash&gt;True&lt;/IncludeHash&gt;
+      &lt;FileType&gt;Assembly&lt;/FileType&gt;
+    &lt;/PublishFile&gt;
     &lt;PublishFile Include="DevExpress.BonusSkins.<xsl:value-of select="$DevExpressFileVersion"/>"&gt;
       &lt;Visible&gt;False&lt;/Visible&gt;
       &lt;Group&gt;
@@ -363,6 +427,16 @@ lbDMF - Distributed Multiplatform Framework
       &lt;FileType&gt;Assembly&lt;/FileType&gt;
     &lt;/PublishFile&gt;
     &lt;PublishFile Include="DevExpress.XtraCharts.<xsl:value-of select="$DevExpressFileVersion"/>"&gt;
+      &lt;Visible&gt;False&lt;/Visible&gt;
+      &lt;Group&gt;
+      &lt;/Group&gt;
+      &lt;TargetPath&gt;
+      &lt;/TargetPath&gt;
+      &lt;PublishState&gt;Include&lt;/PublishState&gt;
+      &lt;IncludeHash&gt;True&lt;/IncludeHash&gt;
+      &lt;FileType&gt;Assembly&lt;/FileType&gt;
+    &lt;/PublishFile&gt;
+    &lt;PublishFile Include="DevExpress.XtraCharts.<xsl:value-of select="$DevExpressFileVersion"/>.Wizard"&gt;
       &lt;Visible&gt;False&lt;/Visible&gt;
       &lt;Group&gt;
       &lt;/Group&gt;

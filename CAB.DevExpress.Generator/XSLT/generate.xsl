@@ -292,6 +292,14 @@ Here I also use the pattern name to not be platform specific.
 <!-- Common service certificate used for all generated services. There may be the need to use separate per service, but one common for sts. -->
 <xsl:variable name="ServiceCertFingerPrint" select="'8f b4 3c 14 75 e8 ca dd 1d 20 46 c4 46 2e 19 ee d3 91 b1 55'"/>
 
+<!-- Code signing parameters. Please replace these with yours or move them into the model. -->
+
+<xsl:variable name="ManifestCertificateThumbprint" select="'0D4A18AAD6A25A56FCBC827CA4EF0AC22CDDE109'"/>
+<xsl:variable name="ManifestKeyFile" select="'..\..\..\Certs\ssl.lollisoft.de.codesign.pfx'"/>
+<xsl:variable name="PublisherName" select="'Lollisoft Software Entwicklung'"/>
+<xsl:variable name="SupportUrl" select="'http://www.lollisoft.de'"/>
+<xsl:variable name="PublisherBaseUrl" select="'\\yoda\lothar\SoftwareDevelopment\ClickOnceReleases'"/>
+
 <!-- 
 	Using XPOLight means that the backend will expect an existing database. 
 	Not using it means an optional schema creation. The schema creation must
@@ -503,12 +511,12 @@ DataStoreBaseAddress <xsl:value-of select="$DataStoreBaseAddress"/>
 		<xsl:with-param name="DB_ENGINE" select="$DB_ENGINE"/>
 		<xsl:with-param name="OldToolsVersion" select="$OldToolsVersion"/>
 		<xsl:with-param name="TargetFrameworkVersion" select="$TargetFrameworkVersion"/>
-		<!--
-		<xsl:with-param name="ManifestCertificateThumbprint" select="'96E407C2AD66F9ACCEBA3505EEA776B0EDA5BC71'"/>
-		<xsl:with-param name="ManifestKeyFile" select="'..\..\..\Lollisoft_Prototypes.pfx'"/>
+<!--		
+		<xsl:with-param name="ManifestCertificateThumbprint" select="'0D4A18AAD6A25A56FCBC827CA4EF0AC22CDDE109'"/>
+		<xsl:with-param name="ManifestKeyFile" select="'..\..\..\Certs\ssl.lollisoft.de.codesign.pfx'"/>
 		<xsl:with-param name="PublisherName" select="'Lollisoft Software Entwicklung'"/>
 		<xsl:with-param name="SupportUrl" select="'http://www.lollisoft.de'"/>
-		-->
+-->		
 </xsl:call-template>
 </exsl:document>
 
@@ -621,12 +629,15 @@ DataStoreBaseAddress <xsl:value-of select="$DataStoreBaseAddress"/>
 		<xsl:with-param name="DB_ENGINE" select="$DB_ENGINE"/>
 		<xsl:with-param name="OldToolsVersion" select="$OldToolsVersion"/>
 		<xsl:with-param name="TargetFrameworkVersion" select="$TargetFrameworkVersion"/>
-		<!--
-		<xsl:with-param name="ManifestCertificateThumbprint" select="'96E407C2AD66F9ACCEBA3505EEA776B0EDA5BC71'"/>
-		<xsl:with-param name="ManifestKeyFile" select="'..\..\..\Lollisoft_Prototypes.pfx'"/>
+
+		<xsl:with-param name="ManifestCertificateThumbprint" select="'0D4A18AAD6A25A56FCBC827CA4EF0AC22CDDE109'"/>
+		<xsl:with-param name="ManifestKeyFile" select="'..\..\..\Certs\ssl.lollisoft.de.codesign.pfx'"/>
 		<xsl:with-param name="PublisherName" select="'Lollisoft Software Entwicklung'"/>
+		<xsl:with-param name="PublisherBaseUrl" select="'\\yoda\lothar\SoftwareDevelopment\ClickOnceReleases'"/>
+		<xsl:with-param name="InstallBaseUrl" select="'http://sourceforge.net/projects/lbdmf/files'"/>	
 		<xsl:with-param name="SupportUrl" select="'http://www.lollisoft.de'"/>
-		-->
+		<xsl:with-param name="ApplicationSuffix" select="'App'"/>
+		
 </xsl:call-template>
 </exsl:document>
 
