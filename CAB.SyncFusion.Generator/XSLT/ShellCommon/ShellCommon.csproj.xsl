@@ -70,15 +70,15 @@ lbDMF - Distributed Multiplatform Framework
   &lt;ItemGroup&gt;
     &lt;Reference Include="Microsoft.Practices.CompositeUI, Version=1.0.51205.0, Culture=neutral, processorArchitecture=MSIL"&gt;
       &lt;SpecificVersion&gt;False&lt;/SpecificVersion&gt;
-      &lt;HintPath&gt;..\..\..\SyncFusionLibs\Microsoft.Practices.CompositeUI.dll&lt;/HintPath&gt;
+      &lt;HintPath&gt;..\..\..\Lib\Microsoft.Practices.CompositeUI.dll&lt;/HintPath&gt;
     &lt;/Reference&gt;
     &lt;Reference Include="Microsoft.Practices.CompositeUI.WinForms, Version=1.0.51205.0, Culture=neutral, processorArchitecture=MSIL"&gt;
       &lt;SpecificVersion&gt;False&lt;/SpecificVersion&gt;
-      &lt;HintPath&gt;..\..\..\SyncFusionLibs\Microsoft.Practices.CompositeUI.WinForms.dll&lt;/HintPath&gt;
+      &lt;HintPath&gt;..\..\..\Lib\Microsoft.Practices.CompositeUI.WinForms.dll&lt;/HintPath&gt;
     &lt;/Reference&gt;
     &lt;Reference Include="Microsoft.Practices.ObjectBuilder, Version=1.0.51206.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL"&gt;
       &lt;SpecificVersion&gt;False&lt;/SpecificVersion&gt;
-      &lt;HintPath&gt;..\..\..\SyncFusionLibs\Microsoft.Practices.ObjectBuilder.dll&lt;/HintPath&gt;
+      &lt;HintPath&gt;..\..\..\Lib\Microsoft.Practices.ObjectBuilder.dll&lt;/HintPath&gt;
     &lt;/Reference&gt;
     &lt;Reference Include="Syncfusion.Core, Version=12.4400.0.24, Culture=neutral, PublicKeyToken=632609b4d040f6b4" /&gt;
     &lt;Reference Include="Syncfusion.Grid.Base, Version=12.4400.0.24, Culture=neutral, PublicKeyToken=3d67ed1f87d44c89" /&gt;

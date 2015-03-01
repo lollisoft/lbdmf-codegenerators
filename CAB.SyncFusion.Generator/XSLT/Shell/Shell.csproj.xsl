@@ -74,13 +74,13 @@ lbDMF - Distributed Multiplatform Framework
       &lt;EmbedInteropTypes&gt;True&lt;/EmbedInteropTypes&gt;
     &lt;/Reference&gt;
     &lt;Reference Include="Microsoft.Practices.CompositeUI"&gt;
-      &lt;HintPath&gt;..\..\..\SyncFusionLibs\Microsoft.Practices.CompositeUI.dll&lt;/HintPath&gt;
+      &lt;HintPath&gt;..\..\..\Lib\Microsoft.Practices.CompositeUI.dll&lt;/HintPath&gt;
     &lt;/Reference&gt;
     &lt;Reference Include="Microsoft.Practices.CompositeUI.WinForms"&gt;
-      &lt;HintPath&gt;..\..\..\SyncFusionLibs\Microsoft.Practices.CompositeUI.WinForms.dll&lt;/HintPath&gt;
+      &lt;HintPath&gt;..\..\..\Lib\Microsoft.Practices.CompositeUI.WinForms.dll&lt;/HintPath&gt;
     &lt;/Reference&gt;
     &lt;Reference Include="Microsoft.Practices.ObjectBuilder"&gt;
-      &lt;HintPath&gt;..\..\..\SyncFusionLibs\Microsoft.Practices.ObjectBuilder.dll&lt;/HintPath&gt;
+      &lt;HintPath&gt;..\..\..\Lib\Microsoft.Practices.ObjectBuilder.dll&lt;/HintPath&gt;
     &lt;/Reference&gt;
     &lt;Reference Include="Syncfusion.Core, Version=12.4450.0.24, Culture=neutral, PublicKeyToken=632609b4d040f6b4" /&gt;
     &lt;Reference Include="Syncfusion.Grid.Base, Version=12.4450.0.24, Culture=neutral, PublicKeyToken=3d67ed1f87d44c89" /&gt;

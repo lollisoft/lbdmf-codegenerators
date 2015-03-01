@@ -443,7 +443,7 @@ DBName <xsl:value-of select="$DBName"/>
 		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
 		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
 		<xsl:with-param name="CustomDataStorePath" select="'lbDMF'"/>
-		<xsl:with-param name="CustomDataStoreFile" select="$ApplicationName"/>
+		<xsl:with-param name="CustomDataStoreFile" select="$DBName"/>
 </xsl:call-template>
 </exsl:document>
 </xsl:if>

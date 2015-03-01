@@ -43,6 +43,8 @@ namespace <xsl:value-of select="$ApplicationName"/>.Common
 {
     public class <xsl:value-of select="$TableName"/> : NotifyPropertyChangedBase
     {
+        private int _idField;
+
 		<xsl:for-each select="//lbDMF/dbcolumns/column[@tablename=$TableName]">
 <xsl:variable name="FieldName" select="@name"/>
 	<xsl:choose>
@@ -62,7 +64,18 @@ namespace <xsl:value-of select="$ApplicationName"/>.Common
         private float _<xsl:value-of select="@name"/>Field;
 			</xsl:when>
 			<xsl:when test="@typ='int4'">
+<xsl:variable name="PK" select="//lbDMF/primarykeys/primarykey[@pkcolumn=$FieldName]/@pkcolumn"/>
+<xsl:variable name="Key" select="//lbDMF/foreignkeys/foreignkey[@fktable=$TableName][@fkcolumn=$FieldName]/@fktable"/>
+<!-- Ignore primary key definitions as defined above using an explicite aggregated field -->
+<xsl:if test="not($PK)">
+<!-- Ignore foreign keys as they are represented by object references and not their foreign key value -->
+<xsl:if test="$Key!=$TableName">
         private int _<xsl:value-of select="@name"/>Field;
+</xsl:if>
+<xsl:if test="not($Key)">
+        private int _<xsl:value-of select="@name"/>Field;
+</xsl:if>
+</xsl:if>
 			</xsl:when>
 			<xsl:when test="@typ='bpchar'">
         private string _<xsl:value-of select="@name"/>Field;
@@ -93,6 +106,12 @@ namespace <xsl:value-of select="$ApplicationName"/>.Common
         {
         }
 
+        public int _id
+        {
+            get { return _idField; }
+            set { SetField(ref _idField, value, "_idField"); }
+        }
+
 		<xsl:for-each select="//lbDMF/dbcolumns/column[@tablename=$TableName]">
 <xsl:variable name="FieldName" select="@name"/>
 	<xsl:choose>
@@ -132,11 +151,26 @@ namespace <xsl:value-of select="$ApplicationName"/>.Common
         }
 			</xsl:when>
 			<xsl:when test="@typ='int4'">
+<xsl:variable name="PK" select="//lbDMF/primarykeys/primarykey[@pkcolumn=$FieldName]/@pkcolumn"/>
+<xsl:variable name="Key" select="//lbDMF/foreignkeys/foreignkey[@fktable=$TableName][@fkcolumn=$FieldName]/@fktable"/>
+<!-- Ignore primary key definitions as defined above using an explicite aggregated field -->
+<xsl:if test="not($PK)">
+<!-- Ignore foreign keys as they are represented by object references and not their foreign key value -->
+<xsl:if test="$Key!=$TableName">
         public virtual int _<xsl:value-of select="@name"/>
         {
             get { return _<xsl:value-of select="@name"/>Field; }
             set { SetField(ref _<xsl:value-of select="@name"/>Field, value, "_<xsl:value-of select="@name"/>Field"); }
         }
+</xsl:if>
+<xsl:if test="not($Key)">
+        public virtual int _<xsl:value-of select="@name"/>
+        {
+            get { return _<xsl:value-of select="@name"/>Field; }
+            set { SetField(ref _<xsl:value-of select="@name"/>Field, value, "_<xsl:value-of select="@name"/>Field"); }
+        }
+</xsl:if>
+</xsl:if>
 			</xsl:when>
 			<xsl:when test="@typ='bpchar'">
         public virtual string _<xsl:value-of select="@name"/>

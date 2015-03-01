@@ -72,10 +72,10 @@ lbDMF - Distributed Multiplatform Framework
   &lt;/PropertyGroup&gt;
   &lt;ItemGroup&gt;
     &lt;Reference Include="Microsoft.Practices.CompositeUI"&gt;
-      &lt;HintPath&gt;..\..\..\SyncFusionLibs\Microsoft.Practices.CompositeUI.dll&lt;/HintPath&gt;
+      &lt;HintPath&gt;..\..\..\Lib\Microsoft.Practices.CompositeUI.dll&lt;/HintPath&gt;
     &lt;/Reference&gt;
     &lt;Reference Include="NHibernate"&gt;
-      &lt;HintPath&gt;..\..\..\SyncFusionLibs\NHibernate.dll&lt;/HintPath&gt;
+      &lt;HintPath&gt;..\..\..\Lib\NHibernate.dll&lt;/HintPath&gt;
     &lt;/Reference&gt;
     &lt;Reference Include="System" /&gt;
     &lt;Reference Include="System.Core" /&gt;
