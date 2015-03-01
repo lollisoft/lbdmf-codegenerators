@@ -1,0 +1,23 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 10.00
+# Visual Studio 2008
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Syncfusion.CAB.WinForms_2008", "Syncfusion.CAB.WinForms_2008.csproj", "{F90DF0E6-DBF9-49D7-9E52-41D895DEE1C5}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Debug-XML|Any CPU = Debug-XML|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{F90DF0E6-DBF9-49D7-9E52-41D895DEE1C5}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{F90DF0E6-DBF9-49D7-9E52-41D895DEE1C5}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{F90DF0E6-DBF9-49D7-9E52-41D895DEE1C5}.Debug-XML|Any CPU.ActiveCfg = Debug-XML|Any CPU
+		{F90DF0E6-DBF9-49D7-9E52-41D895DEE1C5}.Debug-XML|Any CPU.Build.0 = Debug-XML|Any CPU
+		{F90DF0E6-DBF9-49D7-9E52-41D895DEE1C5}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{F90DF0E6-DBF9-49D7-9E52-41D895DEE1C5}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+EndGlobal
