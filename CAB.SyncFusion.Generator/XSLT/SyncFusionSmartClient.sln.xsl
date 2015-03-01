@@ -41,7 +41,7 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Shell", "Shell\Shell.csproj
 		{F0556DE5-6176-4CCE-A4F9-C55C6CCDC6C5} = {F0556DE5-6176-4CCE-A4F9-C55C6CCDC6C5}
 	EndProjectSection
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Syncfusion.CAB.WinForms_2012", "..\..\SyncFusionCAB\CAB\Syncfusion.CAB.WinForms_2012.csproj", "{F90DF0E6-DBF9-49D7-9E52-41D895DEE1C5}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Syncfusion.CAB.WinForms_2012", "..\..\Blocks\Syncfusion.CAB.WinForms\Syncfusion.CAB.WinForms_2012.csproj", "{F90DF0E6-DBF9-49D7-9E52-41D895DEE1C5}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ShellCommon", "ShellCommon\ShellCommon.csproj", "{68DFD63F-8052-4A7D-BCC5-D442CBEFAF05}"
 EndProject
