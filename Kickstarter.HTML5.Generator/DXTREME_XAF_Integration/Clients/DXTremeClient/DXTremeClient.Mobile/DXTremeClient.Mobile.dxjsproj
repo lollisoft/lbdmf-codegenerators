@@ -8,6 +8,12 @@
     <ApplicationPage>app.html</ApplicationPage>
     <Name>DXTremeClient.Mobile</Name>
     <RootNamespace>DXTremeClient.Mobile</RootNamespace>
+    <DebugSitePortNumber>50000</DebugSitePortNumber>
+    <UseWebDev>True</UseWebDev>
+    <DefaultDevice>iPhone</DefaultDevice>
+    <DeviceOrientation>Portrait</DeviceOrientation>
+    <XapPackagePublisherID>{08ad8f8b-4c76-407d-947b-8e5f51b40b82}</XapPackagePublisherID>
+    <XapPackageProductID>{be11c746-aa26-47a8-8adf-bfcb3586ca06}</XapPackageProductID>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)' == 'Debug' ">
     <DebugSymbols>true</DebugSymbols>
@@ -21,10 +27,10 @@
     <Content Include="app.js" />
     <Content Include="app.html" />
     <Content Include="app.css" />
-    	  <Content Include="css\dx.common.css">
+    <Content Include="css\dx.common.css">
       <SubType>Content</SubType>
     </Content>
-<Content Include="css\dx.android.holo-dark.css" />
+    <Content Include="css\dx.android.holo-dark.css" />
     <Content Include="css\dx.desktop.default.css" />
     <Content Include="css\dx.ios.default.css" />
     <Content Include="css\dx.win8.black.css" />
@@ -39,10 +45,10 @@
     <Content Include="images\NoImage.jpg">
       <SubType>Content</SubType>
     </Content>
-    	  <Content Include="layouts\Navbar\NavbarLayout.js">
+    <Content Include="layouts\Navbar\NavbarLayout.js">
       <SubType>Content</SubType>
     </Content>
-<Content Include="layouts\Navbar\NavbarLayout.css" />
+    <Content Include="layouts\Navbar\NavbarLayout.css" />
     <Content Include="layouts\Navbar\NavbarLayout.html" />
     <Content Include="layouts\SlideOut\SlideOutLayout.css" />
     <Content Include="layouts\SlideOut\SlideOutLayout.html" />
@@ -51,9 +57,6 @@
     <Content Include="layouts\Empty\EmptyLayout.html" />
     <Content Include="layouts\Empty\EmptyLayout.js" />
     <Content Include="js\dx.all.js" />
-    
-    
-    
     <Content Include="js\globalize.js" />
     <Content Include="js\jquery-1.10.2.min.js" />
     <Content Include="js\knockout-3.0.0.js" />
