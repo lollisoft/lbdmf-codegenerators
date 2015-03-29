@@ -19,7 +19,7 @@ LicenseFile=license-bindist.txt
 ;Name: "desktopicon"; Description: "Create a &desktop icon"; GroupDescription: "Additional icons:"; MinVersion: 4,4
 
 [Files]
-Source: "Blocks\*.*"; DestDir: "{app}\Blocks"; CopyMode: alwaysoverwrite; Flags: recursesubdirs;
+Source: "Blocks\CAB\*.*"; DestDir: "{app}\Blocks\CAB"; CopyMode: alwaysoverwrite; Flags: recursesubdirs;
 Source: "Lib\*.*"; DestDir: "{app}\Lib"; CopyMode: alwaysoverwrite; Flags: recursesubdirs;
 Source: "Images\*.*"; DestDir: "{app}\Images"; CopyMode: alwaysoverwrite; Flags: recursesubdirs;
 Source: "..\..\ReferenzProjekte\CSharp\SyncFusion\SmartClientSoftwareFactory\XSLT\*.*"; DestDir: "{app}\XSLT\CAB.SyncFusion.Generator"; CopyMode: alwaysoverwrite; Flags: recursesubdirs;
