@@ -80,6 +80,10 @@ lbDMF - Distributed Multiplatform Framework
       &lt;SpecificVersion&gt;False&lt;/SpecificVersion&gt;
       &lt;HintPath&gt;..\..\..\Lib\Microsoft.Practices.ObjectBuilder.dll&lt;/HintPath&gt;
     &lt;/Reference&gt;
+    &lt;Reference Include="Syncfusion.CAB.WinForms, Version=12.4.0.24, Culture=neutral, PublicKeyToken=3d67ed1f87d44c89, processorArchitecture=MSIL"&gt;
+      &lt;SpecificVersion&gt;False&lt;/SpecificVersion&gt;
+      &lt;HintPath&gt;..\..\..\Lib\Syncfusion.CAB.WinForms.dll&lt;/HintPath&gt;
+    &lt;/Reference&gt;
     &lt;Reference Include="Syncfusion.Core, Version=12.4400.0.24, Culture=neutral, PublicKeyToken=632609b4d040f6b4" /&gt;
     &lt;Reference Include="Syncfusion.Grid.Base, Version=12.4400.0.24, Culture=neutral, PublicKeyToken=3d67ed1f87d44c89" /&gt;
     &lt;Reference Include="Syncfusion.Grid.Grouping.Base, Version=12.4400.0.24, Culture=neutral, PublicKeyToken=3d67ed1f87d44c89" /&gt;
@@ -148,10 +152,6 @@ lbDMF - Distributed Multiplatform Framework
     &lt;Compile Include="Views\ViewMode.cs" /&gt;
   &lt;/ItemGroup&gt;
   &lt;ItemGroup&gt;
-    &lt;ProjectReference Include="..\..\CAB\Syncfusion.CAB.WinForms_2012.csproj"&gt;
-      &lt;Project&gt;{f90df0e6-dbf9-49d7-9e52-41d895dee1c5}&lt;/Project&gt;
-      &lt;Name&gt;Syncfusion.CAB.WinForms_2012&lt;/Name&gt;
-    &lt;/ProjectReference&gt;
     &lt;ProjectReference Include="..\<xsl:value-of select="$ApplicationName"/>.Common\<xsl:value-of select="$ApplicationName"/>.Common.csproj"&gt;
       &lt;Project&gt;{94e49ff0-4973-482e-9956-4d163090ae90}&lt;/Project&gt;
       &lt;Name&gt;<xsl:value-of select="$ApplicationName"/>.Common&lt;/Name&gt;
