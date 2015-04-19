@@ -8,6 +8,8 @@ Please honor this effort as I decided to make it available within this package.
 Note: The template creates a ClickOnce enabled application. You have to provide your own signature file to create the package.
 
 Requirements: This code generator requires a .NET Sqlite assembly that could be downloaded if the option for Sqlite is checked.
+This is included, but may be replaced by another version in case of any problems (32/64Bit). Both versions are installed and
+renaming will help.
 
 If you modify existing templates that create code, you need to send back that changes. This is not the case for those templates
 that are required to put things together, such as the main template or those creating project files. You should be able to integrate
