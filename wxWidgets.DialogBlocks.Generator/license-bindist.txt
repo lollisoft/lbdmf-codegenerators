@@ -1,4 +1,4 @@
-lbDMF wxWidgtes Dialog Blocks Generator Compilation
+lbDMF wxWidgets Dialog Blocks Generator Compilation
 **************************************************
 
 This is a XSLT template to create a wxWidgets based multiplatform application aimed for prototyping database applications based on UML models.
@@ -40,7 +40,7 @@ lbDMF	Distributed Multiplatform Framework
 	lothar.behrens@lollisoft.de
 
 
-lbDMF wxWidgtes Dialog Blocks Generator Compilation and lbDMF - Distributed Multiplatform Framework
+lbDMF wxWidgets Dialog Blocks Generator Compilation and lbDMF - Distributed Multiplatform Framework
 **************************************************************************************************
 
     DMF Distributed Multiplatform Framework (the initial goal of this library)
