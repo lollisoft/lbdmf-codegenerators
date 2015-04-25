@@ -2,13 +2,13 @@
 ; SEE THE DOCUMENTATION FOR DETAILS ON CREATING INNO SETUP SCRIPT FILES!
 
 [Setup]
-AppName=lbDMF CAB SyncFusion Generator Compilation
-AppVerName=lbDMF CAB SyncFusion Generator Compilation 1.1.0
-OutputBaseFilename=lbDMF-CAB-SyncFusion-Generator-Compilation-1.1.0
+AppName=lbDMF wxWidgtes Dialog Blocks Generator Compilation
+AppVerName=lbDMF wxWidgtes Dialog Blocks Generator Compilation 1.2.0
+OutputBaseFilename=lbDMF-wxWidgtes-Dialog-Blocks-Generator-Compilation-1.2.0
 AppPublisher=Lothar Behrens
 AppPublisherURL=http://www.lollisoft.de
-AppSupportURL=http://www.lollisoft.de/index.php?module=xarpages&func=display&pid=22
-AppUpdatesURL=http://www.lollisoft.de/index.php?module=xarpages&func=display&pid=22
+AppSupportURL=http://www.lollisoft.de/product5.html
+AppUpdatesURL=http://www.lollisoft.de/product5.html
 DefaultDirName={sd}\lbDMF
 DefaultGroupName=lbDMF
 LicenseFile=license-bindist.txt
@@ -19,13 +19,13 @@ LicenseFile=license-bindist.txt
 ;Name: "desktopicon"; Description: "Create a &desktop icon"; GroupDescription: "Additional icons:"; MinVersion: 4,4
 
 [Files]
-Source: "Blocks\CAB\*.*"; DestDir: "{app}\Blocks\CAB"; CopyMode: alwaysoverwrite; Flags: recursesubdirs;
-Source: "Lib\*.*"; DestDir: "{app}\Lib"; CopyMode: alwaysoverwrite; Flags: recursesubdirs;
-Source: "Images\*.*"; DestDir: "{app}\Images"; CopyMode: alwaysoverwrite; Flags: recursesubdirs;
-Source: "..\..\ReferenzProjekte\CSharp\SyncFusion\SmartClientSoftwareFactory\XSLT\*.*"; DestDir: "{app}\XSLT\CAB.SyncFusion.Generator"; CopyMode: alwaysoverwrite; Flags: recursesubdirs;
+;Source: "Blocks\CAB\*.*"; DestDir: "{app}\Blocks\CAB"; CopyMode: alwaysoverwrite; Flags: recursesubdirs;
+;Source: "Lib\*.*"; DestDir: "{app}\Lib"; CopyMode: alwaysoverwrite; Flags: recursesubdirs;
+;Source: "Images\*.*"; DestDir: "{app}\Images"; CopyMode: alwaysoverwrite; Flags: recursesubdirs;
+Source: "..\..\AppDevelopment\XSLT_Templates\lbDMFXRCFormular\*.*"; DestDir: "{app}\XSLT\lbDMF.wxWidgets.Dialog-Blocks.Generator"; CopyMode: alwaysoverwrite; Flags: recursesubdirs;
 
 [Icons]
 
 [Run]
-Filename: "http://www.lollisoft.de/cabsyncfusion_install_feedback.html"; Flags: shellexec
+Filename: "http://www.lollisoft.de/product5_install_feedback.html"; Flags: shellexec
 
