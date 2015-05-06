@@ -19,9 +19,7 @@ LicenseFile=license-bindist.txt
 ;Name: "desktopicon"; Description: "Create a &desktop icon"; GroupDescription: "Additional icons:"; MinVersion: 4,4
 
 [Files]
-;Source: "Blocks\CAB\*.*"; DestDir: "{app}\Blocks\CAB"; CopyMode: alwaysoverwrite; Flags: recursesubdirs;
-;Source: "Lib\*.*"; DestDir: "{app}\Lib"; CopyMode: alwaysoverwrite; Flags: recursesubdirs;
-;Source: "Images\*.*"; DestDir: "{app}\Images"; CopyMode: alwaysoverwrite; Flags: recursesubdirs;
+Source: "..\..\AppDevelopment\DynamicApp\Code\Targets\lbDMF\makefile.*"; DestDir: "{app}\Develop\Projects\CPP\AppDevelopment\DynamicApp\Code\Targets\lbDMF"; CopyMode: alwaysoverwrite; Flags: recursesubdirs;
 Source: "..\..\AppDevelopment\XSLT_Templates\lbDMFXRCFormular\*.*"; DestDir: "{app}\XSLT\lbDMF.wxWidgets.Dialog-Blocks.Generator"; CopyMode: alwaysoverwrite; Flags: recursesubdirs;
 
 [Icons]
