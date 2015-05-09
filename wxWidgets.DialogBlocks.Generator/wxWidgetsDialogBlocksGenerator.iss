@@ -27,6 +27,7 @@ Source: "..\..\AppDevelopment\DynamicApp\Code\Targets\lbDMF\Plugins\Readme.txt";
 Source: "..\..\AppDevelopment\DynamicApp\Code\Targets\lbDMF\ProxyPlugins\Readme.txt"; DestDir: "{app}\Develop\Projects\CPP\AppDevelopment\DynamicApp\Code\Targets\lbDMF\ProxyPlugins"; CopyMode: alwaysoverwrite; Flags: recursesubdirs;
 Source: "..\..\AppDevelopment\DynamicApp\Code\Targets\lbDMF\ServerPlugins\Readme.txt"; DestDir: "{app}\Develop\Projects\CPP\AppDevelopment\DynamicApp\Code\Targets\lbDMF\ServerPlugins"; CopyMode: alwaysoverwrite; Flags: recursesubdirs;
 Source: "..\..\AppDevelopment\DynamicApp\Code\Targets\lbDMF\WxGUI_Applications\Readme.txt"; DestDir: "{app}\Develop\Projects\CPP\AppDevelopment\DynamicApp\Code\Targets\lbDMF\WxGUI_Applications"; CopyMode: alwaysoverwrite; Flags: recursesubdirs;
+Source: "..\..\AppDevelopment\XSLT_Templates\include\*.*"; DestDir: "{app}\XSLT\include"; CopyMode: alwaysoverwrite; Flags: recursesubdirs;
 Source: "..\..\AppDevelopment\XSLT_Templates\lbDMFXRCFormular\*.*"; DestDir: "{app}\XSLT\lbDMF.wxWidgets.Dialog-Blocks.Generator"; CopyMode: alwaysoverwrite; Flags: recursesubdirs;
 
 [Icons]
