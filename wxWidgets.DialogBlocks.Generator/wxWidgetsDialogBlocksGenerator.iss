@@ -20,6 +20,13 @@ LicenseFile=license-bindist.txt
 
 [Files]
 Source: "..\..\AppDevelopment\DynamicApp\Code\Targets\lbDMF\makefile.*"; DestDir: "{app}\Develop\Projects\CPP\AppDevelopment\DynamicApp\Code\Targets\lbDMF"; CopyMode: alwaysoverwrite; Flags: recursesubdirs;
+Source: "..\..\AppDevelopment\DynamicApp\Code\Targets\lbDMF\Interfaces\Readme.txt"; DestDir: "{app}\Develop\Projects\CPP\AppDevelopment\DynamicApp\Code\Targets\lbDMF\Interfaces"; CopyMode: alwaysoverwrite; Flags: recursesubdirs;
+Source: "..\..\AppDevelopment\DynamicApp\Code\Targets\lbDMF\Console_Applications\Readme.txt"; DestDir: "{app}\Develop\Projects\CPP\AppDevelopment\DynamicApp\Code\Targets\lbDMF\Console_Applications"; CopyMode: alwaysoverwrite; Flags: recursesubdirs;
+Source: "..\..\AppDevelopment\DynamicApp\Code\Targets\lbDMF\Modules\Readme.txt"; DestDir: "{app}\Develop\Projects\CPP\AppDevelopment\DynamicApp\Code\Targets\lbDMF\Modules"; CopyMode: alwaysoverwrite; Flags: recursesubdirs;
+Source: "..\..\AppDevelopment\DynamicApp\Code\Targets\lbDMF\Plugins\Readme.txt"; DestDir: "{app}\Develop\Projects\CPP\AppDevelopment\DynamicApp\Code\Targets\lbDMF\Plugins"; CopyMode: alwaysoverwrite; Flags: recursesubdirs;
+Source: "..\..\AppDevelopment\DynamicApp\Code\Targets\lbDMF\ProxyPlugins\Readme.txt"; DestDir: "{app}\Develop\Projects\CPP\AppDevelopment\DynamicApp\Code\Targets\lbDMF\ProxyPlugins"; CopyMode: alwaysoverwrite; Flags: recursesubdirs;
+Source: "..\..\AppDevelopment\DynamicApp\Code\Targets\lbDMF\ServerPlugins\Readme.txt"; DestDir: "{app}\Develop\Projects\CPP\AppDevelopment\DynamicApp\Code\Targets\lbDMF\ServerPlugins"; CopyMode: alwaysoverwrite; Flags: recursesubdirs;
+Source: "..\..\AppDevelopment\DynamicApp\Code\Targets\lbDMF\WxGUI_Applications\Readme.txt"; DestDir: "{app}\Develop\Projects\CPP\AppDevelopment\DynamicApp\Code\Targets\lbDMF\WxGUI_Applications"; CopyMode: alwaysoverwrite; Flags: recursesubdirs;
 Source: "..\..\AppDevelopment\XSLT_Templates\lbDMFXRCFormular\*.*"; DestDir: "{app}\XSLT\lbDMF.wxWidgets.Dialog-Blocks.Generator"; CopyMode: alwaysoverwrite; Flags: recursesubdirs;
 
 [Icons]
