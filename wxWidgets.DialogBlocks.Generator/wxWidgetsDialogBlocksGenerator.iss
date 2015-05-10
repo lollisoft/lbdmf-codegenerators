@@ -3,8 +3,8 @@
 
 [Setup]
 AppName=lbDMF wxWidgtes Dialog Blocks Generator Compilation
-AppVerName=lbDMF wxWidgtes Dialog Blocks Generator Compilation 1.1.0
-OutputBaseFilename=lbDMF-wxWidgtes-Dialog-Blocks-Generator-Compilation-1.1.0
+AppVerName=lbDMF wxWidgtes Dialog Blocks Generator Compilation 1.1.1
+OutputBaseFilename=lbDMF-wxWidgtes-Dialog-Blocks-Generator-Compilation-1.1.1
 AppPublisher=Lothar Behrens
 AppPublisherURL=http://www.lollisoft.de
 AppSupportURL=http://www.lollisoft.de/product5.html
