@@ -1,0 +1,56 @@
+Kickstarter HTML5 Generator Compilation
+***************************************
+
+This is a XSLT template to create a HTML5 based mobile and web application aimed for prototyping database applications based on UML models.
+The work for this template is to be defined. I have decided to create a kickstarter project to fund the development of this template.
+The templates are released under LGPL to help improving it.
+
+Note: TBD.
+
+Requirements: TBD.
+
+If you modify existing templates that create code, you need to send back that changes. This is not the case for those templates
+that are required to put things together, such as the main template or those creating project files. You should be able to integrate
+your own projects. You will be wellcome to contribute as well :-)
+
+UML is used as input in form of XMI 2.1 or 1.2 based on the no more freely available BoUML tool. I hope DoUML or any other fork will be usable anyhow.
+Other UML tools should be tested and reported back to me so that I can add these to the list of supported tools. 
+I can suggest you to buy a BoUML license as it is the tool I will keep supporting.
+
+
+Licenses:
+
+lbDMF	Distributed Multiplatform Framework
+	Copyright (c) 2000-2015 Lothar Behrens 
+	http:///lbdmf.sourceforge.net
+	lothar.behrens@lollisoft.de
+
+
+Kickstarter HTML5 Generator Compilation and lbDMF - Distributed Multiplatform Framework
+***************************************************************************************
+
+    DMF Distributed Multiplatform Framework (the initial goal of this library)
+    This file is part of lbDMF.
+    Copyright (C) 2000-2015  Lothar Behrens (lothar.behrens@lollisoft.de)
+
+    This library is free software; you can redistribute it and/or
+    modify it under the terms of the GNU Lesser General Public
+    License as published by the Free Software Foundation; either
+    version 2.1 of the License, or (at your option) any later version.
+
+    This library is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+    Lesser General Public License for more details.
+
+    You should have received a copy of the GNU Lesser General Public
+    License along with this library; if not, write to the Free Software
+    Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
+
+
+    The author of this work will be reached by e-Mail or paper mail.
+    e-Mail: lothar.behrens@lollisoft.de
+    p-Mail: Lothar Behrens
+            Ginsterweg 4
+            
+            65760 Eschborn (germany)
