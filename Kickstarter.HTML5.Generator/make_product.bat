@@ -1,0 +1,1 @@
+iscc KickstarterHTML5Generator.iss
