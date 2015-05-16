@@ -3,8 +3,8 @@
 
 [Setup]
 AppName=Kickstarter HTML5 Generator Compilation
-AppVerName=Kickstarter HTML5 Generator Compilation 1.1.0
-OutputBaseFilename=Kickstarter-HTML5-Generator-Compilation-1.1.0
+AppVerName=Kickstarter HTML5 Generator Compilation 1.1.1
+OutputBaseFilename=Kickstarter-HTML5-Generator-Compilation-1.1.1
 AppPublisher=Lothar Behrens
 AppPublisherURL=http://www.lollisoft.de
 AppSupportURL=http://www.lollisoft.de/Kickstarter_HTML5_Generator_Compilation.html
@@ -20,10 +20,11 @@ LicenseFile=license-bindist.txt
 
 [Files]
 ;Source: "..\..\AppDevelopment\DynamicApp\Code\Targets\lbDMF\makefile.*"; DestDir: "{app}\Develop\Projects\CPP\AppDevelopment\DynamicApp\Code\Targets\lbDMF"; CopyMode: alwaysoverwrite; Flags: recursesubdirs;
-Source: "..\..\AppDevelopment\XSLT_Templates\Kickstarter.HTML5.Generator.Compilation\HTML5Common\*.*"; DestDir: "{app}\XSLT\Kickstarter.HTML5.Generator.Compilation"; CopyMode: alwaysoverwrite; Flags: recursesubdirs;
-Source: "..\..\AppDevelopment\XSLT_Templates\Kickstarter.HTML5.Generator.Compilation\HTML5PlainJs\*.*"; DestDir: "{app}\XSLT\Kickstarter.HTML5.Generator.Compilation\HTML5PlainJs"; CopyMode: alwaysoverwrite; Flags: recursesubdirs;
-Source: "..\..\AppDevelopment\XSLT_Templates\Kickstarter.HTML5.Generator.Compilation\HTML5DevExtreme\*.*"; DestDir: "{app}\XSLT\Kickstarter.HTML5.Generator.Compilation\HTML5DevExtreme"; CopyMode: alwaysoverwrite; Flags: recursesubdirs;
-Source: "..\..\AppDevelopment\XSLT_Templates\Kickstarter.HTML5.Generator.Compilation\HTML5Orubase\*.*"; DestDir: "{app}\XSLT\Kickstarter.HTML5.Generator.Compilation\HTML5Orubase"; CopyMode: alwaysoverwrite; Flags: recursesubdirs;
+Source: "..\..\..\Projects\ReferenzProjekte\XAF\XSLT\Kickstarter.HTML5.Generator.Compilation\*.*"; DestDir: "{app}\XSLT\Kickstarter.HTML5.Generator.Compilation"; CopyMode: alwaysoverwrite; Flags: recursesubdirs;
+;Source: "..\..\..\Projects\ReferenzProjekte\XAF\XSLT\Kickstarter.HTML5.Generator.Compilation\HTML5Common\*.*"; DestDir: "{app}\XSLT\Kickstarter.HTML5.Generator.Compilation"; CopyMode: alwaysoverwrite; Flags: recursesubdirs;
+;Source: "..\..\..\Projects\ReferenzProjekte\XAF\XSLT\Kickstarter.HTML5.Generator.Compilation\HTML5PlainJs\*.*"; DestDir: "{app}\XSLT\Kickstarter.HTML5.Generator.Compilation\HTML5PlainJs"; CopyMode: alwaysoverwrite; Flags: recursesubdirs;
+;Source: "..\..\..\Projects\ReferenzProjekte\XAF\XSLT\Kickstarter.HTML5.Generator.Compilation\HTML5DevExtreme\*.*"; DestDir: "{app}\XSLT\Kickstarter.HTML5.Generator.Compilation\HTML5DevExtreme"; CopyMode: alwaysoverwrite; Flags: recursesubdirs;
+;Source: "..\..\..\Projects\ReferenzProjekte\XAF\XSLT\Kickstarter.HTML5.Generator.Compilation\HTML5Orubase\*.*"; DestDir: "{app}\XSLT\Kickstarter.HTML5.Generator.Compilation\HTML5Orubase"; CopyMode: alwaysoverwrite; Flags: recursesubdirs;
 
 [Icons]
 
