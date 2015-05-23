@@ -53,6 +53,8 @@ lbDMF - Distributed Multiplatform Framework
 <xsl:import href="DXTremeClient.Mobile/views/DetailView.dxview.xsl"/>
 <xsl:import href="DXTremeClient.Mobile/views/DetailView.css.xsl"/>
 
+<xsl:import href="DXTremeClient.Shared/dxtremeclient.shared.config.js.xsl"/>
+
 <xsl:import href="dxtreme.mobile.app.sln.xsl"/>
 
 <xsl:output method="text" indent="no"/>
@@ -270,6 +272,14 @@ InternalDBName <xsl:value-of select="$InternalDBName"/>
 </exsl:document>
 
 </xsl:for-each>
+
+<exsl:document href="Kickstarter.HTML5.Application/Clients/DXTremeClient/DXTremeClient.Shared/dxtremeclient.shared.config.js" method="text">
+<xsl:call-template name="dxtremeclient.shared.config.js">
+		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
+		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
+</xsl:call-template>
+</exsl:document>
+
 
 </xsl:template>
 
