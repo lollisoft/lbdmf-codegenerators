@@ -4,13 +4,13 @@
     <Instances count="1" />
     <ConfigurationSettings>
       <Setting name="Microsoft.WindowsAzure.Plugins.RemoteAccess.Enabled" value="true" />
-      <Setting name="Microsoft.WindowsAzure.Plugins.RemoteAccess.AccountUsername" value="minakov" />
-      <Setting name="Microsoft.WindowsAzure.Plugins.RemoteAccess.AccountEncryptedPassword" value="MIIBnQYJKoZIhvcNAQcDoIIBjjCCAYoCAQAxggFOMIIBSgIBADAyMB4xHDAaBgNVBAMME1dpbmRvd3MgQXp1cmUgVG9vbHMCEBj961/GMlqCSAyTNs3Zd4kwDQYJKoZIhvcNAQEBBQAEggEAE0OQUt1yRvFdWmfW7wLxXmW1/b6uDXnvTPinLyeYaThabFFphN0wGOpT1+BnWyO9l7ews09Q4n0ajHrrIIjf1AZA9d4PWJ7eZJOxq3n5eXJuBZi95RhxoIe9ecHW7psJOA6a08WBMmCtI3W31m+OmH7pnIXiRWCfom+9OXRQMw1tUPv5hYSOeJ7AotUC8CEOcUy3zf7Zov0HTqZBCjSSsK/FVDa6/812zlLfqTMwxhS4GcIn1W2yX0S6OClVabLJU23IFDpt/YErEAXWlHOV2VnK281WgDxgWPbSiy56pE/q8azSlBNCw5mrHnJg9yEQEhp1PuKBNIug/3HZ0rQznjAzBgkqhkiG9w0BBwEwFAYIKoZIhvcNAwcECAc7LXnisu+XgBBAFvjwgAiOdc2g5Z2fkxd/" />
-      <Setting name="Microsoft.WindowsAzure.Plugins.RemoteAccess.AccountExpiration" value="2013-12-05T23:59:59.0000000+04:00" />
+      <Setting name="Microsoft.WindowsAzure.Plugins.RemoteAccess.AccountUsername" value="" />
+      <Setting name="Microsoft.WindowsAzure.Plugins.RemoteAccess.AccountEncryptedPassword" value="" />
+      <Setting name="Microsoft.WindowsAzure.Plugins.RemoteAccess.AccountExpiration" value="" />
       <Setting name="Microsoft.WindowsAzure.Plugins.RemoteForwarder.Enabled" value="true" />
     </ConfigurationSettings>
     <Certificates>
-      <Certificate name="Microsoft.WindowsAzure.Plugins.RemoteAccess.PasswordEncryption" thumbprint="A75A492C3C5901C765A48B3CF5A114560D7C843D" thumbprintAlgorithm="sha1" />
+      <Certificate name="Microsoft.WindowsAzure.Plugins.RemoteAccess.PasswordEncryption" thumbprint="DEADBDEEFDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD" thumbprintAlgorithm="sha1" />
     </Certificates>
   </Role>
 </ServiceConfiguration>
