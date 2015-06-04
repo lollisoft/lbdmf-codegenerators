@@ -35,6 +35,8 @@ lbDMF - Distributed Multiplatform Framework
 <xsl:import href="BusinessObjectsLibrary/Entity.cs.xsl"/>
 <xsl:import href="BusinessObjectsLibrary/BusinessObjectsLibrary.csproj.xsl"/>
 
+<xsl:import href="XafWinClient.Module/Module.cs.xsl"/>
+
 
 <xsl:output method="text" indent="no"/>
 
@@ -78,6 +80,13 @@ InternalDBName <xsl:value-of select="$InternalDBName"/>
 
 <exsl:document href="Kickstarter.HTML5.Application/Clients/XafWinClient/BusinessObjectsLibrary/BusinessObjectsLibrary.csproj" method="text">
 <xsl:call-template name="BusinessObjectsLibrary.csproj">
+		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
+		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
+</xsl:call-template>
+</exsl:document>
+
+<exsl:document href="Kickstarter.HTML5.Application/Clients/XafWinClient/XafWinClient.Module/Module.cs" method="text">
+<xsl:call-template name="Module.cs">
 		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
 		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
 </xsl:call-template>
