@@ -71,7 +71,7 @@ lbDMF - Distributed Multiplatform Framework
                 this.oid(data.oid);
 <xsl:for-each select="//lbDMF/formularfields/formular[@formularid=$FormularID]">
 <xsl:variable name="FieldName" select="@name"/>
-                <xsl:value-of select="$FieldName"/>: this.<xsl:value-of select="$FieldName"/>(),
+                this.<xsl:value-of select="$FieldName"/>(data.<xsl:value-of select="$FieldName"/>);
 </xsl:for-each>
 //                this.Photo(DXTremeClient.getImageUrl(data.Photo));
             }
