@@ -53,7 +53,10 @@ lbDMF - Distributed Multiplatform Framework
 <xsl:import href="DXTremeClient.Mobile/views/DetailView.dxview.xsl"/>
 <xsl:import href="DXTremeClient.Mobile/views/DetailView.css.xsl"/>
 
+
+<xsl:import href="DXTremeClient.Shared/data/contact-view-model.js.xsl"/>
 <xsl:import href="DXTremeClient.Shared/dxtremeclient.shared.config.js.xsl"/>
+<xsl:import href="DXTremeClient.Shared/DXTremeClient.Shared.dxjsproj.xsl"/>
 
 <xsl:import href="dxtreme.mobile.app.sln.xsl"/>
 
@@ -271,6 +274,16 @@ InternalDBName <xsl:value-of select="$InternalDBName"/>
 </xsl:call-template>
 </exsl:document>
 
+
+<exsl:document href="Kickstarter.HTML5.Application/Clients/DXTremeClient/DXTremeClient.Shared/data/{$FormularName}-view-model.js" method="text">
+<xsl:call-template name="contact-view-model.js">
+		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
+		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
+		<xsl:with-param name="FormularID" select="$FormularID"/>
+		<xsl:with-param name="FormularName" select="$FormularName"/>
+</xsl:call-template>
+</exsl:document>
+
 </xsl:for-each>
 
 <exsl:document href="Kickstarter.HTML5.Application/Clients/DXTremeClient/DXTremeClient.Shared/dxtremeclient.shared.config.js" method="text">
@@ -280,6 +293,13 @@ InternalDBName <xsl:value-of select="$InternalDBName"/>
 </xsl:call-template>
 </exsl:document>
 
+
+<exsl:document href="Kickstarter.HTML5.Application/Clients/DXTremeClient/DXTremeClient.Shared/DXTremeClient.Shared.dxjsproj" method="text">
+<xsl:call-template name="DXTremeClient.Shared.dxjsproj">
+		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
+		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
+</xsl:call-template>
+</exsl:document>
 
 </xsl:template>
 
