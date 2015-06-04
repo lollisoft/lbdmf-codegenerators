@@ -35,6 +35,7 @@ lbDMF - Distributed Multiplatform Framework
 <xsl:param name="ApplicationID"/><xsl:param name="ApplicationName"/>
 /* Put css styles for LogOn view here */
 #logonFailedoverlay {
+    display: none;
     border: solid 1px #444;
     width: auto !important;
     height: auto !important;

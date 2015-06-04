@@ -117,12 +117,17 @@ InternalDBName <xsl:value-of select="$InternalDBName"/>
 	</xsl:call-template>
 </xsl:variable>
 
+<xsl:variable name="Stereotype">
+<xsl:value-of select="//formularparameter/parameter[@formularid=$FormularID][@name='stereotype']/@value"/>
+</xsl:variable>
+
 <exsl:document href="Kickstarter.HTML5.Application/Clients/XafWinClient/BusinessObjectsLibrary/{$FormularName}.cs" method="text">
 <xsl:call-template name="Entity.cs">
 		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
 		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
 		<xsl:with-param name="FormularID" select="$FormularID"/>
 		<xsl:with-param name="FormularName" select="$FormularName"/>
+		<xsl:with-param name="Stereotype" select="$Stereotype"/>
 </xsl:call-template>
 </exsl:document>
 

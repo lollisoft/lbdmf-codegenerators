@@ -33,9 +33,11 @@ lbDMF - Distributed Multiplatform Framework
 
 <xsl:template name="CustomAuthenticationDataService.svc.cs"><xsl:param name="ApplicationID"/><xsl:param name="ApplicationName"/>using BusinessObjectsLibrary;
 using DataProvider;
+using DevExpress.Data.Filtering;
 using DevExpress.ExpressApp;
 using DevExpress.ExpressApp.Security;
 using DevExpress.Xpo;
+using DevExpress.Xpo.DB;
 using DevExpress.Xpo.Exceptions;
 using System;
 using System.Collections.Generic;

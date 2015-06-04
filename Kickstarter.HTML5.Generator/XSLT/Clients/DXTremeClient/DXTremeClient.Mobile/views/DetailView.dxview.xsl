@@ -76,9 +76,11 @@ lbDMF - Distributed Multiplatform Framework
                     &lt;div id="hideButton" data-bind="dxButton: { text: 'Close', clickAction: hideOverlay }"&gt;&lt;/div&gt;
                 &lt;/div&gt;
 			&lt;/div&gt;
+<!--			
             &lt;div data-options="dxContentPlaceholder : { name: 'view-footer', transition: 'none' } " &gt;&lt;/div&gt;
             &lt;br /&gt;
             &lt;br /&gt;
+-->
         &lt;/div&gt;
         &lt;div id="deleteConfirmation" data-bind="dxPopup: { width: 270, height: 150, title: 'Delete item' }"&gt;
             &lt;div class="msg"&gt;Are you sure you want to delete this item?&lt;/div&gt;

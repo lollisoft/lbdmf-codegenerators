@@ -45,6 +45,10 @@ lbDMF - Distributed Multiplatform Framework
             var overlay = $("#logonFailedoverlay").data("dxOverlay");
             overlay.hide();
         },
+        hidePopup: function () {
+            var popup = $("#logonFailedoverlay").data("dxPopup");
+            popup.hide();
+        },
     };
     var isUserAllowed = function (userAllowed) {
         if (userAllowed) {

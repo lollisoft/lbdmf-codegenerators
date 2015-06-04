@@ -51,10 +51,9 @@ lbDMF - Distributed Multiplatform Framework
                 &lt;div class="dx-field-key"&gt;&lt;/div&gt;
                 &lt;div class="dx-field-value" data-bind="dxButton: { text: 'Log On', disabled: !UserName(), clickAction: handleLogOnClick }"&gt;&lt;/div&gt;
             &lt;/div&gt;
-            &lt;div id="logonFailedoverlay" data-bind="dxOverlay: { }"&gt;
-                &lt;div style="color:red" data-bind="text: 'Logon failed'"&gt;&lt;/div&gt;
-                &lt;div id="hideButton" data-bind="dxButton: { text: 'ok', clickAction: hideOverlay }"&gt;&lt;/div&gt;
-            &lt;/div&gt;
+            &lt;div id="logonFailedoverlay" data-bind="dxPopup: { width: 270, height: 150, title: 'Logon failed' }"&gt;
+            &lt;div class="msg"&gt;Please try again.&lt;/div&gt;
+            &lt;div class="msg-button-left" data-bind="dxButton: { text: 'Ok', clickAction: hidePopup }"&gt;&lt;/div&gt;
         &lt;/div&gt;
     &lt;/div&gt;
 &lt;/div&gt;

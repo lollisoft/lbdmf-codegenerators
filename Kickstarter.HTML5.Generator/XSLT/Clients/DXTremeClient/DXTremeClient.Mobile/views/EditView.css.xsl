@@ -39,6 +39,7 @@ lbDMF - Distributed Multiplatform Framework
 }
 #overlay
 {
+  display: none;
   border: solid 1px #444;
   background: lightsteelblue;
   padding: 10px;

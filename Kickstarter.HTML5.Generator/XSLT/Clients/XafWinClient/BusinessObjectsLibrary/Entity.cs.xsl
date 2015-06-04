@@ -31,7 +31,7 @@ lbDMF - Distributed Multiplatform Framework
 -->
 <xsl:import href="../../../exsl.xsl"/>
 
-<xsl:template name="Entity.cs"><xsl:param name="ApplicationID"/><xsl:param name="ApplicationName"/><xsl:param name="FormularID"/><xsl:param name="FormularName"/>using DevExpress.Persistent.Base;
+<xsl:template name="Entity.cs"><xsl:param name="ApplicationID"/><xsl:param name="ApplicationName"/><xsl:param name="FormularID"/><xsl:param name="FormularName"/><xsl:param name="Stereotype"/>using DevExpress.Persistent.Base;
 using DevExpress.Persistent.BaseImpl;
 using DevExpress.Xpo;
 using DevExpress.Xpo.Metadata;
@@ -46,6 +46,9 @@ using System.Threading.Tasks;
 namespace BusinessObjectsLibrary {
     [DefaultClassOptions]
     public class <xsl:value-of select="$FormularName"/> : BaseObject {
+<xsl:if test="$Stereotype='preferencepage'">
+		Guid ownerId;
+</xsl:if>
 <xsl:for-each select="//lbDMF/formularfields/formular[@formularid=$FormularID]">
 <xsl:variable name="FieldName" select="@name"/>
 		string _<xsl:value-of select="$FieldName"/>;
@@ -72,6 +75,8 @@ namespace BusinessObjectsLibrary {
             get { return GetDelayedPropertyValue&lt;Image&gt;("Photo"); }
             set { SetDelayedPropertyValue&lt;Image&gt;("Photo", value); }
         }
+*/
+<xsl:if test="$Stereotype='preferencepage'">
         [Browsable(false)]
         public Guid OwnerId {
             get {
@@ -81,7 +86,7 @@ namespace BusinessObjectsLibrary {
                 SetPropertyValue("OwnerId", ref ownerId, value);
             }
         }
-*/
+</xsl:if>
     }
 }
 </xsl:template>
