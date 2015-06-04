@@ -69,10 +69,11 @@ lbDMF - Distributed Multiplatform Framework
             if (data) {
                 this.ObjectType = data.__metadata.type;
                 this.oid(data.oid);
-                this.FirstName(data.FirstName);
-                this.LastName(data.LastName);
-                this.Email(data.Email);
-                this.Photo(DXTremeClient.getImageUrl(data.Photo));
+<xsl:for-each select="//lbDMF/formularfields/formular[@formularid=$FormularID]">
+<xsl:variable name="FieldName" select="@name"/>
+                <xsl:value-of select="$FieldName"/>: this.<xsl:value-of select="$FieldName"/>(),
+</xsl:for-each>
+//                this.Photo(DXTremeClient.getImageUrl(data.Photo));
             }
         }
     });
