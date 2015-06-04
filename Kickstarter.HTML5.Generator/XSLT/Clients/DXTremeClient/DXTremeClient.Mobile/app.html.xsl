@@ -71,7 +71,32 @@ lbDMF - Distributed Multiplatform Framework
     &lt;script type="text/javascript" src="dxtremeclient.config.js"&gt;&lt;/script&gt;
     &lt;script type="text/javascript" src="app.js"&gt;&lt;/script&gt;
     &lt;script type="text/javascript" src="data/db.js"&gt;&lt;/script&gt;
-    &lt;script type="text/javascript" src="data/contact-view-model.js"&gt;&lt;/script&gt;
+<xsl:for-each select="formulare/formular[@applicationid=$ApplicationID][@typid='1']">
+<xsl:variable name="FormularID" select="@ID"/>
+<xsl:variable name="tempFormularName" select="@name"/>
+<xsl:variable name="FormularName">
+	<xsl:call-template name="SubstringReplace">
+		<xsl:with-param name="stringIn">
+	<xsl:call-template name="SubstringReplace">
+		<xsl:with-param name="stringIn">
+	<xsl:call-template name="SubstringReplace">
+		<xsl:with-param name="stringIn">
+			<xsl:value-of select="$tempFormularName"/>
+		</xsl:with-param>
+		<xsl:with-param name="substringIn" select="'-'"/>
+		<xsl:with-param name="substringOut" select="''"/>
+	</xsl:call-template>
+		</xsl:with-param>
+		<xsl:with-param name="substringIn" select="'>'"/>
+		<xsl:with-param name="substringOut" select="''"/>
+	</xsl:call-template>
+		</xsl:with-param>
+		<xsl:with-param name="substringIn" select="' '"/>
+		<xsl:with-param name="substringOut" select="''"/>
+	</xsl:call-template>
+</xsl:variable>
+    &lt;script type="text/javascript" src="data/<xsl:value-of select="$FormularName"/>-view-model.js"&gt;&lt;/script&gt;
+</xsl:for-each>
     &lt;script type="text/javascript" src="data\DataManipulationRight.js"&gt;&lt;/script&gt;
     &lt;!-- Layouts --&gt;
     &lt;script type="text/javascript" src="layouts/Navbar/NavbarLayout.js"&gt;&lt;/script&gt;
