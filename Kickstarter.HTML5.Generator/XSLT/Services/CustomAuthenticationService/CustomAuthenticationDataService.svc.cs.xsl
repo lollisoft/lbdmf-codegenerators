@@ -109,6 +109,8 @@ namespace CustomAuthenticationService {
             config.SetServiceOperationAccessRule("IsGranted", ServiceOperationRights.AllRead);
             config.SetServiceOperationAccessRule("IsUserAllowed", ServiceOperationRights.AllRead);
             config.SetServiceOperationAccessRule("CanReadMembers", ServiceOperationRights.AllRead);
+            config.SetServiceOperationAccessRule("CurrentUserId", ServiceOperationRights.AllRead);
+            config.SetServiceOperationAccessRule("CurrentWebPreferenceId", ServiceOperationRights.AllRead);
             config.DataServiceBehavior.MaxProtocolVersion = DataServiceProtocolVersion.V3;
             config.DataServiceBehavior.AcceptProjectionRequests = true;
         }
@@ -161,6 +163,36 @@ namespace CustomAuthenticationService {
         [WebGet]
         public bool IsUserAllowed() {
             return true;
+        }
+        [WebGet]
+        public Guid CurrentUserId()
+        {
+            return (Guid)SecuritySystem.Instance.UserId;
+        }
+        [WebGet]
+        public Guid CurrentWebPreferenceId()
+        {
+            using (var uow = _dataServiceHelper.CreateSession(AutoCreateOption.None))
+            {
+                var webPreference = uow.FindObject&lt;WebPreference&gt;(new BinaryOperator("OwnerId", ((Guid)SecuritySystem.Instance.UserId).ToString()));
+
+                if (webPreference == null) 
+                {
+                    WebPreference newPreference = new WebPreference(uow) {
+                        OwnerId = (Guid)SecuritySystem.Instance.UserId,
+                        Name = SecuritySystem.Instance.UserName,
+                        ShoppingEntriesToDisplay = "5"
+                    };
+
+                    //uow.Save(newPreference);
+                    uow.CommitChanges();
+                    webPreference = uow.FindObject&lt;WebPreference&gt;(new BinaryOperator("OwnerId", ((Guid)SecuritySystem.Instance.UserId).ToString()));
+                }
+
+                return webPreference.Oid;
+            }
+
+            return Guid.Empty;
         }
     }
 }

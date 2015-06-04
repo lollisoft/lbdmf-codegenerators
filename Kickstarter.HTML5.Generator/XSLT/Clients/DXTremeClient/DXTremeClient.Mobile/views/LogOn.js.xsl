@@ -48,11 +48,16 @@ lbDMF - Distributed Multiplatform Framework
     };
     var isUserAllowed = function (userAllowed) {
         if (userAllowed) {
-            DXTremeClient.app.navigate("");
+            DXTremeClient.DataManipulationRight.CurrentWebPreferenceId(currentPreferenceId);
         } else {
             var overlay = $("#logonFailedoverlay").data("dxOverlay");
             overlay.show();
         }
+    };
+    var currentPreferenceId = function (preferenceId) {
+        //DXTremeClient.app.navigate("");
+        //DXTremeClient.app.navigate("WebPreferenceDetails/ab56b15a-ebe6-45c3-8f87-36fbff85000a");// + userId);
+        DXTremeClient.app.navigate("WebPreferenceDetails/" + preferenceId);
     };
     return viewModel;
 };

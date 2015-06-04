@@ -53,6 +53,7 @@ lbDMF - Distributed Multiplatform Framework
 <xsl:import href="DXTremeClient.Mobile/views/DetailView.dxview.xsl"/>
 <xsl:import href="DXTremeClient.Mobile/views/DetailView.css.xsl"/>
 
+<xsl:import href="DXTremeClient.Mobile/data/DataManipulationRight.js.xsl"/>
 
 <xsl:import href="DXTremeClient.Shared/data/contact-view-model.js.xsl"/>
 <xsl:import href="DXTremeClient.Shared/dxtremeclient.shared.config.js.xsl"/>
@@ -168,6 +169,12 @@ InternalDBName <xsl:value-of select="$InternalDBName"/>
 </xsl:call-template>
 </exsl:document>
 
+<exsl:document href="Kickstarter.HTML5.Application/Clients/DXTremeClient/DXTremeClient.Mobile/data/DataManipulationRight.js" method="text">
+<xsl:call-template name="DataManipulationRight.js">
+		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
+		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
+</xsl:call-template>
+</exsl:document>
 
 <xsl:for-each select="formulare/formular[@applicationid=$ApplicationID][@typid='1']">
 <xsl:variable name="FormularID" select="@ID"/>
