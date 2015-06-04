@@ -33,6 +33,7 @@ lbDMF - Distributed Multiplatform Framework
 
 
 <xsl:import href="DBUpdater.cs.xsl"/>
+<xsl:import href="Program.cs.xsl"/>
 
 
 <xsl:output method="text" indent="no"/>
@@ -77,6 +78,13 @@ InternalDBName <xsl:value-of select="$InternalDBName"/>
 
 <exsl:document href="Kickstarter.HTML5.Application/Utils/DBCreator/DBUpdater.cs" method="text">
 <xsl:call-template name="DBUpdater.cs">
+		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
+		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
+</xsl:call-template>
+</exsl:document>
+
+<exsl:document href="Kickstarter.HTML5.Application/Utils/DBCreator/Program.cs" method="text">
+<xsl:call-template name="Program.cs">
 		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
 		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
 </xsl:call-template>
