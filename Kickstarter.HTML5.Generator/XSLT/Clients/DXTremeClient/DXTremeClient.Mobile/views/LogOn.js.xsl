@@ -41,10 +41,6 @@ lbDMF - Distributed Multiplatform Framework
             DXTremeClient.currentUser.Password(viewModel.Password())
             DXTremeClient.DataManipulationRight.IsUserAllowed(isUserAllowed);
         },
-        hideOverlay: function () {
-            var overlay = $("#logonFailedoverlay").data("dxOverlay");
-            overlay.hide();
-        },
         hidePopup: function () {
             var popup = $("#logonFailedoverlay").data("dxPopup");
             popup.hide();
@@ -54,8 +50,8 @@ lbDMF - Distributed Multiplatform Framework
         if (userAllowed) {
             DXTremeClient.DataManipulationRight.CurrentWebPreferenceId(currentPreferenceId);
         } else {
-            var overlay = $("#logonFailedoverlay").data("dxOverlay");
-            overlay.show();
+            var popup = $("#logonFailedoverlay").data("dxPopup");
+            popup.show();
         }
     };
     var currentPreferenceId = function (preferenceId) {

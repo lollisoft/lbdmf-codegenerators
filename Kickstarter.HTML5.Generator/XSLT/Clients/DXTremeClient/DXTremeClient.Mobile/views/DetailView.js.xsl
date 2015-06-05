@@ -32,8 +32,11 @@ lbDMF - Distributed Multiplatform Framework
 <xsl:import href="../../../../exsl.xsl"/>
 
 <xsl:template name="dxtreme.mobile.DetailView.js">
-<xsl:param name="ApplicationID"/><xsl:param name="ApplicationName"/><xsl:param name="FormularID"/><xsl:param name="FormularName"/>
+<xsl:param name="ApplicationID"/><xsl:param name="ApplicationName"/><xsl:param name="FormularID"/><xsl:param name="FormularName"/><xsl:param name="Stereotype"/>
 DXTremeClient.<xsl:value-of select="$FormularName"/>Details = function (params) {
+<xsl:if test="$Stereotype='preferencepage'">
+    var dataSource = ko.observableArray();
+</xsl:if>
     var hidePopup = function () {
         var popup = $("#deleteConfirmation").data("dxPopup");
         popup.hide();
@@ -44,6 +47,18 @@ DXTremeClient.<xsl:value-of select="$FormularName"/>Details = function (params) 
         ErrorMessage: ko.observable(),
         CanEdit: ko.observable(false),
         UILevelSecurity: ko.observable(true),
+
+<xsl:if test="$Stereotype='preferencepage'">
+        dataSource: dataSource,
+        dataSource: {
+            store: DXTremeClient.db.ShoppingList,
+            sort: [{ field: "ShoppingPrice", desc: false }],
+            select: ["oid", "Amount", "ShoppingPrice"],
+            map: function (item) {
+                return new DXTremeClient.ShoppingListViewModel(item);
+            }
+        },
+</xsl:if>
 
         id: params.id,
 
@@ -69,7 +84,16 @@ DXTremeClient.<xsl:value-of select="$FormularName"/>Details = function (params) 
                 overlay.show();
             }
         },
-
+<xsl:if test="$Stereotype='preferencepage'">
+        hideRecentOrdersPopup: function () {
+            var popup = $("#recentOrders").data("dxPopup");
+            popup.hide();
+        },
+        showRecentOrdersPopup: function () {
+            var popup = $("#recentOrders").data("dxPopup");
+            popup.show();
+        },
+</xsl:if>
         hideOverlay: function () {
             var overlay = $("#overlay").data("dxOverlay");
             overlay.hide();

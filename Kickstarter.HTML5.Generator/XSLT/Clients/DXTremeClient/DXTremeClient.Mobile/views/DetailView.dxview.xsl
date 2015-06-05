@@ -32,7 +32,7 @@ lbDMF - Distributed Multiplatform Framework
 <xsl:import href="../../../../exsl.xsl"/>
 
 <xsl:template name="dxtreme.mobile.DetailView.dxview">
-<xsl:param name="ApplicationID"/><xsl:param name="ApplicationName"/><xsl:param name="FormularID"/><xsl:param name="FormularName"/>
+<xsl:param name="ApplicationID"/><xsl:param name="ApplicationName"/><xsl:param name="FormularID"/><xsl:param name="FormularName"/><xsl:param name="Stereotype"/>
 &lt;div data-options="dxView : { name: '<xsl:value-of select="$FormularName"/>Details', title: '<xsl:value-of select="$FormularName"/>' } " &gt;
     &lt;div data-bind="dxCommand: { action: '#<xsl:value-of select="$FormularName"/>Edit/{id}', id: 'edit', title: 'Edit', icon: 'edit', visible: CanEdit }"&gt;&lt;/div&gt;
     &lt;div data-options="dxContent : { targetPlaceholder: 'myheader' } " &gt;
@@ -71,6 +71,9 @@ lbDMF - Distributed Multiplatform Framework
                     &lt;div class="dx-field-key"&gt;UI Level Security&lt;/div&gt;
                     &lt;div class="dx-field-value" data-bind="dxSwitch: { value: UILevelSecurity }"&gt;&lt;/div&gt;
                 &lt;/div&gt;
+<xsl:if test="$Stereotype='preferencepage'">
+                &lt;div id="Div1" data-bind="dxButton: { text: 'Recent orders', clickAction: showRecentOrdersPopup }"&gt;&lt;/div&gt;
+</xsl:if>
                 &lt;div id="overlay" data-bind="dxOverlay: { }"&gt;
                     &lt;div data-bind="text: ErrorMessage"&gt;&lt;/div&gt;
                     &lt;div id="hideButton" data-bind="dxButton: { text: 'Close', clickAction: hideOverlay }"&gt;&lt;/div&gt;
@@ -82,6 +85,22 @@ lbDMF - Distributed Multiplatform Framework
             &lt;br /&gt;
 -->
         &lt;/div&gt;
+<xsl:if test="$Stereotype='preferencepage'">
+        &lt;div id="recentOrders" data-bind="dxPopup: { title: 'Recent orders', height: 300, showTitle: true }"&gt;
+            &lt;div data-bind="dxList: {  width: 270, height: 220, dataSource: dataSource, pullRefreshEnabled: true }"&gt;
+                &lt;div data-bind="dxAction: '#ShoppingListDetails/{oid}'" data-options="dxTemplate : { name: 'item' } "&gt;
+                &lt;div class="ShoppingList-info"&gt;
+
+                    &lt;div class="ShoppingList-Amount" data-bind="text: $data.Amount"&gt;&lt;/div&gt;
+
+                    &lt;div class="ShoppingList-ShoppingPrice" data-bind="text: $data.ShoppingPrice"&gt;&lt;/div&gt;
+
+                &lt;/div&gt;
+                &lt;/div&gt;
+            &lt;/div&gt;
+            &lt;div data-bind="dxButton: { text: 'Close', clickAction: hideRecentOrdersPopup }"&gt;&lt;/div&gt;
+        &lt;/div&gt;
+</xsl:if>
         &lt;div id="deleteConfirmation" data-bind="dxPopup: { width: 270, height: 150, title: 'Delete item' }"&gt;
             &lt;div class="msg"&gt;Are you sure you want to delete this item?&lt;/div&gt;
             &lt;div class="msg-button-right" data-bind="dxButton: { text: 'Yes', clickAction: handleConfirmDelete  }"&gt;&lt;/div&gt;

@@ -200,6 +200,12 @@ InternalDBName <xsl:value-of select="$InternalDBName"/>
 		<xsl:with-param name="substringOut" select="''"/>
 	</xsl:call-template>
 </xsl:variable>
+
+<xsl:variable name="Stereotype">
+<xsl:value-of select="//formularparameter/parameter[@formularid=$FormularID][@name='stereotype']/@value"/>
+</xsl:variable>
+
+
 <exsl:document href="Kickstarter.HTML5.Application/Clients/DXTremeClient/DXTremeClient.Mobile/views/{$FormularName}/{$FormularName}-ListView.js" method="text">
 <xsl:call-template name="dxtreme.mobile.ListView.js">
 		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
@@ -260,6 +266,7 @@ InternalDBName <xsl:value-of select="$InternalDBName"/>
 		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
 		<xsl:with-param name="FormularID" select="$FormularID"/>
 		<xsl:with-param name="FormularName" select="$FormularName"/>
+		<xsl:with-param name="Stereotype" select="$Stereotype"/>
 </xsl:call-template>
 </exsl:document>
 
@@ -269,6 +276,7 @@ InternalDBName <xsl:value-of select="$InternalDBName"/>
 		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
 		<xsl:with-param name="FormularID" select="$FormularID"/>
 		<xsl:with-param name="FormularName" select="$FormularName"/>
+		<xsl:with-param name="Stereotype" select="$Stereotype"/>
 </xsl:call-template>
 </exsl:document>
 
