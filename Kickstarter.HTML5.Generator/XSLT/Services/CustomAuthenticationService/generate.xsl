@@ -42,7 +42,7 @@ lbDMF - Distributed Multiplatform Framework
 
 <xsl:variable name="SUPPORT_BROKERED_AUTH" select="'no'"/>
 
-<xsl:template match="lbDMF">
+<xsl:template name="CustomAuthenticationService">
 <xsl:variable name="ApplicationID" select="//lbDMF/@applicationid"/>
 <xsl:variable name="DBName" select="//lbDMF/applicationparameter/parameter[@name='DBName'][@applicationid=$ApplicationID]/@value"/>
 <xsl:variable name="DBUser" select="//lbDMF/applicationparameter/parameter[@name='DBUser'][@applicationid=$ApplicationID]/@value"/>
