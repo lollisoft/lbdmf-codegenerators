@@ -86,7 +86,7 @@ InternalDBName <xsl:value-of select="$InternalDBName"/>
 </exsl:document>
 -->
 <exsl:document href="Kickstarter.HTML5.Application/Services/ClientServer_Wcf_CustomAuth.Service/CustomAuthenticationServiceHelper.cs" method="text">
-<xsl:call-template name="CustomAuthenticationServiceHelper.cs">
+<xsl:call-template name="WCFCustomAuthenticationServiceHelper.cs">
 		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
 		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
 </xsl:call-template>

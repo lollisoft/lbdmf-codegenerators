@@ -31,7 +31,7 @@ lbDMF - Distributed Multiplatform Framework
 -->
 <xsl:import href="../../exsl.xsl"/>
 
-<xsl:template name="CustomAuthenticationServiceHelper.cs"><xsl:param name="ApplicationID"/><xsl:param name="ApplicationName"/>using BusinessObjectsLibrary;
+<xsl:template name="WCFCustomAuthenticationServiceHelper.cs"><xsl:param name="ApplicationID"/><xsl:param name="ApplicationName"/>using BusinessObjectsLibrary;
 using DataProvider;
 using DevExpress.ExpressApp;
 using DevExpress.ExpressApp.Security;
