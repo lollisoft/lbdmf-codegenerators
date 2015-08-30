@@ -86,6 +86,9 @@ using Microsoft.Practices.CompositeUI.Services;
 //TODO: Performance measurement at the right place?
 using ShellCommon;
 
+using System.Net;
+using System.Net.Sockets;
+
 namespace <xsl:value-of select="$ApplicationName"/>Module
 {
 	// This is the initialization class for the Module. Any classes in the assembly that
@@ -178,6 +181,57 @@ namespace <xsl:value-of select="$ApplicationName"/>Module
             finally
             {
                 Marshal.ZeroFreeGlobalAllocUnicode(unmanagedString);
+            }
+        }
+
+        public static DateTime GetNetworkTime()
+        {
+            const string ntpServer = "pool.ntp.org";
+            var ntpData = new byte[48];
+            ntpData[0] = 0x1B; //LeapIndicator = 0 (no warning), VersionNum = 3 (IPv4 only), Mode = 3 (Client Mode)
+
+            var addresses = Dns.GetHostEntry(ntpServer).AddressList;
+
+            foreach (var address in addresses) 
+            {
+                try
+                {
+                    var ipEndPoint = new IPEndPoint(address, 123);
+                    var socket = new Socket(AddressFamily.InterNetwork, SocketType.Dgram, ProtocolType.Udp);
+
+                    socket.ReceiveTimeout = 3000;
+                    socket.Connect(ipEndPoint);
+                    socket.Send(ntpData);
+                    socket.Receive(ntpData);
+                    socket.Close();
+
+                    ulong intPart = (ulong)ntpData[40] &lt;&lt; 24 | (ulong)ntpData[41] &lt;&lt; 16 | (ulong)ntpData[42] &lt;&lt; 8 | (ulong)ntpData[43];
+                    ulong fractPart = (ulong)ntpData[44] &lt;&lt; 24 | (ulong)ntpData[45] &lt;&lt; 16 | (ulong)ntpData[46] &lt;&lt; 8 | (ulong)ntpData[47];
+
+                    var milliseconds = (intPart * 1000) + ((fractPart * 1000) / 0x100000000L);
+                    var networkDateTime = (new DateTime(1900, 1, 1)).AddMilliseconds((long)milliseconds);
+
+                    return networkDateTime;
+                }
+                catch (Exception e) 
+                {
+                }
+            }
+
+            throw new InvalidDataException("Can't get network time from any server.");
+        }
+        private bool CheckTimeDiff()
+        {
+            try
+            {
+                DateTime serverTime = GetNetworkTime().ToLocalTime();
+                DateTime clientTime = DateTime.Now;
+                double totalMinutes = (clientTime - serverTime).TotalMinutes;
+                return Math.Abs(totalMinutes) > 5.0;
+            }
+            catch (Exception e) 
+            {
+                return false;
             }
         }
 
@@ -277,6 +331,11 @@ namespace <xsl:value-of select="$ApplicationName"/>Module
                     {
                         if (secex.InnerException != null)
                         {
+                            if (CheckTimeDiff()) 
+                            {
+                                XtraMessageBox.Show("Please check your local time. It may be not in sync with the server. This probably causes the following error:\n\n" + secex.InnerException.Message, "Error");
+                                return false;
+                            }
                             XtraMessageBox.Show("Something went wrong while connecting to the database '<xsl:value-of select="$ApplicationName"/>': " + secex.InnerException.Message, "Error");
                             return false;
                         }
