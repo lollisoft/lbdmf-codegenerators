@@ -44,7 +44,13 @@ lbDMF - Distributed Multiplatform Framework
 <xsl:import href="ProjectInstaller.resx.xsl"/>
 
 <xsl:template name="generate.datastore.service">
-<xsl:param name="ApplicationID"/><xsl:param name="ApplicationName"/><xsl:param name="DataStoreBaseAddress"/><xsl:param name="StsBaseAddress"/><xsl:param name="CustomDataStorePath"/><xsl:param name="CustomDataStoreFile"/><xsl:param name="ServiceCertFingerPrint"/>
+<xsl:param name="ApplicationID"/>
+<xsl:param name="ApplicationName"/>
+<xsl:param name="DataStoreBaseAddress"/>
+<xsl:param name="StsBaseAddress"/>
+<xsl:param name="CustomDataStorePath"/>
+<xsl:param name="CustomDataStoreFile"/>
+<xsl:param name="ServiceCertFingerPrint"/>
 
 <exsl:document href="DevExpressSmartClient/{$ApplicationName}/DataStoreService/Properties/AssemblyInfo.cs" method="text">
 <xsl:call-template name="AssemblyInfo.cs">

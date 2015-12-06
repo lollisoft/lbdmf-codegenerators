@@ -32,9 +32,17 @@ lbDMF - Distributed Multiplatform Framework
 <xsl:import href="../exsl.xsl"/>
 
 <xsl:template name="StsProduct.wxs">
-<xsl:param name="ApplicationID"/><xsl:param name="ApplicationName"/><xsl:param name="ApplicationDescription"/><xsl:param name="SUPPORT_BROKERED_AUTH"/>
-<xsl:param name="StsBaseAddress"/><xsl:param name="DataStoreBaseAddress"/>
-<xsl:param name="ProductCode"/><xsl:param name="ProductVersion"/><xsl:param name="UpgradeCode"/>&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+<xsl:param name="ApplicationID"/>
+<xsl:param name="ApplicationName"/>
+<xsl:param name="ApplicationDescription"/>
+<xsl:param name="SUPPORT_BROKERED_AUTH"/>
+<xsl:param name="StsBaseAddress"/>
+<xsl:param name="DataStoreBaseAddress"/>
+<xsl:param name="ProductCode"/>
+<xsl:param name="ProductVersion"/>
+<xsl:param name="DevExpressVersion"/>
+<xsl:param name="DevExpressFileVersion"/>
+<xsl:param name="UpgradeCode"/>&lt;?xml version="1.0" encoding="UTF-8"?&gt;
 &lt;Wix xmlns="http://schemas.microsoft.com/wix/2006/wi"&gt;
 	&lt;Product Id="<xsl:value-of select="$ProductCode"/>" Name="<xsl:value-of select="$ApplicationName"/>" Language="1033" Version="<xsl:value-of select="$ProductVersion"/>" Manufacturer="Lollisoft Software Development" UpgradeCode="<xsl:value-of select="$UpgradeCode"/>"&gt;
 		&lt;Package InstallerVersion="200" Compressed="yes" InstallScope="perMachine" /&gt;
@@ -64,8 +72,8 @@ lbDMF - Distributed Multiplatform Framework
         &lt;File Id="StsService.dll" Name="StsService.dll" Source="..\bin\StsService.dll" Vital="yes" DiskId="1"/&gt;
         &lt;File Id="StsServiceInterfaces.dll" Name="StsServiceInterfaces.dll" Source="..\bin\StsServiceInterfaces.dll" Vital="yes" DiskId="1"/&gt;
         &lt;File Id="StsSecurity.dll" Name="StsSecurity.dll" Source="..\bin\StsSecurity.dll" Vital="yes" DiskId="1"/&gt;
-        &lt;File Id="DevExpress.Data.v13.2.dll" Name="DevExpress.Data.v13.2.dll" Source="..\bin\DevExpress.Data.v13.2.dll" Vital="yes" DiskId="1"/&gt;
-        &lt;File Id="DevExpress.Xpo.v13.2.dll" Name="DevExpress.Xpo.v13.2.dll" Source="..\bin\DevExpress.Xpo.v13.2.dll" Vital="yes" DiskId="1"/&gt;
+        &lt;File Id="DevExpress.Data.<xsl:value-of select="$DevExpressFileVersion"/>.dll" Name="DevExpress.Data.<xsl:value-of select="$DevExpressFileVersion"/>.dll" Source="..\bin\DevExpress.Data.<xsl:value-of select="$DevExpressFileVersion"/>.dll" Vital="yes" DiskId="1"/&gt;
+        &lt;File Id="DevExpress.Xpo.<xsl:value-of select="$DevExpressFileVersion"/>.dll" Name="DevExpress.Xpo.<xsl:value-of select="$DevExpressFileVersion"/>.dll" Source="..\bin\DevExpress.Xpo.<xsl:value-of select="$DevExpressFileVersion"/>.dll" Vital="yes" DiskId="1"/&gt;
         &lt;File Id="System.Data.SQLite.dll" Name="System.Data.SQLite.dll" Source="..\..\..\Lib\System.Data.SQLite.dll" Vital="yes" DiskId="1"/&gt;
         &lt;ServiceInstall
 					Id="ServiceInstaller"

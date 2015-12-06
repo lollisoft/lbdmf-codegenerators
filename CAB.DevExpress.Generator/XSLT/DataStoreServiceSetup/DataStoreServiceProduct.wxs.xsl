@@ -34,7 +34,13 @@ lbDMF - Distributed Multiplatform Framework
 <!-- 48dc066c-97cc-4512-8fa3-52bbe195e075 -->
 
 <xsl:template name="DataStoreServiceProduct.wxs">
-<xsl:param name="ApplicationID"/><xsl:param name="ApplicationName"/><xsl:param name="ProductCode"/><xsl:param name="ProductVersion"/><xsl:param name="UpgradeCode"/>&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+<xsl:param name="ApplicationID"/>
+<xsl:param name="ApplicationName"/>
+<xsl:param name="ProductCode"/>
+<xsl:param name="ProductVersion"/>
+<xsl:param name="DevExpressVersion"/>
+<xsl:param name="DevExpressFileVersion"/>
+<xsl:param name="UpgradeCode"/>&lt;?xml version="1.0" encoding="UTF-8"?&gt;
 &lt;Wix xmlns="http://schemas.microsoft.com/wix/2006/wi"&gt;
 	&lt;!-- 
 	Please specify application parameters for the Product Id (ProductCode), UpgradeCode (UpgradeCode) and Version (ProductVersion).
@@ -69,8 +75,8 @@ lbDMF - Distributed Multiplatform Framework
         &lt;File Id="Microsoft.Practices.CompositeUI.dll" Name="Microsoft.Practices.CompositeUI.dll" Source="..\bin\Microsoft.Practices.CompositeUI.dll" Vital="yes" KeyPath="no"/&gt;
         &lt;File Id="Microsoft.Practices.ObjectBuilder.dll" Name="Microsoft.Practices.ObjectBuilder.dll" Source="..\bin\Microsoft.Practices.ObjectBuilder.dll" Vital="yes" KeyPath="no"/&gt;
         &lt;File Id="<xsl:value-of select="$ApplicationName"/>DataStoreService.exe.config" Name="<xsl:value-of select="$ApplicationName"/>DataStoreService.exe.config" Source="..\bin\<xsl:value-of select="$ApplicationName"/>DataStoreService.exe.config" Vital="yes" KeyPath="no"/&gt;
-        &lt;File Id="DevExpress.Data.v13.2.dll" Name="DevExpress.Data.v13.2.dll" Source="..\bin\DevExpress.Data.v13.2.dll" Vital="yes" KeyPath="no"/&gt;
-        &lt;File Id="DevExpress.Xpo.v13.2.dll" Name="DevExpress.Xpo.v13.2.dll" Source="..\bin\DevExpress.Xpo.v13.2.dll" Vital="yes" KeyPath="no"/&gt;
+        &lt;File Id="DevExpress.Data.<xsl:value-of select="$DevExpressFileVersion"/>.dll" Name="DevExpress.Data.<xsl:value-of select="$DevExpressFileVersion"/>.dll" Source="..\bin\DevExpress.Data.<xsl:value-of select="$DevExpressFileVersion"/>.dll" Vital="yes" KeyPath="no"/&gt;
+        &lt;File Id="DevExpress.Xpo.<xsl:value-of select="$DevExpressFileVersion"/>.dll" Name="DevExpress.Xpo.<xsl:value-of select="$DevExpressFileVersion"/>.dll" Source="..\bin\DevExpress.Xpo.<xsl:value-of select="$DevExpressFileVersion"/>.dll" Vital="yes" KeyPath="no"/&gt;
         &lt;ServiceInstall
 					Id="ServiceInstaller"
 					Type="ownProcess"

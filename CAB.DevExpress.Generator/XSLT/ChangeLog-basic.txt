@@ -1,4 +1,49 @@
-2014-12-20 08:03  lollisoft
+2015-02-25 08:12  lothar
 
-	* Initial reference for changelog generation from last release. 
+	* generate.xsl, Shell/Shell.csproj.xsl: Corrected ClickOnce stuff.
+
+2015-01-31 09:36  lothar
+
+	* DataStoreService/lbDMFDataStore.cs.xsl: Added missing using.
+
+2015-01-31 09:08  lothar
+
+	* DataStoreService/App.config.xsl,
+	  DataStoreService/lbDMFDataStore.cs.xsl,
+	  StsService/SecurityTokenService.cs.xsl,
+	  StsService/UserProfileService.cs.xsl,
+	  StsServiceHost/App.config.xsl: Added minimal IP logging.
+
+2015-01-31 05:31  lothar
+
+	* StsService/UserProfileService.cs.xsl,
+	  StsServiceHost/App.config.xsl: Added IP logging functionality.
+
+2015-01-21 06:53  lothar
+
+	* mkchangelog.sh, printRecentChangedate.awk, ChangeLog-basic.txt:
+	  Added changelog helpers.
+
+2015-01-18 09:45  lothar
+
+	* Shell/App.config.xsl: Removed slash.
+
+2015-01-17 08:41  lothar
+
+	* Module/ModuleInit.cs.xsl, Shell/App.config.xsl: Made performance
+	  measurement optional.
+
+2015-01-17 08:01  lothar
+
+	* generate.xsl, ShellCommon/MessagePerformanceMonitor.cs.xsl,
+	  ShellCommon/PerformanceMeasurePoint.cs.xsl: Renamed templates and
+	  included them into the generation process.
+
+2014-12-29 05:27  lothar
+
+	* Module/ModuleInit.cs.xsl,
+	  ShellCommon/MessagePerformanceMonitor.cs.xsl,
+	  ShellCommon/PerformanceMeasurePoint.cs.xsl,
+	  ShellCommon/ShellCommon.csproj.xsl: Added simple performance
+	  capturing.
 

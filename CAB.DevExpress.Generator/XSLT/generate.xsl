@@ -331,8 +331,8 @@ Older version on my developer box
 
 -->
 
-<xsl:variable name="DEVExpressVersion" select="'13.2.5.0'"/>
-<xsl:variable name="DEVExpressFileVersion" select="'v13.2'"/>
+<xsl:variable name="DEVExpressVersion" select="'15.2.3.0'"/>
+<xsl:variable name="DEVExpressFileVersion" select="'v15.2'"/>
 
 <xsl:template match="lbDMF">
 <xsl:variable name="ApplicationID" select="//lbDMF/@applicationid"/>
@@ -443,6 +443,8 @@ DataStoreBaseAddress <xsl:value-of select="$DataStoreBaseAddress"/>
 		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
 		<xsl:with-param name="DataStoreBaseAddress" select="$DataStoreBaseAddress"/>
 		<xsl:with-param name="StsBaseAddress" select="$StsBaseAddress"/>
+		<xsl:with-param name="DevExpressVersion" select="$DEVExpressVersion"/>
+		<xsl:with-param name="DevExpressFileVersion" select="$DEVExpressFileVersion"/>
 </xsl:call-template>
 
 <xsl:call-template name="generate.sts.servicesetup">
