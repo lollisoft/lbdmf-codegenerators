@@ -35,9 +35,17 @@ lbDMF - Distributed Multiplatform Framework
 <xsl:import href="Product.wxs.xsl"/>
 
 <xsl:template name="generate.sts.servicesetup">
-<xsl:param name="ApplicationID"/><xsl:param name="ApplicationName"/><xsl:param name="ApplicationStsName"/>
-<xsl:param name="ApplicationStsDescription"/><xsl:param name="DataStoreBaseAddress"/><xsl:param name="StsBaseAddress"/>
-<xsl:param name="ProductCode"/><xsl:param name="ProductVersion"/><xsl:param name="UpgradeCode"/>
+<xsl:param name="ApplicationID"/>
+<xsl:param name="ApplicationName"/>
+<xsl:param name="ApplicationStsName"/>
+<xsl:param name="ApplicationStsDescription"/>
+<xsl:param name="DataStoreBaseAddress"/>
+<xsl:param name="StsBaseAddress"/>
+<xsl:param name="ProductCode"/>
+<xsl:param name="ProductVersion"/>
+<xsl:param name="UpgradeCode"/>
+<xsl:param name="DevExpressVersion"/>
+<xsl:param name="DevExpressFileVersion"/>
 
 <exsl:document href="DevExpressSmartClient/{$ApplicationName}/StsServiceSetup/StsServiceSetup.wixproj" method="text">
 <xsl:call-template name="StsServiceSetup.wixproj">
@@ -59,6 +67,8 @@ lbDMF - Distributed Multiplatform Framework
 		<xsl:with-param name="ApplicationDescription" select="$ApplicationStsDescription"/>
 		<xsl:with-param name="DataStoreBaseAddress" select="$DataStoreBaseAddress"/>
 		<xsl:with-param name="StsBaseAddress" select="$StsBaseAddress"/>
+		<xsl:with-param name="DevExpressVersion" select="$DEVExpressVersion"/>
+		<xsl:with-param name="DevExpressFileVersion" select="$DEVExpressFileVersion"/>
 </xsl:call-template>
 </exsl:document>
 
