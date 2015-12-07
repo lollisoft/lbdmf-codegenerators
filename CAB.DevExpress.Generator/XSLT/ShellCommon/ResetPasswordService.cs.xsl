@@ -166,7 +166,8 @@ namespace ShellCommon
                 }
                 catch (Exception e)
                 {
-                    XtraMessageBox.Show("Reset password failed: " + e.Message, "Error");
+					//TODO: Implement a message box dservice and decouple.
+                    //XtraMessageBox.Show("Reset password failed: " + e.Message, "Error");
                 }
                 finally
                 {
