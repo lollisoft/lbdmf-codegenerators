@@ -173,7 +173,8 @@ namespace ShellCommon
                     }
                     catch (Exception e)
                     {
-                        XtraMessageBox.Show("Change password failed: " + e.Message, "Error");
+						//TODO: Caller must validate result. Here should only be some logs.
+                        //XtraMessageBox.Show("Change password failed: " + e.Message, "Error");
                     }
                     finally
                     {

@@ -165,7 +165,8 @@ namespace ShellCommon
                 }
                 catch (Exception e)
                 {
-                    XtraMessageBox.Show("Request account failed: " + e.Message, "Error");
+					//TODO: Caller must validate result. Here should only be some logs.
+                    //XtraMessageBox.Show("Request account failed: " + e.Message, "Error");
                 }
                 finally
                 {

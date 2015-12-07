@@ -140,7 +140,7 @@ namespace <xsl:value-of select="$ApplicationName"/>DataStoreService
 		
 		protected InsertStatement CreateInsertOwnershipEntryStatement(string tableName, string ownershipColumn, string linkedColumn, int ownershipId, OperationResult&lt;ModificationResult&gt; result) {
             var insertStatement_user_anwendungen = new InsertStatement();
-            insertStatement_user_anwendungen.TableName = tableName;
+            insertStatement_user_anwendungen.Table.Name = tableName;
             insertStatement_user_anwendungen.Operands.Add(new QueryOperand
             {
                         ColumnName = ownershipColumn,
@@ -183,7 +183,7 @@ namespace <xsl:value-of select="$ApplicationName"/>DataStoreService
                 {
 					// Ctreate links for entities who are linked directly to the ownership entity
                     
-					switch (stmt.TableName)
+					switch (stmt.Table.Name)
                     {
 <xsl:for-each select="dbtables/table[@anwendungenid=$ApplicationID]">
 <xsl:variable name="TableID" select="@ID"/>
@@ -318,7 +318,7 @@ namespace <xsl:value-of select="$ApplicationName"/>DataStoreService
 
         private CriteriaOperator CreateSecurityFilter(JoinNode statement, ref int AliasNumber)
         {
-            switch (statement.TableName)
+            switch (statement.Table.Name)
             {
 <xsl:for-each select="dbtables/table[@anwendungenid=$ApplicationID]">
 <xsl:variable name="TableID" select="@ID"/>
@@ -350,7 +350,7 @@ namespace <xsl:value-of select="$ApplicationName"/>DataStoreService
             var innerStatement = new SelectStatement();
 
             innerStatement.Alias = innerTableAlias;
-            innerStatement.TableName = innerTableName;
+            innerStatement.Table.Name = innerTableName;
 
             var innerOperand = new QueryOperand(innerOperandColumn, innerStatement.Alias);
             var outerOperand = new QueryOperand(outerOperandColumn, statement.Alias);
