@@ -166,7 +166,7 @@ namespace ShellCommon
                 }
                 catch (Exception e)
                 {
-					//TODO: Implement a message box dservice and decouple.
+					//TODO: Caller must validate result. Here should only be some logs.
                     //XtraMessageBox.Show("Reset password failed: " + e.Message, "Error");
                 }
                 finally

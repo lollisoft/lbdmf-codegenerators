@@ -403,6 +403,8 @@ DataStoreBaseAddress <xsl:value-of select="$DataStoreBaseAddress"/>
 		<xsl:with-param name="CustomDataStorePath" select="$CustomDataStorePath"/>
 		<xsl:with-param name="CustomDataStoreFile" select="$CustomDataStoreFile"/>
 		<xsl:with-param name="ServiceCertFingerPrint" select="$ServiceCertFingerPrint"/>
+		<xsl:with-param name="DevExpressVersion" select="$DEVExpressVersion"/>
+		<xsl:with-param name="DevExpressFileVersion" select="$DEVExpressFileVersion"/>
 </xsl:call-template>
 
 <xsl:call-template name="generate.datastore.service.setup">
