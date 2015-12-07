@@ -51,6 +51,8 @@ lbDMF - Distributed Multiplatform Framework
 <xsl:param name="CustomDataStorePath"/>
 <xsl:param name="CustomDataStoreFile"/>
 <xsl:param name="ServiceCertFingerPrint"/>
+<xsl:param name="DevExpressVersion"/>
+<xsl:param name="DevExpressFileVersion"/>
 
 <exsl:document href="DevExpressSmartClient/{$ApplicationName}/DataStoreService/Properties/AssemblyInfo.cs" method="text">
 <xsl:call-template name="AssemblyInfo.cs">
@@ -82,6 +84,8 @@ lbDMF - Distributed Multiplatform Framework
 <xsl:call-template name="DataStoreService.csproj">
 		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
 		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
+		<xsl:with-param name="DevExpressVersion" select="$DEVExpressVersion"/>
+		<xsl:with-param name="DevExpressFileVersion" select="$DEVExpressFileVersion"/>
 </xsl:call-template>
 </exsl:document>
 
