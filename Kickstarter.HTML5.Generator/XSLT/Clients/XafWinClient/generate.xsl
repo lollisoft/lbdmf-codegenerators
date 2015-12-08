@@ -36,6 +36,7 @@ lbDMF - Distributed Multiplatform Framework
 <xsl:import href="BusinessObjectsLibrary/BusinessObjectsLibrary.csproj.xsl"/>
 
 <xsl:import href="XafWinClient.Module/Module.cs.xsl"/>
+<xsl:import href="XafWinClient.Module/XafWinClient.Module.csproj.xsl"/>
 
 
 <xsl:output method="text" indent="no"/>
@@ -45,6 +46,11 @@ lbDMF - Distributed Multiplatform Framework
 <xsl:variable name="SUPPORT_BROKERED_AUTH" select="'no'"/>
 
 <xsl:template name="XafWinClient">
+<xsl:param name="DevExpressVersion"/>
+<xsl:param name="DevExpressFileVersion"/>
+<xsl:param name="OldToolsVersion"/>
+<xsl:param name="ToolsVersion"/>
+
 <xsl:variable name="ApplicationID" select="//lbDMF/@applicationid"/>
 <xsl:variable name="DBName" select="//lbDMF/applicationparameter/parameter[@name='DBName'][@applicationid=$ApplicationID]/@value"/>
 <xsl:variable name="DBUser" select="//lbDMF/applicationparameter/parameter[@name='DBUser'][@applicationid=$ApplicationID]/@value"/>
@@ -89,6 +95,17 @@ InternalDBName <xsl:value-of select="$InternalDBName"/>
 <xsl:call-template name="Module.cs">
 		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
 		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
+</xsl:call-template>
+</exsl:document>
+
+<exsl:document href="Kickstarter.HTML5.Application/Clients/XafWinClient/XafWinClient.Module/XafWinClient.Module.csproj" method="text">
+<xsl:call-template name="XafWinClient.Module.csproj">
+		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
+		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
+		<xsl:with-param name="DevExpressVersion" select="$DevExpressVersion"/>
+		<xsl:with-param name="DevExpressFileVersion" select="$DevExpressFileVersion"/>
+		<xsl:with-param name="OldToolsVersion" select="$OldToolsVersion"/>
+		<xsl:with-param name="ToolsVersion" select="$ToolsVersion"/>
 </xsl:call-template>
 </exsl:document>
 
