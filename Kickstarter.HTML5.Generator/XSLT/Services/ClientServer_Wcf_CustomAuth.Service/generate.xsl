@@ -35,6 +35,8 @@ lbDMF - Distributed Multiplatform Framework
 <!--
 <xsl:import href="CustomAuthenticationDataService.svc.cs.xsl"/>
 -->
+
+<xsl:import href="ClientServer_Wcf_CustomAuth.Service.csproj.xsl"/>
 <xsl:import href="CustomAuthenticationServiceHelper.cs.xsl"/>
 
 
@@ -45,6 +47,12 @@ lbDMF - Distributed Multiplatform Framework
 <xsl:variable name="SUPPORT_BROKERED_AUTH" select="'no'"/>
 
 <xsl:template name="ClientServer_Wcf_CustomAuth.Service">
+<xsl:param name="DevExpressVersion"/>
+<xsl:param name="DevExpressFileVersion"/>
+<xsl:param name="OldToolsVersion"/>
+<xsl:param name="ToolsVersion"/>
+
+
 <xsl:variable name="ApplicationID" select="//lbDMF/@applicationid"/>
 <xsl:variable name="DBName" select="//lbDMF/applicationparameter/parameter[@name='DBName'][@applicationid=$ApplicationID]/@value"/>
 <xsl:variable name="DBUser" select="//lbDMF/applicationparameter/parameter[@name='DBUser'][@applicationid=$ApplicationID]/@value"/>
@@ -91,7 +99,18 @@ InternalDBName <xsl:value-of select="$InternalDBName"/>
 		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
 </xsl:call-template>
 </exsl:document>
-
+Create ClientServer_Wcf_CustomAuth.Service.csproj
+<exsl:document href="Kickstarter.HTML5.Application/Services/ClientServer_Wcf_CustomAuth.Service/ClientServer_Wcf_CustomAuth.Service.csproj" method="text">
+<xsl:call-template name="ClientServer_Wcf_CustomAuth.Service.csproj">
+		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
+		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
+		<xsl:with-param name="DevExpressVersion" select="$DevExpressVersion"/>
+		<xsl:with-param name="DevExpressFileVersion" select="$DevExpressFileVersion"/>
+		<xsl:with-param name="OldToolsVersion" select="$OldToolsVersion"/>
+		<xsl:with-param name="ToolsVersion" select="$ToolsVersion"/>
+</xsl:call-template>
+</exsl:document>
+Done
 </xsl:template>
 
 <!-- here is the template that does the replacement -->

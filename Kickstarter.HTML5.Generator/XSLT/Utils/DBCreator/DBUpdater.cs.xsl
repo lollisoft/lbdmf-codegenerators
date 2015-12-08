@@ -74,6 +74,7 @@ namespace DBCreator {
                 newUser.Save();
                 objectSpace.CommitChanges();
             }
+			//TODO: Define a Contact class in your UML model that is used here to create a contact for the user account that is being created.
             AddContact(userName, lastName);//, email, photo, newUser.Oid);
         }
 		
@@ -103,17 +104,16 @@ namespace DBCreator {
 </xsl:variable>
 
         public void Add<xsl:value-of select="$FormularName"/>(<xsl:for-each select="//lbDMF/formularfields/formular[@formularid=$FormularID]">
-		<xsl:variable name="FieldName" select="@name"/>string <xsl:value-of select="$FieldName"/>
+		<xsl:variable name="FieldName" select="@name"/>string _<xsl:value-of select="$FieldName"/>
 		<xsl:if test="position()!=last()">, </xsl:if></xsl:for-each>) {
-            string criteria = string.Format("<xsl:for-each select="//lbDMF/formularfields/formular[@formularid=$FormularID]">
-			<xsl:variable name="FieldName" select="@name"/>
-			<xsl:value-of select="$FieldName"/> == '{<xsl:value-of select="position()-1"/>}'<xsl:if test="position()!=last()"> &amp;&amp; </xsl:if></xsl:for-each>", <xsl:for-each select="//lbDMF/formularfields/formular[@formularid=$FormularID]"><xsl:variable name="FieldName" select="@name"/><xsl:value-of select="$FieldName"/><xsl:if test="position()!=last()">, </xsl:if></xsl:for-each>);
+            string criteria = string.Format("<xsl:for-each select="//lbDMF/formularfields/formular[@formularid=$FormularID]"><xsl:variable name="FieldName" select="@name"/>
+			<xsl:value-of select="$FieldName"/> == '{<xsl:value-of select="position()-1"/>}'<xsl:if test="position()!=last()"> &amp;&amp; </xsl:if></xsl:for-each>", <xsl:for-each select="//lbDMF/formularfields/formular[@formularid=$FormularID]"><xsl:variable name="FieldName" select="@name"/>_<xsl:value-of select="$FieldName"/><xsl:if test="position()!=last()">, </xsl:if></xsl:for-each>);
             <xsl:value-of select="$FormularName"/> newUser<xsl:value-of select="$FormularName"/> = objectSpace.FindObject&lt;<xsl:value-of select="$FormularName"/>&gt;(CriteriaOperator.Parse(criteria));
             if(newUser<xsl:value-of select="$FormularName"/> == null) {
                 newUser<xsl:value-of select="$FormularName"/> = objectSpace.CreateObject&lt;<xsl:value-of select="$FormularName"/>&gt;();
 <xsl:for-each select="//lbDMF/formularfields/formular[@formularid=$FormularID]">
 <xsl:variable name="FieldName" select="@name"/>
-                newUser<xsl:value-of select="$FormularName"/>.<xsl:value-of select="$FieldName"/> = <xsl:value-of select="$FieldName"/>;
+                newUser<xsl:value-of select="$FormularName"/>._<xsl:value-of select="$FieldName"/> = _<xsl:value-of select="$FieldName"/>;
 </xsl:for-each>
                 objectSpace.CommitChanges();
             }

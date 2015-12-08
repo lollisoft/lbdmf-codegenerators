@@ -174,6 +174,9 @@ namespace CustomAuthenticationService {
         [WebGet]
         public Guid CurrentWebPreferenceId()
         {
+			//TODO: Comment out, if the class named WebPreference is not in the model. The WebPreference can be used to support users storing their web based settings.
+			// There is not yet a usable modeling element defined except to exactly create a class with this name and properties as of used here and propably in the web client.
+			// Note: There is also a foreign key relation to the user in the existing backend code.
             using (var uow = _dataServiceHelper.CreateSession(AutoCreateOption.None))
             {
                 var webPreference = uow.FindObject&lt;WebPreference&gt;(new BinaryOperator("OwnerId", ((Guid)SecuritySystem.Instance.UserId).ToString()));

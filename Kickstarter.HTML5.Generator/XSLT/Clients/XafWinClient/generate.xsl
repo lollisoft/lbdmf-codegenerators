@@ -38,6 +38,8 @@ lbDMF - Distributed Multiplatform Framework
 <xsl:import href="XafWinClient.Module/Module.cs.xsl"/>
 <xsl:import href="XafWinClient.Module/XafWinClient.Module.csproj.xsl"/>
 
+<xsl:import href="XafWinClient.Module.Win/generate.xsl"/>
+<xsl:import href="XafWinClient.Win/generate.xsl"/>
 
 <xsl:output method="text" indent="no"/>
 
@@ -88,6 +90,10 @@ InternalDBName <xsl:value-of select="$InternalDBName"/>
 <xsl:call-template name="BusinessObjectsLibrary.csproj">
 		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
 		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
+		<xsl:with-param name="DevExpressVersion" select="$DevExpressVersion"/>
+		<xsl:with-param name="DevExpressFileVersion" select="$DevExpressFileVersion"/>
+		<xsl:with-param name="OldToolsVersion" select="$OldToolsVersion"/>
+		<xsl:with-param name="ToolsVersion" select="$ToolsVersion"/>
 </xsl:call-template>
 </exsl:document>
 
@@ -108,6 +114,24 @@ InternalDBName <xsl:value-of select="$InternalDBName"/>
 		<xsl:with-param name="ToolsVersion" select="$ToolsVersion"/>
 </xsl:call-template>
 </exsl:document>
+
+<xsl:call-template name="XafWinClient.Module.Win">
+		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
+		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
+		<xsl:with-param name="DevExpressVersion" select="$DevExpressVersion"/>
+		<xsl:with-param name="DevExpressFileVersion" select="$DevExpressFileVersion"/>
+		<xsl:with-param name="OldToolsVersion" select="$OldToolsVersion"/>
+		<xsl:with-param name="ToolsVersion" select="$ToolsVersion"/>
+</xsl:call-template>
+
+<xsl:call-template name="XafWinClient.Win">
+		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
+		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
+		<xsl:with-param name="DevExpressVersion" select="$DevExpressVersion"/>
+		<xsl:with-param name="DevExpressFileVersion" select="$DevExpressFileVersion"/>
+		<xsl:with-param name="OldToolsVersion" select="$OldToolsVersion"/>
+		<xsl:with-param name="ToolsVersion" select="$ToolsVersion"/>
+</xsl:call-template>
 
 <xsl:for-each select="formulare/formular[@applicationid=$ApplicationID][@typid='1']">
 <xsl:variable name="FormularID" select="@ID"/>

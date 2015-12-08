@@ -51,7 +51,7 @@ namespace BusinessObjectsLibrary {
 </xsl:if>
 <xsl:for-each select="//lbDMF/formularfields/formular[@formularid=$FormularID]">
 <xsl:variable name="FieldName" select="@name"/>
-		string _<xsl:value-of select="$FieldName"/>;
+		string __<xsl:value-of select="$FieldName"/>;
 </xsl:for-each>
 
         public <xsl:value-of select="$FormularName"/>(Session session)
@@ -60,12 +60,12 @@ namespace BusinessObjectsLibrary {
 <xsl:for-each select="//lbDMF/formularfields/formular[@formularid=$FormularID]">
 <xsl:variable name="FieldName" select="@name"/>
 		[Persistent("<xsl:value-of select="$FieldName"/>")]
-        public string <xsl:value-of select="$FieldName"/> {
+        public string _<xsl:value-of select="$FieldName"/> {
             get {
-                return _<xsl:value-of select="$FieldName"/>;
+                return __<xsl:value-of select="$FieldName"/>;
             }
             set {
-                SetPropertyValue("<xsl:value-of select="$FieldName"/>", ref _<xsl:value-of select="$FieldName"/>, value);
+                SetPropertyValue("<xsl:value-of select="$FieldName"/>", ref __<xsl:value-of select="$FieldName"/>, value);
             }
         }
 </xsl:for-each>

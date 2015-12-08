@@ -32,6 +32,7 @@ lbDMF - Distributed Multiplatform Framework
 <xsl:import href="../../exsl.xsl"/>
 
 
+<xsl:import href="DBCreator.csproj.xsl"/>
 <xsl:import href="DBUpdater.cs.xsl"/>
 <xsl:import href="Program.cs.xsl"/>
 
@@ -43,6 +44,11 @@ lbDMF - Distributed Multiplatform Framework
 <xsl:variable name="SUPPORT_BROKERED_AUTH" select="'no'"/>
 
 <xsl:template name="DBCreator">
+<xsl:param name="DevExpressVersion"/>
+<xsl:param name="DevExpressFileVersion"/>
+<xsl:param name="OldToolsVersion"/>
+<xsl:param name="ToolsVersion"/>
+
 <xsl:variable name="ApplicationID" select="//lbDMF/@applicationid"/>
 <xsl:variable name="DBName" select="//lbDMF/applicationparameter/parameter[@name='DBName'][@applicationid=$ApplicationID]/@value"/>
 <xsl:variable name="DBUser" select="//lbDMF/applicationparameter/parameter[@name='DBUser'][@applicationid=$ApplicationID]/@value"/>
@@ -75,6 +81,17 @@ Have application ID = <xsl:value-of select="$ApplicationID"/>
 Create <xsl:value-of select="$OrginalApplicationName"/>
 DBName <xsl:value-of select="$DBName"/>
 InternalDBName <xsl:value-of select="$InternalDBName"/>
+
+<exsl:document href="Kickstarter.HTML5.Application/Utils/DBCreator/DBCreator.csproj" method="text">
+<xsl:call-template name="DBCreator.csproj">
+		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
+		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
+		<xsl:with-param name="DevExpressVersion" select="$DevExpressVersion"/>
+		<xsl:with-param name="DevExpressFileVersion" select="$DevExpressFileVersion"/>
+		<xsl:with-param name="OldToolsVersion" select="$OldToolsVersion"/>
+		<xsl:with-param name="ToolsVersion" select="$ToolsVersion"/>
+</xsl:call-template>
+</exsl:document>
 
 <exsl:document href="Kickstarter.HTML5.Application/Utils/DBCreator/DBUpdater.cs" method="text">
 <xsl:call-template name="DBUpdater.cs">
