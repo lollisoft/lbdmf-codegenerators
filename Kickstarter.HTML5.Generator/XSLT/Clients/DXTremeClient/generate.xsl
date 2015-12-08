@@ -68,6 +68,14 @@ lbDMF - Distributed Multiplatform Framework
 <xsl:variable name="SUPPORT_BROKERED_AUTH" select="'no'"/>
 
 <xsl:template name="DXTremeClient">
+<xsl:param name="OldToolsVersion"/>
+<xsl:param name="ToolsVersion"/>
+<xsl:param name="DevExpressFileVersion"/>
+<xsl:param name="DevExpressVersion"/>
+<xsl:param name="VSVersion"/>
+<xsl:param name="VSVersionYear"/>
+
+
 <xsl:variable name="ApplicationID" select="//lbDMF/@applicationid"/>
 <xsl:variable name="DBName" select="//lbDMF/applicationparameter/parameter[@name='DBName'][@applicationid=$ApplicationID]/@value"/>
 <xsl:variable name="DBUser" select="//lbDMF/applicationparameter/parameter[@name='DBUser'][@applicationid=$ApplicationID]/@value"/>
@@ -107,6 +115,13 @@ InternalDBName <xsl:value-of select="$InternalDBName"/>
 <xsl:call-template name="dxtreme.mobile.app.sln">
 		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
 		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
+
+		<xsl:with-param name="OldToolsVersion" select="$OldToolsVersion"/>
+		<xsl:with-param name="ToolsVersion" select="$ToolsVersion"/>
+		<xsl:with-param name="DevExpressFileVersion" select="$DevExpressFileVersion"/>
+		<xsl:with-param name="DevExpressVersion" select="$DevExpressVersion"/>
+		<xsl:with-param name="VSVersion" select="$VSVersion"/>
+		<xsl:with-param name="VSVersionYear" select="$VSVersionYear"/>
 </xsl:call-template>
 </exsl:document>
 
@@ -144,6 +159,11 @@ InternalDBName <xsl:value-of select="$InternalDBName"/>
 <xsl:call-template name="DXTremeClient.Mobile.dxjsproj">
 		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
 		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
+
+		<xsl:with-param name="OldToolsVersion" select="$OldToolsVersion"/>
+		<xsl:with-param name="ToolsVersion" select="$ToolsVersion"/>
+		<xsl:with-param name="DevExpressFileVersion" select="$DevExpressFileVersion"/>
+		<xsl:with-param name="DevExpressVersion" select="$DevExpressVersion"/>
 </xsl:call-template>
 </exsl:document>
 
@@ -313,6 +333,11 @@ InternalDBName <xsl:value-of select="$InternalDBName"/>
 <xsl:call-template name="DXTremeClient.Shared.dxjsproj">
 		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
 		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
+
+		<xsl:with-param name="OldToolsVersion" select="$OldToolsVersion"/>
+		<xsl:with-param name="ToolsVersion" select="$ToolsVersion"/>
+		<xsl:with-param name="DevExpressFileVersion" select="$DevExpressFileVersion"/>
+		<xsl:with-param name="DevExpressVersion" select="$DevExpressVersion"/>
 </xsl:call-template>
 </exsl:document>
 

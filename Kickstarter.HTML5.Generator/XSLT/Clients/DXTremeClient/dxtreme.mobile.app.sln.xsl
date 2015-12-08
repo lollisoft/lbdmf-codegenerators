@@ -33,10 +33,17 @@ lbDMF - Distributed Multiplatform Framework
 
 
 <xsl:template name="dxtreme.mobile.app.sln">
-<xsl:param name="ApplicationID"/><xsl:param name="ApplicationName"/>
+<xsl:param name="ApplicationID"/>
+<xsl:param name="ApplicationName"/>
+<xsl:param name="DevExpressFileVersion"/>
+<xsl:param name="DevExpressVersion"/>
+<xsl:param name="OldToolsVersion"/>
+<xsl:param name="ToolsVersion"/>
+<xsl:param name="VSVersion"/>
+<xsl:param name="VSVersionYear"/>
 
-Microsoft Visual Studio Solution File, Format Version 12.00
-# Visual Studio 2012
+Microsoft Visual Studio Solution File, Format Version <xsl:value-of select="$VSVersion"/>
+# Visual Studio <xsl:value-of select="$VSVersionYear"/>
 Project("{1B19158F-E398-40A6-8E3B-350508E125F1}") = "DXTremeClient.Shared", "DXTremeClient.Shared\DXTremeClient.Shared.dxjsproj", "{FAFC9CAB-5321-44CE-878D-76D62AEDDF01}"
 EndProject
 Project("{1B19158F-E398-40A6-8E3B-350508E125F1}") = "DXTremeClient.Mobile", "DXTremeClient.Mobile\DXTremeClient.Mobile.dxjsproj", "{C8C7E3F8-44E2-491C-A245-813A1CB1B281}"

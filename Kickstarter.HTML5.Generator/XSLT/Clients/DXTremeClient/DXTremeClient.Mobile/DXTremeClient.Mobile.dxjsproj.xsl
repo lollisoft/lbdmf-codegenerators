@@ -32,7 +32,12 @@ lbDMF - Distributed Multiplatform Framework
 <xsl:import href="../../../exsl.xsl"/>
 
 <xsl:template name="DXTremeClient.Mobile.dxjsproj">
-<xsl:param name="ApplicationID"/><xsl:param name="ApplicationName"/>&lt;?xml version="1.0" encoding="utf-8"?&gt;
+<xsl:param name="DevExpressFileVersion"/>
+<xsl:param name="DevExpressVersion"/>
+<xsl:param name="OldToolsVersion"/>
+<xsl:param name="ToolsVersion"/>
+<xsl:param name="ApplicationID"/>
+<xsl:param name="ApplicationName"/>&lt;?xml version="1.0" encoding="utf-8"?&gt;
 &lt;Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003"&gt;
   &lt;PropertyGroup&gt;
     &lt;SchemaVersion&gt;2.0&lt;/SchemaVersion&gt;

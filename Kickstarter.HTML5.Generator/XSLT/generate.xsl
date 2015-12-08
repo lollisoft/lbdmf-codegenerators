@@ -38,11 +38,54 @@ lbDMF - Distributed Multiplatform Framework
 <xsl:import href="Clients/XafWinClient/generate.xsl"/>
 
 <xsl:template match="lbDMF">
-<xsl:call-template name="DBCreator"/>
-<xsl:call-template name="CustomAuthenticationService"/>
-<xsl:call-template name="ClientServer_Wcf_CustomAuth.Service"/>
-<xsl:call-template name="DXTremeClient"/>
-<xsl:call-template name="XafWinClient"/>
+
+<xsl:variable name="DEVExpressVersion" select="'15.2.3.0'"/>
+<xsl:variable name="DEVExpressFileVersion" select="'v15.2'"/>
+<xsl:variable name="ToolsVersion" select="'4.0'"/>
+<xsl:variable name="VSVersion" select="'12.00'"/>
+<xsl:variable name="VSVersionYear" select="'2012'"/>
+<xsl:variable name="OldToolsVersion" select="'3.5'"/>
+
+<xsl:call-template name="DBCreator">
+		<xsl:with-param name="OldToolsVersion" select="$OldToolsVersion"/>
+		<xsl:with-param name="ToolsVersion" select="$ToolsVersion"/>
+		<xsl:with-param name="DevExpressVersion" select="$DEVExpressVersion"/>
+		<xsl:with-param name="DevExpressFileVersion" select="$DEVExpressFileVersion"/>
+		<xsl:with-param name="VSVersionYear" select="$VSVersionYear"/>
+		<xsl:with-param name="VSVersion" select="$VSVersion"/>
+</xsl:call-template>
+<xsl:call-template name="CustomAuthenticationService">
+		<xsl:with-param name="OldToolsVersion" select="$OldToolsVersion"/>
+		<xsl:with-param name="ToolsVersion" select="$ToolsVersion"/>
+		<xsl:with-param name="DevExpressVersion" select="$DEVExpressVersion"/>
+		<xsl:with-param name="DevExpressFileVersion" select="$DEVExpressFileVersion"/>
+		<xsl:with-param name="VSVersionYear" select="$VSVersionYear"/>
+		<xsl:with-param name="VSVersion" select="$VSVersion"/>
+</xsl:call-template>
+<xsl:call-template name="ClientServer_Wcf_CustomAuth.Service">
+		<xsl:with-param name="OldToolsVersion" select="$OldToolsVersion"/>
+		<xsl:with-param name="ToolsVersion" select="$ToolsVersion"/>
+		<xsl:with-param name="DevExpressVersion" select="$DEVExpressVersion"/>
+		<xsl:with-param name="DevExpressFileVersion" select="$DEVExpressFileVersion"/>
+		<xsl:with-param name="VSVersionYear" select="$VSVersionYear"/>
+		<xsl:with-param name="VSVersion" select="$VSVersion"/>
+</xsl:call-template>
+<xsl:call-template name="DXTremeClient">
+		<xsl:with-param name="OldToolsVersion" select="$OldToolsVersion"/>
+		<xsl:with-param name="ToolsVersion" select="$ToolsVersion"/>
+		<xsl:with-param name="DevExpressVersion" select="$DEVExpressVersion"/>
+		<xsl:with-param name="DevExpressFileVersion" select="$DEVExpressFileVersion"/>
+		<xsl:with-param name="VSVersionYear" select="$VSVersionYear"/>
+		<xsl:with-param name="VSVersion" select="$VSVersion"/>
+</xsl:call-template>
+<xsl:call-template name="XafWinClient">
+		<xsl:with-param name="OldToolsVersion" select="$OldToolsVersion"/>
+		<xsl:with-param name="ToolsVersion" select="$ToolsVersion"/>
+		<xsl:with-param name="DevExpressVersion" select="$DEVExpressVersion"/>
+		<xsl:with-param name="DevExpressFileVersion" select="$DEVExpressFileVersion"/>
+		<xsl:with-param name="VSVersionYear" select="$VSVersionYear"/>
+		<xsl:with-param name="VSVersion" select="$VSVersion"/>
+</xsl:call-template>
 </xsl:template>
 
 </xsl:stylesheet>
