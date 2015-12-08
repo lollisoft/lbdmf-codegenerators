@@ -3,8 +3,8 @@
 
 [Setup]
 AppName=Kickstarter HTML5 Generator Compilation
-AppVerName=Kickstarter HTML5 Generator Compilation 1.1.1
-OutputBaseFilename=Kickstarter-HTML5-Generator-Compilation-1.1.1
+AppVerName=Kickstarter HTML5 Generator Compilation 1.2.0
+OutputBaseFilename=Kickstarter-HTML5-Generator-Compilation-1.2.0
 AppPublisher=Lothar Behrens
 AppPublisherURL=http://www.lollisoft.de
 AppSupportURL=http://www.lollisoft.de/Kickstarter_HTML5_Generator_Compilation.html
