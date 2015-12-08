@@ -65,7 +65,7 @@ namespace BusinessObjectsLibrary {
                 return __<xsl:value-of select="$FieldName"/>;
             }
             set {
-                SetPropertyValue("<xsl:value-of select="$FieldName"/>", ref __<xsl:value-of select="$FieldName"/>, value);
+                SetPropertyValue("_<xsl:value-of select="$FieldName"/>", ref __<xsl:value-of select="$FieldName"/>, value);
             }
         }
 </xsl:for-each>

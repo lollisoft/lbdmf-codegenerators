@@ -35,6 +35,7 @@ lbDMF - Distributed Multiplatform Framework
 <xsl:import href="CustomAuthenticationService.csproj.xsl"/>
 <xsl:import href="CustomAuthenticationDataService.svc.cs.xsl"/>
 <xsl:import href="CustomAuthenticationServiceHelper.cs.xsl"/>
+<xsl:import href="ASPRequestValueManager.cs.xsl"/>
 
 
 <xsl:output method="text" indent="no"/>
@@ -96,6 +97,13 @@ InternalDBName <xsl:value-of select="$InternalDBName"/>
 
 <exsl:document href="Kickstarter.HTML5.Application/Services/CustomAuthenticationService/CustomAuthenticationDataService.svc.cs" method="text">
 <xsl:call-template name="CustomAuthenticationDataService.svc.cs">
+		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
+		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
+</xsl:call-template>
+</exsl:document>
+
+<exsl:document href="Kickstarter.HTML5.Application/Services/CustomAuthenticationService/ASPRequestValueManager.cs" method="text">
+<xsl:call-template name="ASPRequestValueManager.cs">
 		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
 		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
 </xsl:call-template>

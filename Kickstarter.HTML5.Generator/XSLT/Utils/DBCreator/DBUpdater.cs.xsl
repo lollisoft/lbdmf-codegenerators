@@ -106,7 +106,7 @@ namespace DBCreator {
         public void Add<xsl:value-of select="$FormularName"/>(<xsl:for-each select="//lbDMF/formularfields/formular[@formularid=$FormularID]">
 		<xsl:variable name="FieldName" select="@name"/>string _<xsl:value-of select="$FieldName"/>
 		<xsl:if test="position()!=last()">, </xsl:if></xsl:for-each>) {
-            string criteria = string.Format("<xsl:for-each select="//lbDMF/formularfields/formular[@formularid=$FormularID]"><xsl:variable name="FieldName" select="@name"/>
+            string criteria = string.Format("<xsl:for-each select="//lbDMF/formularfields/formular[@formularid=$FormularID]">_<xsl:variable name="FieldName" select="@name"/>
 			<xsl:value-of select="$FieldName"/> == '{<xsl:value-of select="position()-1"/>}'<xsl:if test="position()!=last()"> &amp;&amp; </xsl:if></xsl:for-each>", <xsl:for-each select="//lbDMF/formularfields/formular[@formularid=$FormularID]"><xsl:variable name="FieldName" select="@name"/>_<xsl:value-of select="$FieldName"/><xsl:if test="position()!=last()">, </xsl:if></xsl:for-each>);
             <xsl:value-of select="$FormularName"/> newUser<xsl:value-of select="$FormularName"/> = objectSpace.FindObject&lt;<xsl:value-of select="$FormularName"/>&gt;(CriteriaOperator.Parse(criteria));
             if(newUser<xsl:value-of select="$FormularName"/> == null) {

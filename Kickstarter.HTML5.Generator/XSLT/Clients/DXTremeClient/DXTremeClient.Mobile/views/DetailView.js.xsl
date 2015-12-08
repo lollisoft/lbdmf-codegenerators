@@ -122,7 +122,7 @@ DXTremeClient.<xsl:value-of select="$FormularName"/>Details = function (params) 
                 contactDetails.canEdit(contactDetails.CanEdit);
 
                 //CanReadMembers
-                var mambers = new Array(<xsl:for-each select="//lbDMF/formularfields/formular[@formularid=$FormularID]"><xsl:variable name="FieldName" select="@name"/>"<xsl:value-of select="$FieldName"/>"<xsl:if test="position()!=last()">, </xsl:if></xsl:for-each>);
+                var mambers = new Array(<xsl:for-each select="//lbDMF/formularfields/formular[@formularid=$FormularID]"><xsl:variable name="FieldName" select="@name"/>"_<xsl:value-of select="$FieldName"/>"<xsl:if test="position()!=last()">, </xsl:if></xsl:for-each>);
                 var oids = new Array(contactDetails.<xsl:value-of select="$FormularName"/>.oid());
                 DXTremeClient.DataManipulationRight.CanReadMembers(contactDetails.<xsl:value-of select="$FormularName"/>.ObjectType, mambers, oids, contactDetails.loadData);
             });

@@ -57,7 +57,10 @@ lbDMF - Distributed Multiplatform Framework
     var currentPreferenceId = function (preferenceId) {
         //DXTremeClient.app.navigate("");
         //DXTremeClient.app.navigate("WebPreferenceDetails/ab56b15a-ebe6-45c3-8f87-36fbff85000a");// + userId);
-        DXTremeClient.app.navigate("WebPreferenceDetails/" + preferenceId);
+        
+		//TODO: Here the main menu navigation should be hooked in.
+		//DXTremeClient.app.navigate("WebPreferenceDetails/" + preferenceId);
+        DXTremeClient.app.navigate("Benutzer");
     };
     return viewModel;
 };

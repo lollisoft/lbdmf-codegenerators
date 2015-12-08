@@ -40,8 +40,8 @@ DXTremeClient.<xsl:value-of select="$FormularName"/> = function (params) {
         dataSource: dataSource,
         dataSource: {
             store: DXTremeClient.db.<xsl:value-of select="$FormularName"/>,
-            sort: [{ field: "<xsl:for-each select="//lbDMF/formularfields/formular[@formularid=$FormularID]"><xsl:variable name="FieldName" select="@name"/><xsl:if test="position()=1"><xsl:value-of select="$FieldName"/></xsl:if></xsl:for-each>", desc: false }],
-            select: ["oid", <xsl:for-each select="//lbDMF/formularfields/formular[@formularid=$FormularID]"><xsl:variable name="FieldName" select="@name"/>"<xsl:value-of select="$FieldName"/>"<xsl:if test="position()!=last()">, </xsl:if></xsl:for-each>],
+            sort: [{ field: "<xsl:for-each select="//lbDMF/formularfields/formular[@formularid=$FormularID]"><xsl:variable name="FieldName" select="@name"/><xsl:if test="position()=1">_<xsl:value-of select="$FieldName"/></xsl:if></xsl:for-each>", desc: false }],
+            select: ["oid", <xsl:for-each select="//lbDMF/formularfields/formular[@formularid=$FormularID]"><xsl:variable name="FieldName" select="@name"/>"_<xsl:value-of select="$FieldName"/>"<xsl:if test="position()!=last()">, </xsl:if></xsl:for-each>],
             map: function (item) {
                 return new DXTremeClient.<xsl:value-of select="$FormularName"/>ViewModel(item);
             }
