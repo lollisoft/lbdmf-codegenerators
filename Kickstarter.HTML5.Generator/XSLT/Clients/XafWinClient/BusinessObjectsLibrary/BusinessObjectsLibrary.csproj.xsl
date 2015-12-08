@@ -88,19 +88,19 @@ lbDMF - Distributed Multiplatform Framework
     &lt;CodeAnalysisRuleSet&gt;MinimumRecommendedRules.ruleset&lt;/CodeAnalysisRuleSet&gt;
   &lt;/PropertyGroup&gt;
   &lt;ItemGroup&gt;
-    &lt;Reference Include="DevExpress.Data.<xsl:value-of select="$DevExpressVersion"/>"&gt;
+    &lt;Reference Include="DevExpress.Data.<xsl:value-of select="$DEVExpressFileVersion"/>"&gt;
       
     &lt;/Reference&gt;
-    &lt;Reference Include="DevExpress.ExpressApp.<xsl:value-of select="$DevExpressVersion"/>"&gt;
+    &lt;Reference Include="DevExpress.ExpressApp.<xsl:value-of select="$DEVExpressFileVersion"/>"&gt;
       
     &lt;/Reference&gt;
-    &lt;Reference Include="DevExpress.Persistent.Base.<xsl:value-of select="$DevExpressVersion"/>"&gt;
+    &lt;Reference Include="DevExpress.Persistent.Base.<xsl:value-of select="$DEVExpressFileVersion"/>"&gt;
       
     &lt;/Reference&gt;
-    &lt;Reference Include="DevExpress.Persistent.BaseImpl.<xsl:value-of select="$DevExpressVersion"/>"&gt;
+    &lt;Reference Include="DevExpress.Persistent.BaseImpl.<xsl:value-of select="$DEVExpressFileVersion"/>"&gt;
       
     &lt;/Reference&gt;
-    &lt;Reference Include="DevExpress.Xpo.<xsl:value-of select="$DevExpressVersion"/>"&gt;
+    &lt;Reference Include="DevExpress.Xpo.<xsl:value-of select="$DEVExpressFileVersion"/>"&gt;
       
     &lt;/Reference&gt;
     &lt;Reference Include="System" /&gt;
