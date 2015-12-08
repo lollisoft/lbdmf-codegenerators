@@ -31,6 +31,7 @@ lbDMF - Distributed Multiplatform Framework
 -->
 <xsl:import href="exsl.xsl"/>
 
+<xsl:import href="AzureAuthenticationDemo.sln.xsl"/>
 <xsl:import href="Utils/DBCreator/generate.xsl"/>
 <xsl:import href="Services/CustomAuthenticationService/generate.xsl"/>
 <xsl:import href="Services/ClientServer_Wcf_CustomAuth.Service/generate.xsl"/>
@@ -45,6 +46,17 @@ lbDMF - Distributed Multiplatform Framework
 <xsl:variable name="VSVersion" select="'12.00'"/>
 <xsl:variable name="VSVersionYear" select="'2012'"/>
 <xsl:variable name="OldToolsVersion" select="'3.5'"/>
+
+<exsl:document href="Kickstarter.HTML5.Application/AzureAuthenticationDemo.sln" method="text">
+<xsl:call-template name="AzureAuthenticationDemo.sln">
+		<xsl:with-param name="OldToolsVersion" select="$OldToolsVersion"/>
+		<xsl:with-param name="ToolsVersion" select="$ToolsVersion"/>
+		<xsl:with-param name="DevExpressVersion" select="$DevExpressVersion"/>
+		<xsl:with-param name="DevExpressFileVersion" select="$DevExpressFileVersion"/>
+		<xsl:with-param name="VSVersionYear" select="$VSVersionYear"/>
+		<xsl:with-param name="VSVersion" select="$VSVersion"/>
+</xsl:call-template>
+</exsl:document>
 
 <xsl:call-template name="DBCreator">
 		<xsl:with-param name="OldToolsVersion" select="$OldToolsVersion"/>

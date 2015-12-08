@@ -99,7 +99,7 @@ InternalDBName <xsl:value-of select="$InternalDBName"/>
 		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
 </xsl:call-template>
 </exsl:document>
-Create ClientServer_Wcf_CustomAuth.Service.csproj
+
 <exsl:document href="Kickstarter.HTML5.Application/Services/ClientServer_Wcf_CustomAuth.Service/ClientServer_Wcf_CustomAuth.Service.csproj" method="text">
 <xsl:call-template name="ClientServer_Wcf_CustomAuth.Service.csproj">
 		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
@@ -110,7 +110,7 @@ Create ClientServer_Wcf_CustomAuth.Service.csproj
 		<xsl:with-param name="ToolsVersion" select="$ToolsVersion"/>
 </xsl:call-template>
 </exsl:document>
-Done
+
 </xsl:template>
 
 <!-- here is the template that does the replacement -->
