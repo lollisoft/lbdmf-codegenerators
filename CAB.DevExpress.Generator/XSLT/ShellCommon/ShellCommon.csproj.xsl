@@ -35,6 +35,7 @@ lbDMF - Distributed Multiplatform Framework
 <xsl:param name="ApplicationID"/>
 <xsl:param name="ApplicationName"/>
 <xsl:param name="OldToolsVersion"/>
+<xsl:param name="ToolsVersion"/>
 <xsl:param name="TargetFrameworkVersion"/>
 <xsl:param name="LastPublishVersion"/>
 <xsl:param name="PublisherName"/>
@@ -43,7 +44,7 @@ lbDMF - Distributed Multiplatform Framework
 <xsl:param name="ManifestKeyFile"/>
 <xsl:param name="DevExpressFileVersion"/>
 <xsl:param name="DevExpressVersion"/><xsl:param name="USE_XPO"/><xsl:param name="DB_ENGINE"/>&lt;?xml version="1.0" encoding="utf-8"?&gt;
-&lt;Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003"&gt;
+&lt;Project ToolsVersion="<xsl:value-of select="$ToolsVersion"/>" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003"&gt;
   &lt;Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" /&gt;
   &lt;PropertyGroup&gt;
     &lt;Configuration Condition=" '$(Configuration)' == '' "&gt;Debug&lt;/Configuration&gt;

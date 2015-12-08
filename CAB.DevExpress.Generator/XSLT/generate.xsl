@@ -318,6 +318,7 @@ Here I also use the pattern name to not be platform specific.
 <xsl:variable name="DB_ENGINE" select="'sqlite'"/>
 
 <!-- OldToolsVersion for .Net framework selection (probably) -->
+<xsl:variable name="ToolsVersion" select="'4.0'"/>
 <xsl:variable name="OldToolsVersion" select="'3.5'"/>
 <!-- TargetFrameworkVersion for .Net framework selection -->
 <xsl:variable name="TargetFrameworkVersion" select="'v4.0'"/>
@@ -514,6 +515,7 @@ DataStoreBaseAddress <xsl:value-of select="$DataStoreBaseAddress"/>
 		<xsl:with-param name="USE_XPO" select="$USE_XPO"/>
 		<xsl:with-param name="DB_ENGINE" select="$DB_ENGINE"/>
 		<xsl:with-param name="OldToolsVersion" select="$OldToolsVersion"/>
+		<xsl:with-param name="ToolsVersion" select="$ToolsVersion"/>
 		<xsl:with-param name="TargetFrameworkVersion" select="$TargetFrameworkVersion"/>
 <!--		
 		<xsl:with-param name="ManifestCertificateThumbprint" select="'0D4A18AAD6A25A56FCBC827CA4EF0AC22CDDE109'"/>
@@ -632,6 +634,7 @@ DataStoreBaseAddress <xsl:value-of select="$DataStoreBaseAddress"/>
 		<xsl:with-param name="USE_XPO" select="$USE_XPO"/>
 		<xsl:with-param name="DB_ENGINE" select="$DB_ENGINE"/>
 		<xsl:with-param name="OldToolsVersion" select="$OldToolsVersion"/>
+		<xsl:with-param name="ToolsVersion" select="$ToolsVersion"/>
 		<xsl:with-param name="TargetFrameworkVersion" select="$TargetFrameworkVersion"/>
 
 		<xsl:with-param name="ManifestCertificateThumbprint" select="'0D4A18AAD6A25A56FCBC827CA4EF0AC22CDDE109'"/>
@@ -828,6 +831,7 @@ DataStoreBaseAddress <xsl:value-of select="$DataStoreBaseAddress"/>
 		<xsl:with-param name="DevExpressFileVersion" select="$DEVExpressFileVersion"/>
 		<xsl:with-param name="USE_XPO" select="$USE_XPO"/>
 		<xsl:with-param name="OldToolsVersion" select="$OldToolsVersion"/>
+		<xsl:with-param name="ToolsVersion" select="$ToolsVersion"/>
 		<xsl:with-param name="TargetFrameworkVersion" select="$TargetFrameworkVersion"/>
 </xsl:call-template>
 </exsl:document>
@@ -958,6 +962,7 @@ DataStoreBaseAddress <xsl:value-of select="$DataStoreBaseAddress"/>
 		<xsl:with-param name="DevExpressFileVersion" select="$DEVExpressFileVersion"/>
 		<xsl:with-param name="USE_XPO" select="$USE_XPO"/>
 		<xsl:with-param name="OldToolsVersion" select="$OldToolsVersion"/>
+		<xsl:with-param name="ToolsVersion" select="$ToolsVersion"/>
 		<xsl:with-param name="TargetFrameworkVersion" select="$TargetFrameworkVersion"/>
 </xsl:call-template>
 </exsl:document>
@@ -986,6 +991,7 @@ DataStoreBaseAddress <xsl:value-of select="$DataStoreBaseAddress"/>
 		<xsl:with-param name="USE_XPO" select="$USE_XPO"/>
 		<xsl:with-param name="DB_ENGINE" select="$DB_ENGINE"/>
 		<xsl:with-param name="OldToolsVersion" select="$OldToolsVersion"/>
+		<xsl:with-param name="ToolsVersion" select="$ToolsVersion"/>
 		<xsl:with-param name="TargetFrameworkVersion" select="$TargetFrameworkVersion"/>
 </xsl:call-template>
 </exsl:document>
