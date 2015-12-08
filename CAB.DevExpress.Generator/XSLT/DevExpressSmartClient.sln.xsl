@@ -32,8 +32,11 @@ lbDMF - Distributed Multiplatform Framework
 <xsl:import href="exsl.xsl"/>
 
 <xsl:template name="DevExpressSmartClient.sln">
-<xsl:param name="ApplicationID"/><xsl:param name="ApplicationName"/>Microsoft Visual Studio Solution File, Format Version 10.00
-# Visual Studio 2008
+<xsl:param name="VSVersion"/>
+<xsl:param name="VSVersionYear"/>
+<xsl:param name="ApplicationID"/>
+<xsl:param name="ApplicationName"/>Microsoft Visual Studio Solution File, Format Version <xsl:value-of select="$VSVersion"/>
+# Visual Studio <xsl:value-of select="$VSVersionYear"/>
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Shell", "Shell\Shell.csproj", "{62B89443-7C08-4753-9C43-F53DABF7549D}"
 	ProjectSection(ProjectDependencies) = postProject
 		{5461523C-4DCE-4672-BC72-7F0C99501F43} = {5461523C-4DCE-4672-BC72-7F0C99501F43}
