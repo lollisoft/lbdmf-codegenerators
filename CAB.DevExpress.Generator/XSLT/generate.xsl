@@ -319,6 +319,8 @@ Here I also use the pattern name to not be platform specific.
 
 <!-- OldToolsVersion for .Net framework selection (probably) -->
 <xsl:variable name="ToolsVersion" select="'4.0'"/>
+<xsl:variable name="VSVersion" select="'12.00'"/>
+<xsl:variable name="VSVersionYear" select="'2012'"/>
 <xsl:variable name="OldToolsVersion" select="'3.5'"/>
 <!-- TargetFrameworkVersion for .Net framework selection -->
 <xsl:variable name="TargetFrameworkVersion" select="'v4.0'"/>
@@ -467,6 +469,8 @@ DataStoreBaseAddress <xsl:value-of select="$DataStoreBaseAddress"/>
 		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
 		<xsl:with-param name="DataStoreBaseAddress" select="$DataStoreBaseAddress"/>
 		<xsl:with-param name="StsBaseAddress" select="$StsBaseAddress"/>
+		<xsl:with-param name="VSVersionYear" select="$VSVersionYear"/>
+		<xsl:with-param name="VSVersion" select="$VSVersion"/>
 </xsl:call-template>
 </exsl:document>
 
@@ -482,6 +486,8 @@ DataStoreBaseAddress <xsl:value-of select="$DataStoreBaseAddress"/>
 <xsl:call-template name="DevExpressSmartClient.sln">
 		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
 		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
+		<xsl:with-param name="VSVersionYear" select="$VSVersionYear"/>
+		<xsl:with-param name="VSVersion" select="$VSVersion"/>
 </xsl:call-template>
 </exsl:document>
 

@@ -32,8 +32,11 @@
 <xsl:import href="exsl.xsl"/>
 
 <xsl:template name="StsService.sln">
-<xsl:param name="ApplicationID"/><xsl:param name="ApplicationName"/>Microsoft Visual Studio Solution File, Format Version 12.00
-# Visual Studio 2012
+<xsl:param name="VSVersion"/>
+<xsl:param name="VSVersionYear"/>
+<xsl:param name="ApplicationID"/>
+<xsl:param name="ApplicationName"/>Microsoft Visual Studio Solution File, Format Version <xsl:value-of select="$VSVersion"/>
+# Visual Studio <xsl:value-of select="$VSVersionYear"/>
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "StsServiceHost", "StsServiceHost\StsServiceHost.csproj", "{8EA71020-7770-441D-A1DF-37926892E7D8}"
 	ProjectSection(ProjectDependencies) = postProject
 		{08B88B05-85CF-407E-9C70-DE8BDDFDF4E8} = {08B88B05-85CF-407E-9C70-DE8BDDFDF4E8}
