@@ -1,70 +1,90 @@
 (function($, DX, undefined) {
-    var translator = DX.translator,
-        fx = DX.fx,
-        VIEW_OFFSET = 40,
-        NAVIGATION_MAX_WIDTH = 300,
-        NAVIGATION_TOGGLE_DURATION = 400;
     DX.framework.html.SlideOutController = DX.framework.html.DefaultLayoutController.inherit({
-        _getLayoutTemplateName: function() {
-            return "slideout"
-        },
-        _createNavigation: function(navigationCommands) {
-            var self = this;
-            this.callBase(navigationCommands);
-            this.$slideOut = $("<div/>").appendTo(this._$hiddenBag).dxSlideOut({menuItemTemplate: $("#slideOutMenuItemTemplate")}).dxCommandContainer({id: 'global-navigation'});
-            this.slideOut = this.$slideOut.dxSlideOut("instance");
-            var container = this.$slideOut.dxCommandContainer("instance");
-            this._commandManager._arrangeCommandsToContainers(navigationCommands, [container]);
-            this.$slideOut.find(".dx-slideout-item-container").append(this._$mainLayout)
-        },
-        _getRootElement: function() {
-            return this.$slideOut
+        ctor: function(options) {
+            options = options || {};
+            options.name = options.name || "slideout";
+            this.swipeEnabled = options.swipeEnabled === undefined ? true : options.swipeEnabled;
+            this.callBase(options)
         },
         init: function(options) {
             this.callBase(options);
             this._navigationManager = options.navigationManager;
-            this._navigatingHandler = $.proxy(this._onNavigating, this)
+            this._navigationCanceledHandler = $.proxy(this._onNavigatingCanceled, this)
         },
         activate: function() {
-            this.callBase.apply(this, arguments);
-            this._navigationManager.navigating.add(this._navigatingHandler)
+            var result = this.callBase.apply(this, arguments);
+            this._navigationManager.on("navigationCanceled", this._navigationCanceledHandler);
+            return result
         },
         deactivate: function() {
-            this.callBase.apply(this, arguments);
-            this._navigationManager.navigating.remove(this._navigatingHandler)
+            this._navigationManager.off("navigationCanceled", this._navigationCanceledHandler);
+            return this.callBase.apply(this, arguments)
         },
-        _onNavigating: function(args) {
-            var self = this;
+        _onNavigatingCanceled: function(args) {
+            if (this.slideOut.option("menuVisible") && args.cancelReason !== "redirect")
+                this._toggleNavigation()
+        },
+        _createNavigationWidget: function() {
+            this.$slideOut = $("<div data-bind='dxSlideOut: {  menuItemTemplate: $(\"#slideOutMenuItemTemplate\"), contentTemplate: \" \" }'></div>").dxCommandContainer({id: 'global-navigation'});
+            this._applyTemplate(this.$slideOut, this._layoutModel);
+            this.callBase();
+            this.slideOut = this.$slideOut.dxSlideOut("instance");
+            this.slideOut.option("swipeEnabled", this.swipeEnabled);
+            this.$slideOut.find(".dx-slideout-item-container").append(this._$mainLayout);
+            return this.$slideOut
+        },
+        _renderNavigationImpl: function(navigationCommands) {
+            var container = this.$slideOut.dxCommandContainer("instance");
+            this._commandManager.renderCommandsToContainers(navigationCommands, [container])
+        },
+        element: function() {
+            return this.$slideOut
+        },
+        _showViewImpl: function(viewInfo, direction, previousViewTemplateId) {
+            this._fxOffSaved = DX.fx.off;
             if (this.slideOut.option("menuVisible"))
-                args.navigateWhen.push(this._toggleNavigation().done(function() {
-                    self._disableTransitions = true
-                }))
+                DX.fx.off = true;
+            return this.callBase.apply(this, arguments)
+        },
+        _getReadyForRenderDeferredItems: function(viewInfo) {
+            var result = this.callBase(viewInfo);
+            DX.fx.off = this._fxOffSaved;
+            if (this.slideOut.option("menuVisible"))
+                result = $.when(this._toggleNavigation(), result);
+            return result
         },
         _onViewShown: function(viewInfo) {
-            this._disableTransitions = false
+            this._refreshVisibility()
         },
-        _isPlaceholderEmpty: function(viewInfo) {
-            var $markup = viewInfo.renderResult.$markup;
-            var toolbar = $markup.find(".layout-toolbar").data("dxToolbar");
-            var items = toolbar.option("items");
-            var backCommands = $.grep(items, function(item) {
-                    return (item.behavior === "back" || item.id === "back") && item.visible === true
-                });
-            return !backCommands.length
+        _refreshVisibility: function() {
+            if (DX.devices.real().platform === "android") {
+                this.$slideOut.css("backface-visibility", "hidden");
+                this.$slideOut.css("backface-visibility");
+                this.$slideOut.css("backface-visibility", "visible")
+            }
+        },
+        _viewHasBackCommands: function(viewInfo) {
+            var hasBackCommands = false;
+            $.each(viewInfo.commands, function(index, command) {
+                if ((command.option("behavior") === "back" || command.option("id") === "back") && command.option("visible")) {
+                    hasBackCommands = true;
+                    return false
+                }
+            });
+            return hasBackCommands
         },
         _onRenderComplete: function(viewInfo) {
-            var self = this;
-            self._initNavigation(viewInfo.renderResult.$markup);
-            if (self._isPlaceholderEmpty(viewInfo))
-                self._initNavigationButton(viewInfo.renderResult.$markup);
+            var that = this;
+            if (!that._viewHasBackCommands(viewInfo))
+                that._initNavigationButton(viewInfo.renderResult.$markup);
             var $content = viewInfo.renderResult.$markup.find(".layout-content"),
                 $appbar = viewInfo.renderResult.$markup.find(".layout-toolbar-bottom"),
                 appbar = $appbar.data("dxToolbar");
             if (appbar) {
-                self._refreshAppbarVisibility(appbar, $content);
-                appbar.optionChanged.add(function(name, value) {
-                    if (name === "items")
-                        self._refreshAppbarVisibility(appbar, $content)
+                that._refreshAppbarVisibility(appbar, $content);
+                appbar.on("optionChanged", function(args) {
+                    if (args.name === "items")
+                        that._refreshAppbarVisibility(appbar, $content)
                 })
             }
         },
@@ -80,53 +100,38 @@
             appbar.option("visible", isAppbarNotEmpty)
         },
         _initNavigationButton: function($markup) {
-            var self = this,
+            var that = this,
                 $toolbar = $markup.find(".layout-toolbar"),
                 toolbar = $toolbar.data("dxToolbar");
-            var showNavButton = function($markup, $navButtonItem) {
-                    $navButtonItem = $navButtonItem || $toolbar.find(".nav-button-item");
-                    $navButtonItem.show();
-                    $navButtonItem.find(".nav-button").data("dxButton").option("clickAction", $.proxy(self._toggleNavigation, self, $markup))
+            var initNavButton = function() {
+                    toolbar.option("items[0].visible", true);
+                    $toolbar.find(".nav-button").data("dxButton").option("onClick", $.proxy(that._toggleNavigation, that, $markup))
                 };
-            showNavButton($markup);
-            toolbar.option("itemRenderedAction", function(e) {
-                var data = e.itemData,
-                    $element = e.itemElement;
-                if (data.template === "nav-button")
-                    $.proxy(showNavButton, self, $markup)()
+            initNavButton();
+            toolbar.on("contentReady", function(args) {
+                initNavButton()
             })
-        },
-        _initNavigation: function($markup) {
-            this._isNavigationVisible = false
         },
         _toggleNavigation: function($markup) {
             return this.slideOut.toggleMenuVisibility()
         }
     });
-    DX.framework.html.layoutControllers.push({
-        navigationType: "slideout",
+    var layoutSets = DX.framework.html.layoutSets;
+    layoutSets["slideout"] = layoutSets["slideout"] || [];
+    layoutSets["slideout"].push({
         platform: "ios",
         controller: new DX.framework.html.SlideOutController
     });
-    DX.framework.html.layoutControllers.push({
-        navigationType: "slideout",
+    layoutSets["slideout"].push({
         platform: "android",
         controller: new DX.framework.html.SlideOutController
     });
-    DX.framework.html.layoutControllers.push({
-        navigationType: "slideout",
-        platform: "tizen",
-        controller: new DX.framework.html.SlideOutController
-    });
-    DX.framework.html.layoutControllers.push({
-        navigationType: "slideout",
-        platform: "win8",
-        phone: true,
-        controller: new DX.framework.html.SlideOutController
-    });
-    DX.framework.html.layoutControllers.push({
-        navigationType: "slideout",
+    layoutSets["slideout"].push({
         platform: "generic",
+        controller: new DX.framework.html.SlideOutController
+    });
+    layoutSets["slideout"].push({
+        platform: "win",
         controller: new DX.framework.html.SlideOutController
     })
 })(jQuery, DevExpress);

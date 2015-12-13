@@ -1,11 +1,11 @@
 
 <div data-options="dxView : { name: 'Contact', title: 'Contacts', targetFrame: 'navigation' } " >
-    <!--<div data-bind="dxCommand: { action: '#ContactEdit', id: 'create', title: 'Add', icon: 'plus' }"></div>-->
+    <!--<div data-bind="dxCommand: { onExecute: '#ContactEdit', id: 'create', title: 'Add', icon: 'plus' }"></div>-->
     <div data-options="dxContent : { targetPlaceholder: 'myheader' } " >
         <div data-bind="dxToolbar: { items: [
                 { align: 'center', text: 'Contacts' },
-                { align: 'right', widget: 'button', options: { title: 'Add', icon: 'plus', clickAction: '#ContactEdit' } },
-                { align: 'left', widget: 'button', options: { text: 'Log Off', clickAction: handleLogOffClick } }
+                { align: 'right', widget: 'button', options: { title: 'Add', icon: 'plus', onClick: '#ContactEdit' } },
+                { align: 'left', widget: 'button', options: { text: 'Log Off', onClick: handleLogOffClick } }
             ] }">
         </div>
     </div>

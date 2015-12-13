@@ -8,6 +8,7 @@
     <ApplicationPage>app.html</ApplicationPage>
     <Name>Shared</Name>
     <RootNamespace>Shared</RootNamespace>
+    <UpgradeNotifyShown>15.2.4</UpgradeNotifyShown>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)' == 'Debug' ">
     <DebugSymbols>true</DebugSymbols>
@@ -27,8 +28,8 @@
     </Content>
     <Content Include="images\logo.png" />
     <Content Include="js\globalize.js" />
-    <Content Include="js\jquery-1.10.2.min.js" />
-    <Content Include="js\knockout-3.0.0.js" />
+    <Content Include="js\jquery-1.11.3.min.js" />
+    <Content Include="js\knockout-3.4.0.js" />
     <Content Include="views\about.html" />
   </ItemGroup>
   <ItemGroup>

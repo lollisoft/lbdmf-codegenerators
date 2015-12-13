@@ -7,10 +7,12 @@ using System.Web;
 namespace ODataDemoServiceBase {
     public class ASPRequestValueManager<ValueType> : IValueManager<ValueType> {
         private string requestEntryName;
-        public ASPRequestValueManager() {
+        public ASPRequestValueManager()
+        {
             requestEntryName = Guid.NewGuid().ToString();
         }
-        public ValueType Value {
+        public ValueType Value
+        {
             get {
                 if(CanManageValue)
                     return (ValueType)HttpContext.Current.Items[requestEntryName];

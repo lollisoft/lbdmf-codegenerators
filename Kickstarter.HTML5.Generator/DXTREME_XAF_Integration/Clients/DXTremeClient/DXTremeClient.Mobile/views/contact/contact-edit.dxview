@@ -1,12 +1,12 @@
 <div data-options="dxView : { name: 'ContactEdit', title: 'Contact' } " >
-    <!--<div data-bind="dxCommand: { action: handleSave, id: 'save', title: 'Save', icon: 'save' } "></div>
-    <div data-bind="dxCommand: { action: '#_back', id: 'cancel', behavior: 'back', title: 'Cancel', icon: 'close' }"></div>-->
+    <!--<div data-bind="dxCommand: { onExecute: handleSave, id: 'save', title: 'Save', icon: 'save' } "></div>
+    <div data-bind="dxCommand: { onExecute: '#_back', id: 'cancel', behavior: 'back', title: 'Cancel', icon: 'close' }"></div>-->
         <div data-options="dxContent : { targetPlaceholder: 'myheader' } " >
         <div data-bind="dxToolbar: { 
             items: [
                     { align: 'center', text: 'Contact' },
-                    { align: 'right', widget: 'button', options: { text: 'Save', clickAction: handleSave, icon: 'save' } },
-                    { align: 'left', widget: 'button', options: { text: 'Cancel', clickAction: '#_back', icon: 'close' } } 
+                    { align: 'right', widget: 'button', options: { text: 'Save', onClick: handleSave, icon: 'save' } },
+                    { align: 'left', widget: 'button', options: { text: 'Cancel', onClick: '#_back', icon: 'close' } } 
                 ]
             }">
         </div>
@@ -28,7 +28,7 @@
                 </div>
                 <div id="overlay" data-bind="dxOverlay: { }">
                     <div data-bind="text: ErrorMessage"></div>
-                    <div id="hideButton" data-bind="dxButton: { text: 'Close', clickAction: hideOverlay }"></div>
+                    <div id="hideButton" data-bind="dxButton: { text: 'Close', onClick: hideOverlay }"></div>
                 </div>
             </div>
             <br>
