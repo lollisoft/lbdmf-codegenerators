@@ -62,22 +62,24 @@ window.DXTremeClient = $.extend(true, window.DXTremeClient, {
 		<xsl:with-param name="substringOut" select="''"/>
 	</xsl:call-template>
 </xsl:variable>
+<!--
       //{
       //  "title": "<xsl:value-of select="$FormularName"/>",
       //  "action": "#<xsl:value-of select="$FormularName"/>",
       //  "icon": "<xsl:value-of select="$FormularName"/>"
       //},
+-->
 </xsl:for-each>
       {
         "title": "About",
         "action": "#About",
         "icon": "info"
-      }//,
+      }<!--//,
       //{
       //  "title": "LogOn",
       //  "action": "#LogOn",
       //  "icon": "logon"
-      //}
+      //}-->
     ]
   }
 });
