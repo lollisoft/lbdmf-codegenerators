@@ -38,8 +38,8 @@ lbDMF - Distributed Multiplatform Framework
     &lt;div data-options="dxContent : { targetPlaceholder: 'myheader' } " &gt;
         &lt;div data-bind="dxToolbar: { items: [
                 { align: 'center', text: '<xsl:value-of select="$FormularName"/>' },
-                { align: 'right', widget: 'button', options: { title: 'Add', icon: 'plus', clickAction: '#<xsl:value-of select="$FormularName"/>Edit' } },
-                { align: 'left', widget: 'button', options: { text: 'Log Off', clickAction: handleLogOffClick } }
+                { align: 'right', widget: 'button', options: { title: 'Add', icon: 'plus', onClick: '#<xsl:value-of select="$FormularName"/>Edit' } },
+                { align: 'left', widget: 'button', options: { text: 'Log Off', onClick: handleLogOffClick } }
             ] }"&gt;
         &lt;/div&gt;
     &lt;/div&gt;

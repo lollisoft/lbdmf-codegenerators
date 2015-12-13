@@ -39,8 +39,8 @@ lbDMF - Distributed Multiplatform Framework
         &lt;div data-bind="dxToolbar: {
     items: [
             { align: 'center', text: '<xsl:value-of select="$FormularName"/>' },
-            { align: 'right', widget: 'button', options: { text: 'Save', clickAction: handleSave, icon: 'save' } },
-            { align: 'left', widget: 'button', options: { text: 'Cancel', clickAction: '#_back', icon: 'close' } }
+            { align: 'right', widget: 'button', options: { text: 'Save', onClick: handleSave, icon: 'save' } },
+            { align: 'left', widget: 'button', options: { text: 'Cancel', onClick: '#_back', icon: 'close' } }
     ]
 }"&gt;
         &lt;/div&gt;
@@ -58,7 +58,7 @@ lbDMF - Distributed Multiplatform Framework
 </xsl:for-each>
                 &lt;div id="overlay" data-bind="dxOverlay: {}"&gt;
                     &lt;div data-bind="text: ErrorMessage"&gt;&lt;/div&gt;
-                    &lt;div id="hideButton" data-bind="dxButton: { text: 'Close', clickAction: hideOverlay }"&gt;&lt;/div&gt;
+                    &lt;div id="hideButton" data-bind="dxButton: { text: 'Close', onClick: hideOverlay }"&gt;&lt;/div&gt;
                 &lt;/div&gt;
             &lt;/div&gt;
             &lt;br&gt;
@@ -66,8 +66,8 @@ lbDMF - Distributed Multiplatform Framework
         &lt;/div&gt;
         &lt;div id="saveSuccessful" data-bind="dxPopup: { width: 270, height: 150, title: 'Data saved' }"&gt;
             &lt;div class="msg"&gt;The changes jou have made, are successfully saved&lt;/div&gt;
-            &lt;div class="msg-button-left" data-bind="dxButton: { text: 'Ok', clickAction: handleSaveSuccessful }"&gt;&lt;/div&gt;
-            &lt;div class="msg-button-right" data-bind="dxButton: { text: 'Do not notify', clickAction: doNotNotify }"&gt;&lt;/div&gt;
+            &lt;div class="msg-button-left" data-bind="dxButton: { text: 'Ok', onClick: handleSaveSuccessful }"&gt;&lt;/div&gt;
+            &lt;div class="msg-button-right" data-bind="dxButton: { text: 'Do not notify', onClick: doNotNotify }"&gt;&lt;/div&gt;
         &lt;/div&gt;
     &lt;/div&gt;
 &lt;/div&gt;

@@ -57,11 +57,11 @@ lbDMF - Distributed Multiplatform Framework
 -->
 			</xsl:for-each>
 <xsl:if test="$Stereotype='preferencepage'">
-                &lt;div id="Div1" data-bind="dxButton: { text: 'Recent orders', clickAction: showRecentOrdersPopup }"&gt;&lt;/div&gt;
+                &lt;div id="Div1" data-bind="dxButton: { text: 'Recent orders', onClick: showRecentOrdersPopup }"&gt;&lt;/div&gt;
 </xsl:if>
                 &lt;div id="overlay" data-bind="dxOverlay: { }"&gt;
                     &lt;div data-bind="text: ErrorMessage"&gt;&lt;/div&gt;
-                    &lt;div id="hideButton" data-bind="dxButton: { text: 'Close', clickAction: hideOverlay }"&gt;&lt;/div&gt;
+                    &lt;div id="hideButton" data-bind="dxButton: { text: 'Close', onClick: hideOverlay }"&gt;&lt;/div&gt;
                 &lt;/div&gt;
 			&lt;/div&gt;
 <!--			
@@ -83,13 +83,13 @@ lbDMF - Distributed Multiplatform Framework
                 &lt;/div&gt;
                 &lt;/div&gt;
             &lt;/div&gt;
-            &lt;div data-bind="dxButton: { text: 'Close', clickAction: hideRecentOrdersPopup }"&gt;&lt;/div&gt;
+            &lt;div data-bind="dxButton: { text: 'Close', onClick: hideRecentOrdersPopup }"&gt;&lt;/div&gt;
         &lt;/div&gt;
 </xsl:if>
         &lt;div id="deleteConfirmation" data-bind="dxPopup: { width: 270, height: 150, title: 'Delete item' }"&gt;
             &lt;div class="msg"&gt;Are you sure you want to delete this item?&lt;/div&gt;
-            &lt;div class="msg-button-right" data-bind="dxButton: { text: 'Yes', clickAction: handleConfirmDelete  }"&gt;&lt;/div&gt;
-            &lt;div class="msg-button-left" data-bind="dxButton: { text: 'No', clickAction: handleCancelDelete }"&gt;&lt;/div&gt;
+            &lt;div class="msg-button-right" data-bind="dxButton: { text: 'Yes', onClick: handleConfirmDelete  }"&gt;&lt;/div&gt;
+            &lt;div class="msg-button-left" data-bind="dxButton: { text: 'No', onClick: handleCancelDelete }"&gt;&lt;/div&gt;
         &lt;/div&gt;
     &lt;/div&gt;
 &lt;/div&gt;
