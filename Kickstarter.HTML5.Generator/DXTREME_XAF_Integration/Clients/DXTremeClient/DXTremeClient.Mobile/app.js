@@ -2,7 +2,9 @@
 $(function() {
     
     DXTremeClient.app = new DevExpress.framework.html.HtmlApplication({
-        ns: DXTremeClient,
+        // Prior to version 15.1.3: https://www.devexpress.com/Support/WhatsNew/DevExtreme/files/15.1.3.bc.xml
+		// ns: DXTremeClient,
+		namespace: DXTremeClient,
         viewPortNode: document.getElementById("viewPort"),
         defaultLayout: DXTremeClient.config.defaultLayout,
         navigation: DXTremeClient.config.navigation
