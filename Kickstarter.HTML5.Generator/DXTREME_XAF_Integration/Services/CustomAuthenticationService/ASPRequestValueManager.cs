@@ -11,6 +11,10 @@ namespace ODataDemoServiceBase {
         {
             requestEntryName = Guid.NewGuid().ToString();
         }
+        public ASPRequestValueManager(string key)
+        {
+            requestEntryName = Guid.NewGuid().ToString();
+        }
         public ValueType Value
         {
             get {
