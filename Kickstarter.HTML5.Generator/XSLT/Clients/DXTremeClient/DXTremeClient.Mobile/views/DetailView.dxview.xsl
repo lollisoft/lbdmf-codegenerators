@@ -35,14 +35,7 @@ lbDMF - Distributed Multiplatform Framework
 <xsl:param name="ApplicationID"/><xsl:param name="ApplicationName"/><xsl:param name="FormularID"/><xsl:param name="FormularName"/><xsl:param name="Stereotype"/>
 &lt;div data-options="dxView : { name: '<xsl:value-of select="$FormularName"/>Details', title: '<xsl:value-of select="$FormularName"/>' } " &gt;
     &lt;div data-bind="dxCommand: { action: '#<xsl:value-of select="$FormularName"/>Edit/{id}', id: 'edit', title: 'Edit', icon: 'edit', visible: CanEdit }"&gt;&lt;/div&gt;
-    &lt;div data-options="dxContent : { targetPlaceholder: 'myheader' } " &gt;
-        &lt;div data-bind="dxToolbar: { items: [
-                    { align: 'center', text: '<xsl:value-of select="$FormularName"/>' },
-                    { align: 'right', widget: 'button', options: { text: 'Edit', clickAction: 'handleEditClick' } },
-                    { align: 'left', widget: 'button', options: { text: 'Back', clickAction: '#_back' } }
-                ] }"&gt;
-        &lt;/div&gt;
-    &lt;/div&gt;
+    &lt;div data-bind="dxCommand: { onExecute: handleDelete, id: 'delete', title: 'Delete', icon: 'remove', visible: CanEdit }"&gt;&lt;/div&gt;
     &lt;div  data-options="dxContent : { targetPlaceholder: 'content' } " &gt;
         &lt;div data-bind="dxScrollView: { }"&gt;
             &lt;div class="dx-fieldset"&gt;
@@ -63,14 +56,6 @@ lbDMF - Distributed Multiplatform Framework
                 &lt;/div&gt;
 -->
 			</xsl:for-each>
-                &lt;div class="dx-field" data-bind="visible: SecurityDataLoaded() &amp;&amp; (CanEdit() || !UILevelSecurity())"&gt;
-                    &lt;div class="dx-field-key"&gt;&lt;/div&gt;
-                    &lt;div class="dx-field-value" data-bind="dxButton: { title: 'Delete', icon: 'remove', type: 'danger', clickAction: handleDelete }"&gt;&lt;/div&gt;
-                &lt;/div&gt;
-                &lt;div class="dx-field" data-bind="visible: !CanEdit()"&gt;
-                    &lt;div class="dx-field-key"&gt;UI Level Security&lt;/div&gt;
-                    &lt;div class="dx-field-value" data-bind="dxSwitch: { value: UILevelSecurity }"&gt;&lt;/div&gt;
-                &lt;/div&gt;
 <xsl:if test="$Stereotype='preferencepage'">
                 &lt;div id="Div1" data-bind="dxButton: { text: 'Recent orders', clickAction: showRecentOrdersPopup }"&gt;&lt;/div&gt;
 </xsl:if>
