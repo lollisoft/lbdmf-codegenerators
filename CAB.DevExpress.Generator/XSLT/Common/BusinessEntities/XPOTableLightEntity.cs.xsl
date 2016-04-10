@@ -83,12 +83,21 @@ namespace <xsl:value-of select="$ApplicationName"/>Common.XPO
         }
 
 		<xsl:for-each select="//lbDMF/dbcolumns/column[@tablename=$TableName]">
+
+<xsl:variable name="ColumnID" select="@ID"/>
+	
+<xsl:variable name="StereoType" select="//lbDMF/dbcolumnparameter/parameter[@columnid=$ColumnID][@name='stereotype']/@value"/>
+		
+		
 <xsl:variable name="FieldName" select="@name"/>
 	<xsl:choose>
 			<xsl:when test="@typ='Bit'">
 		/// &lt;summary&gt;
 		/// <xsl:value-of select="@name"/> of <xsl:value-of select="$TableName"/>.
 		/// &lt;/summary&gt;
+<xsl:if test="$StereoType='PasswordField'">
+		// Hide a password field in the frontend.
+		[MemberDesignTimeVisibility()]</xsl:if>		
 		[Persistent("<xsl:value-of select="@name"/>")]
 		[DisplayName("<xsl:value-of select="concat(translate(substring(@name, 1, 1), 'abcdefghijklmnopqrstuvwxyz', 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'), substring(@name, 2))"/>")]
 		public bool _<xsl:value-of select="@name"/> { get; set; }
@@ -97,6 +106,9 @@ namespace <xsl:value-of select="$ApplicationName"/>Common.XPO
 		/// &lt;summary&gt;
 		/// <xsl:value-of select="@name"/> of <xsl:value-of select="$TableName"/>.
 		/// &lt;/summary&gt;
+<xsl:if test="$StereoType='PasswordField'">
+		// Hide a password field in the frontend.
+		[MemberDesignTimeVisibility()]</xsl:if>		
 		[Persistent("<xsl:value-of select="@name"/>")]
 		[DisplayName("<xsl:value-of select="concat(translate(substring(@name, 1, 1), 'abcdefghijklmnopqrstuvwxyz', 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'), substring(@name, 2))"/>")]
 		public bool _<xsl:value-of select="@name"/> { get; set; }
@@ -105,6 +117,9 @@ namespace <xsl:value-of select="$ApplicationName"/>Common.XPO
 		/// &lt;summary&gt;
 		/// <xsl:value-of select="@name"/> of <xsl:value-of select="$TableName"/>.
 		/// &lt;/summary&gt;
+<xsl:if test="$StereoType='PasswordField'">
+		// Hide a password field in the frontend.
+		[MemberDesignTimeVisibility()]</xsl:if>		
 		[Persistent("<xsl:value-of select="@name"/>")]
 		[DisplayName("<xsl:value-of select="concat(translate(substring(@name, 1, 1), 'abcdefghijklmnopqrstuvwxyz', 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'), substring(@name, 2))"/>")]
 		public bool _<xsl:value-of select="@name"/> { get; set; }
@@ -113,6 +128,9 @@ namespace <xsl:value-of select="$ApplicationName"/>Common.XPO
 		/// &lt;summary&gt;
 		/// <xsl:value-of select="@name"/> of <xsl:value-of select="$TableName"/>.
 		/// &lt;/summary&gt;
+<xsl:if test="$StereoType='PasswordField'">
+		// Hide a password field in the frontend.
+		[MemberDesignTimeVisibility()]</xsl:if>		
 		[Persistent("<xsl:value-of select="@name"/>")]
 		[DisplayName("<xsl:value-of select="concat(translate(substring(@name, 1, 1), 'abcdefghijklmnopqrstuvwxyz', 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'), substring(@name, 2))"/>")]
 		public float _<xsl:value-of select="@name"/> { get; set; }
@@ -121,6 +139,9 @@ namespace <xsl:value-of select="$ApplicationName"/>Common.XPO
 		/// &lt;summary&gt;
 		/// <xsl:value-of select="@name"/> of <xsl:value-of select="$TableName"/>.
 		/// &lt;/summary&gt;
+<xsl:if test="$StereoType='PasswordField'">
+		// Hide a password field in the frontend.
+		[MemberDesignTimeVisibility()]</xsl:if>		
 		[Persistent("<xsl:value-of select="@name"/>")]
 		[DisplayName("<xsl:value-of select="concat(translate(substring(@name, 1, 1), 'abcdefghijklmnopqrstuvwxyz', 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'), substring(@name, 2))"/>")]
 		public float _<xsl:value-of select="@name"/> { get; set; }
@@ -132,11 +153,17 @@ namespace <xsl:value-of select="$ApplicationName"/>Common.XPO
 <xsl:if test="not($PK)">
 <!-- Ignore foreign keys as they are represented by object references and not their foreign key value -->
 <xsl:if test="$Key!=$TableName">
+<xsl:if test="$StereoType='PasswordField'">
+		// Hide a password field in the frontend.
+		[MemberDesignTimeVisibility()]</xsl:if>		
 		[Persistent("<xsl:value-of select="@name"/>")]
 		[DisplayName("<xsl:value-of select="concat(translate(substring(@name, 1, 1), 'abcdefghijklmnopqrstuvwxyz', 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'), substring(@name, 2))"/>")]
 		public int _<xsl:value-of select="@name"/> { get; set; }
 </xsl:if>
 <xsl:if test="not($Key)">
+<xsl:if test="$StereoType='PasswordField'">
+		// Hide a password field in the frontend.
+		[MemberDesignTimeVisibility()]</xsl:if>		
 		[Persistent("<xsl:value-of select="@name"/>")]
 		[DisplayName("<xsl:value-of select="concat(translate(substring(@name, 1, 1), 'abcdefghijklmnopqrstuvwxyz', 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'), substring(@name, 2))"/>")]
 		public int _<xsl:value-of select="@name"/> { get; set; }
@@ -147,6 +174,9 @@ namespace <xsl:value-of select="$ApplicationName"/>Common.XPO
 		/// &lt;summary&gt;
 		/// <xsl:value-of select="@name"/> of <xsl:value-of select="$TableName"/>.
 		/// &lt;/summary&gt;
+<xsl:if test="$StereoType='PasswordField'">
+		// Hide a password field in the frontend.
+		[MemberDesignTimeVisibility()]</xsl:if>		
 		[Persistent("<xsl:value-of select="@name"/>")]
 		[DisplayName("<xsl:value-of select="concat(translate(substring(@name, 1, 1), 'abcdefghijklmnopqrstuvwxyz', 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'), substring(@name, 2))"/>")]
 		public string _<xsl:value-of select="@name"/> { get; set; }
@@ -155,6 +185,9 @@ namespace <xsl:value-of select="$ApplicationName"/>Common.XPO
 		/// &lt;summary&gt;
 		/// <xsl:value-of select="@name"/> of <xsl:value-of select="$TableName"/>.
 		/// &lt;/summary&gt;
+<xsl:if test="$StereoType='PasswordField'">
+		// Hide a password field in the frontend.
+		[MemberDesignTimeVisibility()]</xsl:if>		
 		[Persistent("<xsl:value-of select="@name"/>")]
 		[DisplayName("<xsl:value-of select="concat(translate(substring(@name, 1, 1), 'abcdefghijklmnopqrstuvwxyz', 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'), substring(@name, 2))"/>")]
 		public string _<xsl:value-of select="@name"/> { get; set; }
@@ -163,6 +196,9 @@ namespace <xsl:value-of select="$ApplicationName"/>Common.XPO
 		/// &lt;summary&gt;
 		/// <xsl:value-of select="@name"/> of <xsl:value-of select="$TableName"/>.
 		/// &lt;/summary&gt;
+<xsl:if test="$StereoType='PasswordField'">
+		// Hide a password field in the frontend.
+		[MemberDesignTimeVisibility()]</xsl:if>		
 		[Persistent("<xsl:value-of select="@name"/>")]
 		[DisplayName("<xsl:value-of select="concat(translate(substring(@name, 1, 1), 'abcdefghijklmnopqrstuvwxyz', 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'), substring(@name, 2))"/>")]
 		public DateTime _<xsl:value-of select="@name"/> { get; set; }
@@ -171,6 +207,9 @@ namespace <xsl:value-of select="$ApplicationName"/>Common.XPO
 		/// &lt;summary&gt;
 		/// <xsl:value-of select="@name"/> of <xsl:value-of select="$TableName"/>.
 		/// &lt;/summary&gt;
+<xsl:if test="$StereoType='PasswordField'">
+		// Hide a password field in the frontend.
+		[MemberDesignTimeVisibility()]</xsl:if>		
 		[Persistent("<xsl:value-of select="@name"/>")]
 		[DisplayName("<xsl:value-of select="concat(translate(substring(@name, 1, 1), 'abcdefghijklmnopqrstuvwxyz', 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'), substring(@name, 2))"/>")]
 		public string _<xsl:value-of select="@name"/> { get; set; }
@@ -179,6 +218,9 @@ namespace <xsl:value-of select="$ApplicationName"/>Common.XPO
 		/// &lt;summary&gt;
 		/// <xsl:value-of select="@name"/> of <xsl:value-of select="$TableName"/>.
 		/// &lt;/summary&gt;
+<xsl:if test="$StereoType='PasswordField'">
+		// Hide a password field in the frontend.
+		//[MemberDesignTimeVisibility()]</xsl:if>		
 		//[Persistent("<xsl:value-of select="@name"/>")]
 		//public binary _<xsl:value-of select="@name"/> { get; set; }
 			</xsl:when>
@@ -186,6 +228,9 @@ namespace <xsl:value-of select="$ApplicationName"/>Common.XPO
 		/// &lt;summary&gt;
 		/// <xsl:value-of select="@name"/> of <xsl:value-of select="$TableName"/>.
 		/// &lt;/summary&gt;
+<xsl:if test="$StereoType='PasswordField'">
+		// Hide a password field in the frontend.
+		//[MemberDesignTimeVisibility()]</xsl:if>		
 		//[Persistent("<xsl:value-of select="@name"/>")]
 		//public _<xsl:value-of select="@typ"/>  <xsl:value-of select="@name"/> { get; set; }
 			</xsl:otherwise>
