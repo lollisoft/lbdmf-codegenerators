@@ -60,6 +60,7 @@ using System.IdentityModel.Claims;
 using System.Net.Mail;
 using System.Net;
 using System.Diagnostics;
+using DevExpress.Xpo;
 
 namespace StsService
 {
@@ -141,6 +142,10 @@ namespace StsService
 
                 if (users.Any(u =&gt; u._userid == request.UserId || u._email == request.EMailAddress))
                 {
+                    SecurityUsers user = users.First(u =&gt; u._userid == request.UserId || u._email == request.EMailAddress);
+
+                    CreateResetPasswordEMail(user);
+
                     return reply;
                 }
 
@@ -220,6 +225,30 @@ namespace StsService
                         STSUserNameValidator validator = new STSUserNameValidator();
 
                         validator.Validate(request.UserId, request.NewPassword);
+
+                        ApplicationsService appService = new ApplicationsService();
+
+                        var apps = appService.Load();
+
+                        foreach (var app in apps.Where(a =&gt; a._enablerequestaccount == true).ToList())
+                        {
+                            foreach (var app_audiences in app.Applications_ApprovedAudiences_Applications)
+                            {
+                                XPCollection&lt;SecurityUsers_ApprovedAudiences&gt; collsa = new XPCollection&lt;SecurityUsers_ApprovedAudiences&gt;();
+
+                                if (!collsa.Any(u =&gt; u.SecurityUsers.ID == user.ID || u.ApprovedAudiences.ID == app_audiences.ID))
+                                {
+                                    SecurityUsers_ApprovedAudiences sa = new SecurityUsers_ApprovedAudiences
+                                    {
+                                        _name = "Autolinked " + app_audiences.Applications._name,
+                                        ApprovedAudiences = app_audiences.ApprovedAudiences,
+                                        SecurityUsers = user
+                                    };
+
+                                    sa.Save();
+                                }
+                            }
+                        }
                     }
                 }
 
