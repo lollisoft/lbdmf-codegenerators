@@ -958,6 +958,7 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 		private DevExpress.XtraGrid.Views.Grid.GridView repositoryItemSearchLookUpEdit<xsl:value-of select="$FKColumn"/><xsl:value-of select="$FKTable"/><xsl:value-of select="@name"/>View;
 		private DevExpress.XtraEditors.Repository.RepositoryItemSearchLookUpEdit repositoryItemSearchLookUpEdit<xsl:value-of select="$FKColumn"/><xsl:value-of select="$FKTable"/><xsl:value-of select="@name"/>;
 		
+		private DevExpress.XtraGrid.Columns.GridColumn gridColumnLookup<xsl:value-of select="$FKColumn"/><xsl:value-of select="$FKTable"/><xsl:value-of select="@name"/>;
 	</xsl:when>
 	<xsl:otherwise>
 		<xsl:choose>
@@ -977,12 +978,20 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 		private DevExpress.XtraGrid.Columns.GridColumn gridColumnLookup<xsl:value-of select="$FKColumn"/><xsl:value-of select="$FKTable"/><xsl:value-of select="@name"/>;
 			</xsl:when>
 			<xsl:when test="@dbtype='Binary'">
+		// <xsl:value-of select="@dbtype"/>
+		//private DevExpress.XtraGrid.Columns.GridColumn gridColumnLookup<xsl:value-of select="$FKColumn"/><xsl:value-of select="$FKTable"/><xsl:value-of select="@name"/>;
 			</xsl:when>
 			<xsl:when test="@dbtype='richtext'">
+		// <xsl:value-of select="@dbtype"/>
+		//private DevExpress.XtraGrid.Columns.GridColumn gridColumnLookup<xsl:value-of select="$FKColumn"/><xsl:value-of select="$FKTable"/><xsl:value-of select="@name"/>;
 			</xsl:when>
 			<xsl:when test="@dbtype='PasswordField'">
+		// <xsl:value-of select="@dbtype"/>
+		//private DevExpress.XtraGrid.Columns.GridColumn gridColumnLookup<xsl:value-of select="$FKColumn"/><xsl:value-of select="$FKTable"/><xsl:value-of select="@name"/>;
 			</xsl:when>
 			<xsl:when test="@dbtype='HiddenField'">
+		// <xsl:value-of select="@dbtype"/>
+		//private DevExpress.XtraGrid.Columns.GridColumn gridColumnLookup<xsl:value-of select="$FKColumn"/><xsl:value-of select="$FKTable"/><xsl:value-of select="@name"/>;
 			</xsl:when>
 			<xsl:when test="@dbtype='ClaimField'">
             // A claim field should not be changed without knowing what one does. This data is probably synched to other systems for security management and thus may go out of sync.
