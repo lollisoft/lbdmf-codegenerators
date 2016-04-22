@@ -221,6 +221,11 @@ lbDMF - Distributed Multiplatform Framework
 <xsl:import href="StsServiceSecurity/generate.xsl"/>
 <xsl:import href="StsServiceSetup/generate.xsl"/>
 
+
+<!-- New cross cutting stuff -->
+<xsl:import href="Vendor.Common.Logging.sln.xsl"/>
+<xsl:import href="Vendor.Common.Logging/generate.xsl"/>
+
 <xsl:output method="text" indent="no"/>
 
 <xsl:variable name="USE_AUTH" select="'yes'"/>
