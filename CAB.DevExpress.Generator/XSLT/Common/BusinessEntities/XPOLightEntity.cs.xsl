@@ -140,6 +140,13 @@ namespace <xsl:value-of select="$ApplicationName"/>Common.XPO
 		[Persistent("<xsl:value-of select="@name"/>")]
 		public string _<xsl:value-of select="@name"/> { get; set; }
 			</xsl:when>
+			<xsl:when test="@dbtype='DATE'">
+		/// &lt;summary&gt;
+		/// <xsl:value-of select="@name"/> of <xsl:value-of select="$FormularName"/>.
+		/// &lt;/summary&gt;
+		[Persistent("<xsl:value-of select="@name"/>")]
+		public DateTime _<xsl:value-of select="@name"/> { get; set; }
+			</xsl:when>
 			<xsl:when test="@dbtype='DATETIME'">
 		/// &lt;summary&gt;
 		/// <xsl:value-of select="@name"/> of <xsl:value-of select="$FormularName"/>.
