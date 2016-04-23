@@ -84,6 +84,9 @@ using System.Collections.Generic;
 using Microsoft.Practices.CompositeUI.Services;
 </xsl:if>					
 //TODO: Performance measurement at the right place?
+<xsl:if test="$USE_DATASTORECLIENT!='yes'">
+using <xsl:value-of select="$ApplicationName"/>Common;
+</xsl:if>					
 using ShellCommon;
 
 using System.Net;
@@ -342,25 +345,14 @@ namespace <xsl:value-of select="$ApplicationName"/>Module
                     }
                 }
 </xsl:if>			
-<xsl:if test="USE_DATASTORECLIENT!='yes'">
+<xsl:if test="$USE_DATASTORECLIENT!='yes'">
 			
 <xsl:if test="$USE_XPO='yes'">
-				DevExpress.Xpo.XpoDefault.DataLayer = DevExpress.Xpo.XpoDefault.GetDataLayer(
-<xsl:if test="$DB_ENGINE='postgresql'">
-				DevExpress.Xpo.DB.PostgreSqlConnectionProvider.GetConnectionString("vmhost.behrens.de", "dba", "trainres", "<xsl:value-of select="$ApplicationName"/>"),
+                DevExpress.Xpo.XpoDefault.DataLayer = new DevExpress.Xpo.SimpleDataLayer(DataStoreFactory.CreateDataStore());
 </xsl:if>
-<xsl:if test="$DB_ENGINE='access'">
-				DevExpress.Xpo.DB.AccessConnectionProvider.GetConnectionString(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments), @".\<xsl:value-of select="$ApplicationName"/>.mdb")),
-</xsl:if>
-<xsl:if test="$DB_ENGINE='sqlite'">
-<xsl:if test="$ApplicationName='lbDMFManager'">
-                DevExpress.Xpo.DB.SQLiteConnectionProvider.GetConnectionString(Path.Combine(@"C:\lbDMF", @"lbDMF.db3")),
-</xsl:if>
-<xsl:if test="$ApplicationName!='lbDMFManager'">
-				DevExpress.Xpo.DB.SQLiteConnectionProvider.GetConnectionString(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments), @".\<xsl:value-of select="$ApplicationName"/>.db3")),
-</xsl:if>
-</xsl:if>
-				DevExpress.Xpo.DB.AutoCreateOption.DatabaseAndSchema);
+
+<xsl:if test="$USE_XPO='no'">
+				//TODO: Implement your datastore
 </xsl:if>
 
 </xsl:if>			
