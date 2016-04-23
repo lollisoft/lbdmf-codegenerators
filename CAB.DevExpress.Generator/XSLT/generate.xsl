@@ -366,12 +366,33 @@ Older version on my developer box
 <xsl:variable name="StsProductVersion" select="'1.0.0.2'"/>
 <xsl:variable name="StsUpgradeCode" select="'A27EB676-275D-43DD-88DC-325B9B8D0272'"/>
 
-<xsl:variable name="VendorNameIn" select="//lbDMF/applicationparameter/parameter[@name='VendorName'][@applicationid=$ApplicationID]/@value"/>
+<xsl:variable name="VendorNameModel" select="//lbDMF/applicationparameter/parameter[@name='VendorName'][@applicationid=$ApplicationID]/@value"/>
 <xsl:variable name="ProductCode" select="//lbDMF/applicationparameter/parameter[@name='ProductCode'][@applicationid=$ApplicationID]/@value"/>
 <xsl:variable name="ProductVersion" select="//lbDMF/applicationparameter/parameter[@name='ProductVersion'][@applicationid=$ApplicationID]/@value"/>
 <xsl:variable name="UpgradeCode" select="//lbDMF/applicationparameter/parameter[@name='UpgradeCode'][@applicationid=$ApplicationID]/@value"/>
 <xsl:variable name="InternalDBName" select="//lbDMF/applicationparameter/parameter[@name='InternalDBName'][@applicationid=$ApplicationID]/@value"/>
 <xsl:variable name="OrginalApplicationName" select="//lbDMF/applications/application[@ID=$ApplicationID]/@name"/>
+<xsl:variable name="VendorNameIn">
+	<xsl:call-template name="SubstringReplace">
+		<xsl:with-param name="stringIn">
+	<xsl:call-template name="SubstringReplace">
+		<xsl:with-param name="stringIn">
+	<xsl:call-template name="SubstringReplace">
+		<xsl:with-param name="stringIn">
+			<xsl:value-of select="$VendorNameModel"/>
+		</xsl:with-param>
+		<xsl:with-param name="substringIn" select="'-'"/>
+		<xsl:with-param name="substringOut" select="''"/>
+	</xsl:call-template>
+		</xsl:with-param>
+		<xsl:with-param name="substringIn" select="'>'"/>
+		<xsl:with-param name="substringOut" select="''"/>
+	</xsl:call-template>
+		</xsl:with-param>
+		<xsl:with-param name="substringIn" select="' '"/>
+		<xsl:with-param name="substringOut" select="''"/>
+	</xsl:call-template>
+</xsl:variable>
 <xsl:variable name="ApplicationName">
 	<xsl:call-template name="SubstringReplace">
 		<xsl:with-param name="stringIn">
@@ -400,15 +421,19 @@ DBName <xsl:value-of select="$DBName"/>
 InternalDBName <xsl:value-of select="$InternalDBName"/>
 StsBaseAddress <xsl:value-of select="$StsBaseAddress"/>
 DataStoreBaseAddress <xsl:value-of select="$DataStoreBaseAddress"/>
+VendorNameIn '<xsl:value-of select="$VendorNameIn"/>'
 
-<xsl:variable name="VendorName"><xsl:if test="$VendorNameIn!=''"><xsl:value-of select="$VendorNameIn"/></xsl:if><xsl:if test="$VendorNameIn=''"><xsl:value-of select="$ApplicationName"/></xsl:if></xsl:variable>
+<xsl:variable name="VendorName">
+<xsl:if test="$VendorNameIn!=''"><xsl:value-of select="$VendorNameIn"/></xsl:if>
+<xsl:if test="$VendorNameIn=''"><xsl:value-of select="$ApplicationName"/></xsl:if>
+</xsl:variable>
 
 Creating common code using vendor as of '<xsl:value-of select="$VendorName"/>'
 
 <!-- New logging functionality -->
 
 
-<exsl:document href="DevExpressSmartClient/{$ApplicationName}/Vendor.Common.Logging.sln" method="text">
+<exsl:document href="DevExpressSmartClient/{$ApplicationName}/{$VendorName}.Common.Logging.sln" method="text">
 <xsl:call-template name="Vendor.Common.Logging.sln">
 		<xsl:with-param name="VendorName" select="$VendorName"/>
 		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
@@ -422,8 +447,11 @@ Creating common code using vendor as of '<xsl:value-of select="$VendorName"/>'
 		<xsl:with-param name="ServiceCertFingerPrint" select="$ServiceCertFingerPrint"/>
 		<xsl:with-param name="DevExpressVersion" select="$DEVExpressVersion"/>
 		<xsl:with-param name="DevExpressFileVersion" select="$DEVExpressFileVersion"/>
+
+		<xsl:with-param name="VSVersionYear" select="$VSVersionYear"/>
+		<xsl:with-param name="VSVersion" select="$VSVersion"/>
 </xsl:call-template>
-</xsl:document>
+</exsl:document>
 
 
 <xsl:call-template name="generate.vendor.common.logging">
@@ -1761,10 +1789,6 @@ Creating common code using vendor as of '<xsl:value-of select="$VendorName"/>'
 </exsl:document>
 
 </xsl:for-each>
-
-
-StsBaseAddress <xsl:value-of select="$StsBaseAddress"/>
-DataStoreBaseAddress <xsl:value-of select="$DataStoreBaseAddress"/>
 
 </xsl:template>
 
