@@ -88,7 +88,7 @@ lbDMF - Distributed Multiplatform Framework
 </xsl:call-template>
 </exsl:document>
 
-<exsl:document href="DevExpressSmartClient/{$ApplicationName}/{$VendorName}.Common.Logging/Interfaces/{$VendorName}.Common.Logging.csproj" method="text">
+<exsl:document href="DevExpressSmartClient/{$ApplicationName}/{$VendorName}.Common.Logging/{$VendorName}.Common.Logging.csproj" method="text">
 <xsl:call-template name="Vendor.Common.Logging.csproj">
 		<xsl:with-param name="VendorName" select="$VendorName"/>
 		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
