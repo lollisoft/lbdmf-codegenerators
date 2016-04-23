@@ -39,6 +39,7 @@ lbDMF - Distributed Multiplatform Framework
 <xsl:param name="TargetFrameworkVersion"/>
 <xsl:param name="DevExpressFileVersion"/>
 <xsl:param name="DevExpressVersion"/>
+<xsl:param name="USE_DATASTORECLIENT"/>
 <xsl:param name="USE_XPO"/>&lt;Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003" ToolsVersion="<xsl:value-of select="$ToolsVersion"/>"&gt;
   &lt;PropertyGroup&gt;
     &lt;Configuration Condition=" '$(Configuration)' == '' "&gt;Debug&lt;/Configuration&gt;
@@ -160,6 +161,9 @@ lbDMF - Distributed Multiplatform Framework
 </xsl:for-each>
 </xsl:if>
     &lt;Compile Include="IShowInShell.cs" /&gt;
+<xsl:if test="$USE_DATASTORECLIENT='no'">
+    &lt;Compile Include="DataStoreFactory.cs" /&gt;
+</xsl:if>
     &lt;Compile Include="Properties\AssemblyInfo.cs" /&gt;
   &lt;/ItemGroup&gt;
   &lt;ItemGroup&gt;

@@ -84,6 +84,7 @@ lbDMF - Distributed Multiplatform Framework
 
 
 <xsl:import href="Common/IShowInShell.cs.xsl"/>
+<xsl:import href="Common/DataStoreFactory.cs.xsl"/>
 <xsl:import href="Common/Common.csproj.xsl"/>
 <xsl:import href="Common/Properties/AssemblyInfo.cs.xsl"/>
 
@@ -288,7 +289,7 @@ Here I also use the pattern name to not be platform specific.
 <xsl:variable name="SUPPORT_BROKERED_AUTH" select="'yes'"/>
 
 
-<xsl:variable name="USE_DATASTORECLIENT" select="'yes'"/>
+<xsl:variable name="USE_DATASTORECLIENT" select="'no'"/>
 <xsl:variable name="DATASTORECLIENT_BINDING" select="'net.tcp'"/>
 <xsl:variable name="DATASTORECLIENT_SECURITY_MODE" select="'None'"/>
 
@@ -1041,6 +1042,7 @@ Creating common code using vendor as of '<xsl:value-of select="$VendorName"/>'
 		<xsl:with-param name="DevExpressVersion" select="$DEVExpressVersion"/>
 		<xsl:with-param name="DevExpressFileVersion" select="$DEVExpressFileVersion"/>
 		<xsl:with-param name="USE_XPO" select="$USE_XPO"/>
+		<xsl:with-param name="USE_DATASTORECLIENT" select="$USE_DATASTORECLIENT"/>
 		<xsl:with-param name="OldToolsVersion" select="$OldToolsVersion"/>
 		<xsl:with-param name="ToolsVersion" select="$ToolsVersion"/>
 		<xsl:with-param name="TargetFrameworkVersion" select="$TargetFrameworkVersion"/>
@@ -1053,6 +1055,15 @@ Creating common code using vendor as of '<xsl:value-of select="$VendorName"/>'
 		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
 </xsl:call-template>
 </exsl:document>
+
+<xsl:if test="$USE_DATASTORECLIENT='no'">
+<exsl:document href="DevExpressSmartClient/{$ApplicationName}/Common/DataStoreFactory.cs" method="text">
+<xsl:call-template name="DataStoreFactory.cs">
+		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
+		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
+</xsl:call-template>
+</exsl:document>
+</xsl:if>
 
 <exsl:document href="DevExpressSmartClient/{$ApplicationName}/Common/Properties/AssemblyInfo.cs" method="text">
 <xsl:call-template name="Common.AssemblyInfo.cs">
@@ -1070,6 +1081,9 @@ Creating common code using vendor as of '<xsl:value-of select="$VendorName"/>'
 		<xsl:with-param name="USE_AUTH" select="$USE_AUTH"/>
 		<xsl:with-param name="USE_XPO" select="$USE_XPO"/>
 		<xsl:with-param name="DB_ENGINE" select="$DB_ENGINE"/>
+<!--
+		<xsl:with-param name="USE_DATASTORECLIENT" select="$USE_DATASTORECLIENT"/>
+-->
 		<xsl:with-param name="OldToolsVersion" select="$OldToolsVersion"/>
 		<xsl:with-param name="ToolsVersion" select="$ToolsVersion"/>
 		<xsl:with-param name="TargetFrameworkVersion" select="$TargetFrameworkVersion"/>
