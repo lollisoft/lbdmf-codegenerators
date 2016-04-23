@@ -744,6 +744,7 @@ Creating common code using vendor as of '<xsl:value-of select="$VendorName"/>'
 <xsl:call-template name="ShellApplication.cs">
 		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
 		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
+		<xsl:with-param name="USE_DATASTORECLIENT" select="$USE_DATASTORECLIENT"/>
 		<xsl:with-param name="SUPPORT_BROKERED_AUTH" select="$SUPPORT_BROKERED_AUTH"/>
 </xsl:call-template>
 </exsl:document>

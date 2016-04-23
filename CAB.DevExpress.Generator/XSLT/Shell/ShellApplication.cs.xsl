@@ -34,6 +34,7 @@ lbDMF - Distributed Multiplatform Framework
 <xsl:template name="ShellApplication.cs">
 <xsl:param name="ApplicationID"/>
 <xsl:param name="ApplicationName"/>
+<xsl:param name="USE_DATASTORECLIENT"/>
 <!-- Auth pattern to be implemented -->
 <xsl:param name="SUPPORT_BROKERED_AUTH"/>//===============================================================================
 // Microsoft patterns &amp; practices
@@ -90,6 +91,7 @@ namespace <xsl:value-of select="$ApplicationName"/>Shell
 
         public void Authenticate()
         {
+<xsl:if test="$USE_DATASTORECLIENT!='yes'">		
 			LoginForm loginForm = new LoginForm();
 
 			loginForm.OnValidateLogin += ValidateLogin;
@@ -102,7 +104,8 @@ namespace <xsl:value-of select="$ApplicationName"/>Shell
             {
                 throw new Exception("Authentification cancelled");
             }
-		}
+</xsl:if>
+}
 
         private bool OnResetPassword()
         {
