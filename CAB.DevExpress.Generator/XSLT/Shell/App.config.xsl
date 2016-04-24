@@ -116,6 +116,16 @@ lbDMF - Distributed Multiplatform Framework
 				behaviorConfiguration="ServiceBehavior"
 				bindingConfiguration="PublicServiceBinding"&gt;
       &lt;/endpoint&gt;
+
+      &lt;endpoint name="LoggingServiceEndpoint" address="net.tcp://cloud.lollisoft.de:8001/logging"
+				binding="customBinding"
+				contract="DatabaseLogging.DatabaseLogging.ServiceInterfaces.ILoggingService"
+				behaviorConfiguration="ServiceBehavior"
+				bindingConfiguration="PublicServiceBinding"&gt;
+      &lt;/endpoint&gt;
+	  
+	  
+	  
     &lt;/client&gt;
 
     &lt;bindings&gt;

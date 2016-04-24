@@ -228,6 +228,9 @@ lbDMF - Distributed Multiplatform Framework
 <xsl:import href="Vendor.Common.Logging.sln.xsl"/>
 <xsl:import href="Vendor.Common.Logging/generate.xsl"/>
 
+<xsl:import href="Vendor.DatabaseLogging.Service.sln.xsl"/>
+<xsl:import href="Vendor.DatabaseLogging.Service/generate.xsl"/>
+
 <xsl:output method="text" indent="no"/>
 
 <xsl:variable name="USE_AUTH" select="'yes'"/>
@@ -475,6 +478,47 @@ Creating common code using vendor as of '<xsl:value-of select="$VendorName"/>'
 </xsl:call-template>
 
 
+<!-- New logging service -->
+
+<exsl:document href="DevExpressSmartClient/{$ApplicationName}/{$VendorName}.DatabaseLogging.Service.sln" method="text">
+<xsl:call-template name="Vendor.DatabaseLogging.Service.sln">
+		<xsl:with-param name="VendorName" select="$VendorName"/>
+		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
+		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
+		<xsl:with-param name="DataStoreBaseAddress" select="$DataStoreBaseAddress"/>
+		<xsl:with-param name="StsBaseAddress" select="$StsBaseAddress"/>
+<!--
+		<xsl:with-param name="CustomDataStorePath" select="$CustomDataStorePath"/>
+		<xsl:with-param name="CustomDataStoreFile" select="$CustomDataStoreFile"/>
+-->
+		<xsl:with-param name="ServiceCertFingerPrint" select="$ServiceCertFingerPrint"/>
+		<xsl:with-param name="DevExpressVersion" select="$DEVExpressVersion"/>
+		<xsl:with-param name="DevExpressFileVersion" select="$DEVExpressFileVersion"/>
+
+		<xsl:with-param name="VSVersionYear" select="$VSVersionYear"/>
+		<xsl:with-param name="VSVersion" select="$VSVersion"/>
+</xsl:call-template>
+</exsl:document>
+
+<xsl:call-template name="generate.vendor.logging.service">
+		<xsl:with-param name="VendorName" select="$VendorName"/>
+		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
+		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
+		<xsl:with-param name="DataStoreBaseAddress" select="$DataStoreBaseAddress"/>
+		<xsl:with-param name="StsBaseAddress" select="$StsBaseAddress"/>
+		<xsl:with-param name="OldToolsVersion" select="$OldToolsVersion"/>
+		<xsl:with-param name="ToolsVersion" select="$ToolsVersion"/>
+		<xsl:with-param name="TargetFrameworkVersion" select="$TargetFrameworkVersion"/>
+<!--
+		<xsl:with-param name="CustomDataStorePath" select="$CustomDataStorePath"/>
+		<xsl:with-param name="CustomDataStoreFile" select="$CustomDataStoreFile"/>
+		<xsl:with-param name="ServiceCertFingerPrint" select="$ServiceCertFingerPrint"/>
+-->
+		<xsl:with-param name="DevExpressVersion" select="$DEVExpressVersion"/>
+		<xsl:with-param name="DevExpressFileVersion" select="$DEVExpressFileVersion"/>
+</xsl:call-template>
+
+
 <!-- New datastore service -->
 
 <xsl:call-template name="generate.datastore.service">
@@ -593,6 +637,7 @@ Creating common code using vendor as of '<xsl:value-of select="$VendorName"/>'
 
 <exsl:document href="DevExpressSmartClient/{$ApplicationName}/ShellCommon/ShellCommon.csproj" method="text">
 <xsl:call-template name="ShellCommon.csproj">
+		<xsl:with-param name="VendorName" select="$VendorName"/>
 		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
 		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
 		<xsl:with-param name="DevExpressVersion" select="$DEVExpressVersion"/>
@@ -648,6 +693,7 @@ Creating common code using vendor as of '<xsl:value-of select="$VendorName"/>'
 
 <exsl:document href="DevExpressSmartClient/{$ApplicationName}/ShellCommon/LoggingServiceTracer.cs" method="text">
 <xsl:call-template name="LoggingServiceTracer.cs">
+		<xsl:with-param name="VendorName" select="$VendorName"/>
 		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
 		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
 </xsl:call-template>
@@ -719,6 +765,7 @@ Creating common code using vendor as of '<xsl:value-of select="$VendorName"/>'
 
 <exsl:document href="DevExpressSmartClient/{$ApplicationName}/Shell/Shell.csproj" method="text">
 <xsl:call-template name="Shell.csproj">
+		<xsl:with-param name="VendorName" select="$VendorName"/>
 		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
 		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
 		<xsl:with-param name="DevExpressVersion" select="$DEVExpressVersion"/>
@@ -753,6 +800,7 @@ Creating common code using vendor as of '<xsl:value-of select="$VendorName"/>'
 
 <exsl:document href="DevExpressSmartClient/{$ApplicationName}/Shell/ShellApplication.cs" method="text">
 <xsl:call-template name="ShellApplication.cs">
+		<xsl:with-param name="VendorName" select="$VendorName"/>
 		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
 		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
 		<xsl:with-param name="USE_DATASTORECLIENT" select="$USE_DATASTORECLIENT"/>

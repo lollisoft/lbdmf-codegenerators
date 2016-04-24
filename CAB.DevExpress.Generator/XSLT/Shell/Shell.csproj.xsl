@@ -32,6 +32,7 @@ lbDMF - Distributed Multiplatform Framework
 <xsl:import href="../exsl.xsl"/>
 
 <xsl:template name="Shell.csproj">
+<xsl:param name="VendorName"/>
 <xsl:param name="ApplicationID"/>
 <xsl:param name="ApplicationName"/>
 <xsl:param name="OldToolsVersion"/>
@@ -124,9 +125,9 @@ lbDMF - Distributed Multiplatform Framework
       &lt;SpecificVersion&gt;False&lt;/SpecificVersion&gt;
       &lt;HintPath&gt;..\bin\DatabaseLogging.Common.Logging.dll&lt;/HintPath&gt;
     &lt;/Reference&gt;
-    &lt;Reference Include="Vendor.DatabaseLogging.ServiceInterfaces, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL"&gt;
+    &lt;Reference Include="<xsl:value-of select="$VendorName"/>.DatabaseLogging.ServiceInterfaces, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL"&gt;
       &lt;SpecificVersion&gt;False&lt;/SpecificVersion&gt;
-      &lt;HintPath&gt;..\bin\Vendor.DatabaseLogging.ServiceInterfaces.dll&lt;/HintPath&gt;
+      &lt;HintPath&gt;..\bin\<xsl:value-of select="$VendorName"/>.DatabaseLogging.ServiceInterfaces.dll&lt;/HintPath&gt;
     &lt;/Reference&gt;
 	&lt;Reference Include="DevExpress.BonusSkins.<xsl:value-of select="$DevExpressFileVersion"/>, Version=<xsl:value-of select="$DevExpressVersion"/>, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" /&gt;
     &lt;Reference Include="DevExpress.Printing.<xsl:value-of select="$DevExpressFileVersion"/>.Core, Version=<xsl:value-of select="$DevExpressVersion"/>, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" /&gt;
