@@ -129,6 +129,7 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
             //this.gridColumn<xsl:value-of select="$FKTable"/><xsl:value-of select="@name"/> = new DevExpress.XtraGrid.Columns.GridColumn();
 
 <!-- Grid Search Lookup -->
+            this.gridColumnLookup<xsl:value-of select="$FKColumn"/><xsl:value-of select="$FKTable"/><xsl:value-of select="@name"/> = new DevExpress.XtraGrid.Columns.GridColumn();
 
             this.repositoryItemSearchLookUpEdit<xsl:value-of select="$FKColumn"/><xsl:value-of select="$FKTable"/><xsl:value-of select="@name"/> = new DevExpress.XtraEditors.Repository.RepositoryItemSearchLookUpEdit();
             this.repositoryItemSearchLookUpEdit<xsl:value-of select="$FKColumn"/><xsl:value-of select="$FKTable"/><xsl:value-of select="@name"/>View = new DevExpress.XtraGrid.Views.Grid.GridView();
@@ -145,6 +146,12 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
             this.gridColumnLookup<xsl:value-of select="$FKColumn"/><xsl:value-of select="$FKTable"/><xsl:value-of select="@name"/> = new DevExpress.XtraGrid.Columns.GridColumn();
 			</xsl:when>
 			<xsl:when test="@dbtype='String'">
+            this.gridColumnLookup<xsl:value-of select="$FKColumn"/><xsl:value-of select="$FKTable"/><xsl:value-of select="@name"/> = new DevExpress.XtraGrid.Columns.GridColumn();
+			</xsl:when>
+			<xsl:when test="@dbtype='Date'">
+            this.gridColumnLookup<xsl:value-of select="$FKColumn"/><xsl:value-of select="$FKTable"/><xsl:value-of select="@name"/> = new DevExpress.XtraGrid.Columns.GridColumn();
+			</xsl:when>
+			<xsl:when test="@dbtype='DateTime'">
             this.gridColumnLookup<xsl:value-of select="$FKColumn"/><xsl:value-of select="$FKTable"/><xsl:value-of select="@name"/> = new DevExpress.XtraGrid.Columns.GridColumn();
 			</xsl:when>
 			<xsl:when test="@dbtype='PhoneNumber'">
@@ -186,6 +193,14 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 	</xsl:when>
 	<xsl:when test="@dbtype='String'">
             this.text<xsl:value-of select="@name"/> = new DevExpress.XtraEditors.TextEdit();
+            this.layoutControlItem<xsl:value-of select="@name"/> = new DevExpress.XtraLayout.LayoutControlItem();
+	</xsl:when>
+	<xsl:when test="@dbtype='Date'">
+            this.date<xsl:value-of select="@name"/> = new DevExpress.XtraEditors.DateEdit();
+            this.layoutControlItem<xsl:value-of select="@name"/> = new DevExpress.XtraLayout.LayoutControlItem();
+	</xsl:when>
+	<xsl:when test="@dbtype='DateTime'">
+            this.date<xsl:value-of select="@name"/> = new DevExpress.XtraEditors.DateEdit();
             this.layoutControlItem<xsl:value-of select="@name"/> = new DevExpress.XtraLayout.LayoutControlItem();
 	</xsl:when>
 	<xsl:when test="@dbtype='PhoneNumber'">
@@ -246,6 +261,15 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 	</xsl:when>
 	<xsl:when test="@dbtype='String'">
             ((System.ComponentModel.ISupportInitialize)(this.text<xsl:value-of select="@name"/>.Properties)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.layoutControlItem<xsl:value-of select="@name"/>)).BeginInit();
+	</xsl:when>
+	<xsl:when test="@dbtype='Date'">
+            ((System.ComponentModel.ISupportInitialize)(this.date<xsl:value-of select="@name"/>.Properties)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.layoutControlItem<xsl:value-of select="@name"/>)).BeginInit();
+	</xsl:when>
+	<xsl:when test="@dbtype='DateTime'">
+            ((System.ComponentModel.ISupportInitialize)(this.date<xsl:value-of select="@name"/>.Properties.CalendarTimeProperties)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.date<xsl:value-of select="@name"/>.Properties)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.layoutControlItem<xsl:value-of select="@name"/>)).BeginInit();
 	</xsl:when>
 	<xsl:when test="@dbtype='PhoneNumber'">
@@ -467,6 +491,30 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
             this.gridColumnLookup<xsl:value-of select="$FKColumn"/><xsl:value-of select="$FKTable"/><xsl:value-of select="@name"/>.Visible = true;
             this.gridColumnLookup<xsl:value-of select="$FKColumn"/><xsl:value-of select="$FKTable"/><xsl:value-of select="@name"/>.VisibleIndex = <xsl:value-of select="position()-1"/>;
 			</xsl:when>
+			<xsl:when test="@dbtype='Date'">
+            this.gridLookUpEditView<xsl:value-of select="$FKColumn"/>.Columns.Add(gridColumnLookup<xsl:value-of select="$FKColumn"/><xsl:value-of select="$FKTable"/><xsl:value-of select="@name"/>);
+
+            // 
+            // gridColumnLookup<xsl:value-of select="$FKColumn"/><xsl:value-of select="$FKTable"/><xsl:value-of select="@name"/>
+            // 
+            this.gridColumnLookup<xsl:value-of select="$FKColumn"/><xsl:value-of select="$FKTable"/><xsl:value-of select="@name"/>.Caption = "<xsl:value-of select="@name"/>";
+            this.gridColumnLookup<xsl:value-of select="$FKColumn"/><xsl:value-of select="$FKTable"/><xsl:value-of select="@name"/>.Name = "gridColumnLookup<xsl:value-of select="$FKColumn"/><xsl:value-of select="$FKTable"/><xsl:value-of select="@name"/>";
+            this.gridColumnLookup<xsl:value-of select="$FKColumn"/><xsl:value-of select="$FKTable"/><xsl:value-of select="@name"/>.FieldName = "_<xsl:value-of select="@name"/>";
+            this.gridColumnLookup<xsl:value-of select="$FKColumn"/><xsl:value-of select="$FKTable"/><xsl:value-of select="@name"/>.Visible = true;
+            this.gridColumnLookup<xsl:value-of select="$FKColumn"/><xsl:value-of select="$FKTable"/><xsl:value-of select="@name"/>.VisibleIndex = <xsl:value-of select="position()-1"/>;
+			</xsl:when>
+			<xsl:when test="@dbtype='DateTime'">
+            this.gridLookUpEditView<xsl:value-of select="$FKColumn"/>.Columns.Add(gridColumnLookup<xsl:value-of select="$FKColumn"/><xsl:value-of select="$FKTable"/><xsl:value-of select="@name"/>);
+
+            // 
+            // gridColumnLookup<xsl:value-of select="$FKColumn"/><xsl:value-of select="$FKTable"/><xsl:value-of select="@name"/>
+            // 
+            this.gridColumnLookup<xsl:value-of select="$FKColumn"/><xsl:value-of select="$FKTable"/><xsl:value-of select="@name"/>.Caption = "<xsl:value-of select="@name"/>";
+            this.gridColumnLookup<xsl:value-of select="$FKColumn"/><xsl:value-of select="$FKTable"/><xsl:value-of select="@name"/>.Name = "gridColumnLookup<xsl:value-of select="$FKColumn"/><xsl:value-of select="$FKTable"/><xsl:value-of select="@name"/>";
+            this.gridColumnLookup<xsl:value-of select="$FKColumn"/><xsl:value-of select="$FKTable"/><xsl:value-of select="@name"/>.FieldName = "_<xsl:value-of select="@name"/>";
+            this.gridColumnLookup<xsl:value-of select="$FKColumn"/><xsl:value-of select="$FKTable"/><xsl:value-of select="@name"/>.Visible = true;
+            this.gridColumnLookup<xsl:value-of select="$FKColumn"/><xsl:value-of select="$FKTable"/><xsl:value-of select="@name"/>.VisibleIndex = <xsl:value-of select="position()-1"/>;
+			</xsl:when>
 			<xsl:when test="@dbtype='PhoneNumber'">
             this.gridLookUpEditView<xsl:value-of select="$FKColumn"/>.Columns.Add(gridColumnLookup<xsl:value-of select="$FKColumn"/><xsl:value-of select="$FKTable"/><xsl:value-of select="@name"/>);
 
@@ -612,6 +660,61 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
             this.layoutControlItem<xsl:value-of select="@name"/>.Text = "<xsl:value-of select="@name"/>:";
             this.layoutControlItem<xsl:value-of select="@name"/>.TextSize = new System.Drawing.Size(60, 13);
 	</xsl:when>
+	<xsl:when test="@dbtype='Date'">
+            // 
+            // date<xsl:value-of select="@name"/>
+            // 
+            this.date<xsl:value-of select="@name"/>.DataBindings.Add(new System.Windows.Forms.Binding("EditValue", this.<xsl:value-of select="$FormularName"/>BindingSource, "_<xsl:value-of select="@name"/>", true));
+            this.date<xsl:value-of select="@name"/>.Location = new System.Drawing.Point(64, <xsl:value-of select="position()*30+40"/>);
+            this.date<xsl:value-of select="@name"/>.Name = "date<xsl:value-of select="@name"/>";
+            this.date<xsl:value-of select="@name"/>.Size = new System.Drawing.Size(122, <xsl:value-of select="position()*30+40"/>);
+            this.date<xsl:value-of select="@name"/>.StyleController = this.layoutControl1;
+            this.date<xsl:value-of select="@name"/>.TabIndex = <xsl:value-of select="position()"/>;
+            // 
+            // layoutControlItem<xsl:value-of select="@name"/>
+            // 
+            this.layoutControlItem<xsl:value-of select="@name"/>.Control = this.date<xsl:value-of select="@name"/>;
+            this.layoutControlItem<xsl:value-of select="@name"/>.CustomizationFormText = "<xsl:value-of select="@name"/>";
+            this.layoutControlItem<xsl:value-of select="@name"/>.Location = new System.Drawing.Point(64, <xsl:value-of select="position()*30+40"/>);
+            this.layoutControlItem<xsl:value-of select="@name"/>.Name = "<xsl:value-of select="@name"/>";
+            this.layoutControlItem<xsl:value-of select="@name"/>.Padding = new DevExpress.XtraLayout.Utils.Padding(5, 5, 5, 5);
+            this.layoutControlItem<xsl:value-of select="@name"/>.Size = new System.Drawing.Size(130, 30);
+            this.layoutControlItem<xsl:value-of select="@name"/>.Text = "<xsl:value-of select="@name"/>:";
+            this.layoutControlItem<xsl:value-of select="@name"/>.TextSize = new System.Drawing.Size(60, 13);
+	</xsl:when>
+	<xsl:when test="@dbtype='DateTime'">
+            // 
+            // date<xsl:value-of select="@name"/>
+            // 
+            this.date<xsl:value-of select="@name"/>.DataBindings.Add(new System.Windows.Forms.Binding("EditValue", this.<xsl:value-of select="$FormularName"/>BindingSource, "_<xsl:value-of select="@name"/>", true));
+            this.date<xsl:value-of select="@name"/>.Location = new System.Drawing.Point(64, <xsl:value-of select="position()*30+40"/>);
+            this.date<xsl:value-of select="@name"/>.Name = "date<xsl:value-of select="@name"/>";
+            this.date<xsl:value-of select="@name"/>.Properties.CalendarTimeEditing = DevExpress.Utils.DefaultBoolean.True;
+            this.date<xsl:value-of select="@name"/>.Properties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] {
+            new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)});
+            this.date<xsl:value-of select="@name"/>.Properties.CalendarTimeProperties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] {
+            new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)});
+            this.date<xsl:value-of select="@name"/>.Properties.DisplayFormat.FormatString = "G";
+            this.date<xsl:value-of select="@name"/>.Properties.DisplayFormat.FormatType = DevExpress.Utils.FormatType.DateTime;
+            this.date<xsl:value-of select="@name"/>.Properties.EditFormat.FormatString = "G";
+            this.date<xsl:value-of select="@name"/>.Properties.EditFormat.FormatType = DevExpress.Utils.FormatType.DateTime;
+            this.date<xsl:value-of select="@name"/>.Properties.FirstDayOfWeek = System.DayOfWeek.Monday;
+            this.date<xsl:value-of select="@name"/>.Properties.Mask.EditMask = "G";
+            this.date<xsl:value-of select="@name"/>.Size = new System.Drawing.Size(122, <xsl:value-of select="position()*30+40"/>);
+            this.date<xsl:value-of select="@name"/>.StyleController = this.layoutControl1;
+            this.date<xsl:value-of select="@name"/>.TabIndex = <xsl:value-of select="position()"/>;
+            // 
+            // layoutControlItem<xsl:value-of select="@name"/>
+            // 
+            this.layoutControlItem<xsl:value-of select="@name"/>.Control = this.date<xsl:value-of select="@name"/>;
+            this.layoutControlItem<xsl:value-of select="@name"/>.CustomizationFormText = "<xsl:value-of select="@name"/>";
+            this.layoutControlItem<xsl:value-of select="@name"/>.Location = new System.Drawing.Point(64, <xsl:value-of select="position()*30+40"/>);
+            this.layoutControlItem<xsl:value-of select="@name"/>.Name = "<xsl:value-of select="@name"/>";
+            this.layoutControlItem<xsl:value-of select="@name"/>.Padding = new DevExpress.XtraLayout.Utils.Padding(5, 5, 5, 5);
+            this.layoutControlItem<xsl:value-of select="@name"/>.Size = new System.Drawing.Size(130, 30);
+            this.layoutControlItem<xsl:value-of select="@name"/>.Text = "<xsl:value-of select="@name"/>:";
+            this.layoutControlItem<xsl:value-of select="@name"/>.TextSize = new System.Drawing.Size(60, 13);
+	</xsl:when>
 	<xsl:when test="@dbtype='PhoneNumber'">
             // 
             // text<xsl:value-of select="@name"/>
@@ -742,6 +845,12 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 	<xsl:when test="@dbtype='String'">
 			this.layoutControlItem<xsl:value-of select="@name"/>,
 	</xsl:when>
+	<xsl:when test="@dbtype='Date'">
+			this.layoutControlItem<xsl:value-of select="@name"/>,
+	</xsl:when>
+	<xsl:when test="@dbtype='DateTime'">
+			this.layoutControlItem<xsl:value-of select="@name"/>,
+	</xsl:when>
 	<xsl:when test="@dbtype='PhoneNumber'">
 			this.layoutControlItem<xsl:value-of select="@name"/>,
 	</xsl:when>
@@ -782,6 +891,12 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 	</xsl:when>
 	<xsl:when test="@dbtype='String'">
             this.layoutControl1.Controls.Add(this.text<xsl:value-of select="@name"/>);
+	</xsl:when>
+	<xsl:when test="@dbtype='Date'">
+            this.layoutControl1.Controls.Add(this.date<xsl:value-of select="@name"/>);
+	</xsl:when>
+	<xsl:when test="@dbtype='DateTime'">
+            this.layoutControl1.Controls.Add(this.date<xsl:value-of select="@name"/>);
 	</xsl:when>
 	<xsl:when test="@dbtype='PhoneNumber'">
             this.layoutControl1.Controls.Add(this.text<xsl:value-of select="@name"/>);
@@ -888,6 +1003,15 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
             ((System.ComponentModel.ISupportInitialize)(this.text<xsl:value-of select="@name"/>.Properties)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.layoutControlItem<xsl:value-of select="@name"/>)).EndInit();
 	</xsl:when>
+	<xsl:when test="@dbtype='Date'">
+            ((System.ComponentModel.ISupportInitialize)(this.date<xsl:value-of select="@name"/>.Properties)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.layoutControlItem<xsl:value-of select="@name"/>)).EndInit();
+	</xsl:when>
+	<xsl:when test="@dbtype='DateTime'">
+            ((System.ComponentModel.ISupportInitialize)(this.date<xsl:value-of select="@name"/>.Properties.CalendarTimeProperties)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.date<xsl:value-of select="@name"/>.Properties)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.layoutControlItem<xsl:value-of select="@name"/>)).EndInit();
+	</xsl:when>
 	<xsl:when test="@dbtype='PhoneNumber'">
             ((System.ComponentModel.ISupportInitialize)(this.text<xsl:value-of select="@name"/>.Properties)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.layoutControlItem<xsl:value-of select="@name"/>)).EndInit();
@@ -974,6 +1098,12 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 			<xsl:when test="@dbtype='String'">
 		private DevExpress.XtraGrid.Columns.GridColumn gridColumnLookup<xsl:value-of select="$FKColumn"/><xsl:value-of select="$FKTable"/><xsl:value-of select="@name"/>;
 			</xsl:when>
+			<xsl:when test="@dbtype='Date'">
+		private DevExpress.XtraGrid.Columns.GridColumn gridColumnLookup<xsl:value-of select="$FKColumn"/><xsl:value-of select="$FKTable"/><xsl:value-of select="@name"/>;
+			</xsl:when>
+			<xsl:when test="@dbtype='DateTime'">
+		private DevExpress.XtraGrid.Columns.GridColumn gridColumnLookup<xsl:value-of select="$FKColumn"/><xsl:value-of select="$FKTable"/><xsl:value-of select="@name"/>;
+			</xsl:when>
 			<xsl:when test="@dbtype='PhoneNumber'">
 		private DevExpress.XtraGrid.Columns.GridColumn gridColumnLookup<xsl:value-of select="$FKColumn"/><xsl:value-of select="$FKTable"/><xsl:value-of select="@name"/>;
 			</xsl:when>
@@ -1028,6 +1158,14 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 			</xsl:when>
 			<xsl:when test="@dbtype='String'">
             private DevExpress.XtraEditors.TextEdit text<xsl:value-of select="@name"/>;
+			private DevExpress.XtraLayout.LayoutControlItem layoutControlItem<xsl:value-of select="@name"/>;
+			</xsl:when>
+			<xsl:when test="@dbtype='Date'">
+            private DevExpress.XtraEditors.DateEdit date<xsl:value-of select="@name"/>;
+			private DevExpress.XtraLayout.LayoutControlItem layoutControlItem<xsl:value-of select="@name"/>;
+			</xsl:when>
+			<xsl:when test="@dbtype='DateTime'">
+            private DevExpress.XtraEditors.DateEdit date<xsl:value-of select="@name"/>;
 			private DevExpress.XtraLayout.LayoutControlItem layoutControlItem<xsl:value-of select="@name"/>;
 			</xsl:when>
 			<xsl:when test="@dbtype='PhoneNumber'">

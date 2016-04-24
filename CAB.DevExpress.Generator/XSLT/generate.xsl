@@ -461,6 +461,9 @@ Creating common code using vendor as of '<xsl:value-of select="$VendorName"/>'
 		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
 		<xsl:with-param name="DataStoreBaseAddress" select="$DataStoreBaseAddress"/>
 		<xsl:with-param name="StsBaseAddress" select="$StsBaseAddress"/>
+		<xsl:with-param name="OldToolsVersion" select="$OldToolsVersion"/>
+		<xsl:with-param name="ToolsVersion" select="$ToolsVersion"/>
+		<xsl:with-param name="TargetFrameworkVersion" select="$TargetFrameworkVersion"/>
 <!--
 		<xsl:with-param name="CustomDataStorePath" select="$CustomDataStorePath"/>
 		<xsl:with-param name="CustomDataStoreFile" select="$CustomDataStoreFile"/>
