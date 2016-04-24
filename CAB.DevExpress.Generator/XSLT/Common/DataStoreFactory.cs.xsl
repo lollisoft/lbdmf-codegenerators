@@ -78,13 +78,16 @@ namespace <xsl:value-of select="$ApplicationName"/>Common
 				DevExpress.Xpo.DB.PostgreSqlConnectionProvider.GetConnectionString("vmhost.behrens.de", "dba", "trainres", "<xsl:value-of select="$ApplicationName"/>"),
 </xsl:if>
 <xsl:if test="$DB_ENGINE='access'">
+				// Local userprofile based location.
 				DevExpress.Xpo.DB.AccessConnectionProvider.GetConnectionString(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments), @".\<xsl:value-of select="$ApplicationName"/>.mdb")),
 </xsl:if>
 <xsl:if test="$DB_ENGINE='sqlite'">
 <xsl:if test="$ApplicationName='lbDMFManager'">
+				// Development machine based location.
                 DevExpress.Xpo.DB.SQLiteConnectionProvider.GetConnectionString(Path.Combine(@"C:\lbDMF", @"lbDMF.db3")),
 </xsl:if>
 <xsl:if test="$ApplicationName!='lbDMFManager'">
+				// Local userprofile based location.
 				DevExpress.Xpo.DB.SQLiteConnectionProvider.GetConnectionString(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments), @".\<xsl:value-of select="$ApplicationName"/>.db3")),
 </xsl:if>
 </xsl:if>
