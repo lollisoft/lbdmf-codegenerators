@@ -140,6 +140,12 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 			<xsl:when test="@dbtype='String'">
             this.gridColumnLookup<xsl:value-of select="$FKColumn"/><xsl:value-of select="$FKTable"/><xsl:value-of select="@name"/> = new DevExpress.XtraGrid.Columns.GridColumn();
 			</xsl:when>
+			<xsl:when test="@dbtype='Date'">
+            this.gridColumnLookup<xsl:value-of select="$FKColumn"/><xsl:value-of select="$FKTable"/><xsl:value-of select="@name"/> = new DevExpress.XtraGrid.Columns.GridColumn();
+			</xsl:when>
+			<xsl:when test="@dbtype='DateTime'">
+            this.gridColumnLookup<xsl:value-of select="$FKColumn"/><xsl:value-of select="$FKTable"/><xsl:value-of select="@name"/> = new DevExpress.XtraGrid.Columns.GridColumn();
+			</xsl:when>
 			<xsl:when test="@dbtype='PhoneNumber'">
             this.gridColumnLookup<xsl:value-of select="$FKColumn"/><xsl:value-of select="$FKTable"/><xsl:value-of select="@name"/> = new DevExpress.XtraGrid.Columns.GridColumn();
 			</xsl:when>
@@ -187,6 +193,13 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 			</xsl:when>
 			<xsl:when test="@dbtype='String'">
             this.gridColumn<xsl:value-of select="@name"/> = new DevExpress.XtraGrid.Columns.GridColumn();
+			</xsl:when>
+			<xsl:when test="@dbtype='Date'">
+            this.gridColumn<xsl:value-of select="@name"/> = new DevExpress.XtraGrid.Columns.GridColumn();
+			</xsl:when>
+			<xsl:when test="@dbtype='DateTime'">
+            this.gridColumn<xsl:value-of select="@name"/> = new DevExpress.XtraGrid.Columns.GridColumn();
+            this.ri<xsl:value-of select="@name"/> = new DevExpress.XtraEditors.Repository.RepositoryItemDateEdit();
 			</xsl:when>
 			<xsl:when test="@dbtype='PhoneNumber'">
             this.gridColumn<xsl:value-of select="@name"/> = new DevExpress.XtraGrid.Columns.GridColumn();
@@ -272,9 +285,34 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 	<xsl:otherwise>
             this.gridColumnDetail<xsl:value-of select="$DetailFormularName"/><xsl:value-of select="@name"/> = new DevExpress.XtraGrid.Columns.GridColumn();
 		<xsl:choose>
+			<xsl:when test="@dbtype='Bit'">
+			</xsl:when>
+			<xsl:when test="@dbtype='Float'">
+			</xsl:when>
+			<xsl:when test="@dbtype='Integer'">
+			</xsl:when>
+			<xsl:when test="@dbtype='String'">
+			</xsl:when>
 			<xsl:when test="@dbtype='PhoneNumber'">
             // Phonenumber format
 			this.repositoryItemTextEditDetail<xsl:value-of select="$DetailFormularName"/><xsl:value-of select="@name"/> = new DevExpress.XtraEditors.Repository.RepositoryItemTextEdit();;
+			</xsl:when>
+			<xsl:when test="@dbtype='Date'">
+			</xsl:when>
+			<xsl:when test="@dbtype='DateTime'">
+            this.riDetail<xsl:value-of select="$DetailFormularName"/><xsl:value-of select="@name"/> = new DevExpress.XtraEditors.Repository.RepositoryItemDateEdit();
+			</xsl:when>
+			<xsl:when test="@dbtype='Binary'">
+			</xsl:when>
+			<xsl:when test="@dbtype='richtext'">
+			</xsl:when>
+			<xsl:when test="@dbtype='PasswordField'">
+			</xsl:when>
+			<xsl:when test="@dbtype='HiddenField'">
+			</xsl:when>
+			<xsl:when test="@dbtype='ClaimField'">
+			</xsl:when>
+			<xsl:when test="@dbtype='ApprovedClaimField'">
 			</xsl:when>
 			<xsl:otherwise>
 			</xsl:otherwise>
@@ -339,9 +377,166 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 			
 	</xsl:when>
 	<xsl:otherwise>
+
+<xsl:choose>
+			<xsl:when test="@dbtype='Bit'">
+			</xsl:when>
+			<xsl:when test="@dbtype='Float'">
+			</xsl:when>
+			<xsl:when test="@dbtype='Integer'">
+			</xsl:when>
+			<xsl:when test="@dbtype='String'">
+			</xsl:when>
+			<xsl:when test="@dbtype='Date'">
+			</xsl:when>
+			<xsl:when test="@dbtype='DateTime'">
+            ((System.ComponentModel.ISupportInitialize)(this.ri<xsl:value-of select="$FieldName"/>)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.ri<xsl:value-of select="$FieldName"/>.CalendarTimeProperties)).BeginInit();
+			</xsl:when>
+			<xsl:when test="@dbtype='PhoneNumber'">
+			</xsl:when>
+			<xsl:when test="@dbtype='Binary'">
+			</xsl:when>
+			<xsl:when test="@dbtype='richtext'">
+			</xsl:when>
+			<xsl:when test="@dbtype='PasswordField'">
+			</xsl:when>
+			<xsl:when test="@dbtype='HiddenField'">
+			</xsl:when>
+			<xsl:when test="@dbtype='ClaimField'">
+			</xsl:when>
+			<xsl:when test="@dbtype='ApprovedClaimField'">
+			</xsl:when>
+			<xsl:otherwise>
+			</xsl:otherwise>
+		</xsl:choose>	
+	
 	</xsl:otherwise>
 </xsl:choose>
 </xsl:for-each>
+
+
+
+
+
+
+
+		// Begin Init for relation definitions
+<!-- Creates a detail view (level in devexpress) -->
+	<xsl:for-each select="//lbDMF/formularactions/action[@formularid=$FormularID]">
+		<xsl:variable name="actionid" select="@actionid"/>
+		<xsl:variable name="event" select="@event"/>
+		<xsl:for-each select="//lbDMF/actionsteps/action[@actionid=$actionid]">
+
+		<xsl:variable name="tempDetailFormularName" select="@what"/>
+		<xsl:variable name="DetailFormularName">
+	<xsl:call-template name="SubstringReplace">
+		<xsl:with-param name="stringIn">
+	<xsl:call-template name="SubstringReplace">
+		<xsl:with-param name="stringIn">
+	<xsl:call-template name="SubstringReplace">
+		<xsl:with-param name="stringIn">
+			<xsl:value-of select="$tempDetailFormularName"/>
+		</xsl:with-param>
+		<xsl:with-param name="substringIn" select="'-'"/>
+		<xsl:with-param name="substringOut" select="''"/>
+	</xsl:call-template>
+		</xsl:with-param>
+		<xsl:with-param name="substringIn" select="'>'"/>
+		<xsl:with-param name="substringOut" select="''"/>
+	</xsl:call-template>
+		</xsl:with-param>
+		<xsl:with-param name="substringIn" select="' '"/>
+		<xsl:with-param name="substringOut" select="''"/>
+	</xsl:call-template>
+		</xsl:variable>		
+	
+	<xsl:choose>
+		<xsl:when test="@steptyp='4'">
+		
+		
+<xsl:variable name="DetailFormularID" select="//lbDMF/formulare/formular[@name=$DetailFormularName][@applicationid=$ApplicationID]/@ID"/>
+<xsl:for-each select="//lbDMF/formularfields/formular[@formularid=$DetailFormularID]">
+<xsl:variable name="FieldName" select="@name"/> 
+<xsl:variable name="TableName" select="@tablename"/>
+<xsl:choose>
+	<xsl:when test="@isfk='1'">
+	</xsl:when>
+	<xsl:otherwise>
+		<xsl:choose>
+			<xsl:when test="@dbtype='Bit'">
+			</xsl:when>
+			<xsl:when test="@dbtype='Float'">
+			</xsl:when>
+			<xsl:when test="@dbtype='Integer'">
+			</xsl:when>
+			<xsl:when test="@dbtype='String'">
+			</xsl:when>
+			<xsl:when test="@dbtype='PhoneNumber'">
+			</xsl:when>
+			<xsl:when test="@dbtype='Date'">
+			</xsl:when>
+			<xsl:when test="@dbtype='DateTime'">
+			((System.ComponentModel.ISupportInitialize)(this.riDetail<xsl:value-of select="$DetailFormularName"/><xsl:value-of select="@name"/>)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.riDetail<xsl:value-of select="$DetailFormularName"/><xsl:value-of select="@name"/>.CalendarTimeProperties)).BeginInit();
+			</xsl:when>
+			<xsl:when test="@dbtype='Binary'">
+			</xsl:when>
+			<xsl:when test="@dbtype='richtext'">
+			</xsl:when>
+			<xsl:when test="@dbtype='PasswordField'">
+			</xsl:when>
+			<xsl:when test="@dbtype='HiddenField'">
+			</xsl:when>
+			<xsl:when test="@dbtype='ClaimField'">
+			</xsl:when>
+			<xsl:when test="@dbtype='ApprovedClaimField'">
+			</xsl:when>
+			<xsl:otherwise>
+			</xsl:otherwise>
+		</xsl:choose>
+	</xsl:otherwise>
+</xsl:choose>
+</xsl:for-each>
+
+		
+		</xsl:when>
+		<xsl:when test="@steptyp='5'">
+	//<xsl:value-of select="$DetailFormularName"/>* masterForm_<xsl:value-of select="$DetailFormularName"/>;
+		</xsl:when>
+	</xsl:choose>
+	</xsl:for-each>
+	
+	<xsl:variable name="EventIdentifer">
+	<xsl:call-template name="SubstringReplace">
+		<xsl:with-param name="stringIn">
+	<xsl:call-template name="SubstringReplace">
+		<xsl:with-param name="stringIn">
+	<xsl:call-template name="SubstringReplace">
+		<xsl:with-param name="stringIn">
+			<xsl:value-of select="$event"/>
+		</xsl:with-param>
+		<xsl:with-param name="substringIn" select="'-'"/>
+		<xsl:with-param name="substringOut" select="''"/>
+	</xsl:call-template>
+		</xsl:with-param>
+		<xsl:with-param name="substringIn" select="'>'"/>
+		<xsl:with-param name="substringOut" select="''"/>
+	</xsl:call-template>
+		</xsl:with-param>
+		<xsl:with-param name="substringIn" select="' '"/>
+		<xsl:with-param name="substringOut" select="''"/>
+	</xsl:call-template>
+		</xsl:variable>
+
+	//lbErrCodes LB_STDCALL OnActionButton_<xsl:value-of select="$EventIdentifer"/>(lb_I_Unknown* uk);
+	</xsl:for-each>
+
+
+
+
+
+
 
 			//((System.ComponentModel.ISupportInitialize)(this.<xsl:value-of select="$FormularName"/>BindingSource)).BeginInit();
 			((System.ComponentModel.ISupportInitialize)(this.grid<xsl:value-of select="$FormularName"/>)).BeginInit();
@@ -483,11 +678,43 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 
 <!-- Grid Search Lookup -->
             this.grid<xsl:value-of select="$FormularName"/>.RepositoryItems.AddRange(new DevExpress.XtraEditors.Repository.RepositoryItem[] {
-            this.repositoryItemSearchLookUpEdit<xsl:value-of select="$FieldName"/>});
+            this.repositoryItemSearchLookUpEdit<xsl:value-of select="$FieldName"/>
+			});
 
 						
 		</xsl:when>
 	<xsl:otherwise>
+		<xsl:choose>
+			<xsl:when test="@dbtype='Bit'">
+			</xsl:when>
+			<xsl:when test="@dbtype='Float'">
+			</xsl:when>
+			<xsl:when test="@dbtype='Integer'">
+			</xsl:when>
+			<xsl:when test="@dbtype='String'">
+			</xsl:when>
+			<xsl:when test="@dbtype='Date'">
+			</xsl:when>
+			<xsl:when test="@dbtype='DateTime'">
+            this.grid<xsl:value-of select="$FormularName"/>.RepositoryItems.Add(this.ri<xsl:value-of select="$FieldName"/>);
+			</xsl:when>
+			<xsl:when test="@dbtype='PhoneNumber'">
+			</xsl:when>
+			<xsl:when test="@dbtype='Binary'">
+			</xsl:when>
+			<xsl:when test="@dbtype='richtext'">
+			</xsl:when>
+			<xsl:when test="@dbtype='PasswordField'">
+			</xsl:when>
+			<xsl:when test="@dbtype='HiddenField'">
+			</xsl:when>
+			<xsl:when test="@dbtype='ClaimField'">
+			</xsl:when>
+			<xsl:when test="@dbtype='ApprovedClaimField'">
+			</xsl:when>	
+			<xsl:otherwise>
+			</xsl:otherwise>
+		</xsl:choose>
 	</xsl:otherwise>
 </xsl:choose>
 </xsl:for-each>
@@ -583,6 +810,12 @@ this.grid<xsl:value-of select="$FormularName"/>View.Columns.AddRange(new DevExpr
 			<xsl:when test="@dbtype='String'">
 this.grid<xsl:value-of select="$FormularName"/>View.Columns.AddRange(new DevExpress.XtraGrid.Columns.GridColumn[] {this.gridColumn<xsl:value-of select="$FieldName"/>});
 			</xsl:when>
+			<xsl:when test="@dbtype='Date'">
+this.grid<xsl:value-of select="$FormularName"/>View.Columns.AddRange(new DevExpress.XtraGrid.Columns.GridColumn[] {this.gridColumn<xsl:value-of select="$FieldName"/>});
+			</xsl:when>
+			<xsl:when test="@dbtype='DateTime'">
+this.grid<xsl:value-of select="$FormularName"/>View.Columns.AddRange(new DevExpress.XtraGrid.Columns.GridColumn[] {this.gridColumn<xsl:value-of select="$FieldName"/>});
+			</xsl:when>
 			<xsl:when test="@dbtype='PhoneNumber'">
 this.grid<xsl:value-of select="$FormularName"/>View.Columns.AddRange(new DevExpress.XtraGrid.Columns.GridColumn[] {this.gridColumn<xsl:value-of select="$FieldName"/>});
 			</xsl:when>
@@ -672,6 +905,12 @@ this.grid<xsl:value-of select="$FormularName"/>View.Columns.AddRange(new DevExpr
             this.grid<xsl:value-of select="$DetailFormularName"/>View.Columns.AddRange(new DevExpress.XtraGrid.Columns.GridColumn[] {this.gridColumnDetail<xsl:value-of select="$DetailFormularName"/><xsl:value-of select="$FieldName"/>});
 			</xsl:when>
 			<xsl:when test="@dbtype='String'">
+            this.grid<xsl:value-of select="$DetailFormularName"/>View.Columns.AddRange(new DevExpress.XtraGrid.Columns.GridColumn[] {this.gridColumnDetail<xsl:value-of select="$DetailFormularName"/><xsl:value-of select="$FieldName"/>});
+			</xsl:when>
+			<xsl:when test="@dbtype='Date'">
+            this.grid<xsl:value-of select="$DetailFormularName"/>View.Columns.AddRange(new DevExpress.XtraGrid.Columns.GridColumn[] {this.gridColumnDetail<xsl:value-of select="$DetailFormularName"/><xsl:value-of select="$FieldName"/>});
+			</xsl:when>
+			<xsl:when test="@dbtype='DateTime'">
             this.grid<xsl:value-of select="$DetailFormularName"/>View.Columns.AddRange(new DevExpress.XtraGrid.Columns.GridColumn[] {this.gridColumnDetail<xsl:value-of select="$DetailFormularName"/><xsl:value-of select="$FieldName"/>});
 			</xsl:when>
 			<xsl:when test="@dbtype='PhoneNumber'">
@@ -825,6 +1064,12 @@ this.grid<xsl:value-of select="$FormularName"/>View.Columns.AddRange(new DevExpr
 			<xsl:when test="@dbtype='String'">
             this.repositoryItemSearchLookUpEdit<xsl:value-of select="$FieldName"/>View.Columns.Add(gridColumnLookup<xsl:value-of select="$FKColumn"/><xsl:value-of select="$FKTable"/><xsl:value-of select="@name"/>);
 			</xsl:when>
+			<xsl:when test="@dbtype='Date'">
+            this.repositoryItemSearchLookUpEdit<xsl:value-of select="$FieldName"/>View.Columns.Add(gridColumnLookup<xsl:value-of select="$FKColumn"/><xsl:value-of select="$FKTable"/><xsl:value-of select="@name"/>);
+			</xsl:when>
+			<xsl:when test="@dbtype='DateTime'">
+            this.repositoryItemSearchLookUpEdit<xsl:value-of select="$FieldName"/>View.Columns.Add(gridColumnLookup<xsl:value-of select="$FKColumn"/><xsl:value-of select="$FKTable"/><xsl:value-of select="@name"/>);
+			</xsl:when>
 			<xsl:when test="@dbtype='PhoneNumber'">
             this.repositoryItemSearchLookUpEdit<xsl:value-of select="$FieldName"/>View.Columns.Add(gridColumnLookup<xsl:value-of select="$FKColumn"/><xsl:value-of select="$FKTable"/><xsl:value-of select="@name"/>);
 			</xsl:when>
@@ -905,6 +1150,26 @@ this.grid<xsl:value-of select="$FormularName"/>View.Columns.AddRange(new DevExpr
             this.gridColumnLookup<xsl:value-of select="$FKColumn"/><xsl:value-of select="$FKTable"/><xsl:value-of select="@name"/>.VisibleIndex = <xsl:value-of select="position()-1"/>;
 			</xsl:when>
 			<xsl:when test="@dbtype='String'">
+            // 
+            // gridColumnLookup<xsl:value-of select="$FKColumn"/><xsl:value-of select="$FKTable"/><xsl:value-of select="@name"/>
+            // 
+            this.gridColumnLookup<xsl:value-of select="$FKColumn"/><xsl:value-of select="$FKTable"/><xsl:value-of select="@name"/>.Caption = "<xsl:value-of select="@name"/>";
+            this.gridColumnLookup<xsl:value-of select="$FKColumn"/><xsl:value-of select="$FKTable"/><xsl:value-of select="@name"/>.Name = "gridColumnLookup<xsl:value-of select="$FKColumn"/><xsl:value-of select="$FKTable"/><xsl:value-of select="@name"/>";
+            this.gridColumnLookup<xsl:value-of select="$FKColumn"/><xsl:value-of select="$FKTable"/><xsl:value-of select="@name"/>.FieldName = "_<xsl:value-of select="@name"/>";
+            this.gridColumnLookup<xsl:value-of select="$FKColumn"/><xsl:value-of select="$FKTable"/><xsl:value-of select="@name"/>.Visible = true;
+            this.gridColumnLookup<xsl:value-of select="$FKColumn"/><xsl:value-of select="$FKTable"/><xsl:value-of select="@name"/>.VisibleIndex = <xsl:value-of select="position()-1"/>;
+			</xsl:when>
+			<xsl:when test="@dbtype='Date'">
+            // 
+            // gridColumnLookup<xsl:value-of select="$FKColumn"/><xsl:value-of select="$FKTable"/><xsl:value-of select="@name"/>
+            // 
+            this.gridColumnLookup<xsl:value-of select="$FKColumn"/><xsl:value-of select="$FKTable"/><xsl:value-of select="@name"/>.Caption = "<xsl:value-of select="@name"/>";
+            this.gridColumnLookup<xsl:value-of select="$FKColumn"/><xsl:value-of select="$FKTable"/><xsl:value-of select="@name"/>.Name = "gridColumnLookup<xsl:value-of select="$FKColumn"/><xsl:value-of select="$FKTable"/><xsl:value-of select="@name"/>";
+            this.gridColumnLookup<xsl:value-of select="$FKColumn"/><xsl:value-of select="$FKTable"/><xsl:value-of select="@name"/>.FieldName = "_<xsl:value-of select="@name"/>";
+            this.gridColumnLookup<xsl:value-of select="$FKColumn"/><xsl:value-of select="$FKTable"/><xsl:value-of select="@name"/>.Visible = true;
+            this.gridColumnLookup<xsl:value-of select="$FKColumn"/><xsl:value-of select="$FKTable"/><xsl:value-of select="@name"/>.VisibleIndex = <xsl:value-of select="position()-1"/>;
+			</xsl:when>
+			<xsl:when test="@dbtype='DateTime'">
             // 
             // gridColumnLookup<xsl:value-of select="$FKColumn"/><xsl:value-of select="$FKTable"/><xsl:value-of select="@name"/>
             // 
@@ -1061,6 +1326,43 @@ this.grid<xsl:value-of select="$FormularName"/>View.Columns.AddRange(new DevExpr
             this.gridColumn<xsl:value-of select="$FieldName"/>.Visible = true;
             this.gridColumn<xsl:value-of select="$FieldName"/>.VisibleIndex = <xsl:value-of select="position()-1"/>;
 			</xsl:when>
+			<xsl:when test="@dbtype='Date'">
+            // 
+            // gridColumn<xsl:value-of select="$FieldName"/>
+            // 
+            this.gridColumn<xsl:value-of select="$FieldName"/>.Caption = "<xsl:value-of select="$FieldName"/>";
+            this.gridColumn<xsl:value-of select="$FieldName"/>.Name = "gridColumn<xsl:value-of select="$FieldName"/>";
+            this.gridColumn<xsl:value-of select="$FieldName"/>.FieldName = "_<xsl:value-of select="$FieldName"/>";
+            this.gridColumn<xsl:value-of select="$FieldName"/>.Visible = true;
+            this.gridColumn<xsl:value-of select="$FieldName"/>.VisibleIndex = <xsl:value-of select="position()-1"/>;
+			</xsl:when>
+			<xsl:when test="@dbtype='DateTime'">
+            // 
+            // gridColumn<xsl:value-of select="$FieldName"/>
+            // 
+            this.gridColumn<xsl:value-of select="$FieldName"/>.Caption = "<xsl:value-of select="$FieldName"/>";
+            this.gridColumn<xsl:value-of select="$FieldName"/>.Name = "gridColumn<xsl:value-of select="$FieldName"/>";
+            this.gridColumn<xsl:value-of select="$FieldName"/>.FieldName = "_<xsl:value-of select="$FieldName"/>";
+            this.gridColumn<xsl:value-of select="$FieldName"/>.Visible = true;
+            this.gridColumn<xsl:value-of select="$FieldName"/>.VisibleIndex = <xsl:value-of select="position()-1"/>;
+            this.gridColumn<xsl:value-of select="$FieldName"/>.ColumnEdit = this.ri<xsl:value-of select="$FieldName"/>;
+            this.gridColumn<xsl:value-of select="$FieldName"/>.DisplayFormat.FormatString = "G";
+            this.gridColumn<xsl:value-of select="$FieldName"/>.DisplayFormat.FormatType = DevExpress.Utils.FormatType.DateTime;
+
+			// 
+            // ri<xsl:value-of select="$FieldName"/>
+            // 
+            this.ri<xsl:value-of select="$FieldName"/>.AutoHeight = false;
+            this.ri<xsl:value-of select="$FieldName"/>.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] {
+            new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)});
+            this.ri<xsl:value-of select="$FieldName"/>.CalendarTimeEditing = DevExpress.Utils.DefaultBoolean.True;
+            this.ri<xsl:value-of select="$FieldName"/>.CalendarTimeProperties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] {
+            new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)});
+            this.ri<xsl:value-of select="$FieldName"/>.FirstDayOfWeek = System.DayOfWeek.Monday;
+            this.ri<xsl:value-of select="$FieldName"/>.Name = "ri<xsl:value-of select="$FieldName"/>";
+
+			
+			</xsl:when>
 			<xsl:when test="@dbtype='PhoneNumber'">
             // 
             // gridColumn<xsl:value-of select="$FieldName"/>
@@ -1198,7 +1500,26 @@ this.grid<xsl:value-of select="$FormularName"/>View.Columns.AddRange(new DevExpr
             this.gridColumnDetail<xsl:value-of select="$DetailFormularName"/><xsl:value-of select="$FieldName"/>.FieldName = "_<xsl:value-of select="$FieldName"/>";
             this.gridColumnDetail<xsl:value-of select="$DetailFormularName"/><xsl:value-of select="$FieldName"/>.Visible = true;
             this.gridColumnDetail<xsl:value-of select="$DetailFormularName"/><xsl:value-of select="$FieldName"/>.VisibleIndex = <xsl:value-of select="position()-1"/>;
-						<xsl:if test="@dbtype='PhoneNumber'">
+
+			<xsl:if test="@dbtype='DateTime'">
+            this.gridColumnDetail<xsl:value-of select="$DetailFormularName"/><xsl:value-of select="$FieldName"/>.ColumnEdit = this.riDetail<xsl:value-of select="$DetailFormularName"/><xsl:value-of select="$FieldName"/>;
+            this.gridColumnDetail<xsl:value-of select="$DetailFormularName"/><xsl:value-of select="$FieldName"/>.DisplayFormat.FormatString = "G";
+            this.gridColumnDetail<xsl:value-of select="$DetailFormularName"/><xsl:value-of select="$FieldName"/>.DisplayFormat.FormatType = DevExpress.Utils.FormatType.DateTime;
+
+			// 
+            // riDetail<xsl:value-of select="$DetailFormularName"/><xsl:value-of select="$FieldName"/>
+            // 
+            this.riDetail<xsl:value-of select="$DetailFormularName"/><xsl:value-of select="$FieldName"/>.AutoHeight = false;
+            this.riDetail<xsl:value-of select="$DetailFormularName"/><xsl:value-of select="$FieldName"/>.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] {
+            new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)});
+            this.riDetail<xsl:value-of select="$DetailFormularName"/><xsl:value-of select="$FieldName"/>.CalendarTimeEditing = DevExpress.Utils.DefaultBoolean.True;
+            this.riDetail<xsl:value-of select="$DetailFormularName"/><xsl:value-of select="$FieldName"/>.CalendarTimeProperties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] {
+            new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)});
+            this.riDetail<xsl:value-of select="$DetailFormularName"/><xsl:value-of select="$FieldName"/>.FirstDayOfWeek = System.DayOfWeek.Monday;
+            this.riDetail<xsl:value-of select="$DetailFormularName"/><xsl:value-of select="$FieldName"/>.Name = "riDetail<xsl:value-of select="$DetailFormularName"/><xsl:value-of select="$FieldName"/>";
+			</xsl:if>
+			
+			<xsl:if test="@dbtype='PhoneNumber'">
             // Phonenumber format
             this.gridColumnDetail<xsl:value-of select="$DetailFormularName"/><xsl:value-of select="$FieldName"/>.ColumnEdit = this.repositoryItemTextEditDetail<xsl:value-of select="$DetailFormularName"/><xsl:value-of select="@name"/>;
 			</xsl:if>
@@ -1285,9 +1606,163 @@ this.grid<xsl:value-of select="$FormularName"/>View.Columns.AddRange(new DevExpr
 			//((System.ComponentModel.ISupportInitialize)(this.<xsl:value-of select="@name"/>BindingSource)).EndInit();
 	</xsl:when>
 	<xsl:otherwise>
+	
+		<xsl:choose>
+			<xsl:when test="@dbtype='Bit'">
+			</xsl:when>
+			<xsl:when test="@dbtype='Float'">
+			</xsl:when>
+			<xsl:when test="@dbtype='Integer'">
+			</xsl:when>
+			<xsl:when test="@dbtype='String'">
+			</xsl:when>
+			<xsl:when test="@dbtype='Date'">
+			</xsl:when>
+			<xsl:when test="@dbtype='DateTime'">
+            ((System.ComponentModel.ISupportInitialize)(this.ri<xsl:value-of select="$FieldName"/>.CalendarTimeProperties)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.ri<xsl:value-of select="$FieldName"/>)).EndInit();
+			</xsl:when>
+			<xsl:when test="@dbtype='PhoneNumber'">
+			</xsl:when>
+			<xsl:when test="@dbtype='Binary'">
+			</xsl:when>
+			<xsl:when test="@dbtype='richtext'">
+			</xsl:when>
+			<xsl:when test="@dbtype='PasswordField'">
+			</xsl:when>
+			<xsl:when test="@dbtype='HiddenField'">
+			</xsl:when>
+			<xsl:when test="@dbtype='ClaimField'">
+			</xsl:when>
+			<xsl:when test="@dbtype='ApprovedClaimField'">
+			</xsl:when>
+			<xsl:otherwise>
+			</xsl:otherwise>
+		</xsl:choose>
+	
 	</xsl:otherwise>
 </xsl:choose>
 </xsl:for-each>
+
+
+
+
+
+
+		// End Init for relation definitions
+<!-- Creates a detail view (level in devexpress) -->
+	<xsl:for-each select="//lbDMF/formularactions/action[@formularid=$FormularID]">
+		<xsl:variable name="actionid" select="@actionid"/>
+		<xsl:variable name="event" select="@event"/>
+		<xsl:for-each select="//lbDMF/actionsteps/action[@actionid=$actionid]">
+
+		<xsl:variable name="tempDetailFormularName" select="@what"/>
+		<xsl:variable name="DetailFormularName">
+	<xsl:call-template name="SubstringReplace">
+		<xsl:with-param name="stringIn">
+	<xsl:call-template name="SubstringReplace">
+		<xsl:with-param name="stringIn">
+	<xsl:call-template name="SubstringReplace">
+		<xsl:with-param name="stringIn">
+			<xsl:value-of select="$tempDetailFormularName"/>
+		</xsl:with-param>
+		<xsl:with-param name="substringIn" select="'-'"/>
+		<xsl:with-param name="substringOut" select="''"/>
+	</xsl:call-template>
+		</xsl:with-param>
+		<xsl:with-param name="substringIn" select="'>'"/>
+		<xsl:with-param name="substringOut" select="''"/>
+	</xsl:call-template>
+		</xsl:with-param>
+		<xsl:with-param name="substringIn" select="' '"/>
+		<xsl:with-param name="substringOut" select="''"/>
+	</xsl:call-template>
+		</xsl:variable>		
+	
+	<xsl:choose>
+		<xsl:when test="@steptyp='4'">
+		
+		
+<xsl:variable name="DetailFormularID" select="//lbDMF/formulare/formular[@name=$DetailFormularName][@applicationid=$ApplicationID]/@ID"/>
+<xsl:for-each select="//lbDMF/formularfields/formular[@formularid=$DetailFormularID]">
+<xsl:variable name="FieldName" select="@name"/> 
+<xsl:variable name="TableName" select="@tablename"/>
+<xsl:choose>
+	<xsl:when test="@isfk='1'">
+	</xsl:when>
+	<xsl:otherwise>
+		<xsl:choose>
+			<xsl:when test="@dbtype='Bit'">
+			</xsl:when>
+			<xsl:when test="@dbtype='Float'">
+			</xsl:when>
+			<xsl:when test="@dbtype='Integer'">
+			</xsl:when>
+			<xsl:when test="@dbtype='String'">
+			</xsl:when>
+			<xsl:when test="@dbtype='PhoneNumber'">
+			</xsl:when>
+			<xsl:when test="@dbtype='Date'">
+			</xsl:when>
+			<xsl:when test="@dbtype='DateTime'">
+            ((System.ComponentModel.ISupportInitialize)(this.riDetail<xsl:value-of select="$DetailFormularName"/><xsl:value-of select="@name"/>.CalendarTimeProperties)).EndInit();
+			((System.ComponentModel.ISupportInitialize)(this.riDetail<xsl:value-of select="$DetailFormularName"/><xsl:value-of select="@name"/>)).EndInit();
+			</xsl:when>
+			<xsl:when test="@dbtype='Binary'">
+			</xsl:when>
+			<xsl:when test="@dbtype='richtext'">
+			</xsl:when>
+			<xsl:when test="@dbtype='PasswordField'">
+			</xsl:when>
+			<xsl:when test="@dbtype='HiddenField'">
+			</xsl:when>
+			<xsl:when test="@dbtype='ClaimField'">
+			</xsl:when>
+			<xsl:when test="@dbtype='ApprovedClaimField'">
+			</xsl:when>
+			<xsl:otherwise>
+			</xsl:otherwise>
+		</xsl:choose>
+	</xsl:otherwise>
+</xsl:choose>
+</xsl:for-each>
+
+		
+		</xsl:when>
+		<xsl:when test="@steptyp='5'">
+	//<xsl:value-of select="$DetailFormularName"/>* masterForm_<xsl:value-of select="$DetailFormularName"/>;
+		</xsl:when>
+	</xsl:choose>
+	</xsl:for-each>
+	
+	<xsl:variable name="EventIdentifer">
+	<xsl:call-template name="SubstringReplace">
+		<xsl:with-param name="stringIn">
+	<xsl:call-template name="SubstringReplace">
+		<xsl:with-param name="stringIn">
+	<xsl:call-template name="SubstringReplace">
+		<xsl:with-param name="stringIn">
+			<xsl:value-of select="$event"/>
+		</xsl:with-param>
+		<xsl:with-param name="substringIn" select="'-'"/>
+		<xsl:with-param name="substringOut" select="''"/>
+	</xsl:call-template>
+		</xsl:with-param>
+		<xsl:with-param name="substringIn" select="'>'"/>
+		<xsl:with-param name="substringOut" select="''"/>
+	</xsl:call-template>
+		</xsl:with-param>
+		<xsl:with-param name="substringIn" select="' '"/>
+		<xsl:with-param name="substringOut" select="''"/>
+	</xsl:call-template>
+		</xsl:variable>
+
+	//lbErrCodes LB_STDCALL OnActionButton_<xsl:value-of select="$EventIdentifer"/>(lb_I_Unknown* uk);
+	</xsl:for-each>
+
+
+
+
 			//((System.ComponentModel.ISupportInitialize)(this.<xsl:value-of select="$FormularName"/>BindingSource)).EndInit();
 			((System.ComponentModel.ISupportInitialize)(this.grid<xsl:value-of select="$FormularName"/>)).EndInit();
 			((System.ComponentModel.ISupportInitialize)(this.grid<xsl:value-of select="$FormularName"/>View)).EndInit();
@@ -1344,6 +1819,10 @@ this.grid<xsl:value-of select="$FormularName"/>View.Columns.AddRange(new DevExpr
 	</xsl:when>
 	<xsl:otherwise>
         private DevExpress.XtraGrid.Columns.GridColumn gridColumnDetail<xsl:value-of select="$DetailFormularName"/><xsl:value-of select="$FieldName"/>;
+			<xsl:if test="@dbtype='DateTime'">
+            // Phonenumber format
+        private DevExpress.XtraEditors.Repository.RepositoryItemDateEdit riDetail<xsl:value-of select="$DetailFormularName"/><xsl:value-of select="@name"/>;
+			</xsl:if>
 			<xsl:if test="@dbtype='PhoneNumber'">
             // Phonenumber format
         private DevExpress.XtraEditors.Repository.RepositoryItemTextEdit repositoryItemTextEditDetail<xsl:value-of select="$DetailFormularName"/><xsl:value-of select="@name"/>;
@@ -1433,6 +1912,13 @@ this.grid<xsl:value-of select="$FormularName"/>View.Columns.AddRange(new DevExpr
 			</xsl:when>
 			<xsl:when test="@dbtype='String'">
         private DevExpress.XtraGrid.Columns.GridColumn gridColumn<xsl:value-of select="$FieldName"/>;
+			</xsl:when>
+			<xsl:when test="@dbtype='Date'">
+        private DevExpress.XtraGrid.Columns.GridColumn gridColumn<xsl:value-of select="$FieldName"/>;
+			</xsl:when>
+			<xsl:when test="@dbtype='DateTime'">
+        private DevExpress.XtraGrid.Columns.GridColumn gridColumn<xsl:value-of select="$FieldName"/>;
+        private DevExpress.XtraEditors.Repository.RepositoryItemDateEdit ri<xsl:value-of select="$FieldName"/>;
 			</xsl:when>
 			<xsl:when test="@dbtype='PhoneNumber'">
         private DevExpress.XtraGrid.Columns.GridColumn gridColumn<xsl:value-of select="$FieldName"/>;

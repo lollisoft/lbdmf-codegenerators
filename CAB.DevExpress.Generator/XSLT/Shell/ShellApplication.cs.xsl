@@ -91,7 +91,7 @@ namespace <xsl:value-of select="$ApplicationName"/>Shell
 
         public void Authenticate()
         {
-<xsl:if test="$USE_DATASTORECLIENT!='yes'">		
+<xsl:if test="$USE_DATASTORECLIENT='yes'">		
 			LoginForm loginForm = new LoginForm();
 
 			loginForm.OnValidateLogin += ValidateLogin;
