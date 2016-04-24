@@ -65,6 +65,8 @@ using System.IO;
 using System.Diagnostics;
 using <xsl:value-of select="$ApplicationName"/>Security;
 using ShellCommon;
+using Vendor.DatabaseLogging.ServiceInterfaces;
+using DatabaseLogging.Common.Logging.Interfaces;
 
 namespace <xsl:value-of select="$ApplicationName"/>Shell
 {
@@ -142,6 +144,8 @@ namespace <xsl:value-of select="$ApplicationName"/>Shell
 
             cred.SetCredentials(user, pass);
 
+			logging.TraceMessage("DatabaseLoggingShell started");
+
             return user != "";
 </xsl:if>
 <xsl:if test="$SUPPORT_BROKERED_AUTH!='yes'">
@@ -200,6 +204,9 @@ namespace <xsl:value-of select="$ApplicationName"/>Shell
 
                 RootWorkItem.Services.Add&lt;ISecureCredentials&gt;(cred);
 				
+                LoggingServiceTracer logging = new LoggingServiceTracer(RootWorkItem);
+
+                RootWorkItem.Services.Add&lt;ILoggingService&gt;(logging);
 				
                 ScreenCaptureService capture = new ScreenCaptureService();
 
@@ -220,6 +227,14 @@ namespace <xsl:value-of select="$ApplicationName"/>Shell
                 ResetPasswordService resetPasswordService = new ResetPasswordService(RootWorkItem);
 
                 RootWorkItem.Services.Add&lt;IResetPasswordService&gt;(resetPasswordService);
+
+/*
+				// Move after user login and allow user account to log.
+				string loggingUser = "toBeDefined";
+				string loggingPass = "toBeDefined";
+                cred.SetCredentials(loggingUser, loggingPass);
+                logging.TraceMessage("DatabaseLoggingShell started");
+*/
 			}
             catch (Exception e)
             {
