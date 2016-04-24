@@ -47,6 +47,9 @@ lbDMF - Distributed Multiplatform Framework
 <xsl:param name="StsBaseAddress"/>
 <xsl:param name="DevExpressVersion"/>
 <xsl:param name="DevExpressFileVersion"/>
+<xsl:param name="OldToolsVersion"/>
+<xsl:param name="ToolsVersion"/>
+<xsl:param name="TargetFrameworkVersion"/>
 
 <exsl:document href="DevExpressSmartClient/{$ApplicationName}/{$VendorName}.Common.Logging/Interfaces/IDatabaseTracer.cs" method="text">
 <xsl:call-template name="IDatabaseTracer.cs">
@@ -93,6 +96,9 @@ lbDMF - Distributed Multiplatform Framework
 		<xsl:with-param name="VendorName" select="$VendorName"/>
 		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
 		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
+		<xsl:with-param name="OldToolsVersion" select="$OldToolsVersion"/>
+		<xsl:with-param name="ToolsVersion" select="$ToolsVersion"/>
+		<xsl:with-param name="TargetFrameworkVersion" select="$TargetFrameworkVersion"/>
 </xsl:call-template>
 </exsl:document>
 

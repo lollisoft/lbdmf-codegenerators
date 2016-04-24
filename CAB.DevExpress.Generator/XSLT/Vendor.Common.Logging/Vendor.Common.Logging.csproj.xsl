@@ -35,9 +35,10 @@
 <xsl:param name="VSVersion"/>
 <xsl:param name="VSVersionYear"/>
 <xsl:param name="VendorName"/>
+<xsl:param name="OldToolsVersion"/>
+<xsl:param name="ToolsVersion"/>
 <xsl:param name="ApplicationID"/>
-<xsl:param name="ApplicationName"/>&lt;?xml version="1.0" encoding="utf-8"?&gt;
-&lt;Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003"&gt;
+<xsl:param name="ApplicationName"/>&lt;Project ToolsVersion="<xsl:value-of select="$ToolsVersion"/>" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003"&gt;
   &lt;Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" /&gt;
   &lt;PropertyGroup&gt;
     &lt;Configuration Condition=" '$(Configuration)' == '' "&gt;Debug&lt;/Configuration&gt;
@@ -47,7 +48,8 @@
     &lt;AppDesignerFolder&gt;Properties&lt;/AppDesignerFolder&gt;
     &lt;RootNamespace&gt;<xsl:value-of select="$VendorName"/>.Common.Logging&lt;/RootNamespace&gt;
     &lt;AssemblyName&gt;<xsl:value-of select="$VendorName"/>.Common.Logging&lt;/AssemblyName&gt;
-    &lt;TargetFrameworkVersion&gt;v4.5&lt;/TargetFrameworkVersion&gt;
+    &lt;OldToolsVersion&gt;<xsl:value-of select="$OldToolsVersion"/>&lt;/OldToolsVersion&gt;
+    &lt;TargetFrameworkVersion&gt;<xsl:value-of select="$TargetFrameworkVersion"/>&lt;/TargetFrameworkVersion&gt;
     &lt;FileAlignment&gt;512&lt;/FileAlignment&gt;
   &lt;/PropertyGroup&gt;
   &lt;PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' "&gt;

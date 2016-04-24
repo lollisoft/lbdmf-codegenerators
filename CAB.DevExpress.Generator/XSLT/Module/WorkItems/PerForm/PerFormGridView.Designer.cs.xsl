@@ -122,7 +122,6 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
             //this.gridColumn<xsl:value-of select="$FKTable"/><xsl:value-of select="@name"/> = new DevExpress.XtraGrid.Columns.GridColumn();
 
 <!-- Grid Search Lookup -->
-
             this.repositoryItemSearchLookUpEdit<xsl:value-of select="$FKColumn"/><xsl:value-of select="$FKTable"/><xsl:value-of select="@name"/> = new DevExpress.XtraEditors.Repository.RepositoryItemSearchLookUpEdit();
             this.repositoryItemSearchLookUpEdit<xsl:value-of select="$FKColumn"/><xsl:value-of select="$FKTable"/><xsl:value-of select="@name"/>View = new DevExpress.XtraGrid.Views.Grid.GridView();
 	</xsl:when>
@@ -1360,6 +1359,7 @@ this.grid<xsl:value-of select="$FormularName"/>View.Columns.AddRange(new DevExpr
             new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo)});
             this.ri<xsl:value-of select="$FieldName"/>.FirstDayOfWeek = System.DayOfWeek.Monday;
             this.ri<xsl:value-of select="$FieldName"/>.Name = "ri<xsl:value-of select="$FieldName"/>";
+            this.ri<xsl:value-of select="$FieldName"/>.Mask.EditMask = "G";
 
 			
 			</xsl:when>
