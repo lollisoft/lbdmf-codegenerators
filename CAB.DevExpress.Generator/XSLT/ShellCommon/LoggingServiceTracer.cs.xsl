@@ -71,7 +71,8 @@ namespace ShellCommon
         {
             this.workItem = workItem;
 
-            DatabaseTracerFactory.SetTracer(this);
+			// Use this to add trace forwarding to the backend. Otherwise only explicite calls to this instance get forwarded.
+            //DatabaseTracerFactory.SetTracer(this);
         }
 
         protected string convertToUNSecureString(SecureString secstrPassword)

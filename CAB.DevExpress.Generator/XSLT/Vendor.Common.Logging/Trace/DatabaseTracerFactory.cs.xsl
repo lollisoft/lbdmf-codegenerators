@@ -48,6 +48,7 @@ namespace <xsl:value-of select="$VendorName"/>.Common.Logging.Trace
     public static class DatabaseTracerFactory
     {
         static IDatabaseTracer Instance { get; set; }
+
         static public IDatabaseTracer GetTracer()
         {
             if (Instance == null)
@@ -55,6 +56,10 @@ namespace <xsl:value-of select="$VendorName"/>.Common.Logging.Trace
 
             return Instance;
         }
+		
+		static public void SetTracer(IDatabaseTracer tracer) {
+			Instance = tracer;
+		}
     }
 }
 </xsl:template>

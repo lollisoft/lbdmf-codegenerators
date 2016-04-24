@@ -141,10 +141,11 @@ namespace <xsl:value-of select="$ApplicationName"/>Shell
         {
 <xsl:if test="$SUPPORT_BROKERED_AUTH='yes'">
             ISecureCredentials cred = _rootWorkItem.Services.Get&lt;ISecureCredentials&gt;(true);
+            IDatabaseTracer logging = _rootWorkItem.Services.Get&lt;IDatabaseTracer&gt;(true);
 
             cred.SetCredentials(user, pass);
 
-			logging.TraceMessage("DatabaseLoggingShell started");
+			logging.TraceMessage("<xsl:value-of select="$ApplicationName"/> started");
 
             return user != "";
 </xsl:if>
@@ -233,7 +234,7 @@ namespace <xsl:value-of select="$ApplicationName"/>Shell
 				string loggingUser = "toBeDefined";
 				string loggingPass = "toBeDefined";
                 cred.SetCredentials(loggingUser, loggingPass);
-                logging.TraceMessage("DatabaseLoggingShell started");
+                logging.TraceMessage("<xsl:value-of select="$ApplicationName"/> started");
 */
 			}
             catch (Exception e)
