@@ -88,11 +88,11 @@ namespace <xsl:value-of select="$ApplicationName"/>Common
 </xsl:if>
 <xsl:if test="$ApplicationName!='lbDMFManager'">
 				// Local userprofile based location.
-				DevExpress.Xpo.DB.SQLiteConnectionProvider.GetConnectionString(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments), @".\<xsl:value-of select="$ApplicationName"/>.db3")),
-</xsl:if>
-</xsl:if>
+				//DevExpress.Xpo.DB.SQLiteConnectionProvider.GetConnectionString(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments), @".\<xsl:value-of select="$ApplicationName"/>.db3")),
 				// Server based location.
-                //DevExpress.Xpo.DB.SQLiteConnectionProvider.GetConnectionString(Path.Combine(@"C:\<xsl:value-of select="$ApplicationName"/>DataStoreService", @"<xsl:value-of select="$ApplicationName"/>.db3")),
+                DevExpress.Xpo.DB.SQLiteConnectionProvider.GetConnectionString(Path.Combine(@"C:\<xsl:value-of select="$ApplicationName"/>DataStoreService", @"<xsl:value-of select="$ApplicationName"/>.db3")),
+</xsl:if>
+</xsl:if>
 
                 DevExpress.Xpo.DB.AutoCreateOption.DatabaseAndSchema);
 </xsl:if>
