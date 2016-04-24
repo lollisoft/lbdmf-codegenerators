@@ -75,6 +75,13 @@ lbDMF - Distributed Multiplatform Framework
     &lt;WarningLevel&gt;4&lt;/WarningLevel&gt;
   &lt;/PropertyGroup&gt;
   &lt;ItemGroup&gt;
+    &lt;Reference Include="DatabaseLogging.Common.Logging"&gt;
+      &lt;HintPath&gt;..\DatabaseLogging.Common.Logging\bin\Debug\DatabaseLogging.Common.Logging.dll&lt;/HintPath&gt;
+    &lt;/Reference&gt;
+    &lt;Reference Include="Vendor.DatabaseLogging.ServiceInterfaces, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL"&gt;
+      &lt;SpecificVersion&gt;False&lt;/SpecificVersion&gt;
+      &lt;HintPath&gt;..\bin\Vendor.DatabaseLogging.ServiceInterfaces.dll&lt;/HintPath&gt;
+    &lt;/Reference&gt;
     &lt;Reference Include="DevExpress.XtraEditors.<xsl:value-of select="$DevExpressFileVersion"/>, Version=<xsl:value-of select="$DevExpressVersion"/>, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" /&gt;
     &lt;Reference Include="DevExpress.Utils.<xsl:value-of select="$DevExpressFileVersion"/>, Version=<xsl:value-of select="$DevExpressVersion"/>, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" /&gt;
     &lt;Reference Include="Microsoft.Practices.ObjectBuilder, Version=1.0.51206.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL"&gt;
@@ -113,6 +120,7 @@ lbDMF - Distributed Multiplatform Framework
     &lt;Compile Include="IScreenCaptureService.cs" /&gt;
     &lt;Compile Include="Properties\AssemblyInfo.cs" /&gt;
     &lt;Compile Include="ScreenCapture.cs" /&gt;
+    &lt;Compile Include="LoggingServiceTracer.cs" /&gt;
     &lt;Compile Include="ChangePasswordService.cs" /&gt;
     &lt;Compile Include="ResetPasswordService.cs" /&gt;
     &lt;Compile Include="RequestAccountService.cs" /&gt;

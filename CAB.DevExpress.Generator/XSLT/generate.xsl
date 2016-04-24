@@ -72,6 +72,7 @@ lbDMF - Distributed Multiplatform Framework
 <xsl:import href="ShellCommon/IScreenCaptureService.cs.xsl"/>
 <xsl:import href="ShellCommon/IChangePasswordService.cs.xsl"/>
 <xsl:import href="ShellCommon/ChangePasswordService.cs.xsl"/>
+<xsl:import href="ShellCommon/LoggingServiceTracer.cs.xsl"/>
 <xsl:import href="ShellCommon/IResetPasswordService.cs.xsl"/>
 <xsl:import href="ShellCommon/ResetPasswordService.cs.xsl"/>
 <xsl:import href="ShellCommon/IRequestAccountService.cs.xsl"/>
@@ -640,6 +641,13 @@ Creating common code using vendor as of '<xsl:value-of select="$VendorName"/>'
 
 <exsl:document href="DevExpressSmartClient/{$ApplicationName}/ShellCommon/ChangePasswordService.cs" method="text">
 <xsl:call-template name="ChangePasswordService.cs">
+		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
+		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
+</xsl:call-template>
+</exsl:document>
+
+<exsl:document href="DevExpressSmartClient/{$ApplicationName}/ShellCommon/LoggingServiceTracer.cs" method="text">
+<xsl:call-template name="LoggingServiceTracer.cs">
 		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
 		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
 </xsl:call-template>
