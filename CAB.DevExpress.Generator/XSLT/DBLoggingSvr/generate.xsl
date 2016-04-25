@@ -31,39 +31,39 @@ lbDMF - Distributed Multiplatform Framework
 -->
 <xsl:import href="../exsl.xsl"/>
 
-<xsl:import href="Vendor.DatabaseLogging.Common/BusinessEntities/XPO/Application.cs.xsl"/>
-<xsl:import href="Vendor.DatabaseLogging.Common/BusinessEntities/XPO/Application_Environment.cs.xsl"/>
-<xsl:import href="Vendor.DatabaseLogging.Common/BusinessEntities/XPO/DeploymentEnvironment.cs.xsl"/>
-<xsl:import href="Vendor.DatabaseLogging.Common/BusinessEntities/XPO/LogEntry.cs.xsl"/>
-<xsl:import href="Vendor.DatabaseLogging.Common/BusinessEntities/XPO/Machine.cs.xsl"/>
-<xsl:import href="Vendor.DatabaseLogging.Common/BusinessTableEntities/XPO/Application.cs.xsl"/>
-<xsl:import href="Vendor.DatabaseLogging.Common/BusinessTableEntities/XPO/Application_Environment.cs.xsl"/>
-<xsl:import href="Vendor.DatabaseLogging.Common/BusinessTableEntities/XPO/DeploymentEnvironment.cs.xsl"/>
-<xsl:import href="Vendor.DatabaseLogging.Common/BusinessTableEntities/XPO/LogEntry.cs.xsl"/>
-<xsl:import href="Vendor.DatabaseLogging.Common/BusinessTableEntities/XPO/Machine.cs.xsl"/>
-<xsl:import href="Vendor.DatabaseLogging.Common/Properties/AssemblyInfo.cs.xsl"/>
-<xsl:import href="Vendor.DatabaseLogging.Common/DataStoreFactory.cs.xsl"/>
-<xsl:import href="Vendor.DatabaseLogging.Common/Vendor.DatabaseLogging.Common.csproj.xsl"/>
+<xsl:import href="Common/BusinessEntities/XPO/Application.cs.xsl"/>
+<xsl:import href="Common/BusinessEntities/XPO/Application_Environment.cs.xsl"/>
+<xsl:import href="Common/BusinessEntities/XPO/DeploymentEnvironment.cs.xsl"/>
+<xsl:import href="Common/BusinessEntities/XPO/LogEntry.cs.xsl"/>
+<xsl:import href="Common/BusinessEntities/XPO/Machine.cs.xsl"/>
+<xsl:import href="Common/BusinessTableEntities/XPO/Application.cs.xsl"/>
+<xsl:import href="Common/BusinessTableEntities/XPO/Application_Environment.cs.xsl"/>
+<xsl:import href="Common/BusinessTableEntities/XPO/DeploymentEnvironment.cs.xsl"/>
+<xsl:import href="Common/BusinessTableEntities/XPO/LogEntry.cs.xsl"/>
+<xsl:import href="Common/BusinessTableEntities/XPO/Machine.cs.xsl"/>
+<xsl:import href="Common/Properties/AssemblyInfo.cs.xsl"/>
+<xsl:import href="Common/DataStoreFactory.cs.xsl"/>
+<xsl:import href="Common/Vendor.DatabaseLogging.Common.csproj.xsl"/>
 
-<xsl:import href="Vendor.DatabaseLogging.Service/LoggingService.cs.xsl"/>
-<xsl:import href="Vendor.DatabaseLogging.Service/Properties/AssemblyInfo.cs.xsl"/>
-<xsl:import href="Vendor.DatabaseLogging.Service/Vendor.DatabaseLogging.Service.csproj.xsl"/>
+<xsl:import href="Service/LoggingService.cs.xsl"/>
+<xsl:import href="Service/Properties/AssemblyInfo.cs.xsl"/>
+<xsl:import href="Service/Vendor.DatabaseLogging.Service.csproj.xsl"/>
 
-<xsl:import href="Vendor.DatabaseLogging.ServiceHost/App.config.xsl"/>
-<xsl:import href="Vendor.DatabaseLogging.ServiceHost/Program.cs.xsl"/>
-<xsl:import href="Vendor.DatabaseLogging.ServiceHost/Vendor.DatabaseLogging.ServiceHost.cs.xsl"/>
-<xsl:import href="Vendor.DatabaseLogging.ServiceHost/Vendor.DatabaseLogging.ServiceHost.Designer.cs.xsl"/>
-<xsl:import href="Vendor.DatabaseLogging.ServiceHost/Properties/AssemblyInfo.cs.xsl"/>
-<xsl:import href="Vendor.DatabaseLogging.ServiceHost/Vendor.DatabaseLogging.ServiceHost.csproj.xsl"/>
+<xsl:import href="ServiceHost/App.config.xsl"/>
+<xsl:import href="ServiceHost/Program.cs.xsl"/>
+<xsl:import href="ServiceHost/Vendor.DatabaseLogging.ServiceHost.cs.xsl"/>
+<xsl:import href="ServiceHost/Vendor.DatabaseLogging.ServiceHost.Designer.cs.xsl"/>
+<xsl:import href="ServiceHost/Properties/AssemblyInfo.cs.xsl"/>
+<xsl:import href="ServiceHost/Vendor.DatabaseLogging.ServiceHost.csproj.xsl"/>
 
-<xsl:import href="Vendor.DatabaseLogging.ServiceInterfaces/ILoggingService.cs.xsl"/>
-<xsl:import href="Vendor.DatabaseLogging.ServiceInterfaces/LogMessageReply.cs.xsl"/>
-<xsl:import href="Vendor.DatabaseLogging.ServiceInterfaces/LogMessageRequest.cs.xsl"/>
-<xsl:import href="Vendor.DatabaseLogging.ServiceInterfaces/Properties/AssemblyInfo.cs.xsl"/>
-<xsl:import href="Vendor.DatabaseLogging.ServiceInterfaces/Vendor.DatabaseLogging.ServiceInterfaces.csproj.xsl"/>
+<xsl:import href="ServiceInterfaces/ILoggingService.cs.xsl"/>
+<xsl:import href="ServiceInterfaces/LogMessageReply.cs.xsl"/>
+<xsl:import href="ServiceInterfaces/LogMessageRequest.cs.xsl"/>
+<xsl:import href="ServiceInterfaces/Properties/AssemblyInfo.cs.xsl"/>
+<xsl:import href="ServiceInterfaces/Vendor.DatabaseLogging.ServiceInterfaces.csproj.xsl"/>
 
-<xsl:import href="Vendor.DatabaseLogging.ServiceSetup/Product.wxs.xsl"/>
-<xsl:import href="Vendor.DatabaseLogging.ServiceSetup/Vendor.DatabaseLogging.ServiceSetup.wixproj.xsl"/>
+<xsl:import href="ServiceSetup/Product.wxs.xsl"/>
+<xsl:import href="ServiceSetup/Vendor.DatabaseLogging.ServiceSetup.wixproj.xsl"/>
 
 <xsl:template name="generate.vendor.logging.service">
 <xsl:param name="VendorName"/>
