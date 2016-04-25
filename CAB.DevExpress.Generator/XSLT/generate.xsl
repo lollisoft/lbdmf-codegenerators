@@ -229,7 +229,7 @@ lbDMF - Distributed Multiplatform Framework
 <xsl:import href="Vendor.Common.Logging/generate.xsl"/>
 
 <xsl:import href="Vendor.DatabaseLogging.Service.sln.xsl"/>
-<xsl:import href="Vendor.DatabaseLogging.Service/generate.xsl"/>
+<xsl:import href="DBLoggingSrv/generate.xsl"/>
 
 <xsl:output method="text" indent="no"/>
 
