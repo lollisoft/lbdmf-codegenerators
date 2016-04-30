@@ -32,7 +32,7 @@
 <xsl:import href="../../exsl.xsl"/>
 
 <xsl:template name="Product.wxs">
-<xsl:param name="VendorName"/>
+<xsl:param name="LoggingVendorName"/>
 <xsl:param name="ApplicationID"/>
 <xsl:param name="ApplicationName"/>
 <xsl:param name="ApplicationDescription"/>
@@ -45,13 +45,13 @@
 <xsl:param name="DevExpressFileVersion"/>
 <xsl:param name="UpgradeCode"/>&lt;?xml version="1.0" encoding="UTF-8"?&gt;
 &lt;Wix xmlns="http://schemas.microsoft.com/wix/2006/wi"&gt;
-  &lt;Product Id="4FA4AA4E-1640-4218-BED5-864530C91CD3" Name="<xsl:value-of select="$VendorName"/>.LoggingService" Language="1033" Version="1.0.0.0" Manufacturer="Lollisoft Software Development" UpgradeCode="4FA4AA4E-1640-4218-BED5-864530C91CD3"&gt;
+  &lt;Product Id="4FA4AA4E-1640-4218-BED5-864530C91CD3" Name="<xsl:value-of select="$LoggingVendorName"/>.LoggingService" Language="1033" Version="1.0.0.0" Manufacturer="Lollisoft Software Development" UpgradeCode="4FA4AA4E-1640-4218-BED5-864530C91CD3"&gt;
     &lt;Package InstallerVersion="200" Compressed="yes" InstallScope="perMachine" /&gt;
 
     &lt;MajorUpgrade DowngradeErrorMessage="A newer version of [ProductName] is already installed." /&gt;
     &lt;MediaTemplate EmbedCab="yes" /&gt;
 
-    &lt;Feature Id="ProductFeature" Title="<xsl:value-of select="$VendorName"/> Logging Service" Level="1"&gt;
+    &lt;Feature Id="ProductFeature" Title="<xsl:value-of select="$LoggingVendorName"/> Logging Service" Level="1"&gt;
       &lt;ComponentGroupRef Id="ProductComponents" /&gt;
     &lt;/Feature&gt;
   &lt;/Product&gt;
@@ -59,7 +59,7 @@
   &lt;Fragment&gt;
     &lt;Directory Id="TARGETDIR" Name="SourceDir"&gt;
       &lt;Directory Id="ProgramFilesFolder"&gt;
-        &lt;Directory Id="INSTALLFOLDER" Name="<xsl:value-of select="$VendorName"/>.LoggingService" /&gt;
+        &lt;Directory Id="INSTALLFOLDER" Name="<xsl:value-of select="$LoggingVendorName"/>.LoggingService" /&gt;
       &lt;/Directory&gt;
     &lt;/Directory&gt;
   &lt;/Fragment&gt;
@@ -68,11 +68,11 @@
     &lt;ComponentGroup Id="ProductComponents" Directory="INSTALLFOLDER"&gt;
       &lt;Component Id="ProductComponent" Guid="{47BA217A-D0F0-4FED-AA5E-5BD4D80C5D28}"&gt;
         &lt;!--&lt;File Id="Insert dll name" Name="Insert dll name again" Source="Insert path to dll" Vital="yes" KeyPath="no" DiskId="1"/&gt;--&gt;
-        &lt;File Id="<xsl:value-of select="$VendorName"/>.DatabaseLogging.ServiceHost.exe" Name="<xsl:value-of select="$VendorName"/>.DatabaseLogging.ServiceHost.exe" Source="..\bin\<xsl:value-of select="$VendorName"/>.DatabaseLogging.ServiceHost.exe" Vital="yes" KeyPath="yes" DiskId="1"/&gt;
-        &lt;File Id="<xsl:value-of select="$VendorName"/>.DatabaseLogging.ServiceHost.exe.config" Name="<xsl:value-of select="$VendorName"/>.DatabaseLogging.ServiceHost.exe.config" Source="..\bin\<xsl:value-of select="$VendorName"/>.DatabaseLogging.ServiceHost.exe.config" Vital="yes" DiskId="1"/&gt;
-        &lt;File Id="<xsl:value-of select="$VendorName"/>.DatabaseLogging.ServiceInterfaces.dll" Name="<xsl:value-of select="$VendorName"/>.DatabaseLogging.ServiceInterfaces.dll" Source="..\bin\<xsl:value-of select="$VendorName"/>.DatabaseLogging.ServiceInterfaces.dll" Vital="yes" DiskId="1"/&gt;
-        &lt;File Id="<xsl:value-of select="$VendorName"/>.DatabaseLogging.Service.dll" Name="<xsl:value-of select="$VendorName"/>.DatabaseLogging.Service.dll" Source="..\bin\<xsl:value-of select="$VendorName"/>.DatabaseLogging.Service.dll" Vital="yes" DiskId="1"/&gt;
-        &lt;File Id="<xsl:value-of select="$VendorName"/>.DatabaseLogging.Common.dll" Name="<xsl:value-of select="$VendorName"/>.DatabaseLogging.Common.dll" Source="..\bin\<xsl:value-of select="$VendorName"/>.DatabaseLogging.Common.dll" Vital="yes" DiskId="1"/&gt;
+        &lt;File Id="<xsl:value-of select="$LoggingVendorName"/>.DatabaseLogging.ServiceHost.exe" Name="<xsl:value-of select="$LoggingVendorName"/>.DatabaseLogging.ServiceHost.exe" Source="..\bin\<xsl:value-of select="$LoggingVendorName"/>.DatabaseLogging.ServiceHost.exe" Vital="yes" KeyPath="yes" DiskId="1"/&gt;
+        &lt;File Id="<xsl:value-of select="$LoggingVendorName"/>.DatabaseLogging.ServiceHost.exe.config" Name="<xsl:value-of select="$LoggingVendorName"/>.DatabaseLogging.ServiceHost.exe.config" Source="..\bin\<xsl:value-of select="$LoggingVendorName"/>.DatabaseLogging.ServiceHost.exe.config" Vital="yes" DiskId="1"/&gt;
+        &lt;File Id="<xsl:value-of select="$LoggingVendorName"/>.DatabaseLogging.ServiceInterfaces.dll" Name="<xsl:value-of select="$LoggingVendorName"/>.DatabaseLogging.ServiceInterfaces.dll" Source="..\bin\<xsl:value-of select="$LoggingVendorName"/>.DatabaseLogging.ServiceInterfaces.dll" Vital="yes" DiskId="1"/&gt;
+        &lt;File Id="<xsl:value-of select="$LoggingVendorName"/>.DatabaseLogging.Service.dll" Name="<xsl:value-of select="$LoggingVendorName"/>.DatabaseLogging.Service.dll" Source="..\bin\<xsl:value-of select="$LoggingVendorName"/>.DatabaseLogging.Service.dll" Vital="yes" DiskId="1"/&gt;
+        &lt;File Id="<xsl:value-of select="$LoggingVendorName"/>.DatabaseLogging.Common.dll" Name="<xsl:value-of select="$LoggingVendorName"/>.DatabaseLogging.Common.dll" Source="..\bin\<xsl:value-of select="$LoggingVendorName"/>.DatabaseLogging.Common.dll" Vital="yes" DiskId="1"/&gt;
         &lt;File Id="DevExpress.Data.v15.2.dll" Name="DevExpress.Data.v15.2.dll" Source="..\bin\DevExpress.Data.v15.2.dll" Vital="yes" DiskId="1"/&gt;
         &lt;File Id="DevExpress.Xpo.v15.2.dll" Name="DevExpress.Xpo.v15.2.dll" Source="..\bin\DevExpress.Xpo.v15.2.dll" Vital="yes" DiskId="1"/&gt;
         &lt;File Id="System.Data.SQLite.dll" Name="System.Data.SQLite.dll" Source="..\..\..\Lib\System.Data.SQLite.dll" Vital="yes" DiskId="1"/&gt;
@@ -80,8 +80,8 @@
 					Id="ServiceInstaller"
 					Type="ownProcess"
 					Vital="yes"
-					Name="<xsl:value-of select="$VendorName"/>.LoggingService"
-					DisplayName="<xsl:value-of select="$VendorName"/> Logging Service"
+					Name="<xsl:value-of select="$LoggingVendorName"/>.LoggingService"
+					DisplayName="<xsl:value-of select="$LoggingVendorName"/> Logging Service"
 					Description="Provides a logging service for enterprise business applications"
 					Start="auto"
 					Account="LocalSystem"
@@ -89,7 +89,7 @@
 					Interactive="no"
               &gt;
         &lt;/ServiceInstall&gt;
-        &lt;ServiceControl Id="StartService" Start="install" Stop="both" Remove="uninstall" Name="<xsl:value-of select="$VendorName"/>.LoggingService" Wait="yes" /&gt;
+        &lt;ServiceControl Id="StartService" Start="install" Stop="both" Remove="uninstall" Name="<xsl:value-of select="$LoggingVendorName"/>.LoggingService" Wait="yes" /&gt;
       &lt;/Component&gt;
 
     &lt;/ComponentGroup&gt;

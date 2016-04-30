@@ -34,7 +34,7 @@
 <xsl:template name="ServerDataStoreFactory.cs">
 <xsl:param name="VSVersion"/>
 <xsl:param name="VSVersionYear"/>
-<xsl:param name="VendorName"/>
+<xsl:param name="LoggingVendorName"/>
 <xsl:param name="ApplicationID"/>
 <xsl:param name="ApplicationName"/>using DevExpress.Xpo.DB;
 using System;

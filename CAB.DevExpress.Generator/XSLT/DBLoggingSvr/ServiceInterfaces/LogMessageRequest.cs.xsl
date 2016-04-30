@@ -34,7 +34,7 @@
 <xsl:template name="LogMessageRequest.cs">
 <xsl:param name="VSVersion"/>
 <xsl:param name="VSVersionYear"/>
-<xsl:param name="VendorName"/>
+<xsl:param name="LoggingVendorName"/>
 <xsl:param name="ApplicationID"/>
 <xsl:param name="ApplicationName"/>using System;
 using System.Collections.Generic;
@@ -43,7 +43,7 @@ using System.Runtime.Serialization;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace <xsl:value-of select="$VendorName"/>.DatabaseLogging.ServiceInterfaces
+namespace <xsl:value-of select="$LoggingVendorName"/>.DatabaseLogging.ServiceInterfaces
 {
     [DataContract]
     public class LogMessageRequest

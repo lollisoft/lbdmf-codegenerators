@@ -32,7 +32,7 @@ lbDMF - Distributed Multiplatform Framework
 <xsl:import href="../exsl.xsl"/>
 
 <xsl:template name="ShellCommon.csproj">
-<xsl:param name="VendorName"/>
+<xsl:param name="LoggingVendorName"/>
 <xsl:param name="ApplicationID"/>
 <xsl:param name="ApplicationName"/>
 <xsl:param name="OldToolsVersion"/>
@@ -79,9 +79,9 @@ lbDMF - Distributed Multiplatform Framework
     &lt;Reference Include="DatabaseLogging.Common.Logging"&gt;
       &lt;HintPath&gt;..\DatabaseLogging.Common.Logging\bin\Debug\DatabaseLogging.Common.Logging.dll&lt;/HintPath&gt;
     &lt;/Reference&gt;
-    &lt;Reference Include="<xsl:value-of select="$VendorName"/>.DatabaseLogging.ServiceInterfaces, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL"&gt;
+    &lt;Reference Include="<xsl:value-of select="$LoggingVendorName"/>.DatabaseLogging.ServiceInterfaces, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL"&gt;
       &lt;SpecificVersion&gt;False&lt;/SpecificVersion&gt;
-      &lt;HintPath&gt;..\bin\<xsl:value-of select="$VendorName"/>.DatabaseLogging.ServiceInterfaces.dll&lt;/HintPath&gt;
+      &lt;HintPath&gt;..\bin\<xsl:value-of select="$LoggingVendorName"/>.DatabaseLogging.ServiceInterfaces.dll&lt;/HintPath&gt;
     &lt;/Reference&gt;
     &lt;Reference Include="DevExpress.XtraEditors.<xsl:value-of select="$DevExpressFileVersion"/>, Version=<xsl:value-of select="$DevExpressVersion"/>, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" /&gt;
     &lt;Reference Include="DevExpress.Utils.<xsl:value-of select="$DevExpressFileVersion"/>, Version=<xsl:value-of select="$DevExpressVersion"/>, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" /&gt;

@@ -34,7 +34,7 @@
 <xsl:template name="Table.XPLiteObject.LogEntry.cs">
 <xsl:param name="VSVersion"/>
 <xsl:param name="VSVersionYear"/>
-<xsl:param name="VendorName"/>
+<xsl:param name="LoggingVendorName"/>
 <xsl:param name="OldToolsVersion"/>
 <xsl:param name="TargetFrameworkVersion"/>
 <xsl:param name="ToolsVersion"/>

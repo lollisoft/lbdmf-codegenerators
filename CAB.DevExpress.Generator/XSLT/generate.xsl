@@ -371,20 +371,35 @@ Older version on my developer box
 <xsl:variable name="StsProductVersion" select="'1.0.0.2'"/>
 <xsl:variable name="StsUpgradeCode" select="'A27EB676-275D-43DD-88DC-325B9B8D0272'"/>
 
-<xsl:variable name="VendorNameModel" select="//lbDMF/applicationparameter/parameter[@name='VendorName'][@applicationid=$ApplicationID]/@value"/>
+<!--
+Whether a local or client implementation is created.
+Local means, that the logs go directly to a local logging store.
+Client means, that a logging store may be accessed through a service call.
+-->
+<xsl:variable name="LoggingStrategyModel" select="//lbDMF/applicationparameter/parameter[@name='LoggingStrategy'][@applicationid=$ApplicationID]/@value"/>
+<!--
+Whether a local or a server implementation is created.
+Local means, that a library is used by the client implementation for a local logging store.
+Server means, that the client accesses the logging store via a service that here has to be implemented.
+-->
+<xsl:variable name="LoggingImplementationModel" select="//lbDMF/applicationparameter/parameter[@name='LoggingImplementation'][@applicationid=$ApplicationID]/@value"/>
+<!--
+The vendor name that becomes parts in code such as namespace, project name and so forth.
+-->
+<xsl:variable name="LoggingVendorNameModel" select="//lbDMF/applicationparameter/parameter[@name='LoggingVendorName'][@applicationid=$ApplicationID]/@value"/>
 <xsl:variable name="ProductCode" select="//lbDMF/applicationparameter/parameter[@name='ProductCode'][@applicationid=$ApplicationID]/@value"/>
 <xsl:variable name="ProductVersion" select="//lbDMF/applicationparameter/parameter[@name='ProductVersion'][@applicationid=$ApplicationID]/@value"/>
 <xsl:variable name="UpgradeCode" select="//lbDMF/applicationparameter/parameter[@name='UpgradeCode'][@applicationid=$ApplicationID]/@value"/>
 <xsl:variable name="InternalDBName" select="//lbDMF/applicationparameter/parameter[@name='InternalDBName'][@applicationid=$ApplicationID]/@value"/>
 <xsl:variable name="OrginalApplicationName" select="//lbDMF/applications/application[@ID=$ApplicationID]/@name"/>
-<xsl:variable name="VendorNameIn">
+<xsl:variable name="LoggingVendorNameIn">
 	<xsl:call-template name="SubstringReplace">
 		<xsl:with-param name="stringIn">
 	<xsl:call-template name="SubstringReplace">
 		<xsl:with-param name="stringIn">
 	<xsl:call-template name="SubstringReplace">
 		<xsl:with-param name="stringIn">
-			<xsl:value-of select="$VendorNameModel"/>
+			<xsl:value-of select="$LoggingVendorNameModel"/>
 		</xsl:with-param>
 		<xsl:with-param name="substringIn" select="'-'"/>
 		<xsl:with-param name="substringOut" select="''"/>
@@ -426,21 +441,21 @@ DBName <xsl:value-of select="$DBName"/>
 InternalDBName <xsl:value-of select="$InternalDBName"/>
 StsBaseAddress <xsl:value-of select="$StsBaseAddress"/>
 DataStoreBaseAddress <xsl:value-of select="$DataStoreBaseAddress"/>
-VendorNameIn '<xsl:value-of select="$VendorNameIn"/>'
+LoggingVendorNameIn '<xsl:value-of select="$LoggingVendorNameIn"/>'
 
-<xsl:variable name="VendorName">
-<xsl:if test="$VendorNameIn!=''"><xsl:value-of select="$VendorNameIn"/></xsl:if>
-<xsl:if test="$VendorNameIn=''"><xsl:value-of select="$ApplicationName"/></xsl:if>
+<xsl:variable name="LoggingVendorName">
+<xsl:if test="$LoggingVendorNameIn!=''"><xsl:value-of select="$LoggingVendorNameIn"/></xsl:if>
+<xsl:if test="$LoggingVendorNameIn=''"><xsl:value-of select="$ApplicationName"/></xsl:if>
 </xsl:variable>
 
-Creating common code using vendor as of '<xsl:value-of select="$VendorName"/>'
+Creating common code using vendor as of '<xsl:value-of select="$LoggingVendorName"/>'
 
 <!-- New logging functionality -->
 
 
-<exsl:document href="DevExpressSmartClient/{$ApplicationName}/{$VendorName}.Common.Logging.sln" method="text">
+<exsl:document href="DevExpressSmartClient/{$ApplicationName}/{$LoggingVendorName}.Common.Logging.sln" method="text">
 <xsl:call-template name="Vendor.Common.Logging.sln">
-		<xsl:with-param name="VendorName" select="$VendorName"/>
+		<xsl:with-param name="LoggingVendorName" select="$LoggingVendorName"/>
 		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
 		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
 		<xsl:with-param name="DataStoreBaseAddress" select="$DataStoreBaseAddress"/>
@@ -460,7 +475,7 @@ Creating common code using vendor as of '<xsl:value-of select="$VendorName"/>'
 
 
 <xsl:call-template name="generate.vendor.common.logging">
-		<xsl:with-param name="VendorName" select="$VendorName"/>
+		<xsl:with-param name="LoggingVendorName" select="$LoggingVendorName"/>
 		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
 		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
 		<xsl:with-param name="DataStoreBaseAddress" select="$DataStoreBaseAddress"/>
@@ -480,9 +495,9 @@ Creating common code using vendor as of '<xsl:value-of select="$VendorName"/>'
 
 <!-- New logging service -->
 
-<exsl:document href="DevExpressSmartClient/{$ApplicationName}/{$VendorName}.DatabaseLogging.Service.sln" method="text">
+<exsl:document href="DevExpressSmartClient/{$ApplicationName}/{$LoggingVendorName}.DatabaseLogging.Service.sln" method="text">
 <xsl:call-template name="Vendor.DatabaseLogging.Service.sln">
-		<xsl:with-param name="VendorName" select="$VendorName"/>
+		<xsl:with-param name="LoggingVendorName" select="$LoggingVendorName"/>
 		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
 		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
 		<xsl:with-param name="DataStoreBaseAddress" select="$DataStoreBaseAddress"/>
@@ -501,7 +516,7 @@ Creating common code using vendor as of '<xsl:value-of select="$VendorName"/>'
 </exsl:document>
 
 <xsl:call-template name="generate.vendor.logging.service">
-		<xsl:with-param name="VendorName" select="$VendorName"/>
+		<xsl:with-param name="LoggingVendorName" select="$LoggingVendorName"/>
 		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
 		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
 		<xsl:with-param name="DataStoreBaseAddress" select="$DataStoreBaseAddress"/>
@@ -637,7 +652,7 @@ Creating common code using vendor as of '<xsl:value-of select="$VendorName"/>'
 
 <exsl:document href="DevExpressSmartClient/{$ApplicationName}/ShellCommon/ShellCommon.csproj" method="text">
 <xsl:call-template name="ShellCommon.csproj">
-		<xsl:with-param name="VendorName" select="$VendorName"/>
+		<xsl:with-param name="LoggingVendorName" select="$LoggingVendorName"/>
 		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
 		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
 		<xsl:with-param name="DevExpressVersion" select="$DEVExpressVersion"/>
@@ -693,7 +708,7 @@ Creating common code using vendor as of '<xsl:value-of select="$VendorName"/>'
 
 <exsl:document href="DevExpressSmartClient/{$ApplicationName}/ShellCommon/LoggingServiceTracer.cs" method="text">
 <xsl:call-template name="LoggingServiceTracer.cs">
-		<xsl:with-param name="VendorName" select="$VendorName"/>
+		<xsl:with-param name="LoggingVendorName" select="$LoggingVendorName"/>
 		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
 		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
 </xsl:call-template>
@@ -765,7 +780,7 @@ Creating common code using vendor as of '<xsl:value-of select="$VendorName"/>'
 
 <exsl:document href="DevExpressSmartClient/{$ApplicationName}/Shell/Shell.csproj" method="text">
 <xsl:call-template name="Shell.csproj">
-		<xsl:with-param name="VendorName" select="$VendorName"/>
+		<xsl:with-param name="LoggingVendorName" select="$LoggingVendorName"/>
 		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
 		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
 		<xsl:with-param name="DevExpressVersion" select="$DEVExpressVersion"/>
@@ -800,7 +815,7 @@ Creating common code using vendor as of '<xsl:value-of select="$VendorName"/>'
 
 <exsl:document href="DevExpressSmartClient/{$ApplicationName}/Shell/ShellApplication.cs" method="text">
 <xsl:call-template name="ShellApplication.cs">
-		<xsl:with-param name="VendorName" select="$VendorName"/>
+		<xsl:with-param name="LoggingVendorName" select="$LoggingVendorName"/>
 		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
 		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
 		<xsl:with-param name="USE_DATASTORECLIENT" select="$USE_DATASTORECLIENT"/>
