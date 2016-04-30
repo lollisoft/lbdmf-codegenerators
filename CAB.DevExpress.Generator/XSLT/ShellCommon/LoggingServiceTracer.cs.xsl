@@ -32,7 +32,7 @@ lbDMF - Distributed Multiplatform Framework
 <xsl:import href="../exsl.xsl"/>
 
 <xsl:template name="LoggingServiceTracer.cs">
-<xsl:param name="VendorName"/>
+<xsl:param name="LoggingVendorName"/>
 <xsl:param name="ApplicationID"/>
 <xsl:param name="ApplicationName"/>
 <xsl:param name="OldToolsVersion"/>
@@ -59,7 +59,7 @@ using System.ServiceModel;
 using System.ServiceModel.Description;
 using System.ServiceModel.Security;
 using System.Text;
-using <xsl:value-of select="$VendorName"/>.DatabaseLogging.ServiceInterfaces;
+using <xsl:value-of select="$LoggingVendorName"/>.DatabaseLogging.ServiceInterfaces;
 
 namespace ShellCommon
 {

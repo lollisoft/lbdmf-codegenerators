@@ -32,7 +32,7 @@ lbDMF - Distributed Multiplatform Framework
 <xsl:import href="../../exsl.xsl"/>
 
 <xsl:template name="Vendor.DatabaseLogging.ServiceSetup.wixproj">
-<xsl:param name="VendorName"/>
+<xsl:param name="LoggingVendorName"/>
 <xsl:param name="ApplicationID"/>
 <xsl:param name="ApplicationName"/>
 <xsl:param name="ProductVersion"/>
@@ -46,7 +46,7 @@ lbDMF - Distributed Multiplatform Framework
     &lt;ProductVersion&gt;3.6&lt;/ProductVersion&gt;
     &lt;ProjectGuid&gt;2ddac4a9-a8b4-4242-8efc-3d5bb444ee50&lt;/ProjectGuid&gt;
     &lt;SchemaVersion&gt;2.0&lt;/SchemaVersion&gt;
-    &lt;OutputName&gt;<xsl:value-of select="$VendorName"/>.DatabaseLogging.ServiceSetup&lt;/OutputName&gt;
+    &lt;OutputName&gt;<xsl:value-of select="$LoggingVendorName"/>.DatabaseLogging.ServiceSetup&lt;/OutputName&gt;
     &lt;OutputType&gt;Package&lt;/OutputType&gt;
     &lt;WixTargetsPath Condition=" '$(WixTargetsPath)' == '' AND '$(MSBuildExtensionsPath32)' != '' "&gt;$(MSBuildExtensionsPath32)\Microsoft\WiX\v3.x\Wix.targets&lt;/WixTargetsPath&gt;
     &lt;WixTargetsPath Condition=" '$(WixTargetsPath)' == '' "&gt;$(MSBuildExtensionsPath)\Microsoft\WiX\v3.x\Wix.targets&lt;/WixTargetsPath&gt;

@@ -34,7 +34,7 @@
 <xsl:template name="IDatabaseTracer.cs">
 <xsl:param name="VSVersion"/>
 <xsl:param name="VSVersionYear"/>
-<xsl:param name="VendorName"/>
+<xsl:param name="LoggingVendorName"/>
 <xsl:param name="ApplicationID"/>
 <xsl:param name="ApplicationName"/>using System;
 using System.Collections.Generic;
@@ -42,7 +42,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace <xsl:value-of select="$VendorName"/>.Common.Logging.Interfaces
+namespace <xsl:value-of select="$LoggingVendorName"/>.Common.Logging.Interfaces
 {
     /// &lt;summary&gt;
     /// The DatabaseListener will use a configured IDatabaseTracer instance when it is configured by a static member databaseTarget.

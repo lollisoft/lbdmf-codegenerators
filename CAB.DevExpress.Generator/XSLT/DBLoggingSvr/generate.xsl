@@ -66,7 +66,7 @@ lbDMF - Distributed Multiplatform Framework
 <xsl:import href="ServiceSetup/Vendor.DatabaseLogging.ServiceSetup.wixproj.xsl"/>
 
 <xsl:template name="generate.vendor.logging.service">
-<xsl:param name="VendorName"/>
+<xsl:param name="LoggingVendorName"/>
 <xsl:param name="ApplicationID"/>
 <xsl:param name="ApplicationName"/>
 <xsl:param name="DataStoreBaseAddress"/>
@@ -77,57 +77,57 @@ lbDMF - Distributed Multiplatform Framework
 <xsl:param name="ToolsVersion"/>
 <xsl:param name="TargetFrameworkVersion"/>
 
-<exsl:document href="DevExpressSmartClient/{$ApplicationName}/{$VendorName}.DatabaseLogging.ServiceSetup/Product.wxs" method="text">
+<exsl:document href="DevExpressSmartClient/{$ApplicationName}/{$LoggingVendorName}.DatabaseLogging.ServiceSetup/Product.wxs" method="text">
 <xsl:call-template name="Product.wxs">
-		<xsl:with-param name="VendorName" select="$VendorName"/>
+		<xsl:with-param name="LoggingVendorName" select="$LoggingVendorName"/>
 		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
 		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
 </xsl:call-template>
 </exsl:document>
 
-<exsl:document href="DevExpressSmartClient/{$ApplicationName}/{$VendorName}.DatabaseLogging.ServiceSetup/{$VendorName}.DatabaseLogging.ServiceSetup.wixproj" method="text">
+<exsl:document href="DevExpressSmartClient/{$ApplicationName}/{$LoggingVendorName}.DatabaseLogging.ServiceSetup/{$LoggingVendorName}.DatabaseLogging.ServiceSetup.wixproj" method="text">
 <xsl:call-template name="Vendor.DatabaseLogging.ServiceSetup.wixproj">
-		<xsl:with-param name="VendorName" select="$VendorName"/>
+		<xsl:with-param name="LoggingVendorName" select="$LoggingVendorName"/>
 		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
 		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
 </xsl:call-template>
 </exsl:document>
 
-<exsl:document href="DevExpressSmartClient/{$ApplicationName}/{$VendorName}.DatabaseLogging.ServiceInterfaces/ILoggingService.cs" method="text">
+<exsl:document href="DevExpressSmartClient/{$ApplicationName}/{$LoggingVendorName}.DatabaseLogging.ServiceInterfaces/ILoggingService.cs" method="text">
 <xsl:call-template name="ILoggingService.cs">
-		<xsl:with-param name="VendorName" select="$VendorName"/>
+		<xsl:with-param name="LoggingVendorName" select="$LoggingVendorName"/>
 		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
 		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
 </xsl:call-template>
 </exsl:document>
 
-<exsl:document href="DevExpressSmartClient/{$ApplicationName}/{$VendorName}.DatabaseLogging.ServiceInterfaces/LogMessageReply.cs" method="text">
+<exsl:document href="DevExpressSmartClient/{$ApplicationName}/{$LoggingVendorName}.DatabaseLogging.ServiceInterfaces/LogMessageReply.cs" method="text">
 <xsl:call-template name="LogMessageReply.cs">
-		<xsl:with-param name="VendorName" select="$VendorName"/>
+		<xsl:with-param name="LoggingVendorName" select="$LoggingVendorName"/>
 		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
 		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
 </xsl:call-template>
 </exsl:document>
 
-<exsl:document href="DevExpressSmartClient/{$ApplicationName}/{$VendorName}.DatabaseLogging.ServiceInterfaces/LogMessageRequest.cs" method="text">
+<exsl:document href="DevExpressSmartClient/{$ApplicationName}/{$LoggingVendorName}.DatabaseLogging.ServiceInterfaces/LogMessageRequest.cs" method="text">
 <xsl:call-template name="LogMessageRequest.cs">
-		<xsl:with-param name="VendorName" select="$VendorName"/>
+		<xsl:with-param name="LoggingVendorName" select="$LoggingVendorName"/>
 		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
 		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
 </xsl:call-template>
 </exsl:document>
 
-<exsl:document href="DevExpressSmartClient/{$ApplicationName}/{$VendorName}.DatabaseLogging.ServiceInterfaces/Properties/AssemblyInfo.cs" method="text">
+<exsl:document href="DevExpressSmartClient/{$ApplicationName}/{$LoggingVendorName}.DatabaseLogging.ServiceInterfaces/Properties/AssemblyInfo.cs" method="text">
 <xsl:call-template name="Vendor.DatabaseLogging.ServiceInterfaces.AssemblyInfo.cs">
-		<xsl:with-param name="VendorName" select="$VendorName"/>
+		<xsl:with-param name="LoggingVendorName" select="$LoggingVendorName"/>
 		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
 		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
 </xsl:call-template>
 </exsl:document>
 
-<exsl:document href="DevExpressSmartClient/{$ApplicationName}/{$VendorName}.DatabaseLogging.ServiceInterfaces/{$VendorName}.DatabaseLogging.ServiceInterfaces.csproj" method="text">
+<exsl:document href="DevExpressSmartClient/{$ApplicationName}/{$LoggingVendorName}.DatabaseLogging.ServiceInterfaces/{$LoggingVendorName}.DatabaseLogging.ServiceInterfaces.csproj" method="text">
 <xsl:call-template name="Vendor.DatabaseLogging.ServiceInterfaces.csproj">
-		<xsl:with-param name="VendorName" select="$VendorName"/>
+		<xsl:with-param name="LoggingVendorName" select="$LoggingVendorName"/>
 		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
 		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
 		<xsl:with-param name="OldToolsVersion" select="$OldToolsVersion"/>
@@ -136,49 +136,49 @@ lbDMF - Distributed Multiplatform Framework
 </xsl:call-template>
 </exsl:document>
 
-<exsl:document href="DevExpressSmartClient/{$ApplicationName}/{$VendorName}.DatabaseLogging.ServiceHost/App.config" method="text">
+<exsl:document href="DevExpressSmartClient/{$ApplicationName}/{$LoggingVendorName}.DatabaseLogging.ServiceHost/App.config" method="text">
 <xsl:call-template name="Vendor.DatabaseLogging.ServiceHost.App.config">
-		<xsl:with-param name="VendorName" select="$VendorName"/>
+		<xsl:with-param name="LoggingVendorName" select="$LoggingVendorName"/>
 		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
 		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
 </xsl:call-template>
 </exsl:document>
 
-<exsl:document href="DevExpressSmartClient/{$ApplicationName}/{$VendorName}.DatabaseLogging.ServiceHost/Program.cs" method="text">
+<exsl:document href="DevExpressSmartClient/{$ApplicationName}/{$LoggingVendorName}.DatabaseLogging.ServiceHost/Program.cs" method="text">
 <xsl:call-template name="Vendor.DatabaseLogging.ServiceHost.Program.cs">
-		<xsl:with-param name="VendorName" select="$VendorName"/>
+		<xsl:with-param name="LoggingVendorName" select="$LoggingVendorName"/>
 		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
 		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
 </xsl:call-template>
 </exsl:document>
 
-<exsl:document href="DevExpressSmartClient/{$ApplicationName}/{$VendorName}.DatabaseLogging.ServiceHost/{$VendorName}.DatabaseLogging.ServiceHost.cs" method="text">
+<exsl:document href="DevExpressSmartClient/{$ApplicationName}/{$LoggingVendorName}.DatabaseLogging.ServiceHost/{$LoggingVendorName}.DatabaseLogging.ServiceHost.cs" method="text">
 <xsl:call-template name="Vendor.DatabaseLogging.ServiceHost.cs">
-		<xsl:with-param name="VendorName" select="$VendorName"/>
+		<xsl:with-param name="LoggingVendorName" select="$LoggingVendorName"/>
 		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
 		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
 </xsl:call-template>
 </exsl:document>
 
-<exsl:document href="DevExpressSmartClient/{$ApplicationName}/{$VendorName}.DatabaseLogging.ServiceHost/{$VendorName}.DatabaseLogging.ServiceHost.Designer.cs" method="text">
+<exsl:document href="DevExpressSmartClient/{$ApplicationName}/{$LoggingVendorName}.DatabaseLogging.ServiceHost/{$LoggingVendorName}.DatabaseLogging.ServiceHost.Designer.cs" method="text">
 <xsl:call-template name="Vendor.DatabaseLogging.ServiceHost.Designer.cs">
-		<xsl:with-param name="VendorName" select="$VendorName"/>
+		<xsl:with-param name="LoggingVendorName" select="$LoggingVendorName"/>
 		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
 		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
 </xsl:call-template>
 </exsl:document>
 
-<exsl:document href="DevExpressSmartClient/{$ApplicationName}/{$VendorName}.DatabaseLogging.ServiceHost/Properties/AssemblyInfo.cs" method="text">
+<exsl:document href="DevExpressSmartClient/{$ApplicationName}/{$LoggingVendorName}.DatabaseLogging.ServiceHost/Properties/AssemblyInfo.cs" method="text">
 <xsl:call-template name="Vendor.DatabaseLogging.ServiceHost.AssemblyInfo.cs">
-		<xsl:with-param name="VendorName" select="$VendorName"/>
+		<xsl:with-param name="LoggingVendorName" select="$LoggingVendorName"/>
 		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
 		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
 </xsl:call-template>
 </exsl:document>
 
-<exsl:document href="DevExpressSmartClient/{$ApplicationName}/{$VendorName}.DatabaseLogging.ServiceHost/{$VendorName}.DatabaseLogging.ServiceHost.csproj" method="text">
+<exsl:document href="DevExpressSmartClient/{$ApplicationName}/{$LoggingVendorName}.DatabaseLogging.ServiceHost/{$LoggingVendorName}.DatabaseLogging.ServiceHost.csproj" method="text">
 <xsl:call-template name="Vendor.DatabaseLogging.ServiceHost.csproj">
-		<xsl:with-param name="VendorName" select="$VendorName"/>
+		<xsl:with-param name="LoggingVendorName" select="$LoggingVendorName"/>
 		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
 		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
 		<xsl:with-param name="OldToolsVersion" select="$OldToolsVersion"/>
@@ -187,17 +187,17 @@ lbDMF - Distributed Multiplatform Framework
 </xsl:call-template>
 </exsl:document>
 
-<exsl:document href="DevExpressSmartClient/{$ApplicationName}/{$VendorName}.DatabaseLogging.Service/Properties/AssemblyInfo.cs" method="text">
+<exsl:document href="DevExpressSmartClient/{$ApplicationName}/{$LoggingVendorName}.DatabaseLogging.Service/Properties/AssemblyInfo.cs" method="text">
 <xsl:call-template name="Vendor.DatabaseLogging.Service.AssemblyInfo.cs">
-		<xsl:with-param name="VendorName" select="$VendorName"/>
+		<xsl:with-param name="LoggingVendorName" select="$LoggingVendorName"/>
 		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
 		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
 </xsl:call-template>
 </exsl:document>
 
-<exsl:document href="DevExpressSmartClient/{$ApplicationName}/{$VendorName}.DatabaseLogging.Service/{$VendorName}.DatabaseLogging.Service.csproj" method="text">
+<exsl:document href="DevExpressSmartClient/{$ApplicationName}/{$LoggingVendorName}.DatabaseLogging.Service/{$LoggingVendorName}.DatabaseLogging.Service.csproj" method="text">
 <xsl:call-template name="Vendor.DatabaseLogging.Service.csproj">
-		<xsl:with-param name="VendorName" select="$VendorName"/>
+		<xsl:with-param name="LoggingVendorName" select="$LoggingVendorName"/>
 		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
 		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
 		<xsl:with-param name="OldToolsVersion" select="$OldToolsVersion"/>
@@ -206,9 +206,9 @@ lbDMF - Distributed Multiplatform Framework
 </xsl:call-template>
 </exsl:document>
 
-<exsl:document href="DevExpressSmartClient/{$ApplicationName}/{$VendorName}.DatabaseLogging.Service/LoggingService.cs" method="text">
+<exsl:document href="DevExpressSmartClient/{$ApplicationName}/{$LoggingVendorName}.DatabaseLogging.Service/LoggingService.cs" method="text">
 <xsl:call-template name="LoggingService.cs">
-		<xsl:with-param name="VendorName" select="$VendorName"/>
+		<xsl:with-param name="LoggingVendorName" select="$LoggingVendorName"/>
 		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
 		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
 		<xsl:with-param name="OldToolsVersion" select="$OldToolsVersion"/>
@@ -219,98 +219,98 @@ lbDMF - Distributed Multiplatform Framework
 
 
 
-<exsl:document href="DevExpressSmartClient/{$ApplicationName}/{$VendorName}.DatabaseLogging.Common/BusinessEntities/XPO/Application.cs" method="text">
+<exsl:document href="DevExpressSmartClient/{$ApplicationName}/{$LoggingVendorName}.DatabaseLogging.Common/BusinessEntities/XPO/Application.cs" method="text">
 <xsl:call-template name="XPLiteObject.Application.cs">
-		<xsl:with-param name="VendorName" select="$VendorName"/>
+		<xsl:with-param name="LoggingVendorName" select="$LoggingVendorName"/>
 		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
 		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
 </xsl:call-template>
 </exsl:document>
 
-<exsl:document href="DevExpressSmartClient/{$ApplicationName}/{$VendorName}.DatabaseLogging.Common/BusinessEntities/XPO/Application_Environment.cs" method="text">
+<exsl:document href="DevExpressSmartClient/{$ApplicationName}/{$LoggingVendorName}.DatabaseLogging.Common/BusinessEntities/XPO/Application_Environment.cs" method="text">
 <xsl:call-template name="XPLiteObject.Application_Environment.cs">
-		<xsl:with-param name="VendorName" select="$VendorName"/>
+		<xsl:with-param name="LoggingVendorName" select="$LoggingVendorName"/>
 		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
 		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
 </xsl:call-template>
 </exsl:document>
 
-<exsl:document href="DevExpressSmartClient/{$ApplicationName}/{$VendorName}.DatabaseLogging.Common/BusinessEntities/XPO/DeploymentEnvironment.cs" method="text">
+<exsl:document href="DevExpressSmartClient/{$ApplicationName}/{$LoggingVendorName}.DatabaseLogging.Common/BusinessEntities/XPO/DeploymentEnvironment.cs" method="text">
 <xsl:call-template name="XPLiteObject.DeploymentEnvironment.cs">
-		<xsl:with-param name="VendorName" select="$VendorName"/>
+		<xsl:with-param name="LoggingVendorName" select="$LoggingVendorName"/>
 		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
 		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
 </xsl:call-template>
 </exsl:document>
 
-<exsl:document href="DevExpressSmartClient/{$ApplicationName}/{$VendorName}.DatabaseLogging.Common/BusinessEntities/XPO/LogEntry.cs" method="text">
+<exsl:document href="DevExpressSmartClient/{$ApplicationName}/{$LoggingVendorName}.DatabaseLogging.Common/BusinessEntities/XPO/LogEntry.cs" method="text">
 <xsl:call-template name="XPLiteObject.LogEntry.cs">
-		<xsl:with-param name="VendorName" select="$VendorName"/>
+		<xsl:with-param name="LoggingVendorName" select="$LoggingVendorName"/>
 		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
 		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
 </xsl:call-template>
 </exsl:document>
 
-<exsl:document href="DevExpressSmartClient/{$ApplicationName}/{$VendorName}.DatabaseLogging.Common/BusinessEntities/XPO/Machine.cs" method="text">
+<exsl:document href="DevExpressSmartClient/{$ApplicationName}/{$LoggingVendorName}.DatabaseLogging.Common/BusinessEntities/XPO/Machine.cs" method="text">
 <xsl:call-template name="XPLiteObject.Machine.cs">
-		<xsl:with-param name="VendorName" select="$VendorName"/>
+		<xsl:with-param name="LoggingVendorName" select="$LoggingVendorName"/>
 		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
 		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
 </xsl:call-template>
 </exsl:document>
 
 
-<exsl:document href="DevExpressSmartClient/{$ApplicationName}/{$VendorName}.DatabaseLogging.Common/BusinessTableEntities/XPO/Application.cs" method="text">
+<exsl:document href="DevExpressSmartClient/{$ApplicationName}/{$LoggingVendorName}.DatabaseLogging.Common/BusinessTableEntities/XPO/Application.cs" method="text">
 <xsl:call-template name="Table.XPLiteObject.Application.cs">
-		<xsl:with-param name="VendorName" select="$VendorName"/>
+		<xsl:with-param name="LoggingVendorName" select="$LoggingVendorName"/>
 		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
 		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
 </xsl:call-template>
 </exsl:document>
 
-<exsl:document href="DevExpressSmartClient/{$ApplicationName}/{$VendorName}.DatabaseLogging.Common/BusinessTableEntities/XPO/Application_Environment.cs" method="text">
+<exsl:document href="DevExpressSmartClient/{$ApplicationName}/{$LoggingVendorName}.DatabaseLogging.Common/BusinessTableEntities/XPO/Application_Environment.cs" method="text">
 <xsl:call-template name="Table.XPLiteObject.Application_Environment.cs">
-		<xsl:with-param name="VendorName" select="$VendorName"/>
+		<xsl:with-param name="LoggingVendorName" select="$LoggingVendorName"/>
 		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
 		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
 </xsl:call-template>
 </exsl:document>
 
-<exsl:document href="DevExpressSmartClient/{$ApplicationName}/{$VendorName}.DatabaseLogging.Common/BusinessTableEntities/XPO/DeploymentEnvironment.cs" method="text">
+<exsl:document href="DevExpressSmartClient/{$ApplicationName}/{$LoggingVendorName}.DatabaseLogging.Common/BusinessTableEntities/XPO/DeploymentEnvironment.cs" method="text">
 <xsl:call-template name="Table.XPLiteObject.DeploymentEnvironment.cs">
-		<xsl:with-param name="VendorName" select="$VendorName"/>
+		<xsl:with-param name="LoggingVendorName" select="$LoggingVendorName"/>
 		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
 		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
 </xsl:call-template>
 </exsl:document>
 
-<exsl:document href="DevExpressSmartClient/{$ApplicationName}/{$VendorName}.DatabaseLogging.Common/BusinessTableEntities/XPO/LogEntry.cs" method="text">
+<exsl:document href="DevExpressSmartClient/{$ApplicationName}/{$LoggingVendorName}.DatabaseLogging.Common/BusinessTableEntities/XPO/LogEntry.cs" method="text">
 <xsl:call-template name="Table.XPLiteObject.LogEntry.cs">
-		<xsl:with-param name="VendorName" select="$VendorName"/>
+		<xsl:with-param name="LoggingVendorName" select="$LoggingVendorName"/>
 		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
 		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
 </xsl:call-template>
 </exsl:document>
 
-<exsl:document href="DevExpressSmartClient/{$ApplicationName}/{$VendorName}.DatabaseLogging.Common/BusinessTableEntities/XPO/Machine.cs" method="text">
+<exsl:document href="DevExpressSmartClient/{$ApplicationName}/{$LoggingVendorName}.DatabaseLogging.Common/BusinessTableEntities/XPO/Machine.cs" method="text">
 <xsl:call-template name="Table.XPLiteObject.Machine.cs">
-		<xsl:with-param name="VendorName" select="$VendorName"/>
+		<xsl:with-param name="LoggingVendorName" select="$LoggingVendorName"/>
 		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
 		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
 </xsl:call-template>
 </exsl:document>
 
-<exsl:document href="DevExpressSmartClient/{$ApplicationName}/{$VendorName}.DatabaseLogging.Common/Properties/AssemblyInfo.cs" method="text">
+<exsl:document href="DevExpressSmartClient/{$ApplicationName}/{$LoggingVendorName}.DatabaseLogging.Common/Properties/AssemblyInfo.cs" method="text">
 <xsl:call-template name="Vendor.DatabaseLogging.Common.AssemblyInfo.cs">
-		<xsl:with-param name="VendorName" select="$VendorName"/>
+		<xsl:with-param name="LoggingVendorName" select="$LoggingVendorName"/>
 		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
 		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
 </xsl:call-template>
 </exsl:document>
 
-<exsl:document href="DevExpressSmartClient/{$ApplicationName}/{$VendorName}.DatabaseLogging.Common/{$VendorName}.DatabaseLogging.Common.csproj" method="text">
+<exsl:document href="DevExpressSmartClient/{$ApplicationName}/{$LoggingVendorName}.DatabaseLogging.Common/{$LoggingVendorName}.DatabaseLogging.Common.csproj" method="text">
 <xsl:call-template name="Vendor.DatabaseLogging.Common.csproj">
-		<xsl:with-param name="VendorName" select="$VendorName"/>
+		<xsl:with-param name="LoggingVendorName" select="$LoggingVendorName"/>
 		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
 		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
 		<xsl:with-param name="OldToolsVersion" select="$OldToolsVersion"/>
@@ -319,9 +319,9 @@ lbDMF - Distributed Multiplatform Framework
 </xsl:call-template>
 </exsl:document>
 
-<exsl:document href="DevExpressSmartClient/{$ApplicationName}/{$VendorName}.DatabaseLogging.Common/DataStoreFactory.cs" method="text">
+<exsl:document href="DevExpressSmartClient/{$ApplicationName}/{$LoggingVendorName}.DatabaseLogging.Common/DataStoreFactory.cs" method="text">
 <xsl:call-template name="ServerDataStoreFactory.cs">
-		<xsl:with-param name="VendorName" select="$VendorName"/>
+		<xsl:with-param name="LoggingVendorName" select="$LoggingVendorName"/>
 		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
 		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
 		<xsl:with-param name="OldToolsVersion" select="$OldToolsVersion"/>

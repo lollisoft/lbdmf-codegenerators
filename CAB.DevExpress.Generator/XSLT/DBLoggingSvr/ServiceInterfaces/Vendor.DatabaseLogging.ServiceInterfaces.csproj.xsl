@@ -32,7 +32,7 @@ lbDMF - Distributed Multiplatform Framework
 <xsl:import href="../../exsl.xsl"/>
 
 <xsl:template name="Vendor.DatabaseLogging.ServiceInterfaces.csproj">
-<xsl:param name="VendorName"/>
+<xsl:param name="LoggingVendorName"/>
 <xsl:param name="ApplicationID"/>
 <xsl:param name="ApplicationName"/>
 <xsl:param name="SUPPORT_BROKERED_AUTH"/>
@@ -47,8 +47,8 @@ lbDMF - Distributed Multiplatform Framework
     &lt;ProjectGuid&gt;{D4E85C0C-1F75-4DD3-B502-8BE5D9F454B5}&lt;/ProjectGuid&gt;
     &lt;OutputType&gt;Library&lt;/OutputType&gt;
     &lt;AppDesignerFolder&gt;Properties&lt;/AppDesignerFolder&gt;
-    &lt;RootNamespace&gt;<xsl:value-of select="$VendorName"/>.DatabaseLogging.ServiceInterfaces&lt;/RootNamespace&gt;
-    &lt;AssemblyName&gt;<xsl:value-of select="$VendorName"/>.DatabaseLogging.ServiceInterfaces&lt;/AssemblyName&gt;
+    &lt;RootNamespace&gt;<xsl:value-of select="$LoggingVendorName"/>.DatabaseLogging.ServiceInterfaces&lt;/RootNamespace&gt;
+    &lt;AssemblyName&gt;<xsl:value-of select="$LoggingVendorName"/>.DatabaseLogging.ServiceInterfaces&lt;/AssemblyName&gt;
     &lt;TargetFrameworkVersion&gt;v4.0&lt;/TargetFrameworkVersion&gt;
     &lt;FileAlignment&gt;512&lt;/FileAlignment&gt;
     &lt;TargetFrameworkProfile /&gt;

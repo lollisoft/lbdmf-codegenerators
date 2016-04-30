@@ -32,7 +32,7 @@ lbDMF - Distributed Multiplatform Framework
 <xsl:import href="../exsl.xsl"/>
 
 <xsl:template name="ShellApplication.cs">
-<xsl:param name="VendorName"/>
+<xsl:param name="LoggingVendorName"/>
 <xsl:param name="ApplicationID"/>
 <xsl:param name="ApplicationName"/>
 <xsl:param name="USE_DATASTORECLIENT"/>
@@ -66,7 +66,7 @@ using System.IO;
 using System.Diagnostics;
 using <xsl:value-of select="$ApplicationName"/>Security;
 using ShellCommon;
-using <xsl:value-of select="$VendorName"/>.DatabaseLogging.ServiceInterfaces;
+using <xsl:value-of select="$LoggingVendorName"/>.DatabaseLogging.ServiceInterfaces;
 using DatabaseLogging.Common.Logging.Interfaces;
 
 namespace <xsl:value-of select="$ApplicationName"/>Shell

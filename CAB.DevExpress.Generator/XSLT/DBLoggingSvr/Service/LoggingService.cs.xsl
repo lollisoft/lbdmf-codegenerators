@@ -34,7 +34,7 @@
 <xsl:template name="LoggingService.cs">
 <xsl:param name="VSVersion"/>
 <xsl:param name="VSVersionYear"/>
-<xsl:param name="VendorName"/>
+<xsl:param name="LoggingVendorName"/>
 <xsl:param name="ApplicationID"/>
 <xsl:param name="ApplicationName"/>using DatabaseLoggingCommon.XPO;
 using DevExpress.Xpo;
@@ -45,9 +45,9 @@ using System.Linq;
 using System.ServiceModel;
 using System.Text;
 using System.Threading.Tasks;
-using <xsl:value-of select="$VendorName"/>.DatabaseLogging.ServiceInterfaces;
+using <xsl:value-of select="$LoggingVendorName"/>.DatabaseLogging.ServiceInterfaces;
 
-namespace <xsl:value-of select="$VendorName"/>.DatabaseLogging.Service
+namespace <xsl:value-of select="$LoggingVendorName"/>.DatabaseLogging.Service
 {
     public class LoggingService : ILoggingService
     {

@@ -32,7 +32,7 @@ lbDMF - Distributed Multiplatform Framework
 <xsl:import href="../../exsl.xsl"/>
 
 <xsl:template name="Vendor.DatabaseLogging.ServiceHost.App.config">
-<xsl:param name="VendorName"/>
+<xsl:param name="LoggingVendorName"/>
 <xsl:param name="ApplicationID"/>
 <xsl:param name="ApplicationName"/>
 <xsl:param name="SUPPORT_BROKERED_AUTH"/>
@@ -58,7 +58,7 @@ lbDMF - Distributed Multiplatform Framework
           &lt;add name="ServiceModelTraceListener"/&gt;
         &lt;/listeners&gt;
       &lt;/source&gt;
-      &lt;source name="<xsl:value-of select="$VendorName"/>.DatabaseLogging.Service" switchValue="Information"&gt;
+      &lt;source name="<xsl:value-of select="$LoggingVendorName"/>.DatabaseLogging.Service" switchValue="Information"&gt;
         &lt;listeners&gt;
           &lt;add name="ServiceModelTextTraceListener"/&gt;
         &lt;/listeners&gt;
@@ -86,11 +86,11 @@ lbDMF - Distributed Multiplatform Framework
     
 
     &lt;services&gt;
-      &lt;service behaviorConfiguration="PublicSampleService" name="<xsl:value-of select="$VendorName"/>.DatabaseLogging.Service.LoggingService"&gt;
+      &lt;service behaviorConfiguration="PublicSampleService" name="<xsl:value-of select="$LoggingVendorName"/>.DatabaseLogging.Service.LoggingService"&gt;
 
         &lt;!-- Mutual X509 Endpoint --&gt;
 
-        &lt;endpoint binding="customBinding" address="" bindingConfiguration="PublicSampleService" contract="<xsl:value-of select="$VendorName"/>.DatabaseLogging.ServiceInterfaces.ILoggingService"&gt;
+        &lt;endpoint binding="customBinding" address="" bindingConfiguration="PublicSampleService" contract="<xsl:value-of select="$LoggingVendorName"/>.DatabaseLogging.ServiceInterfaces.ILoggingService"&gt;
         &lt;/endpoint&gt;
 
         &lt;host&gt;

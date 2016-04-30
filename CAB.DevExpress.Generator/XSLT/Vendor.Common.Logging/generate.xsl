@@ -40,7 +40,7 @@ lbDMF - Distributed Multiplatform Framework
 
 
 <xsl:template name="generate.vendor.common.logging">
-<xsl:param name="VendorName"/>
+<xsl:param name="LoggingVendorName"/>
 <xsl:param name="ApplicationID"/>
 <xsl:param name="ApplicationName"/>
 <xsl:param name="DataStoreBaseAddress"/>
@@ -53,7 +53,7 @@ lbDMF - Distributed Multiplatform Framework
 
 <exsl:document href="DevExpressSmartClient/{$ApplicationName}/{$VendorName}.Common.Logging/Interfaces/IDatabaseTracer.cs" method="text">
 <xsl:call-template name="IDatabaseTracer.cs">
-		<xsl:with-param name="VendorName" select="$VendorName"/>
+		<xsl:with-param name="LoggingVendorName" select="$LoggingVendorName"/>
 		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
 		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
 </xsl:call-template>
@@ -61,7 +61,7 @@ lbDMF - Distributed Multiplatform Framework
 
 <exsl:document href="DevExpressSmartClient/{$ApplicationName}/{$VendorName}.Common.Logging/Properties/AssemblyInfo.cs" method="text">
 <xsl:call-template name="Common.Logging.AssemblyInfo.cs">
-		<xsl:with-param name="VendorName" select="$VendorName"/>
+		<xsl:with-param name="LoggingVendorName" select="$LoggingVendorName"/>
 		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
 		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
 </xsl:call-template>
@@ -69,7 +69,7 @@ lbDMF - Distributed Multiplatform Framework
 
 <exsl:document href="DevExpressSmartClient/{$ApplicationName}/{$VendorName}.Common.Logging/Trace/DatabaseListener.cs" method="text">
 <xsl:call-template name="DatabaseListener.cs">
-		<xsl:with-param name="VendorName" select="$VendorName"/>
+		<xsl:with-param name="LoggingVendorName" select="$LoggingVendorName"/>
 		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
 		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
 </xsl:call-template>
@@ -77,7 +77,7 @@ lbDMF - Distributed Multiplatform Framework
 
 <exsl:document href="DevExpressSmartClient/{$ApplicationName}/{$VendorName}.Common.Logging/Trace/DatabaseTracerFactory.cs" method="text">
 <xsl:call-template name="DatabaseTracerFactory.cs">
-		<xsl:with-param name="VendorName" select="$VendorName"/>
+		<xsl:with-param name="LoggingVendorName" select="$LoggingVendorName"/>
 		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
 		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
 </xsl:call-template>
@@ -85,7 +85,7 @@ lbDMF - Distributed Multiplatform Framework
 
 <exsl:document href="DevExpressSmartClient/{$ApplicationName}/{$VendorName}.Common.Logging/Trace/NullDatabaseTracer.cs" method="text">
 <xsl:call-template name="NullDatabaseTracer.cs">
-		<xsl:with-param name="VendorName" select="$VendorName"/>
+		<xsl:with-param name="LoggingVendorName" select="$LoggingVendorName"/>
 		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
 		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
 </xsl:call-template>
@@ -93,7 +93,7 @@ lbDMF - Distributed Multiplatform Framework
 
 <exsl:document href="DevExpressSmartClient/{$ApplicationName}/{$VendorName}.Common.Logging/{$VendorName}.Common.Logging.csproj" method="text">
 <xsl:call-template name="Vendor.Common.Logging.csproj">
-		<xsl:with-param name="VendorName" select="$VendorName"/>
+		<xsl:with-param name="LoggingVendorName" select="$LoggingVendorName"/>
 		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
 		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
 		<xsl:with-param name="OldToolsVersion" select="$OldToolsVersion"/>

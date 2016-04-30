@@ -34,7 +34,7 @@
 <xsl:template name="Vendor.DatabaseLogging.Service.csproj">
 <xsl:param name="VSVersion"/>
 <xsl:param name="VSVersionYear"/>
-<xsl:param name="VendorName"/>
+<xsl:param name="LoggingVendorName"/>
 <xsl:param name="OldToolsVersion"/>
 <xsl:param name="TargetFrameworkVersion"/>
 <xsl:param name="ToolsVersion"/>
@@ -48,8 +48,8 @@
     &lt;ProjectGuid&gt;{3D1741E0-1390-4E3A-B253-B09A291D5429}&lt;/ProjectGuid&gt;
     &lt;OutputType&gt;Library&lt;/OutputType&gt;
     &lt;AppDesignerFolder&gt;Properties&lt;/AppDesignerFolder&gt;
-    &lt;RootNamespace&gt;<xsl:value-of select="$VendorName"/>.DatabaseLogging.Service&lt;/RootNamespace&gt;
-    &lt;AssemblyName&gt;<xsl:value-of select="$VendorName"/>.DatabaseLogging.Service&lt;/AssemblyName&gt;
+    &lt;RootNamespace&gt;<xsl:value-of select="$LoggingVendorName"/>.DatabaseLogging.Service&lt;/RootNamespace&gt;
+    &lt;AssemblyName&gt;<xsl:value-of select="$LoggingVendorName"/>.DatabaseLogging.Service&lt;/AssemblyName&gt;
     &lt;TargetFrameworkVersion&gt;v4.0&lt;/TargetFrameworkVersion&gt;
     &lt;FileAlignment&gt;512&lt;/FileAlignment&gt;
     &lt;TargetFrameworkProfile /&gt;
@@ -88,13 +88,13 @@
     &lt;Compile Include="Properties\AssemblyInfo.cs" /&gt;
   &lt;/ItemGroup&gt;
   &lt;ItemGroup&gt;
-    &lt;ProjectReference Include="..\<xsl:value-of select="$VendorName"/>.DatabaseLogging.Common\<xsl:value-of select="$VendorName"/>.DatabaseLogging.Common.csproj"&gt;
+    &lt;ProjectReference Include="..\<xsl:value-of select="$LoggingVendorName"/>.DatabaseLogging.Common\<xsl:value-of select="$LoggingVendorName"/>.DatabaseLogging.Common.csproj"&gt;
       &lt;Project&gt;{5461523c-4dce-4672-bc72-7f0c99501f43}&lt;/Project&gt;
-      &lt;Name&gt;<xsl:value-of select="$VendorName"/>.DatabaseLogging.Common&lt;/Name&gt;
+      &lt;Name&gt;<xsl:value-of select="$LoggingVendorName"/>.DatabaseLogging.Common&lt;/Name&gt;
     &lt;/ProjectReference&gt;
-    &lt;ProjectReference Include="..\<xsl:value-of select="$VendorName"/>.DatabaseLogging.ServiceInterfaces\<xsl:value-of select="$VendorName"/>.DatabaseLogging.ServiceInterfaces.csproj"&gt;
+    &lt;ProjectReference Include="..\<xsl:value-of select="$LoggingVendorName"/>.DatabaseLogging.ServiceInterfaces\<xsl:value-of select="$LoggingVendorName"/>.DatabaseLogging.ServiceInterfaces.csproj"&gt;
       &lt;Project&gt;{d4e85c0c-1f75-4dd3-b502-8be5d9f454b5}&lt;/Project&gt;
-      &lt;Name&gt;<xsl:value-of select="$VendorName"/>.DatabaseLogging.ServiceInterfaces&lt;/Name&gt;
+      &lt;Name&gt;<xsl:value-of select="$LoggingVendorName"/>.DatabaseLogging.ServiceInterfaces&lt;/Name&gt;
     &lt;/ProjectReference&gt;
   &lt;/ItemGroup&gt;
   &lt;Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" /&gt;
