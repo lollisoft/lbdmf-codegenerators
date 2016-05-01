@@ -32,7 +32,11 @@ lbDMF - Distributed Multiplatform Framework
 <xsl:import href="../exsl.xsl"/>
 
 <xsl:template name="ServiceApp.config">
-<xsl:param name="ApplicationID"/><xsl:param name="ApplicationName"/><xsl:param name="DataStoreBaseAddress"/><xsl:param name="ServiceCertFingerPrint"/>&lt;?xml version="1.0" encoding="utf-8" ?&gt;
+<xsl:param name="LoggingVendorName"/>
+<xsl:param name="ApplicationID"/>
+<xsl:param name="ApplicationName"/>
+<xsl:param name="DataStoreBaseAddress"/>
+<xsl:param name="ServiceCertFingerPrint"/>&lt;?xml version="1.0" encoding="utf-8" ?&gt;
 &lt;configuration&gt;
   
 &lt;system.diagnostics&gt;
@@ -55,6 +59,11 @@ lbDMF - Distributed Multiplatform Framework
         &lt;add name="ServiceModelTextTraceListener"/&gt;
       &lt;/listeners&gt;
     &lt;/source&gt;
+    &lt;source name="<xsl:value-of select="$ApplicationName"/>DataStoreService" switchValue="Information"&gt;
+      &lt;listeners&gt;
+        &lt;add name="DBTraceListener"/&gt;
+      &lt;/listeners&gt;
+    &lt;/source&gt;
   &lt;/sources&gt;
   &lt;sharedListeners&gt;
     &lt;add initializeData="sts_messages.svclog"
@@ -72,10 +81,12 @@ lbDMF - Distributed Multiplatform Framework
 		name="ServiceModelTextTraceListener" traceOutputOptions="DateTime"&gt;
       &lt;filter type="" /&gt;
     &lt;/add&gt;
+    &lt;add name="DBTraceListener" type="<xsl:value-of select="$LoggingVendorName"/>.Common.Logging.Trace.DatabaseListener, <xsl:value-of select="$LoggingVendorName"/>.Common.Logging"/&gt;
   &lt;/sharedListeners&gt;
   &lt;trace autoflush="true" indentsize="4"&gt;
     &lt;listeners&gt;
       &lt;add name="<xsl:value-of select="$ApplicationName"/>ServiceListener" type="System.Diagnostics.TextWriterTraceListener" initializeData="Service.log" /&gt;
+      &lt;add name="DBTraceListener" type="<xsl:value-of select="$LoggingVendorName"/>.Common.Logging.Trace.DatabaseListener, <xsl:value-of select="$LoggingVendorName"/>.Common.Logging"/&gt;
       &lt;remove name="Default" /&gt;
     &lt;/listeners&gt;
   &lt;/trace&gt;
@@ -103,6 +114,16 @@ lbDMF - Distributed Multiplatform Framework
 				logEntireMessage="false"
 				logMessagesAtTransportLevel="false"/&gt;
     &lt;/diagnostics&gt;
+	
+    &lt;client&gt;
+      &lt;endpoint name="LoggingServiceEndpoint" address="net.tcp://cloud.lollisoft.de:8000/logging"
+				binding="customBinding"
+				contract="<xsl:value-of select="$LoggingVendorName"/>.DatabaseLogging.ServiceInterfaces.ILoggingService"
+				behaviorConfiguration="ServiceBehavior"
+				bindingConfiguration="PublicServiceBinding"&gt;
+      &lt;/endpoint&gt;
+    &lt;/client&gt;
+	
     &lt;services&gt;
       &lt;service name="<xsl:value-of select="$ApplicationName"/>DataStoreService.<xsl:value-of select="$ApplicationName"/>DataStore" behaviorConfiguration="SampleService"&gt;
         &lt;endpoint address="" binding="customBinding" bindingConfiguration="SampleService" contract="DevExpress.Xpo.DB.IDataStoreWarpService"/&gt;
@@ -144,6 +165,25 @@ lbDMF - Distributed Multiplatform Framework
 		  --&gt;
           &lt;tcpTransport maxReceivedMessageSize="2147483647" portSharingEnabled="true"/&gt;
         &lt;/binding&gt;
+		
+        &lt;binding name="PublicServiceBinding"&gt;
+          &lt;security authenticationMode="SecureConversation"&gt;
+            &lt;secureConversationBootstrap authenticationMode="AnonymousForSslNegotiated"&gt;
+              &lt;issuedTokenParameters tokenType="http://docs.oasis-open.org/wss/oasis-wss-saml-token-profile-1.1#SAMLV1.1"&gt;
+                &lt;issuer address="net.tcp://cloud.lollisoft.de:8000/sts" bindingConfiguration="UsernameBinding" binding="customBinding"&gt;
+                  &lt;!--identity&gt;
+                    &lt;dns value="cloud.lollisoft.de"/&gt;
+                  &lt;/identity--&gt;
+                &lt;/issuer&gt;
+              &lt;/issuedTokenParameters&gt;
+            &lt;/secureConversationBootstrap&gt;
+          &lt;/security&gt;
+          &lt;binaryMessageEncoding&gt;
+            &lt;readerQuotas maxDepth="64" maxStringContentLength="2147483647" maxArrayLength="2147483647" maxBytesPerRead="2147483647" maxNameTableCharCount="2147483647"/&gt;
+          &lt;/binaryMessageEncoding&gt;
+          &lt;tcpTransport maxReceivedMessageSize="2147483647"/&gt;
+        &lt;/binding&gt;
+		
       &lt;/customBinding&gt;
     &lt;/bindings&gt;
     &lt;behaviors&gt;
@@ -170,6 +210,19 @@ lbDMF - Distributed Multiplatform Framework
           &lt;/serviceCredentials&gt;
         &lt;/behavior&gt;
       &lt;/serviceBehaviors&gt;
+	  
+      &lt;endpointBehaviors&gt;
+        &lt;behavior name="ServiceBehavior"&gt;
+          &lt;!--clientCredentials&gt;
+            &lt;clientCertificate findValue="8f b4 3c 14 75 e8 ca dd 1d 20 46 c4 46 2e 19 ee d3 91 b1 55" storeLocation="LocalMachine" storeName="My" x509FindType="FindByThumbprint"/&gt;
+            &lt;serviceCertificate&gt;
+              &lt;defaultCertificate findValue="8f b4 3c 14 75 e8 ca dd 1d 20 46 c4 46 2e 19 ee d3 91 b1 55" storeLocation="LocalMachine" storeName="My" x509FindType="FindByThumbprint"/&gt;
+              &lt;authentication revocationMode="NoCheck" certificateValidationMode="None"&gt;&lt;/authentication&gt;
+            &lt;/serviceCertificate&gt;
+          &lt;/clientCredentials--&gt;
+        &lt;/behavior&gt;
+      &lt;/endpointBehaviors&gt;
+	  
     &lt;/behaviors&gt;
   &lt;/system.serviceModel&gt;
   

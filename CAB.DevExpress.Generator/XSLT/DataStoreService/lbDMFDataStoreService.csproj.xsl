@@ -32,6 +32,7 @@ lbDMF - Distributed Multiplatform Framework
 <xsl:import href="../exsl.xsl"/>
 
 <xsl:template name="DataStoreService.csproj">
+<xsl:param name="LoggingVendorName"/>
 <xsl:param name="ApplicationID"/>
 <xsl:param name="DevExpressFileVersion"/>
 <xsl:param name="DevExpressVersion"/>
@@ -96,6 +97,14 @@ lbDMF - Distributed Multiplatform Framework
     &lt;Reference Include="<xsl:value-of select="$ApplicationName"/>Common"&gt;
       &lt;HintPath&gt;..\bin\<xsl:value-of select="$ApplicationName"/>Common.dll&lt;/HintPath&gt;
     &lt;/Reference&gt;
+    &lt;Reference Include="<xsl:value-of select="$LoggingVendorName"/>.Common.Logging, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL"&gt;
+      &lt;SpecificVersion&gt;False&lt;/SpecificVersion&gt;
+      &lt;HintPath&gt;..\bin\<xsl:value-of select="$LoggingVendorName"/>.Common.Logging.dll&lt;/HintPath&gt;
+    &lt;/Reference&gt;
+    &lt;Reference Include="<xsl:value-of select="$LoggingVendorName"/>.DatabaseLogging.ServiceInterfaces, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL"&gt;
+      &lt;SpecificVersion&gt;False&lt;/SpecificVersion&gt;
+      &lt;HintPath&gt;..\bin\<xsl:value-of select="$LoggingVendorName"/>.DatabaseLogging.ServiceInterfaces.dll&lt;/HintPath&gt;
+    &lt;/Reference&gt;
     &lt;Reference Include="System" /&gt;
     &lt;Reference Include="System.configuration" /&gt;
     &lt;Reference Include="System.Configuration.Install" /&gt;
@@ -119,6 +128,7 @@ lbDMF - Distributed Multiplatform Framework
     &lt;Compile Include="<xsl:value-of select="$ApplicationName"/>Service.Designer.cs"&gt;
       &lt;DependentUpon&gt;<xsl:value-of select="$ApplicationName"/>Service.cs&lt;/DependentUpon&gt;
     &lt;/Compile&gt;
+    &lt;Compile Include="LoggingServiceTracer.cs" /&gt;
     &lt;Compile Include="Program.cs" /&gt;
     &lt;Compile Include="ProjectInstaller.cs"&gt;
       &lt;SubType&gt;Component&lt;/SubType&gt;

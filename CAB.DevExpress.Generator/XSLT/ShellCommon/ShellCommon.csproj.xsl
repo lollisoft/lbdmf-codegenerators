@@ -76,8 +76,8 @@ lbDMF - Distributed Multiplatform Framework
     &lt;WarningLevel&gt;4&lt;/WarningLevel&gt;
   &lt;/PropertyGroup&gt;
   &lt;ItemGroup&gt;
-    &lt;Reference Include="DatabaseLogging.Common.Logging"&gt;
-      &lt;HintPath&gt;..\DatabaseLogging.Common.Logging\bin\Debug\DatabaseLogging.Common.Logging.dll&lt;/HintPath&gt;
+    &lt;Reference Include="<xsl:value-of select="$LoggingVendorName"/>.Common.Logging"&gt;
+      &lt;HintPath&gt;..\<xsl:value-of select="$LoggingVendorName"/>.Common.Logging\bin\Debug\<xsl:value-of select="$LoggingVendorName"/>.Common.Logging.dll&lt;/HintPath&gt;
     &lt;/Reference&gt;
     &lt;Reference Include="<xsl:value-of select="$LoggingVendorName"/>.DatabaseLogging.ServiceInterfaces, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL"&gt;
       &lt;SpecificVersion&gt;False&lt;/SpecificVersion&gt;

@@ -37,6 +37,7 @@
 <xsl:param name="LoggingVendorName"/>
 <xsl:param name="ApplicationID"/>
 <xsl:param name="ApplicationName"/>using System;
+using System.Diagnostics;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -51,6 +52,8 @@ namespace <xsl:value-of select="$LoggingVendorName"/>.Common.Logging.Interfaces
     public interface IDatabaseTracer
     {
         void TraceMessage(string message);
+
+        void TraceMessage(string message, TraceEventType eventType);
     }
 }
 </xsl:template>

@@ -32,7 +32,13 @@ lbDMF - Distributed Multiplatform Framework
 <xsl:import href="../exsl.xsl"/>
 
 <xsl:template name="ShellApp.config">
-<xsl:param name="ApplicationID"/><xsl:param name="ApplicationName"/><xsl:param name="SUPPORT_BROKERED_AUTH"/><xsl:param name="StsBaseAddress"/><xsl:param name="DataStoreBaseAddress"/><xsl:param name="ServiceCertFingerPrint"/>&lt;?xml version="1.0" encoding="utf-8"?&gt;
+<xsl:param name="LoggingVendorName"/>
+<xsl:param name="ApplicationID"/>
+<xsl:param name="ApplicationName"/>
+<xsl:param name="SUPPORT_BROKERED_AUTH"/>
+<xsl:param name="StsBaseAddress"/>
+<xsl:param name="DataStoreBaseAddress"/>
+<xsl:param name="ServiceCertFingerPrint"/>&lt;?xml version="1.0" encoding="utf-8"?&gt;
 &lt;configuration&gt;
 	&lt;configSections&gt;
 		&lt;section name="securityConfiguration" type="Microsoft.Practices.EnterpriseLibrary.Security.Configuration.SecuritySettings, Microsoft.Practices.EnterpriseLibrary.Security, Version=3.1.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" /&gt;
@@ -117,9 +123,9 @@ lbDMF - Distributed Multiplatform Framework
 				bindingConfiguration="PublicServiceBinding"&gt;
       &lt;/endpoint&gt;
 
-      &lt;endpoint name="LoggingServiceEndpoint" address="net.tcp://cloud.lollisoft.de:8001/logging"
+      &lt;endpoint name="LoggingServiceEndpoint" address="net.tcp://cloud.lollisoft.de:8000/logging"
 				binding="customBinding"
-				contract="DatabaseLogging.DatabaseLogging.ServiceInterfaces.ILoggingService"
+				contract="<xsl:value-of select="$LoggingVendorName"/>.DatabaseLogging.ServiceInterfaces.ILoggingService"
 				behaviorConfiguration="ServiceBehavior"
 				bindingConfiguration="PublicServiceBinding"&gt;
       &lt;/endpoint&gt;
@@ -202,6 +208,27 @@ lbDMF - Distributed Multiplatform Framework
     &lt;/behaviors&gt;
   &lt;/system.serviceModel&gt;
 </xsl:if>					
+
+&lt;system.diagnostics&gt;
+    &lt;sources&gt;
+      &lt;source name="<xsl:value-of select="$ApplicationName"/>Shell" switchValue="Information"&gt;
+        &lt;listeners&gt;
+          &lt;add name="DBTraceListener"/&gt;
+        &lt;/listeners&gt;
+      &lt;/source&gt;
+      &lt;source name="<xsl:value-of select="$ApplicationName"/>Module.Services" switchValue="Information"&gt;
+        &lt;listeners&gt;
+          &lt;add name="DBTraceListener"/&gt;
+        &lt;/listeners&gt;
+      &lt;/source&gt;
+    &lt;/sources&gt;
+    &lt;trace autoflush="true" indentsize="4"&gt;
+      &lt;listeners&gt;
+        &lt;add name="DBTraceListener" type="<xsl:value-of select="$LoggingVendorName"/>.Common.Logging.Trace.DatabaseListener, <xsl:value-of select="$LoggingVendorName"/>.Common.Logging"/&gt;
+        &lt;remove name="Default" /&gt;
+      &lt;/listeners&gt;
+    &lt;/trace&gt;
+  &lt;/system.diagnostics&gt;
 
 	
 &lt;/configuration&gt;

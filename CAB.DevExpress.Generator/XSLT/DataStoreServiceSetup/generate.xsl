@@ -34,6 +34,7 @@ lbDMF - Distributed Multiplatform Framework
 <xsl:import href="DataStoreServiceSetup.wixproj.xsl"/>
 
 <xsl:template name="generate.datastore.service.setup">
+<xsl:param name="LoggingVendorName"/>
 <xsl:param name="ApplicationID"/>
 <xsl:param name="ApplicationName"/>
 <xsl:param name="UpgradeCode"/>
@@ -44,6 +45,7 @@ lbDMF - Distributed Multiplatform Framework
 
 <exsl:document href="DevExpressSmartClient/{$ApplicationName}/DataStoreServiceSetup/Product.wxs" method="text">
 <xsl:call-template name="DataStoreServiceProduct.wxs">
+		<xsl:with-param name="LoggingVendorName" select="$LoggingVendorName"/>
 		<xsl:with-param name="ProductCode" select="$ProductCode"/>
 		<xsl:with-param name="ProductVersion" select="$ProductVersion"/>
 		<xsl:with-param name="UpgradeCode" select="$UpgradeCode"/>

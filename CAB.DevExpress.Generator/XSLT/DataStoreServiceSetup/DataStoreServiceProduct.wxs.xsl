@@ -34,6 +34,7 @@ lbDMF - Distributed Multiplatform Framework
 <!-- 48dc066c-97cc-4512-8fa3-52bbe195e075 -->
 
 <xsl:template name="DataStoreServiceProduct.wxs">
+<xsl:param name="LoggingVendorName"/>
 <xsl:param name="ApplicationID"/>
 <xsl:param name="ApplicationName"/>
 <xsl:param name="ProductCode"/>
@@ -72,6 +73,8 @@ lbDMF - Distributed Multiplatform Framework
 				&lt;!--&lt;File Id="Insert dll name" Name="Insert dll name again" Source="Insert path to dll" Vital="yes" KeyPath="no" DiskId="1"/&gt;--&gt;
         &lt;File Id="<xsl:value-of select="$ApplicationName"/>DataStoreService.exe" Name="<xsl:value-of select="$ApplicationName"/>DataStoreService.exe" Source="..\bin\<xsl:value-of select="$ApplicationName"/>DataStoreService.exe" Vital="yes" KeyPath="yes"/&gt;
         &lt;File Id="<xsl:value-of select="$ApplicationName"/>Common.dll" Name="<xsl:value-of select="$ApplicationName"/>Common.dll" Source="..\bin\<xsl:value-of select="$ApplicationName"/>Common.dll" Vital="yes" KeyPath="no"/&gt;
+        &lt;File Id="<xsl:value-of select="$LoggingVendorName"/>.Common.Logging.dll" Name="<xsl:value-of select="$LoggingVendorName"/>.Common.Logging.dll" Source="..\bin\<xsl:value-of select="$LoggingVendorName"/>.Common.Logging.dll" Vital="yes" KeyPath="no"/&gt;
+        &lt;File Id="<xsl:value-of select="$LoggingVendorName"/>.DatabaseLogging.ServiceInterfaces.dll" Name="<xsl:value-of select="$LoggingVendorName"/>.DatabaseLogging.ServiceInterfaces.dll" Source="..\bin\<xsl:value-of select="$LoggingVendorName"/>.DatabaseLogging.ServiceInterfaces.dll" Vital="yes" KeyPath="no"/&gt;
         &lt;File Id="Microsoft.Practices.CompositeUI.dll" Name="Microsoft.Practices.CompositeUI.dll" Source="..\bin\Microsoft.Practices.CompositeUI.dll" Vital="yes" KeyPath="no"/&gt;
         &lt;File Id="Microsoft.Practices.ObjectBuilder.dll" Name="Microsoft.Practices.ObjectBuilder.dll" Source="..\bin\Microsoft.Practices.ObjectBuilder.dll" Vital="yes" KeyPath="no"/&gt;
         &lt;File Id="<xsl:value-of select="$ApplicationName"/>DataStoreService.exe.config" Name="<xsl:value-of select="$ApplicationName"/>DataStoreService.exe.config" Source="..\bin\<xsl:value-of select="$ApplicationName"/>DataStoreService.exe.config" Vital="yes" KeyPath="no"/&gt;
