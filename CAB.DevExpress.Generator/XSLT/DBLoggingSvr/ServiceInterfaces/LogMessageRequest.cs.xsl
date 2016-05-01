@@ -37,6 +37,7 @@
 <xsl:param name="LoggingVendorName"/>
 <xsl:param name="ApplicationID"/>
 <xsl:param name="ApplicationName"/>using System;
+using System.Diagnostics;
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.Serialization;
@@ -57,6 +58,9 @@ namespace <xsl:value-of select="$LoggingVendorName"/>.DatabaseLogging.ServiceInt
         [DataMember]
         public int DeploymentEnvironmentId { get; set; }
 
+        [DataMember]
+		public TraceEventType EventType { get; set; }
+		
         [DataMember]
         public string Message { get; set; } 
     }

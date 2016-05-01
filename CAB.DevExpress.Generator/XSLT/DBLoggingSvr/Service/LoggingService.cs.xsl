@@ -73,7 +73,7 @@ namespace <xsl:value-of select="$LoggingVendorName"/>.DatabaseLogging.Service
 
                 LogEntry entry = new LogEntry();
 
-                entry._Severity = 1;
+                entry._Severity = (int) request.EventType;
                 entry._When = DateTime.Now;
                 entry.Application = app;
                 entry.Machine = host;

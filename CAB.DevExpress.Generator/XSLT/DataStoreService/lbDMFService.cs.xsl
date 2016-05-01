@@ -55,10 +55,12 @@ namespace <xsl:value-of select="$ApplicationName"/>DataStoreService
         ServiceHost serviceHost;
         <xsl:value-of select="$ApplicationName"/>DataStore dataStore;
         static IDataStore dataStoreSqLite;
+        LoggingServiceTracer dbTracer;
 
         public <xsl:value-of select="$ApplicationName"/>Service()
         {
             InitializeComponent();
+            dbTracer = new LoggingServiceTracer();
         }
 
         protected override void OnStart(string[] args)

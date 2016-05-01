@@ -95,7 +95,7 @@ lbDMF - Distributed Multiplatform Framework
 
         &lt;host&gt;
           &lt;baseAddresses&gt;
-            &lt;add baseAddress="net.tcp://cloud.lollisoft.de:8001/logging"/&gt;
+            &lt;add baseAddress="net.tcp://cloud.lollisoft.de:8000/logging"/&gt;
           &lt;/baseAddresses&gt;
         &lt;/host&gt;
       &lt;/service&gt;      

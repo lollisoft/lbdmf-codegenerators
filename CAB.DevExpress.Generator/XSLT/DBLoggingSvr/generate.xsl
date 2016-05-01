@@ -67,6 +67,7 @@ lbDMF - Distributed Multiplatform Framework
 
 <xsl:template name="generate.vendor.logging.service">
 <xsl:param name="LoggingVendorName"/>
+<xsl:param name="LoggingService"/>
 <xsl:param name="ApplicationID"/>
 <xsl:param name="ApplicationName"/>
 <xsl:param name="DataStoreBaseAddress"/>
@@ -77,21 +78,6 @@ lbDMF - Distributed Multiplatform Framework
 <xsl:param name="ToolsVersion"/>
 <xsl:param name="TargetFrameworkVersion"/>
 
-<exsl:document href="DevExpressSmartClient/{$ApplicationName}/{$LoggingVendorName}.DatabaseLogging.ServiceSetup/Product.wxs" method="text">
-<xsl:call-template name="Product.wxs">
-		<xsl:with-param name="LoggingVendorName" select="$LoggingVendorName"/>
-		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
-		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
-</xsl:call-template>
-</exsl:document>
-
-<exsl:document href="DevExpressSmartClient/{$ApplicationName}/{$LoggingVendorName}.DatabaseLogging.ServiceSetup/{$LoggingVendorName}.DatabaseLogging.ServiceSetup.wixproj" method="text">
-<xsl:call-template name="Vendor.DatabaseLogging.ServiceSetup.wixproj">
-		<xsl:with-param name="LoggingVendorName" select="$LoggingVendorName"/>
-		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
-		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
-</xsl:call-template>
-</exsl:document>
 
 <exsl:document href="DevExpressSmartClient/{$ApplicationName}/{$LoggingVendorName}.DatabaseLogging.ServiceInterfaces/ILoggingService.cs" method="text">
 <xsl:call-template name="ILoggingService.cs">
@@ -133,6 +119,24 @@ lbDMF - Distributed Multiplatform Framework
 		<xsl:with-param name="OldToolsVersion" select="$OldToolsVersion"/>
 		<xsl:with-param name="ToolsVersion" select="$ToolsVersion"/>
 		<xsl:with-param name="TargetFrameworkVersion" select="$TargetFrameworkVersion"/>
+</xsl:call-template>
+</exsl:document>
+
+<xsl:if test="$LoggingService='generate'">
+
+<exsl:document href="DevExpressSmartClient/{$ApplicationName}/{$LoggingVendorName}.DatabaseLogging.ServiceSetup/Product.wxs" method="text">
+<xsl:call-template name="Product.wxs">
+		<xsl:with-param name="LoggingVendorName" select="$LoggingVendorName"/>
+		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
+		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
+</xsl:call-template>
+</exsl:document>
+
+<exsl:document href="DevExpressSmartClient/{$ApplicationName}/{$LoggingVendorName}.DatabaseLogging.ServiceSetup/{$LoggingVendorName}.DatabaseLogging.ServiceSetup.wixproj" method="text">
+<xsl:call-template name="Vendor.DatabaseLogging.ServiceSetup.wixproj">
+		<xsl:with-param name="LoggingVendorName" select="$LoggingVendorName"/>
+		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
+		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
 </xsl:call-template>
 </exsl:document>
 
@@ -329,6 +333,8 @@ lbDMF - Distributed Multiplatform Framework
 		<xsl:with-param name="TargetFrameworkVersion" select="$TargetFrameworkVersion"/>
 </xsl:call-template>
 </exsl:document>
+
+</xsl:if>
 
 </xsl:template>
 </xsl:stylesheet>

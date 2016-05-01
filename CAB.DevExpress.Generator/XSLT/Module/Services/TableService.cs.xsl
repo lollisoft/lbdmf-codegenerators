@@ -55,6 +55,7 @@ using <xsl:value-of select="$ApplicationName"/>Common<xsl:if test="$USE_XPO='yes
 using Microsoft.Practices.CompositeUI;
 using Microsoft.Practices.CompositeUI.Utility;
 using System;
+using System.Diagnostics;
 using System.Collections.Generic;
 <xsl:if test="$USE_XPO='yes'">
 using DevExpress.Xpo;
@@ -96,6 +97,8 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.Services
                 coll<xsl:value-of select="$TableName"/>.Reload();
                 coll<xsl:value-of select="$TableName"/>.Load();
 			}
+
+            Trace.TraceInformation(string.Format("<xsl:value-of select="$TableName"/>Service.Load() returns {0} rows.", coll<xsl:value-of select="$TableName"/>.Count));
 
 			return coll<xsl:value-of select="$TableName"/>;
 		}

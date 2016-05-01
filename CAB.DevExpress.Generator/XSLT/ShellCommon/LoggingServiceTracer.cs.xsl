@@ -43,12 +43,13 @@ lbDMF - Distributed Multiplatform Framework
 <xsl:param name="ManifestCertificateThumbprint"/>
 <xsl:param name="ManifestKeyFile"/>
 <xsl:param name="DevExpressFileVersion"/>
-<xsl:param name="DevExpressVersion"/><xsl:param name="USE_XPO"/><xsl:param name="DB_ENGINE"/>using DatabaseLogging.Common.Logging.Interfaces;
-using DatabaseLogging.Common.Logging.Trace;
-using DatabaseLoggingSecurity;
+<xsl:param name="DevExpressVersion"/><xsl:param name="USE_XPO"/><xsl:param name="DB_ENGINE"/>using <xsl:value-of select="$LoggingVendorName"/>.Common.Logging.Interfaces;
+using <xsl:value-of select="$LoggingVendorName"/>.Common.Logging.Trace;
+using <xsl:value-of select="$ApplicationName"/>Security;
 using Microsoft.Practices.CompositeUI;
 using Microsoft.Practices.ObjectBuilder;
 using System;
+using System.Diagnostics;
 using System.Collections.Generic;
 using System.Configuration;
 using System.Linq;
@@ -73,7 +74,7 @@ namespace ShellCommon
             this.workItem = workItem;
 
 			// Use this to add trace forwarding to the backend. Otherwise only explicite calls to this instance get forwarded.
-            //DatabaseTracerFactory.SetTracer(this);
+            DatabaseTracerFactory.SetTracer(this);
         }
 
         protected string convertToUNSecureString(SecureString secstrPassword)
@@ -154,13 +155,7 @@ namespace ShellCommon
 
                     var cred = workItem.Services.Get&lt;ISecureCredentials&gt;(true);
 
-                    var reply = profileService.LogMessage(new LogMessageRequest
-                    {
-                        ApplicationId = request.ApplicationId,
-                        DeploymentEnvironmentId = request.DeploymentEnvironmentId,
-                        MachineId = request.MachineId,
-                        Message = request.Message
-                    });
+                    var reply = profileService.LogMessage(request);
 
                     serviceFactory.Close();
 
@@ -187,15 +182,21 @@ namespace ShellCommon
 
         public void TraceMessage(string message)
         {
-            LogMessageReply reply = LogMessage(new LogMessageRequest 
+            TraceMessage(message, TraceEventType.Verbose);
+        }
+
+        public void TraceMessage(string message, TraceEventType eventType)
+        {
+            LogMessageReply reply = LogMessage(new LogMessageRequest
             {
                 ApplicationId = 1,
                 DeploymentEnvironmentId = 1,
                 MachineId = 1,
+                EventType = eventType,
                 Message = message
             });
 
-            if (reply == null) 
+            if (reply == null)
             {
                 System.Diagnostics.TraceSource traceFailureTracer = new System.Diagnostics.TraceSource("TraceFailureTracer");
 
