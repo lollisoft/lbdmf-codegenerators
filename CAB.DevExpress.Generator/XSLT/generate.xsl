@@ -293,7 +293,7 @@ Here I also use the pattern name to not be platform specific.
 <xsl:variable name="SUPPORT_BROKERED_AUTH" select="'yes'"/>
 
 
-<xsl:variable name="USE_DATASTORECLIENT" select="'no'"/>
+<xsl:variable name="USE_DATASTORECLIENT" select="'yes'"/>
 <xsl:variable name="DATASTORECLIENT_BINDING" select="'net.tcp'"/>
 <xsl:variable name="DATASTORECLIENT_SECURITY_MODE" select="'None'"/>
 
