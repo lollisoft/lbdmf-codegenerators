@@ -37,6 +37,7 @@ lbDMF - Distributed Multiplatform Framework
 <xsl:param name="ApplicationName"/>
 <xsl:param name="SUPPORT_BROKERED_AUTH"/>
 <xsl:param name="StsBaseAddress"/>
+<xsl:param name="LoggingBaseAddress"/>
 <xsl:param name="DataStoreBaseAddress"/>
 <xsl:param name="ServiceCertFingerPrint"/>&lt;?xml version="1.0"?&gt;
 &lt;configuration&gt;
@@ -95,7 +96,7 @@ lbDMF - Distributed Multiplatform Framework
 
         &lt;host&gt;
           &lt;baseAddresses&gt;
-            &lt;add baseAddress="net.tcp://cloud.lollisoft.de:8000/logging"/&gt;
+            &lt;add baseAddress="<xsl:value-of select="$LoggingBaseAddress"/>/logging"/&gt;
           &lt;/baseAddresses&gt;
         &lt;/host&gt;
       &lt;/service&gt;      
@@ -192,7 +193,7 @@ lbDMF - Distributed Multiplatform Framework
               &lt;/knownCertificates&gt;
 
               &lt;allowedAudienceUris&gt;
-                &lt;add allowedAudienceUri="net.tcp://cloud.lollisoft.de:8000/sts/"/&gt;
+                &lt;add allowedAudienceUri="<xsl:value-of select="$StsBaseAddress"/>/sts/"/&gt;
               &lt;/allowedAudienceUris&gt;
 
             &lt;/issuedTokenAuthentication&gt;
@@ -213,7 +214,7 @@ lbDMF - Distributed Multiplatform Framework
               &lt;/knownCertificates&gt;
 
               &lt;allowedAudienceUris&gt;
-                &lt;add allowedAudienceUri="net.tcp://cloud.lollisoft.de:8000/sts/"/&gt;
+                &lt;add allowedAudienceUri="<xsl:value-of select="$StsBaseAddress"/>/sts/"/&gt;
               &lt;/allowedAudienceUris&gt;
 
             &lt;/issuedTokenAuthentication&gt;
@@ -259,19 +260,6 @@ lbDMF - Distributed Multiplatform Framework
 
   &lt;/system.serviceModel&gt;
 
-
-  &lt;StsService&gt;
-    &lt;samlTokenIssuer ttlInSeconds="300"&gt;
-      &lt;!-- the config for the saml token issuer, this is the only config we use. This token is used to sign the SAML token --&gt;
-      &lt;serviceTokens&gt;
-        &lt;!-- SAML Authority certificate --&gt;
-        &lt;add uri="http://schemas.xmlsoap.org/ws/2005/02/trust/RST/Issue" storeLocation="LocalMachine" storeName="My" findValue="8f b4 3c 14 75 e8 ca dd 1d 20 46 c4 46 2e 19 ee d3 91 b1 55" findType="FindByThumbprint"/&gt;
-        &lt;!-- StsManagement service --&gt;
-        &lt;add uri="net.tcp://cloud.lollisoft.de:49381/StsManagementService" storeLocation="LocalMachine" storeName="My" findValue="8f b4 3c 14 75 e8 ca dd 1d 20 46 c4 46 2e 19 ee d3 91 b1 55" findType="FindByThumbprint"/&gt;	
-      &lt;/serviceTokens&gt;
-    &lt;/samlTokenIssuer&gt;
-  &lt;/StsService&gt;
-
   &lt;appSettings&gt;
     &lt;!-- TODO: Set your email server values --&gt;
     &lt;add key="EMailAddress" value="lothar.behrens@lollisoft.de"/&gt;
@@ -287,6 +275,7 @@ lbDMF - Distributed Multiplatform Framework
     &lt;add key="CertGroup" value="My"/&gt;
     &lt;add key="Fingerprint" value="8f b4 3c 14 75 e8 ca dd 1d 20 46 c4 46 2e 19 ee d3 91 b1 55"/&gt;
 
+    &lt;add key="UsingIdentityFoundationConfig" value="no"/&gt;
   &lt;/appSettings&gt;
  
   

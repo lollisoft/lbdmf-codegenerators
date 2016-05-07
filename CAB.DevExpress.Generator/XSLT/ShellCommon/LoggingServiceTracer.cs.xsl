@@ -68,10 +68,18 @@ namespace ShellCommon
     {
         private readonly WorkItem workItem;
 
+		int _applicationId;
+		int _deploymentEnvironmentId;
+		int _machineId;
+
         [InjectionConstructor]
         public LoggingServiceTracer([ServiceDependency] WorkItem workItem)
         {
             this.workItem = workItem;
+
+			int.TryParse(ConfigurationManager.AppSettings.Get("LogApplicationId"), out _applicationId);
+			int.TryParse(ConfigurationManager.AppSettings.Get("LogDeploymentEnvironmentId"), out _deploymentEnvironmentId);
+			int.TryParse(ConfigurationManager.AppSettings.Get("LogMachineId"), out _machineId);
 
 			// Use this to add trace forwarding to the backend. Otherwise only explicite calls to this instance get forwarded.
             DatabaseTracerFactory.SetTracer(this);
@@ -143,7 +151,7 @@ namespace ShellCommon
             serviceFactory.Credentials.UserName.Password = password;
         }
 
-        public LogMessageReply LogMessage(LogMessageRequest request)
+        public void LogMessage(LogMessageRequest request)
         {
             using (var serviceFactory = new ChannelFactory&lt;ILoggingService&gt;("LoggingServiceEndpoint"))
             {
@@ -155,11 +163,9 @@ namespace ShellCommon
 
                     var cred = workItem.Services.Get&lt;ISecureCredentials&gt;(true);
 
-                    var reply = profileService.LogMessage(request);
+                    profileService.LogMessage(request);
 
                     serviceFactory.Close();
-
-                    return reply;
                 }
                 catch (Exception e)
                 {
@@ -175,8 +181,6 @@ namespace ShellCommon
                         serviceFactory.Abort();
                     }
                 }
-
-                return null;
             }
         }
 
@@ -187,21 +191,14 @@ namespace ShellCommon
 
         public void TraceMessage(string message, TraceEventType eventType)
         {
-            LogMessageReply reply = LogMessage(new LogMessageRequest
+            LogMessage(new LogMessageRequest
             {
-                ApplicationId = 1,
-                DeploymentEnvironmentId = 1,
-                MachineId = 1,
+                ApplicationId = _applicationId,
+                DeploymentEnvironmentId = _deploymentEnvironmentId,
+                MachineId = _machineId,
                 EventType = eventType,
                 Message = message
             });
-
-            if (reply == null)
-            {
-                System.Diagnostics.TraceSource traceFailureTracer = new System.Diagnostics.TraceSource("TraceFailureTracer");
-
-                traceFailureTracer.TraceEvent(System.Diagnostics.TraceEventType.Error, 1, "Failed to contact logging service. Message: " + message);
-            }
         }
     }
 }

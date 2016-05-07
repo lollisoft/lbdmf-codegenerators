@@ -36,8 +36,37 @@ lbDMF - Distributed Multiplatform Framework
 <xsl:param name="ApplicationID"/>
 <xsl:param name="ApplicationName"/>
 <xsl:param name="DataStoreBaseAddress"/>
+<xsl:param name="StsBaseAddress"/>
+<xsl:param name="LoggingBaseAddress"/>
 <xsl:param name="ServiceCertFingerPrint"/>&lt;?xml version="1.0" encoding="utf-8" ?&gt;
 &lt;configuration&gt;
+ 
+  &lt;configSections&gt;
+    &lt;section name="microsoft.identityModel" type="Microsoft.IdentityModel.Configuration.MicrosoftIdentityModelSection, Microsoft.IdentityModel, Version=3.5.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35"/&gt;
+  &lt;/configSections&gt;
+
+  &lt;microsoft.identityModel&gt;
+    &lt;service name="<xsl:value-of select="$ApplicationName"/>DataStoreService.<xsl:value-of select="$ApplicationName"/>DataStore" saveBootstrapTokens="true"&gt;
+      &lt;claimsAuthorizationManager type="<xsl:value-of select="$ApplicationName"/>DataStoreService.<xsl:value-of select="$ApplicationName"/>DataStoreClaimsAuthorizationManager, <xsl:value-of select="$ApplicationName"/>DataStoreService"/&gt;
+      &lt;audienceUris&gt;
+        &lt;add value="<xsl:value-of select="$StsBaseAddress"/>/sts/"/&gt;
+        &lt;add value="<xsl:value-of select="$DataStoreBaseAddress"/>/<xsl:value-of select="$ApplicationName"/>Service"/&gt;
+      &lt;/audienceUris&gt;
+      &lt;issuerNameRegistry type="Microsoft.IdentityModel.Tokens.ConfigurationBasedIssuerNameRegistry, Microsoft.IdentityModel, Version=3.5.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35"&gt;
+        &lt;trustedIssuers&gt;
+          &lt;add thumbprint="<xsl:value-of select="$ServiceCertFingerPrint"/>" name="<xsl:value-of select="$StsBaseAddress"/>/sts/"/&gt;
+        &lt;/trustedIssuers&gt;
+      &lt;/issuerNameRegistry&gt;
+      &lt;serviceCertificate&gt;
+        &lt;certificateReference
+                    x509FindType="FindByThumbprint"
+                    findValue="<xsl:value-of select="$ServiceCertFingerPrint"/>"
+                    storeLocation="LocalMachine"
+                    storeName="My" /&gt;
+      &lt;/serviceCertificate&gt;
+    &lt;/service&gt;
+  &lt;/microsoft.identityModel&gt;
+ 
   
 &lt;system.diagnostics&gt;
   &lt;sources&gt;
@@ -100,6 +129,13 @@ lbDMF - Distributed Multiplatform Framework
     &lt;add key="CertLoc" value="LocalComputer"/&gt;
     &lt;add key="CertGroup" value="My"/&gt;
     &lt;add key="Fingerprint" value="<xsl:value-of select="$ServiceCertFingerPrint"/>"/&gt;
+    &lt;add key="LoggingServiceEndpoint" value="LoggingServiceEndpoint"/&gt;
+    &lt;add key="LoggingServiceUser" value="create an account used for logging"/&gt;
+    &lt;add key="LoggingServicePass" value="put your password here"/&gt;
+
+    &lt;add key="LogApplicationId" value="1"/&gt;
+    &lt;add key="LogDeploymentEnvironmentId" value="1"/&gt;
+    &lt;add key="LogMachineId" value="1"/&gt;
   &lt;/appSettings&gt;
 
   &lt;startup useLegacyV2RuntimeActivationPolicy="true"&gt;
@@ -116,7 +152,7 @@ lbDMF - Distributed Multiplatform Framework
     &lt;/diagnostics&gt;
 	
     &lt;client&gt;
-      &lt;endpoint name="LoggingServiceEndpoint" address="net.tcp://cloud.lollisoft.de:8000/logging"
+      &lt;endpoint name="LoggingServiceEndpoint" address="<xsl:value-of select="$LoggingBaseAddress"/>/logging"
 				binding="customBinding"
 				contract="<xsl:value-of select="$LoggingVendorName"/>.DatabaseLogging.ServiceInterfaces.ILoggingService"
 				behaviorConfiguration="ServiceBehavior"
@@ -131,7 +167,6 @@ lbDMF - Distributed Multiplatform Framework
         &lt;host&gt;
           &lt;baseAddresses&gt;
             &lt;add baseAddress="<xsl:value-of select="$DataStoreBaseAddress"/>/<xsl:value-of select="$ApplicationName"/>Service"/&gt;
-            &lt;!--add baseAddress="net.tcp://cloud.lollisoft.de:49381/<xsl:value-of select="$ApplicationName"/>Service"/--&gt;
           &lt;/baseAddresses&gt;
         &lt;/host&gt;
       &lt;/service&gt;
@@ -170,7 +205,7 @@ lbDMF - Distributed Multiplatform Framework
           &lt;security authenticationMode="SecureConversation"&gt;
             &lt;secureConversationBootstrap authenticationMode="AnonymousForSslNegotiated"&gt;
               &lt;issuedTokenParameters tokenType="http://docs.oasis-open.org/wss/oasis-wss-saml-token-profile-1.1#SAMLV1.1"&gt;
-                &lt;issuer address="net.tcp://cloud.lollisoft.de:8000/sts" bindingConfiguration="UsernameBinding" binding="customBinding"&gt;
+                &lt;issuer address="<xsl:value-of select="$StsBaseAddress"/>/sts" bindingConfiguration="UsernameBinding" binding="customBinding"&gt;
                   &lt;!--identity&gt;
                     &lt;dns value="cloud.lollisoft.de"/&gt;
                   &lt;/identity--&gt;
@@ -203,7 +238,7 @@ lbDMF - Distributed Multiplatform Framework
               &lt;/knownCertificates&gt;
 
               &lt;allowedAudienceUris&gt;
-                &lt;add allowedAudienceUri="net.tcp://cloud.lollisoft.de:8000/sts/"/&gt;
+                &lt;add allowedAudienceUri="<xsl:value-of select="$StsBaseAddress"/>/sts"/&gt;
               &lt;/allowedAudienceUris&gt;
 
             &lt;/issuedTokenAuthentication&gt;

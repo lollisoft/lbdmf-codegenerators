@@ -35,6 +35,7 @@ lbDMF - Distributed Multiplatform Framework
 <xsl:param name="ApplicationID"/><xsl:param name="ApplicationName"/>
 using DevExpress.Xpo.DB;
 using DevExpress.Xpo.Metadata;
+using Microsoft.IdentityModel.Tokens;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -87,6 +88,8 @@ namespace <xsl:value-of select="$ApplicationName"/>DataStoreService
 						sba.IncludeExceptionDetailInFaults = true;
 					}
 					
+                    FederatedServiceCredentials.ConfigureServiceHost(serviceHost, "<xsl:value-of select="$ApplicationName"/>DataStoreService.<xsl:value-of select="$ApplicationName"/>DataStore");
+
 					serviceHost.Open();
 					
 					return;

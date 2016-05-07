@@ -55,7 +55,7 @@ namespace <xsl:value-of select="$LoggingVendorName"/>.DatabaseLogging.Service
         /// &lt;/summary&gt;
         static void Main()
         {
-            TraceSource source = new TraceSource("Vendor.DatabaseLogging.Service");
+            TraceSource source = new TraceSource("<xsl:value-of select="$LoggingVendorName"/>.DatabaseLogging.Service");
 
             ServiceBase[] ServicesToRun;
             ServicesToRun = new ServiceBase[] 

@@ -40,6 +40,7 @@ lbDMF - Distributed Multiplatform Framework
 <xsl:import href="lbDMFService.resx.xsl"/>
 <xsl:import href="Server.LoggingServiceTracer.cs.xsl"/>
 <xsl:import href="Program.cs.xsl"/>
+<xsl:import href="Server.InMemoryIssuedTokenCache.cs.xsl"/>
 <xsl:import href="ProjectInstaller.cs.xsl"/>
 <xsl:import href="ProjectInstaller.Designer.cs.xsl"/>
 <xsl:import href="ProjectInstaller.resx.xsl"/>
@@ -50,6 +51,7 @@ lbDMF - Distributed Multiplatform Framework
 <xsl:param name="ApplicationName"/>
 <xsl:param name="DataStoreBaseAddress"/>
 <xsl:param name="StsBaseAddress"/>
+<xsl:param name="LoggingBaseAddress"/>
 <xsl:param name="CustomDataStorePath"/>
 <xsl:param name="CustomDataStoreFile"/>
 <xsl:param name="ServiceCertFingerPrint"/>
@@ -70,6 +72,7 @@ lbDMF - Distributed Multiplatform Framework
 		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
 		<xsl:with-param name="DataStoreBaseAddress" select="$DataStoreBaseAddress"/>
 		<xsl:with-param name="StsBaseAddress" select="$StsBaseAddress"/>
+		<xsl:with-param name="LoggingBaseAddress" select="$LoggingBaseAddress"/>
 		<xsl:with-param name="ServiceCertFingerPrint" select="$ServiceCertFingerPrint"/>
 </xsl:call-template>
 </exsl:document>
@@ -116,6 +119,15 @@ lbDMF - Distributed Multiplatform Framework
 
 <exsl:document href="DevExpressSmartClient/{$ApplicationName}/DataStoreService/Program.cs" method="text">
 <xsl:call-template name="Program.cs">
+		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
+		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
+</xsl:call-template>
+</exsl:document>
+
+<!-- TODO: Refactor this, as similar classes are used in client. -->
+
+<exsl:document href="DevExpressSmartClient/{$ApplicationName}/DataStoreService/InMemoryIssuedTokenCache.cs" method="text">
+<xsl:call-template name="Server.InMemoryIssuedTokenCache.cs">
 		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
 		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
 </xsl:call-template>

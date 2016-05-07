@@ -32,7 +32,12 @@ lbDMF - Distributed Multiplatform Framework
 <xsl:import href="../exsl.xsl"/>
 
 <xsl:template name="StsHostApp.config">
-<xsl:param name="ApplicationID"/><xsl:param name="ApplicationName"/><xsl:param name="SUPPORT_BROKERED_AUTH"/><xsl:param name="StsBaseAddress"/><xsl:param name="DataStoreBaseAddress"/><xsl:param name="ServiceCertFingerPrint"/>&lt;?xml version="1.0" encoding="utf-8" ?&gt;
+<xsl:param name="ApplicationID"/>
+<xsl:param name="ApplicationName"/>
+<xsl:param name="SUPPORT_BROKERED_AUTH"/>
+<xsl:param name="StsBaseAddress"/>
+<xsl:param name="DataStoreBaseAddress"/>
+<xsl:param name="ServiceCertFingerPrint"/>&lt;?xml version="1.0" encoding="utf-8" ?&gt;
 &lt;configuration&gt;
   &lt;configSections&gt;
     &lt;section name="StsService" type="StsService.STSConfiguration, StsService"/&gt;
@@ -128,7 +133,7 @@ http://stackoverflow.com/questions/10144348/configuring-wcf-client-gives-the-err
 
         &lt;host&gt;
           &lt;baseAddresses&gt;
-            &lt;add baseAddress ="net.tcp://cloud.lollisoft.de:8000/userprofile" /&gt;
+            &lt;add baseAddress ="<xsl:value-of select="$StsBaseAddress"/>/userprofile" /&gt;
           &lt;/baseAddresses&gt;
         &lt;/host&gt;
       &lt;/service&gt;
@@ -145,7 +150,7 @@ http://stackoverflow.com/questions/10144348/configuring-wcf-client-gives-the-err
 
         &lt;host&gt;
           &lt;baseAddresses&gt;
-            &lt;add baseAddress ="net.tcp://cloud.lollisoft.de:8000/sts/" /&gt;
+            &lt;add baseAddress ="<xsl:value-of select="$StsBaseAddress"/>/sts/" /&gt;
           &lt;/baseAddresses&gt;
         &lt;/host&gt;
       &lt;/service&gt;
@@ -244,7 +249,7 @@ http://stackoverflow.com/questions/10144348/configuring-wcf-client-gives-the-err
               &lt;/knownCertificates&gt;
 
               &lt;allowedAudienceUris&gt;
-                &lt;add allowedAudienceUri="net.tcp://cloud.lollisoft.de:8000/sts/"/&gt;
+                &lt;add allowedAudienceUri="<xsl:value-of select="$StsBaseAddress"/>/sts/"/&gt;
               &lt;/allowedAudienceUris&gt;
 
             &lt;/issuedTokenAuthentication&gt;
@@ -265,7 +270,7 @@ http://stackoverflow.com/questions/10144348/configuring-wcf-client-gives-the-err
               &lt;/knownCertificates&gt;
 
               &lt;allowedAudienceUris&gt;
-                &lt;add allowedAudienceUri="net.tcp://cloud.lollisoft.de:8000/sts/"/&gt;
+                &lt;add allowedAudienceUri="<xsl:value-of select="$StsBaseAddress"/>/sts/"/&gt;
               &lt;/allowedAudienceUris&gt;
 
             &lt;/issuedTokenAuthentication&gt;
@@ -319,7 +324,7 @@ http://stackoverflow.com/questions/10144348/configuring-wcf-client-gives-the-err
         &lt;!-- SAML Authority certificate --&gt;
         &lt;add uri="http://schemas.xmlsoap.org/ws/2005/02/trust/RST/Issue" storeLocation="LocalMachine" storeName="My" findValue="<xsl:value-of select="$ServiceCertFingerPrint"/>" findType="FindByThumbprint"/&gt;
         &lt;!-- StsManagement service --&gt;
-        &lt;add uri="net.tcp://cloud.lollisoft.de:49381/StsManagementService" storeLocation="LocalMachine" storeName="My" findValue="<xsl:value-of select="$ServiceCertFingerPrint"/>" findType="FindByThumbprint"/&gt;	
+        &lt;add uri="<xsl:value-of select="$DataStoreBaseAddress"/>/StsManagementService" storeLocation="LocalMachine" storeName="My" findValue="<xsl:value-of select="$ServiceCertFingerPrint"/>" findType="FindByThumbprint"/&gt;	
       &lt;/serviceTokens&gt;
     &lt;/samlTokenIssuer&gt;
   &lt;/StsService&gt;

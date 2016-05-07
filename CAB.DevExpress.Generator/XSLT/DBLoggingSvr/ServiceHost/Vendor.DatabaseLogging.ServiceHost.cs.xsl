@@ -52,6 +52,7 @@ using System.ServiceProcess;
 using System.Text;
 using System.Threading.Tasks;
 using <xsl:value-of select="$LoggingVendorName"/>.DatabaseLogging.ServiceInterfaces;
+using Microsoft.IdentityModel.Tokens;
 
 namespace <xsl:value-of select="$LoggingVendorName"/>.DatabaseLogging.Service
 {
@@ -66,7 +67,6 @@ namespace <xsl:value-of select="$LoggingVendorName"/>.DatabaseLogging.Service
 
         protected override void OnStart(string[] args)
         {
-            System.Threading.Thread.Sleep(20000);
             Trace.WriteLine("Service is starting ...");
             if (DataStoreFactory.CreateDataStore() == null)
             {
@@ -90,6 +90,10 @@ namespace <xsl:value-of select="$LoggingVendorName"/>.DatabaseLogging.Service
                         ServiceBehaviorAttribute sba = serviceHost.Description.Behaviors.Find&lt;ServiceBehaviorAttribute&gt;();
                         sba.IncludeExceptionDetailInFaults = true;
                     }
+
+                    string UsingIdentityFoundationConfig = ConfigurationManager.AppSettings.Get("UsingIdentityFoundationConfig");
+
+                    if (UsingIdentityFoundationConfig == "yes") FederatedServiceCredentials.ConfigureServiceHost(serviceHost, "Lollisoft.DatabaseLogging.Service.LoggingService");
 
                     serviceHost.Open();
 

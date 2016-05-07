@@ -72,6 +72,7 @@ lbDMF - Distributed Multiplatform Framework
 <xsl:param name="ApplicationName"/>
 <xsl:param name="DataStoreBaseAddress"/>
 <xsl:param name="StsBaseAddress"/>
+<xsl:param name="LoggingBaseAddress"/>
 <xsl:param name="DevExpressVersion"/>
 <xsl:param name="DevExpressFileVersion"/>
 <xsl:param name="OldToolsVersion"/>
@@ -145,6 +146,8 @@ lbDMF - Distributed Multiplatform Framework
 		<xsl:with-param name="LoggingVendorName" select="$LoggingVendorName"/>
 		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
 		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
+		<xsl:with-param name="StsBaseAddress" select="$StsBaseAddress"/>
+		<xsl:with-param name="LoggingBaseAddress" select="$LoggingBaseAddress"/>
 </xsl:call-template>
 </exsl:document>
 

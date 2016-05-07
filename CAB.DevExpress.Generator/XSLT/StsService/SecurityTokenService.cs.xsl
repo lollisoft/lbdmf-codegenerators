@@ -32,7 +32,11 @@ lbDMF - Distributed Multiplatform Framework
 <xsl:import href="../exsl.xsl"/>
 
 <xsl:template name="StsSecurityTokenService.cs">
-<xsl:param name="ApplicationID"/><xsl:param name="ApplicationName"/><xsl:param name="SUPPORT_BROKERED_AUTH"/><xsl:param name="StsBaseAddress"/><xsl:param name="DataStoreBaseAddress"/>using StsService.Properties;
+<xsl:param name="ApplicationID"/>
+<xsl:param name="ApplicationName"/>
+<xsl:param name="SUPPORT_BROKERED_AUTH"/>
+<xsl:param name="StsBaseAddress"/>
+<xsl:param name="DataStoreBaseAddress"/>using StsService.Properties;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
@@ -70,6 +74,9 @@ namespace StsService
 
         #region ISecurityTokenService Members
 
+		// http://weblogs.asp.net/cibrax/actas-in-ws-trust-1-4
+		// Additionally look for certificate auth instead password auth for identity delegation
+		
         /// &lt;summary&gt;
         /// Issues the SAML token according to the received RST message.
         /// &lt;/summary&gt;
@@ -675,36 +682,32 @@ namespace StsService
             }
 
             // At least let the Management Service going for the builtin admin account
-            if (p1.Name == "admin" &amp;&amp; (approvedAudiencesList == null || !approvedAudiencesList.Any(a => a.ApprovedAudiences._uri == "net.tcp://cloud.lollisoft.de:49381/StsManagementService")))
+            if (p1.Name == "admin" &amp;&amp; (approvedAudiencesList == null || !approvedAudiencesList.Any(a => a.ApprovedAudiences._uri == "<xsl:value-of select="$DataStoreBaseAddress"/>/StsManagementService")))
             {
-                approvedAudiences.Add(new Uri("net.tcp://cloud.lollisoft.de:49381/StsManagementService"));
+                if (!approvedAudiences.Contains(new Uri("<xsl:value-of select="$DataStoreBaseAddress"/>/StsManagementService"))) 
+					approvedAudiences.Add(new Uri("<xsl:value-of select="$DataStoreBaseAddress"/>/StsManagementService"));
             }
 
+			<xsl:if test="$DataStoreBaseAddress!='net.tcp://cloud.lollisoft.de:49381'">
+            // At least let the Management Service going for the builtin admin account
+            if (p1.Name == "admin" &amp;&amp; (approvedAudiencesList == null || !approvedAudiencesList.Any(a => a.ApprovedAudiences._uri == "net.tcp://cloud.lollisoft.de:49381/StsManagementService")))
+            {
+                if (!approvedAudiences.Contains(new Uri("net.tcp://cloud.lollisoft.de:49381/StsManagementService"))) 
+					approvedAudiences.Add(new Uri("net.tcp://cloud.lollisoft.de:49381/StsManagementService"));
+            }
+			</xsl:if>
+			<xsl:if test="$DataStoreBaseAddress!='net.tcp://cloud.lollisoft.de:49382'">
             // At least let the Management Service going for the builtin admin account (development port)
             if (p1.Name == "admin" &amp;&amp; (approvedAudiencesList == null || !approvedAudiencesList.Any(a => a.ApprovedAudiences._uri == "net.tcp://cloud.lollisoft.de:49382/StsManagementService")))
             {
-                approvedAudiences.Add(new Uri("net.tcp://cloud.lollisoft.de:49382/StsManagementService"));
+                if (!approvedAudiences.Contains(new Uri("net.tcp://cloud.lollisoft.de:49382/StsManagementService"))) 
+					approvedAudiences.Add(new Uri("net.tcp://cloud.lollisoft.de:49382/StsManagementService"));
             }
-			
-            //// Set up the conditions of the assertion - Not Before and Not After
-            ////http://msdn.microsoft.com/en-us/library/hh568638%28v=vs.110%29.aspx
-            //Uri[] approvedAudiences = {
-            //                              new Uri("net.tcp://cloud.lollisoft.de:49381/RequilizerService"),
-            //                              new Uri("net.tcp://cloud.lollisoft.de:49381/lbDMFManagerService"),
-			//	  							new Uri("net.tcp://cloud.lollisoft.de:49381/StsManagementService")
-            //                          };
+			</xsl:if>
+
             List&lt;SamlCondition&gt; conditions = new List&lt;SamlCondition&gt;();
             conditions.Add(new SamlAudienceRestrictionCondition(approvedAudiences));
             assertion.Conditions = new SamlConditions(DateTime.Now, DateTime.Now.AddMinutes(5), conditions);
-
-
-
-
-
-
-
-
-
 
             // Set the signing credentials for the SAML assertion
             string signatureAlgorithm = GetSignatureAlgorithm(signingKey);

@@ -79,6 +79,7 @@ lbDMF - Distributed Multiplatform Framework
     &lt;Reference Include="DevExpress.Xpo.v15.2, Version=15.2.3.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL"&gt;
       &lt;Private&gt;True&lt;/Private&gt;
     &lt;/Reference&gt;
+    &lt;Reference Include="Microsoft.IdentityModel, Version=3.5.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL" /&gt;
     &lt;Reference Include="System" /&gt;
     &lt;Reference Include="System.Configuration" /&gt;
     &lt;Reference Include="System.Core" /&gt;
