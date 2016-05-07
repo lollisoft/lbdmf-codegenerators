@@ -322,6 +322,24 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 					int _pos = <xsl:value-of select="//lbDMF/formularfields/formular[@formularid=$FormularID][position()=1]/@tablename"/>BindingSource.Position;
 					grid<xsl:value-of select="$FormularName"/>View.BeginInit();
 			
+					<xsl:for-each select="//lbDMF/formularfields/formular[@formularid=$FormularID]">
+					<xsl:choose>
+					<xsl:when test="@isfk='1'">repositoryItemSearchLookUpEdit<xsl:value-of select="@name"/>.BeginUpdate();
+					<xsl:variable name="FKTable" select="@fktable"/>
+					<xsl:variable name="FKColumn" select="@name"/>
+					<xsl:for-each select="//lbDMF/formularfields/formular[@tablename=$FKTable]">
+					<xsl:variable name="DisplayField" select="@fkname"/> 
+					<xsl:choose>
+					<xsl:when test="@isfk='1'">repositoryItemSearchLookUpEdit<xsl:value-of select="$FKColumn"/><xsl:value-of select="$FKTable"/><xsl:value-of select="@name"/>.BeginUpdate();
+					</xsl:when>
+					</xsl:choose>	
+					</xsl:for-each>
+					</xsl:when>
+					<xsl:otherwise>
+					</xsl:otherwise>
+					</xsl:choose>
+					</xsl:for-each>
+
 					<xsl:for-each select="//lbDMF/formulare/formular[@ID=$FormularID][@applicationid=$ApplicationID]">
 					<xsl:value-of select="//lbDMF/formularfields/formular[@formularid=$FormularID][position()=1]/@tablename"/>BindingSource.DataSource = null;
 					</xsl:for-each>
@@ -352,7 +370,7 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 					</xsl:for-each>
 
 					<xsl:for-each select="//lbDMF/formularfields/formular[@formularid=$FormularID]">
-		
+
 					<xsl:choose>
 					<xsl:when test="@isfk='1'">
 					<xsl:value-of select="@fktable"/>BindingSource.DataSource = _<xsl:value-of select="@fktable"/>Service.Load();
@@ -367,8 +385,42 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 					</xsl:choose>	
 					</xsl:for-each>
 					</xsl:when>
-	<xsl:otherwise>
-	</xsl:otherwise>
+					<xsl:otherwise>
+					</xsl:otherwise>
+					</xsl:choose>
+					</xsl:for-each>
+
+					<xsl:for-each select="//lbDMF/formularfields/formular[@formularid=$FormularID]">
+					<xsl:choose>
+					<xsl:when test="@isfk='1'">repositoryItemSearchLookUpEdit<xsl:value-of select="@name"/>View.RefreshEditor(true);
+					<xsl:variable name="FKTable" select="@fktable"/>
+					<xsl:variable name="FKColumn" select="@name"/>
+					<xsl:for-each select="//lbDMF/formularfields/formular[@tablename=$FKTable]">
+					<xsl:variable name="DisplayField" select="@fkname"/> 
+					<xsl:choose>
+					<xsl:when test="@isfk='1'">repositoryItemSearchLookUpEdit<xsl:value-of select="$FKColumn"/><xsl:value-of select="$FKTable"/><xsl:value-of select="@name"/>View.RefreshEditor(true);
+					</xsl:when>
+					</xsl:choose>	
+					</xsl:for-each>
+					</xsl:when>
+					<xsl:otherwise>
+					</xsl:otherwise>
+					</xsl:choose>
+					</xsl:for-each>
+
+					<xsl:for-each select="//lbDMF/formularfields/formular[@formularid=$FormularID]"><xsl:choose><xsl:when test="@isfk='1'">repositoryItemSearchLookUpEdit<xsl:value-of select="@name"/>.EndUpdate();
+					<xsl:variable name="FKTable" select="@fktable"/>
+					<xsl:variable name="FKColumn" select="@name"/>
+					<xsl:for-each select="//lbDMF/formularfields/formular[@tablename=$FKTable]">
+					<xsl:variable name="DisplayField" select="@fkname"/> 
+					<xsl:choose>
+					<xsl:when test="@isfk='1'">repositoryItemSearchLookUpEdit<xsl:value-of select="$FKColumn"/><xsl:value-of select="$FKTable"/><xsl:value-of select="@name"/>.EndUpdate();
+					</xsl:when>
+					</xsl:choose>	
+					</xsl:for-each>
+					</xsl:when>
+					<xsl:otherwise>
+					</xsl:otherwise>
 </xsl:choose>
 </xsl:for-each>
 
