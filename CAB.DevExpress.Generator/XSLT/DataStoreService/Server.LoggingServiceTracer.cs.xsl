@@ -37,37 +37,85 @@ lbDMF - Distributed Multiplatform Framework
 <xsl:param name="ApplicationName"/>using <xsl:value-of select="$LoggingVendorName"/>.Common.Logging.Interfaces;
 using <xsl:value-of select="$LoggingVendorName"/>.Common.Logging.Trace;
 using <xsl:value-of select="$LoggingVendorName"/>.DatabaseLogging.ServiceInterfaces;
+using Microsoft.IdentityModel.Protocols.WSTrust;
+using Microsoft.IdentityModel.Claims;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
+using System.IdentityModel.Claims;
+using System.IdentityModel.Tokens;
 using System.Linq;
 using System.ServiceModel;
 using System.Text;
+using System.Threading;
+using System.ServiceModel.Description;
+using System.Configuration;
+using System.ServiceModel.Security;
+using System.Security.Cryptography.X509Certificates;
+using System.Collections.Concurrent;
 
 namespace <xsl:value-of select="$ApplicationName"/>DataStoreService
 {
     public class LoggingServiceTracer : IDatabaseTracer
     {
+        System.Timers.Timer flushTraceBuffer;
+
+        ConcurrentQueue&lt;KeyValuePair&lt;SecurityToken, LogMessageRequest&gt;&gt; logBuffer = new ConcurrentQueue&lt;KeyValuePair&lt;SecurityToken, LogMessageRequest&gt;&gt;();
+
+		int _applicationId;
+		int _deploymentEnvironmentId;
+		int _machineId;
+
         public LoggingServiceTracer()
         {
+            flushTraceBuffer = new System.Timers.Timer();
+
+			int.TryParse(ConfigurationManager.AppSettings.Get("LogApplicationId"), out _applicationId);
+			int.TryParse(ConfigurationManager.AppSettings.Get("LogDeploymentEnvironmentId"), out _deploymentEnvironmentId);
+			int.TryParse(ConfigurationManager.AppSettings.Get("LogMachineId"), out _machineId);
+
+            flushTraceBuffer.Interval = 1000;
+
+            flushTraceBuffer.Enabled = true;
+
+            flushTraceBuffer.Elapsed += flushTraceBuffer_Elapsed;
+
             // Use this to add trace forwarding to the backend. Otherwise only explicite calls to this instance get forwarded.
             DatabaseTracerFactory.SetTracer(this);
         }
 
-       
-        public LogMessageReply LogMessage(LogMessageRequest request)
+        public void FlushMessage(SecurityToken bootstrapToken, LogMessageRequest request)
         {
-            using (var serviceFactory = new ChannelFactory&lt;ILoggingService&gt;("LoggingServiceEndpoint"))
+            string LoggingServiceEndpoint = ConfigurationManager.AppSettings.Get("LoggingServiceEndpoint");
+
+            using (var serviceFactory = new ChannelFactory&lt;ILoggingService&gt;(LoggingServiceEndpoint))
             {
                 try
                 {
-                    ILoggingService profileService = serviceFactory.CreateChannel();
+                    //bool bSetupTokenAuthorization = false;
+                    //if (bSetupTokenAuthorization)
+                        SetupTokenAuthorization(serviceFactory);
 
-                    var reply = profileService.LogMessage(request);
+                    //ILoggingService profileService = serviceFactory.CreateChannel();
+
+                    //// http://southworks.com/blog/2008/12/14/managing-the-lifecycle-of-security-tokens-geneva-sts-wcf/
+                    //ChannelFactoryOperations.ConfigureChannelFactory(serviceFactory);
+
+                    serviceFactory.ConfigureChannelFactory();
+                    serviceFactory.Credentials.SupportInteractive = false;
+
+                    ILoggingService profileService = serviceFactory.CreateChannel();
+                    
+                    // Both are not working. An Act As capable STS is requiered.
+                    // Also for the logging, a technical account is reasonably good.
+                    //ILoggingService profileService = serviceFactory.CreateChannelActingAs(new EndpointAddress("net.tcp://cloud.lollisoft.de:8001/stsactingas"), bootstrapToken);
+                    //ILoggingService profileService = serviceFactory.CreateChannelWithIssuedToken(bootstrapToken);
+
+                    profileService.LogMessage(request);
 
                     serviceFactory.Close();
 
-                    return reply;
+                    return;
                 }
                 catch (Exception e)
                 {
@@ -84,8 +132,112 @@ namespace <xsl:value-of select="$ApplicationName"/>DataStoreService
                     }
                 }
 
-                return null;
+                return;
             }
+        }
+
+        void flushTraceBuffer_Elapsed(object sender, System.Timers.ElapsedEventArgs e)
+        {
+            KeyValuePair&lt;SecurityToken, LogMessageRequest&gt; request;
+            if (logBuffer.TryDequeue(out request))
+            {
+                FlushMessage(request.Key, request.Value);
+            }
+        }
+		
+        IClaimsIdentity GetClaimsIdentity(OperationContext operationContext)
+        {
+            ServiceSecurityContext securityContext = operationContext.ServiceSecurityContext;
+
+            var identity = operationContext.ServiceSecurityContext.PrimaryIdentity as IClaimsIdentity;
+            if (identity == null)
+            {
+                // If there is more than 1 identity, for example if there is also a certificate then PrimaryIdentity will be null.
+                if (securityContext.AuthorizationContext.Properties.ContainsKey("Principal"))
+                {
+                    var principal = securityContext.AuthorizationContext.Properties["Principal"] as IClaimsPrincipal;
+                    if (principal != null)
+                    {
+                        identity = principal.Identity as IClaimsIdentity;
+                    }
+                }
+
+                if (identity == null)
+                {
+                    //throw new InvalidOperationException("PrimaryIdentity identity is not an IClaimsIdentity");
+                }
+            }
+
+            return identity;
+        }
+
+        protected static X509CertificateValidationMode SetCertificateValidationMode(string X509CertificateValidationMode)
+        {
+            X509CertificateValidationMode mode = System.ServiceModel.Security.X509CertificateValidationMode.ChainTrust;
+
+            switch (X509CertificateValidationMode)
+            {
+                case "None":
+                    mode = System.ServiceModel.Security.X509CertificateValidationMode.None;
+                    break;
+                case "PeerTrust":
+                    mode = System.ServiceModel.Security.X509CertificateValidationMode.PeerTrust;
+                    break;
+                case "PeerOrChainTrust":
+                    mode = System.ServiceModel.Security.X509CertificateValidationMode.PeerOrChainTrust;
+                    break;
+                case "ChainTrust":
+                    mode = System.ServiceModel.Security.X509CertificateValidationMode.ChainTrust;
+                    break;
+            }
+
+            return mode;
+        }
+
+        private void SetupTokenAuthorization(ChannelFactory&lt;ILoggingService&gt; serviceFactory, string username = null, string password = null)
+        {
+            InMemoryIssuedTokenCache cache = new InMemoryIssuedTokenCache();
+
+            DurableIssuedTokenClientCredentials durableCreds = new DurableIssuedTokenClientCredentials();
+            durableCreds.IssuedTokenCache = cache;
+
+            serviceFactory.Endpoint.Behaviors.Remove&lt;ClientCredentials&gt;();
+            serviceFactory.Endpoint.Behaviors.Add(durableCreds);
+
+            var credentialBehaviour = serviceFactory.Endpoint.Behaviors.Find&lt;ClientCredentials&gt;();
+            string LocalMachine_My_BySubject_ClientCertificate = ConfigurationManager.AppSettings.Get("LocalMachine_My_BySubject_ClientCertificate");
+            string LocalMachine_My_BySubject_ServerCertificate = ConfigurationManager.AppSettings.Get("LocalMachine_My_BySubject_ServerCertificate");
+            string X509CertificateValidationMode = ConfigurationManager.AppSettings.Get("X509CertificateValidationMode");
+
+            credentialBehaviour.ServiceCertificate.Authentication.CertificateValidationMode = SetCertificateValidationMode(X509CertificateValidationMode);
+            if (LocalMachine_My_BySubject_ServerCertificate != null &amp;&amp; LocalMachine_My_BySubject_ServerCertificate != "")
+                credentialBehaviour.ServiceCertificate.SetDefaultCertificate(StoreLocation.LocalMachine, StoreName.My, X509FindType.FindBySubjectName, LocalMachine_My_BySubject_ServerCertificate); //"cloud.lollisoft.de");
+            if (LocalMachine_My_BySubject_ClientCertificate != null &amp;&amp; LocalMachine_My_BySubject_ClientCertificate != "")
+                credentialBehaviour.ClientCertificate.SetCertificate(StoreLocation.LocalMachine, StoreName.My, X509FindType.FindBySubjectName, LocalMachine_My_BySubject_ClientCertificate); //"cloud.lollisoft.de");
+
+            if (!string.IsNullOrEmpty(username) &amp;&amp; !string.IsNullOrEmpty(password))
+            {
+                serviceFactory.Credentials.UserName.UserName = username;
+                serviceFactory.Credentials.UserName.Password = password;
+            }
+        }
+		
+        public void LogMessage(LogMessageRequest request)
+        {
+            SecurityToken bootstrapToken = null;
+
+            OperationContext context = OperationContext.Current;
+
+            if (context == null)
+                return;
+
+            IClaimsIdentity identity = GetClaimsIdentity(context);
+            if (identity != null)
+            {
+                bootstrapToken = identity.BootstrapToken;
+            }
+
+            logBuffer.Enqueue(new KeyValuePair&lt;SecurityToken, LogMessageRequest&gt;(bootstrapToken, request));
         }
 
         public void TraceMessage(string message)
@@ -95,21 +247,14 @@ namespace <xsl:value-of select="$ApplicationName"/>DataStoreService
 
         public void TraceMessage(string message, TraceEventType eventType)
         {
-            LogMessageReply reply = LogMessage(new LogMessageRequest
+            LogMessage(new LogMessageRequest
             {
-                ApplicationId = 1,
-                DeploymentEnvironmentId = 1,
-                MachineId = 1,
+                ApplicationId = _applicationId,
+                DeploymentEnvironmentId = _deploymentEnvironmentId,
+                MachineId = _machineId,
                 EventType = eventType,
                 Message = message
             });
-
-            if (reply == null)
-            {
-                System.Diagnostics.TraceSource traceFailureTracer = new System.Diagnostics.TraceSource("TraceFailureTracer");
-
-                traceFailureTracer.TraceEvent(System.Diagnostics.TraceEventType.Error, 1, "Failed to contact logging service. Message: " + message);
-            }
         }
     }
 }

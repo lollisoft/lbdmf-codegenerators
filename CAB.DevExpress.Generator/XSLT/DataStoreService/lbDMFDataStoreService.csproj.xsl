@@ -105,6 +105,7 @@ lbDMF - Distributed Multiplatform Framework
       &lt;SpecificVersion&gt;False&lt;/SpecificVersion&gt;
       &lt;HintPath&gt;..\bin\<xsl:value-of select="$LoggingVendorName"/>.DatabaseLogging.ServiceInterfaces.dll&lt;/HintPath&gt;
     &lt;/Reference&gt;
+    &lt;Reference Include="Microsoft.IdentityModel, Version=3.5.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL" /&gt;
     &lt;Reference Include="System" /&gt;
     &lt;Reference Include="System.configuration" /&gt;
     &lt;Reference Include="System.Configuration.Install" /&gt;
@@ -130,6 +131,7 @@ lbDMF - Distributed Multiplatform Framework
     &lt;/Compile&gt;
     &lt;Compile Include="LoggingServiceTracer.cs" /&gt;
     &lt;Compile Include="Program.cs" /&gt;
+    &lt;Compile Include="InMemoryIssuedTokenCache.cs" /&gt;
     &lt;Compile Include="ProjectInstaller.cs"&gt;
       &lt;SubType&gt;Component&lt;/SubType&gt;
     &lt;/Compile&gt;

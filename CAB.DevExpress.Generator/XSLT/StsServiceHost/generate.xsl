@@ -49,6 +49,7 @@ lbDMF - Distributed Multiplatform Framework
 <xsl:param name="ApplicationName"/>
 <xsl:param name="DataStoreBaseAddress"/>
 <xsl:param name="StsBaseAddress"/>
+<xsl:param name="LoggingBaseAddress"/>
 <xsl:param name="ServiceCertFingerPrint"/>
 <xsl:param name="DevExpressVersion"/>
 <xsl:param name="DevExpressFileVersion"/>

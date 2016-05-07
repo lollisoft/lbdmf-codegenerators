@@ -37,6 +37,7 @@ lbDMF - Distributed Multiplatform Framework
 <xsl:param name="ApplicationName"/>
 <xsl:param name="SUPPORT_BROKERED_AUTH"/>
 <xsl:param name="StsBaseAddress"/>
+<xsl:param name="LoggingBaseAddress"/>
 <xsl:param name="DataStoreBaseAddress"/>
 <xsl:param name="ServiceCertFingerPrint"/>&lt;?xml version="1.0" encoding="utf-8"?&gt;
 &lt;configuration&gt;
@@ -96,7 +97,12 @@ lbDMF - Distributed Multiplatform Framework
       &lt;add key="DataStorePort" value="49381"/&gt;
       &lt;!--add key="X509CertificateValidationMode" value="None"/--&gt;
       &lt;!--add key="DnsIdentity" value="cloud.lollisoft.de"/--&gt;
-    &lt;/appSettings>
+
+      &lt;add key="LogApplicationId" value="1"/&gt;
+      &lt;add key="LogDeploymentEnvironmentId" value="1"/&gt;
+      &lt;add key="LogMachineId" value="1"/&gt;
+
+  &lt;/appSettings>
 
 <xsl:if test="$SUPPORT_BROKERED_AUTH='yes'">
   &lt;system.serviceModel&gt;
@@ -116,14 +122,14 @@ lbDMF - Distributed Multiplatform Framework
 				bindingConfiguration="ServiceBinding"&gt;
       &lt;/endpoint&gt;
 
-      &lt;endpoint name="UserProfileEndpoint" address="net.tcp://cloud.lollisoft.de:8000/userprofile"
+      &lt;endpoint name="UserProfileEndpoint" address="<xsl:value-of select="$StsBaseAddress"/>/userprofile"
 				binding="customBinding"
 				contract="StsServiceInterfaces.IUserProfileService"
 				behaviorConfiguration="ServiceBehavior"
 				bindingConfiguration="PublicServiceBinding"&gt;
       &lt;/endpoint&gt;
 
-      &lt;endpoint name="LoggingServiceEndpoint" address="net.tcp://cloud.lollisoft.de:8000/logging"
+      &lt;endpoint name="LoggingServiceEndpoint" address="<xsl:value-of select="$LoggingBaseAddress"/>/logging"
 				binding="customBinding"
 				contract="<xsl:value-of select="$LoggingVendorName"/>.DatabaseLogging.ServiceInterfaces.ILoggingService"
 				behaviorConfiguration="ServiceBehavior"
@@ -176,7 +182,7 @@ lbDMF - Distributed Multiplatform Framework
           &lt;security authenticationMode="SecureConversation"&gt;
             &lt;secureConversationBootstrap authenticationMode="AnonymousForSslNegotiated"&gt;
               &lt;issuedTokenParameters tokenType="http://docs.oasis-open.org/wss/oasis-wss-saml-token-profile-1.1#SAMLV1.1"&gt;
-                &lt;issuer address="net.tcp://cloud.lollisoft.de:8000/sts" bindingConfiguration="UsernameBinding" binding="customBinding"&gt;
+                &lt;issuer address="<xsl:value-of select="$StsBaseAddress"/>/sts" bindingConfiguration="UsernameBinding" binding="customBinding"&gt;
                   &lt;!--identity&gt;
                     &lt;dns value="cloud.lollisoft.de"/&gt;
                   &lt;/identity--&gt;

@@ -122,6 +122,7 @@ lbDMF - Distributed Multiplatform Framework
 <xsl:call-template name="StsSecurityTokenService.cs">
 		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
 		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
+		<xsl:with-param name="DataStoreBaseAddress" select="$DataStoreBaseAddress"/>
 </xsl:call-template>
 </exsl:document>
 

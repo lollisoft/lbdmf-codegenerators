@@ -36,6 +36,8 @@ lbDMF - Distributed Multiplatform Framework
 using DevExpress.Data.Filtering;
 using DevExpress.Xpo.DB;
 using DevExpress.Xpo.Metadata;
+using Microsoft.IdentityModel.Claims;
+using Microsoft.IdentityModel.Tokens;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -400,43 +402,87 @@ namespace <xsl:value-of select="$ApplicationName"/>DataStoreService
             }
         }
     }
+//<xsl:value-of select="$ApplicationName"/>
 
-    public class <xsl:value-of select="$ApplicationName"/>DataStoreServiceAuthorizationManager : ServiceAuthorizationManager
+    public class <xsl:value-of select="$ApplicationName"/>DataStoreClaimsAuthorizationManager : ClaimsAuthorizationManager  
     {
+        public <xsl:value-of select="$ApplicationName"/>DataStoreClaimsAuthorizationManager() 
+        {
+
+        }
+
+        public override bool CheckAccess(Microsoft.IdentityModel.Claims.AuthorizationContext context)
+        {
+            return base.CheckAccess(context);
+        }
+    }
+
+    public class <xsl:value-of select="$ApplicationName"/>DataStoreServiceAuthorizationManager : IdentityModelServiceAuthorizationManager
+    {
+        IClaimsIdentity GetClaimsIdentity(OperationContext operationContext) 
+        {
+            ServiceSecurityContext securityContext = operationContext.ServiceSecurityContext;
+
+            var identity = operationContext.ServiceSecurityContext.PrimaryIdentity as IClaimsIdentity;
+            if (identity == null)
+            {
+                // If there is more than 1 identity, for example if there is also a certificate then PrimaryIdentity will be null.
+                if (securityContext.AuthorizationContext.Properties.ContainsKey("Principal"))
+                {
+                    var principal = securityContext.AuthorizationContext.Properties["Principal"] as IClaimsPrincipal;
+                    if (principal != null)
+                    {
+                        identity = principal.Identity as IClaimsIdentity;
+                    }
+                }
+
+                if (identity == null)
+                {
+                    //throw new InvalidOperationException("PrimaryIdentity identity is not an IClaimsIdentity");
+                }
+            }
+
+            return identity;
+        }
+
         // Override AccessCheck to enforce access control requirements.
         public override bool CheckAccess(OperationContext operationContext)
         {
-            AuthorizationContext authContext =
+            System.IdentityModel.Policy.AuthorizationContext authContext =
             operationContext.ServiceSecurityContext.AuthorizationContext;
 
-			try {
-				TraceSource trace = new TraceSource("<xsl:value-of select="$ApplicationName"/>DataStoreService");
-				OperationContext context = OperationContext.Current;
-				MessageProperties properties = context.IncomingMessageProperties;
-				RemoteEndpointMessageProperty endpoint = properties[RemoteEndpointMessageProperty.Name] as RemoteEndpointMessageProperty;
-				string address = endpoint.Address;
+            //ClaimsPrincipalPermission.CheckAccess("foo", "bar");
 
-				trace.TraceInformation(string.Format("<xsl:value-of select="$ApplicationName"/>DataStoreServiceAuthorizationManager.CheckAccess() Called. Client IP = {0}", address));
+            var identity = GetClaimsIdentity(operationContext);
+
+            try
+            {
+                TraceSource trace = new TraceSource("<xsl:value-of select="$ApplicationName"/>DataStoreService");
+                OperationContext context = OperationContext.Current;
+                MessageProperties properties = context.IncomingMessageProperties;
+                RemoteEndpointMessageProperty endpoint = properties[RemoteEndpointMessageProperty.Name] as RemoteEndpointMessageProperty;
+                string address = endpoint.Address;
+
+                trace.TraceInformation(string.Format("<xsl:value-of select="$ApplicationName"/>DataStoreServiceAuthorizationManager.CheckAccess() Called. Client IP = {0}", address));
             }
-			catch (Exception e) {
-			
-			}
+            catch (Exception e)
+            {
 
-            if (authContext.ClaimSets == null)
-                return false;
-            //if (authContext.ClaimSets.Count != 1)
-            //    return false;
-            ClaimSet myClaimSet = authContext.ClaimSets[1];
-            //if (!IssuedBySTS_A(myClaimSet))
-            //    return false;
-            if (myClaimSet.Count != 4)
+            }
+
+            if (identity.Claims == null)
                 return false;
 
+            // Doesn't make sense
+            //if (identity.Claims.Count != 4)
+            //    return false;
+
+            // Because checks for specific claims are made
             bool rolesFound = false;
             bool customFound = false;
 
             // Check for generally required claims
-            foreach (var myClaim in myClaimSet)
+            foreach (var myClaim in identity.Claims)
             {
                 if (myClaim.ClaimType == "http://schemas.microsoft.com/xsi/2005/05/role_meins/role")
                 {
@@ -454,57 +500,14 @@ namespace <xsl:value-of select="$ApplicationName"/>DataStoreService
                 //TODO: Map actions against roles to be required from a database.
                 string action = operationContext.IncomingMessageHeaders.Action;
 
-                operationContext.ServiceSecurityContext.AuthorizationContext.Properties["Principal"] = Thread.CurrentPrincipal;
+                //operationContext.ServiceSecurityContext.AuthorizationContext.Properties["Principal"] = Thread.CurrentPrincipal;
 
                 return true;
             }
 
             return false;
-
-            //Claim myClaim = myClaimSet[0];
-            //if (myClaim.ClaimType == "http://www.tmpuri.org:userAuthenticated")
-            //{
-            //    string resource = myClaim.Resource as string;
-            //    if (resource == null)
-            //        return false;
-            //    if (resource != "true")
-            //        return false;
-            //    return true;
-            //}
-            //else
-            //    return false;
         }
 
-        //// This helper method checks whether SAML Token was issued by STS-A. 
-        //// It compares the Thumbprint Claim of the Issuer against the 
-        //// Certificate of STS-A.
-        //private bool IssuedBySTS_A(ClaimSet myClaimSet)
-        //{
-        //    ClaimSet issuerClaimSet = myClaimSet.Issuer;
-        //    if (issuerClaimSet == null)
-        //        return false;
-        //    if (issuerClaimSet.Count != 1)
-        //        return false;
-        //    Claim issuerClaim = issuerClaimSet[0];
-        //    if (issuerClaim.ClaimType != ClaimTypes.Thumbprint)
-        //        return false;
-        //    if (issuerClaim.Resource == null)
-        //        return false;
-        //    byte[] claimThumbprint = (byte[])issuerClaim.Resource;
-        //    // It is assumed that stsA_Certificate is a variable of type X509Certificate2
-        //    // that is initialized with the Certificate of STS-A.
-        //    X509Certificate2 stsA_Certificate = GetStsACertificate();
-
-        //    byte[] certThumbprint = stsA_Certificate.GetCertHash();
-        //    if (claimThumbprint.Length != certThumbprint.Length)
-        //        return false;
-        //    for (int i = 0; i &lt; claimThumbprint.Length; i++)
-        //    {
-        //        if (claimThumbprint[i] != certThumbprint[i])
-        //            return false;
-        //    }
-        //    return true;
-        //}
     }
 
 	

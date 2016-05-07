@@ -52,8 +52,8 @@ namespace <xsl:value-of select="$LoggingVendorName"/>.DatabaseLogging.ServiceInt
     [ServiceContract(Namespace = "http://cloud.lollisoft.de")]
     public interface ILoggingService
     {
-        [OperationContract(Action = "LogMessageRequest", ReplyAction = "LogMessageReply")]
-        LogMessageReply LogMessage(LogMessageRequest request);
+        [OperationContract(Action = "LogMessageRequest", IsOneWay=true)]
+        void LogMessage(LogMessageRequest request);
     }
 }
 </xsl:template>

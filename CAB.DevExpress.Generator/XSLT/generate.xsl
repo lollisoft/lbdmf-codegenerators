@@ -356,6 +356,16 @@ Older version on my developer box
 <xsl:variable name="DataStoreBaseAddress" select="//lbDMF/applicationparameter/parameter[@name='DataStoreBaseAddress'][@applicationid=$ApplicationID]/@value"/>
 <!-- Create an application parameter where the security token server will be located. It is a typical WCF baseAddress parameter including transport selection and port. (Eg. net.tcp://your.host.com:port) -->
 <xsl:variable name="StsBaseAddress" select="//lbDMF/applicationparameter/parameter[@name='StsBaseAddress'][@applicationid=$ApplicationID]/@value"/>
+<xsl:variable name="LoggingBaseAddressModel" select="//lbDMF/applicationparameter/parameter[@name='LoggingBaseAddress'][@applicationid=$ApplicationID]/@value"/>
+
+<xsl:variable name="LoggingBaseAddress">
+<xsl:if test="not($LoggingBaseAddressModel)">
+<xsl:value-of select="$StsBaseAddress"/>
+</xsl:if>
+<xsl:if test="$LoggingBaseAddressModel!=''">
+<xsl:value-of select="$LoggingBaseAddressModel"/>
+</xsl:if>
+</xsl:variable>
 
 <!-- Optionally overridable location of database files -->
 <xsl:variable name="CustomDataStorePath" select="//lbDMF/applicationparameter/parameter[@name='CustomDataStorePath'][@applicationid=$ApplicationID]/@value"/>
@@ -563,6 +573,7 @@ LoggingService '<xsl:value-of select="$LoggingServiceModel"/>'.
 		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
 		<xsl:with-param name="DataStoreBaseAddress" select="$DataStoreBaseAddress"/>
 		<xsl:with-param name="StsBaseAddress" select="$StsBaseAddress"/>
+		<xsl:with-param name="LoggingBaseAddress" select="$LoggingBaseAddress"/>
 		<xsl:with-param name="OldToolsVersion" select="$OldToolsVersion"/>
 		<xsl:with-param name="ToolsVersion" select="$ToolsVersion"/>
 		<xsl:with-param name="TargetFrameworkVersion" select="$TargetFrameworkVersion"/>
@@ -584,6 +595,7 @@ LoggingService '<xsl:value-of select="$LoggingServiceModel"/>'.
 		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
 		<xsl:with-param name="DataStoreBaseAddress" select="$DataStoreBaseAddress"/>
 		<xsl:with-param name="StsBaseAddress" select="$StsBaseAddress"/>
+		<xsl:with-param name="LoggingBaseAddress" select="$LoggingBaseAddress"/>
 		<xsl:with-param name="CustomDataStorePath" select="$CustomDataStorePath"/>
 		<xsl:with-param name="CustomDataStoreFile" select="$CustomDataStoreFile"/>
 		<xsl:with-param name="ServiceCertFingerPrint" select="$ServiceCertFingerPrint"/>
@@ -855,6 +867,7 @@ LoggingService '<xsl:value-of select="$LoggingServiceModel"/>'.
 		<xsl:with-param name="SUPPORT_BROKERED_AUTH" select="$SUPPORT_BROKERED_AUTH"/>
 		<xsl:with-param name="DataStoreBaseAddress" select="$DataStoreBaseAddress"/>
 		<xsl:with-param name="StsBaseAddress" select="$StsBaseAddress"/>
+		<xsl:with-param name="LoggingBaseAddress" select="$LoggingBaseAddress"/>
 		<xsl:with-param name="ServiceCertFingerPrint" select="$ServiceCertFingerPrint"/>
 </xsl:call-template>
 </exsl:document>
