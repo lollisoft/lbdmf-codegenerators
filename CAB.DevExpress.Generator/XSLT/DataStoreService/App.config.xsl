@@ -130,8 +130,13 @@ lbDMF - Distributed Multiplatform Framework
     &lt;add key="CertGroup" value="My"/&gt;
     &lt;add key="Fingerprint" value="<xsl:value-of select="$ServiceCertFingerPrint"/>"/&gt;
     &lt;add key="LoggingServiceEndpoint" value="LoggingServiceEndpoint"/&gt;
-    &lt;add key="LoggingServiceUser" value="create an account used for logging"/&gt;
-    &lt;add key="LoggingServicePass" value="put your password here"/&gt;
+
+	&lt;!-- Both username and password parameters must not be empty to get accepted and passed --&gt;
+
+	&lt;!-- create an account used for logging --&gt;
+    &lt;add key="LoggingServiceUser" value=""/&gt;
+	&lt;!-- put your password here --&gt;
+    &lt;add key="LoggingServicePass" value=""/&gt;
 
     &lt;add key="LogApplicationId" value="1"/&gt;
     &lt;add key="LogDeploymentEnvironmentId" value="1"/&gt;
@@ -156,7 +161,7 @@ lbDMF - Distributed Multiplatform Framework
 				binding="customBinding"
 				contract="<xsl:value-of select="$LoggingVendorName"/>.DatabaseLogging.ServiceInterfaces.ILoggingService"
 				behaviorConfiguration="ServiceBehavior"
-				bindingConfiguration="PublicServiceBinding"&gt;
+				bindingConfiguration="LoggingServiceBinding"&gt;
       &lt;/endpoint&gt;
     &lt;/client&gt;
 	
@@ -173,6 +178,33 @@ lbDMF - Distributed Multiplatform Framework
     &lt;/services&gt;
     &lt;bindings&gt;
       &lt;customBinding&gt;
+	  
+        &lt;binding name="UsernameBinding"&gt;
+          &lt;security authenticationMode="SecureConversation"  requireSecurityContextCancellation="true"&gt;
+            &lt;secureConversationBootstrap authenticationMode="UserNameForSslNegotiated" /&gt;
+          &lt;/security&gt;
+          &lt;binaryMessageEncoding/&gt;
+          &lt;tcpTransport/&gt;
+        &lt;/binding&gt;
+
+        &lt;binding name="LoggingServiceBinding"&gt;
+          &lt;security authenticationMode="SecureConversation"&gt;
+            &lt;secureConversationBootstrap authenticationMode="IssuedToken"&gt;
+              &lt;issuedTokenParameters tokenType="http://docs.oasis-open.org/wss/oasis-wss-saml-token-profile-1.1#SAMLV1.1"&gt;
+                &lt;issuer address="net.tcp://cloud.lollisoft.de:8000/sts" bindingConfiguration="UsernameBinding" binding="customBinding"&gt;
+                  &lt;!--identity&gt;
+                    &lt;dns value="cloud.lollisoft.de"/&gt;
+                  &lt;/identity--&gt;
+                &lt;/issuer&gt;
+              &lt;/issuedTokenParameters&gt;
+            &lt;/secureConversationBootstrap&gt;
+          &lt;/security&gt;
+          &lt;binaryMessageEncoding&gt;
+            &lt;readerQuotas maxDepth="64" maxStringContentLength="2147483647" maxArrayLength="2147483647" maxBytesPerRead="2147483647" maxNameTableCharCount="2147483647"/&gt;
+          &lt;/binaryMessageEncoding&gt;
+          &lt;tcpTransport maxReceivedMessageSize="2147483647"/&gt;
+        &lt;/binding&gt;
+	  
         &lt;binding name="SampleService"&gt;
           &lt;security authenticationMode="SecureConversation" requireSecurityContextCancellation="true"&gt;
             &lt;secureConversationBootstrap authenticationMode="IssuedToken"&gt;
