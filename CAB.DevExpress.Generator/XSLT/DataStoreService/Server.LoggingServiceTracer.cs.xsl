@@ -92,9 +92,10 @@ namespace <xsl:value-of select="$ApplicationName"/>DataStoreService
             {
                 try
                 {
-                    //bool bSetupTokenAuthorization = false;
-                    //if (bSetupTokenAuthorization)
-                        SetupTokenAuthorization(serviceFactory);
+					string LoggingServiceUser = ConfigurationManager.AppSettings.Get("LoggingServiceUser");
+					string LoggingServicePass = ConfigurationManager.AppSettings.Get("LoggingServicePass");
+
+					SetupTokenAuthorization(serviceFactory, LoggingServiceUser, LoggingServicePass);
 
                     //ILoggingService profileService = serviceFactory.CreateChannel();
 

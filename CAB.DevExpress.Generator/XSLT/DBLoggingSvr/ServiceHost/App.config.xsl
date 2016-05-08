@@ -91,7 +91,7 @@ lbDMF - Distributed Multiplatform Framework
 
         &lt;!-- Mutual X509 Endpoint --&gt;
 
-        &lt;endpoint binding="customBinding" address="" bindingConfiguration="PublicSampleService" contract="<xsl:value-of select="$LoggingVendorName"/>.DatabaseLogging.ServiceInterfaces.ILoggingService"&gt;
+        &lt;endpoint binding="customBinding" address="" bindingConfiguration="SampleService" contract="<xsl:value-of select="$LoggingVendorName"/>.DatabaseLogging.ServiceInterfaces.ILoggingService"&gt;
         &lt;/endpoint&gt;
 
         &lt;host&gt;

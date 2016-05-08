@@ -80,6 +80,10 @@ lbDMF - Distributed Multiplatform Framework
         &lt;File Id="<xsl:value-of select="$ApplicationName"/>DataStoreService.exe.config" Name="<xsl:value-of select="$ApplicationName"/>DataStoreService.exe.config" Source="..\bin\<xsl:value-of select="$ApplicationName"/>DataStoreService.exe.config" Vital="yes" KeyPath="no"/&gt;
         &lt;File Id="DevExpress.Data.<xsl:value-of select="$DevExpressFileVersion"/>.dll" Name="DevExpress.Data.<xsl:value-of select="$DevExpressFileVersion"/>.dll" Source="..\bin\DevExpress.Data.<xsl:value-of select="$DevExpressFileVersion"/>.dll" Vital="yes" KeyPath="no"/&gt;
         &lt;File Id="DevExpress.Xpo.<xsl:value-of select="$DevExpressFileVersion"/>.dll" Name="DevExpress.Xpo.<xsl:value-of select="$DevExpressFileVersion"/>.dll" Source="..\bin\DevExpress.Xpo.<xsl:value-of select="$DevExpressFileVersion"/>.dll" Vital="yes" KeyPath="no"/&gt;
+        &lt;File Id="Microsoft.IdentityModel.dll" Name="Microsoft.IdentityModel.dll" Source="..\..\..\Lib\Microsoft.IdentityModel.dll" Vital="yes" KeyPath="no"/&gt;
+        &lt;File Id="System.Data.SQLite" Name="System.Data.SQLite.dll" Source="..\..\..\Lib\System.Data.SQLite.32Bit.dll" Vital="yes" KeyPath="no"/&gt;
+        &lt;File Id="System.Data.SQLite.32Bit" Name="System.Data.SQLite.32Bit.dll" Source="..\..\..\Lib\System.Data.SQLite.32Bit.dll" Vital="yes" KeyPath="no"/&gt;
+        &lt;File Id="System.Data.SQLite.64Bit" Name="System.Data.SQLite.64Bit.dll" Source="..\..\..\Lib\System.Data.SQLite.64Bit.dll" Vital="yes" KeyPath="no"/&gt;
         &lt;ServiceInstall
 					Id="ServiceInstaller"
 					Type="ownProcess"

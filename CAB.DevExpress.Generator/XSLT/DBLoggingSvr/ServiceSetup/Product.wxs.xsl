@@ -75,7 +75,10 @@
         &lt;File Id="<xsl:value-of select="$LoggingVendorName"/>.DatabaseLogging.Common.dll" Name="<xsl:value-of select="$LoggingVendorName"/>.DatabaseLogging.Common.dll" Source="..\bin\<xsl:value-of select="$LoggingVendorName"/>.DatabaseLogging.Common.dll" Vital="yes" DiskId="1"/&gt;
         &lt;File Id="DevExpress.Data.v15.2.dll" Name="DevExpress.Data.v15.2.dll" Source="..\bin\DevExpress.Data.v15.2.dll" Vital="yes" DiskId="1"/&gt;
         &lt;File Id="DevExpress.Xpo.v15.2.dll" Name="DevExpress.Xpo.v15.2.dll" Source="..\bin\DevExpress.Xpo.v15.2.dll" Vital="yes" DiskId="1"/&gt;
-        &lt;File Id="System.Data.SQLite.dll" Name="System.Data.SQLite.dll" Source="..\..\..\Lib\System.Data.SQLite.dll" Vital="yes" DiskId="1"/&gt;
+        &lt;File Id="Microsoft.IdentityModel.dll" Name="Microsoft.IdentityModel.dll" Source="..\..\..\Lib\Microsoft.IdentityModel.dll" Vital="yes" KeyPath="no"/&gt;
+        &lt;File Id="System.Data.SQLite" Name="System.Data.SQLite.dll" Source="..\..\..\Lib\System.Data.SQLite.32Bit.dll" Vital="yes" KeyPath="no"/&gt;
+        &lt;File Id="System.Data.SQLite.32Bit" Name="System.Data.SQLite.32Bit.dll" Source="..\..\..\Lib\System.Data.SQLite.32Bit.dll" Vital="yes" KeyPath="no"/&gt;
+        &lt;File Id="System.Data.SQLite.64Bit" Name="System.Data.SQLite.64Bit.dll" Source="..\..\..\Lib\System.Data.SQLite.64Bit.dll" Vital="yes" KeyPath="no"/&gt;
         &lt;ServiceInstall
 					Id="ServiceInstaller"
 					Type="ownProcess"
