@@ -74,14 +74,17 @@ namespace <xsl:value-of select="$LoggingVendorName"/>.DatabaseLogging.Service
                     if (host == null)
                         return;
 
-                    LogEntry entry = new LogEntry(uow);
+					foreach (var message in request.Messages)
+					{
+						LogEntry entry = new LogEntry(uow);
 
-                    entry._Severity = (int)request.EventType;
-                    entry._When = DateTime.Now;
-                    entry.Application = app;
-                    entry.Machine = host;
-                    entry._Message = request.Message;
-                    entry.Save();
+						entry._Severity = (int)message.EventType;
+						entry._When = message.ClientTimestamp;
+						entry.Application = app;
+						entry.Machine = host;
+						entry._Message = message.Message;
+						entry.Save();
+					}
 
                     uow.CommitChanges();
                 }

@@ -57,10 +57,13 @@ using System.Collections.Concurrent;
 namespace <xsl:value-of select="$ApplicationName"/>DataStoreService
 {
     public class LoggingServiceTracer : IDatabaseTracer
-    {
+	{
         System.Timers.Timer flushTraceBuffer;
 
-        ConcurrentQueue&lt;KeyValuePair&lt;SecurityToken, LogMessageRequest&gt;&gt; logBuffer = new ConcurrentQueue&lt;KeyValuePair&lt;SecurityToken, LogMessageRequest&gt;&gt;();
+        string tokenLock = "";
+        SecurityToken token;
+
+        ConcurrentQueue&lt;LogMessage&gt; logBuffer = new ConcurrentQueue&lt;LogMessage&gt;();
 
 		int _applicationId;
 		int _deploymentEnvironmentId;
@@ -139,10 +142,24 @@ namespace <xsl:value-of select="$ApplicationName"/>DataStoreService
 
         void flushTraceBuffer_Elapsed(object sender, System.Timers.ElapsedEventArgs e)
         {
-            KeyValuePair&lt;SecurityToken, LogMessageRequest&gt; request;
-            if (logBuffer.TryDequeue(out request))
+            LogMessage logMessage;
+            LogMessageRequest logMessageRequest = new LogMessageRequest 
             {
-                FlushMessage(request.Key, request.Value);
+                ApplicationId = _applicationId,
+                DeploymentEnvironmentId = _deploymentEnvironmentId,
+                MachineId = _machineId,
+                Messages = new List&lt;LogMessage&gt;()
+            };
+
+
+            while (logBuffer.TryDequeue(out logMessage))
+            {
+                logMessageRequest.Messages.Add(logMessage);
+            }
+
+            lock (tokenLock) 
+            {
+                FlushMessage(token, logMessageRequest);
             }
         }
 		
@@ -223,7 +240,7 @@ namespace <xsl:value-of select="$ApplicationName"/>DataStoreService
             }
         }
 		
-        public void LogMessage(LogMessageRequest request)
+        public void LogMessage(LogMessage logMessage)
         {
             SecurityToken bootstrapToken = null;
 
@@ -238,7 +255,12 @@ namespace <xsl:value-of select="$ApplicationName"/>DataStoreService
                 bootstrapToken = identity.BootstrapToken;
             }
 
-            logBuffer.Enqueue(new KeyValuePair&lt;SecurityToken, LogMessageRequest&gt;(bootstrapToken, request));
+            lock (tokenLock)
+            {
+                token = bootstrapToken;
+            }
+
+            logBuffer.Enqueue(logMessage);
         }
 
         public void TraceMessage(string message)
@@ -248,11 +270,8 @@ namespace <xsl:value-of select="$ApplicationName"/>DataStoreService
 
         public void TraceMessage(string message, TraceEventType eventType)
         {
-            LogMessage(new LogMessageRequest
+            LogMessage(new LogMessage
             {
-                ApplicationId = _applicationId,
-                DeploymentEnvironmentId = _deploymentEnvironmentId,
-                MachineId = _machineId,
                 EventType = eventType,
                 Message = message
             });

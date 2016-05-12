@@ -35,6 +35,7 @@
 <xsl:param name="VSVersion"/>
 <xsl:param name="VSVersionYear"/>
 <xsl:param name="LoggingVendorName"/>
+<xsl:param name="W3CNamespaceURI"/><!-- Taken from Web Service Contract Design and Versioning (p.94)-->
 <xsl:param name="ApplicationID"/>
 <xsl:param name="ApplicationName"/>using System;
 using System.Diagnostics;
@@ -46,7 +47,7 @@ using System.Threading.Tasks;
 
 namespace <xsl:value-of select="$LoggingVendorName"/>.DatabaseLogging.ServiceInterfaces
 {
-    [DataContract]
+    [DataContract(Namespace = "<xsl:value-of select="$W3CNamespaceURI"/>")]
     public class LogMessageRequest
     {
         [DataMember]
@@ -59,10 +60,7 @@ namespace <xsl:value-of select="$LoggingVendorName"/>.DatabaseLogging.ServiceInt
         public int DeploymentEnvironmentId { get; set; }
 
         [DataMember]
-		public TraceEventType EventType { get; set; }
-		
-        [DataMember]
-        public string Message { get; set; } 
+        public List&lt;LogMessage&gt; Messages { get; set; }
     }
 }
 </xsl:template>

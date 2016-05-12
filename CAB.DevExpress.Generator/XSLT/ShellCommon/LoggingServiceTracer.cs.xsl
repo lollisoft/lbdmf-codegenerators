@@ -196,8 +196,15 @@ namespace ShellCommon
                 ApplicationId = _applicationId,
                 DeploymentEnvironmentId = _deploymentEnvironmentId,
                 MachineId = _machineId,
-                EventType = eventType,
-                Message = message
+                Messages = new List&lt;LogMessage&gt; 
+                {
+                    new LogMessage 
+                    {
+                        ClientTimestamp = DateTime.Now,
+                        EventType = eventType,
+                        Message = message
+                    }
+                }
             });
         }
     }
