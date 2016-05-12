@@ -57,6 +57,7 @@ lbDMF - Distributed Multiplatform Framework
 <xsl:import href="ServiceHost/Vendor.DatabaseLogging.ServiceHost.csproj.xsl"/>
 
 <xsl:import href="ServiceInterfaces/ILoggingService.cs.xsl"/>
+<xsl:import href="ServiceInterfaces/LogMessage.cs.xsl"/>
 <xsl:import href="ServiceInterfaces/LogMessageReply.cs.xsl"/>
 <xsl:import href="ServiceInterfaces/LogMessageRequest.cs.xsl"/>
 <xsl:import href="ServiceInterfaces/Properties/AssemblyInfo.cs.xsl"/>
@@ -67,6 +68,7 @@ lbDMF - Distributed Multiplatform Framework
 
 <xsl:template name="generate.vendor.logging.service">
 <xsl:param name="LoggingVendorName"/>
+<xsl:param name="W3CNamespaceVendorBaseURI"/>
 <xsl:param name="LoggingService"/>
 <xsl:param name="ApplicationID"/>
 <xsl:param name="ApplicationName"/>
@@ -79,9 +81,22 @@ lbDMF - Distributed Multiplatform Framework
 <xsl:param name="ToolsVersion"/>
 <xsl:param name="TargetFrameworkVersion"/>
 
+<!-- According to the structural nature, building the namespace may be automated -->
+<!-- Decide about how to structure the URI's (p.95)-->
+<xsl:variable name="ContractNS"><xsl:value-of select="$W3CNamespaceVendorBaseURI"/>/logging</xsl:variable>
 
 <exsl:document href="DevExpressSmartClient/{$ApplicationName}/{$LoggingVendorName}.DatabaseLogging.ServiceInterfaces/ILoggingService.cs" method="text">
 <xsl:call-template name="ILoggingService.cs">
+		<xsl:with-param name="W3CNamespaceURI"><xsl:value-of select="$ContractNS"/>/contract</xsl:with-param><!-- Taken from Web Service Contract Design and Versioning (p.94)-->
+		<xsl:with-param name="LoggingVendorName" select="$LoggingVendorName"/>
+		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
+		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
+</xsl:call-template>
+</exsl:document>
+
+<exsl:document href="DevExpressSmartClient/{$ApplicationName}/{$LoggingVendorName}.DatabaseLogging.ServiceInterfaces/LogMessage.cs" method="text">
+<xsl:call-template name="LogMessage.cs">
+		<xsl:with-param name="W3CNamespaceURI"><xsl:value-of select="$ContractNS"/>/schema</xsl:with-param>
 		<xsl:with-param name="LoggingVendorName" select="$LoggingVendorName"/>
 		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
 		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
@@ -90,6 +105,7 @@ lbDMF - Distributed Multiplatform Framework
 
 <exsl:document href="DevExpressSmartClient/{$ApplicationName}/{$LoggingVendorName}.DatabaseLogging.ServiceInterfaces/LogMessageReply.cs" method="text">
 <xsl:call-template name="LogMessageReply.cs">
+		<xsl:with-param name="W3CNamespaceURI"><xsl:value-of select="$ContractNS"/>/schema</xsl:with-param>
 		<xsl:with-param name="LoggingVendorName" select="$LoggingVendorName"/>
 		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
 		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
@@ -98,6 +114,8 @@ lbDMF - Distributed Multiplatform Framework
 
 <exsl:document href="DevExpressSmartClient/{$ApplicationName}/{$LoggingVendorName}.DatabaseLogging.ServiceInterfaces/LogMessageRequest.cs" method="text">
 <xsl:call-template name="LogMessageRequest.cs">
+		
+		<xsl:with-param name="W3CNamespaceURI"><xsl:value-of select="$ContractNS"/>/schema</xsl:with-param>
 		<xsl:with-param name="LoggingVendorName" select="$LoggingVendorName"/>
 		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
 		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>

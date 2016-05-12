@@ -83,6 +83,7 @@ lbDMF - Distributed Multiplatform Framework
   &lt;/ItemGroup&gt;
   &lt;ItemGroup&gt;
     &lt;Compile Include="ILoggingService.cs" /&gt;
+    &lt;Compile Include="LogMessage.cs" /&gt;
     &lt;Compile Include="LogMessageReply.cs" /&gt;
     &lt;Compile Include="LogMessageRequest.cs" /&gt;
     &lt;Compile Include="Properties\AssemblyInfo.cs" /&gt;

@@ -401,9 +401,13 @@ only sense to create the service in the logging data model it self.
 <xsl:variable name="LoggingServiceModel" select="//lbDMF/applicationparameter/parameter[@name='LoggingService'][@applicationid=$ApplicationID]/@value"/>
 
 <!--
-The vendor name that becomes parts in code such as namespace, project name and so forth.
+The vendor name that becomes part in code such as namespace, project name and so forth. Specify a name at best conforming to C# namespaces.
 -->
 <xsl:variable name="LoggingVendorNameModel" select="//lbDMF/applicationparameter/parameter[@name='LoggingVendorName'][@applicationid=$ApplicationID]/@value"/>
+<!--
+Service contracts using WSDL documents and XSD schema, contain namespaces. Specify your vendor base URI here.
+-->
+<xsl:variable name="W3CNamespaceVendorBaseURIModel" select="//lbDMF/applicationparameter/parameter[@name='W3CNamespaceVendorBaseURI'][@applicationid=$ApplicationID]/@value"/>
 <xsl:variable name="ProductCode" select="//lbDMF/applicationparameter/parameter[@name='ProductCode'][@applicationid=$ApplicationID]/@value"/>
 <xsl:variable name="ProductVersion" select="//lbDMF/applicationparameter/parameter[@name='ProductVersion'][@applicationid=$ApplicationID]/@value"/>
 <xsl:variable name="UpgradeCode" select="//lbDMF/applicationparameter/parameter[@name='UpgradeCode'][@applicationid=$ApplicationID]/@value"/>
@@ -452,6 +456,8 @@ The vendor name that becomes parts in code such as namespace, project name and s
 	</xsl:call-template>
 </xsl:variable>
 
+
+
 Have application ID = <xsl:value-of select="$ApplicationID"/>
 Create <xsl:value-of select="$OrginalApplicationName"/>
 DBName <xsl:value-of select="$DBName"/>
@@ -459,6 +465,12 @@ InternalDBName <xsl:value-of select="$InternalDBName"/>
 StsBaseAddress <xsl:value-of select="$StsBaseAddress"/>
 DataStoreBaseAddress <xsl:value-of select="$DataStoreBaseAddress"/>
 LoggingVendorNameIn '<xsl:value-of select="$LoggingVendorNameIn"/>'
+
+
+<xsl:variable name="W3CNamespaceVendorBaseURI">
+<xsl:if test="$W3CNamespaceVendorBaseURIModel!=''"><xsl:value-of select="$W3CNamespaceVendorBaseURIModel"/></xsl:if>
+<xsl:if test="$W3CNamespaceVendorBaseURIModel='' or not($W3CNamespaceVendorBaseURIModel)"><xsl:value-of select="'http://www.lollisoft.de'"/></xsl:if>
+</xsl:variable>
 
 <xsl:variable name="LoggingVendorName">
 <xsl:if test="$LoggingVendorNameIn!=''"><xsl:value-of select="$LoggingVendorNameIn"/></xsl:if>
@@ -568,6 +580,7 @@ LoggingService '<xsl:value-of select="$LoggingServiceModel"/>'.
 
 <xsl:call-template name="generate.vendor.logging.service">
 		<xsl:with-param name="LoggingVendorName" select="$LoggingVendorName"/>
+		<xsl:with-param name="W3CNamespaceVendorBaseURI" select="$W3CNamespaceVendorBaseURI"/>
 		<xsl:with-param name="LoggingService" select="$LoggingServiceModel"/>
 		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
 		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>

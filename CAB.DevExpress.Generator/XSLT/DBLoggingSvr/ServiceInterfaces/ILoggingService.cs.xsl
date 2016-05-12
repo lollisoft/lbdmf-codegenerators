@@ -35,6 +35,7 @@
 <xsl:param name="VSVersion"/>
 <xsl:param name="VSVersionYear"/>
 <xsl:param name="LoggingVendorName"/>
+<xsl:param name="W3CNamespaceURI"/><!-- Taken from Web Service Contract Design and Versioning (p.94)-->
 <xsl:param name="ApplicationID"/>
 <xsl:param name="ApplicationName"/>using System;
 using System.Collections.Generic;
@@ -49,7 +50,7 @@ namespace <xsl:value-of select="$LoggingVendorName"/>.DatabaseLogging.ServiceInt
     /// This service provides basic user self service functionality, such as changing the password and
     /// editing the profile data.
     /// &lt;/summary&gt;
-    [ServiceContract(Namespace = "http://cloud.lollisoft.de")]
+    [ServiceContract(Namespace = "<xsl:value-of select="$W3CNamespaceURI"/>")]
     public interface ILoggingService
     {
         [OperationContract(Action = "LogMessageRequest", IsOneWay=true)]
