@@ -68,6 +68,7 @@ namespace <xsl:value-of select="$ApplicationName"/>DataStoreService
 		int _applicationId;
 		int _deploymentEnvironmentId;
 		int _machineId;
+        int _logInterval;
 
         public LoggingServiceTracer()
         {
@@ -76,8 +77,11 @@ namespace <xsl:value-of select="$ApplicationName"/>DataStoreService
 			int.TryParse(ConfigurationManager.AppSettings.Get("LogApplicationId"), out _applicationId);
 			int.TryParse(ConfigurationManager.AppSettings.Get("LogDeploymentEnvironmentId"), out _deploymentEnvironmentId);
 			int.TryParse(ConfigurationManager.AppSettings.Get("LogMachineId"), out _machineId);
+            int.TryParse(ConfigurationManager.AppSettings.Get("LogInterval"), out _logInterval);
 
-            flushTraceBuffer.Interval = 1000;
+            if (_logInterval &lt; 1000) _logInterval = 1000;
+
+            flushTraceBuffer.Interval = _logInterval;
 
             flushTraceBuffer.Enabled = true;
 
@@ -87,7 +91,7 @@ namespace <xsl:value-of select="$ApplicationName"/>DataStoreService
             DatabaseTracerFactory.SetTracer(this);
         }
 
-        public void FlushMessage(SecurityToken bootstrapToken, LogMessageRequest request)
+        public bool FlushMessage(SecurityToken bootstrapToken, LogMessageRequest request)
         {
             string LoggingServiceEndpoint = ConfigurationManager.AppSettings.Get("LoggingServiceEndpoint");
 
@@ -119,7 +123,7 @@ namespace <xsl:value-of select="$ApplicationName"/>DataStoreService
 
                     serviceFactory.Close();
 
-                    return;
+                    return true;
                 }
                 catch (Exception e)
                 {
@@ -136,14 +140,14 @@ namespace <xsl:value-of select="$ApplicationName"/>DataStoreService
                     }
                 }
 
-                return;
+                return false;
             }
         }
 
         void flushTraceBuffer_Elapsed(object sender, System.Timers.ElapsedEventArgs e)
         {
             LogMessage logMessage;
-            LogMessageRequest logMessageRequest = new LogMessageRequest 
+            LogMessageRequest logMessageRequest = new LogMessageRequest
             {
                 ApplicationId = _applicationId,
                 DeploymentEnvironmentId = _deploymentEnvironmentId,
@@ -151,15 +155,23 @@ namespace <xsl:value-of select="$ApplicationName"/>DataStoreService
                 Messages = new List&lt;LogMessage&gt;()
             };
 
-
             while (logBuffer.TryDequeue(out logMessage))
             {
                 logMessageRequest.Messages.Add(logMessage);
             }
 
-            lock (tokenLock) 
+            lock (tokenLock)
             {
-                FlushMessage(token, logMessageRequest);
+                if (logMessageRequest.Messages.Count &gt; 0)
+                {
+                    if (!FlushMessage(token, logMessageRequest)) 
+                    {
+                        foreach (var msg in logMessageRequest.Messages) 
+                        {
+                            logBuffer.Enqueue(msg);
+                        }
+                    }
+                }
             }
         }
 		
@@ -272,6 +284,7 @@ namespace <xsl:value-of select="$ApplicationName"/>DataStoreService
         {
             LogMessage(new LogMessage
             {
+				ClientTimestamp = DateTime.Now,
                 EventType = eventType,
                 Message = message
             });
