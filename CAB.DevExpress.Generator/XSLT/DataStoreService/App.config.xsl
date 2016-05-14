@@ -137,8 +137,14 @@ lbDMF - Distributed Multiplatform Framework
     &lt;add key="LoggingServiceUser" value=""/&gt;
 	&lt;!-- put your password here --&gt;
     &lt;add key="LoggingServicePass" value=""/&gt;
-
-    &lt;add key="LogApplicationId" value="1"/&gt;
+	&lt;!-- 
+	Interval for log shipping. The service will buffer logs for the amount of milliseconds.
+	A minimal value of 1000 is enforced to avoid overload by contacting the logging service.
+	--&gt;
+    &lt;add key="LogInterval" value="5000"/&gt;
+	
+    &lt;!-- put your application id here --&gt;
+    &lt;add key="LogApplicationId" value="0"/&gt;
     &lt;add key="LogDeploymentEnvironmentId" value="1"/&gt;
     &lt;add key="LogMachineId" value="1"/&gt;
   &lt;/appSettings&gt;
