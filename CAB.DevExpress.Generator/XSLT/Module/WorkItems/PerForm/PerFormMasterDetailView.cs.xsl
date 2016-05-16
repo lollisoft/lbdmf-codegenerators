@@ -125,12 +125,12 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 			
 <xsl:for-each select="//lbDMF/formularfields/formular[@formularid=$FormularID]">
 <xsl:variable name="FieldName" select="@name"/> 
-<xsl:variable name="TableName" select="@tablename"/>
+<xsl:variable name="TableNamesView" select="@tablename"/>
  
 <xsl:choose>
 	<xsl:when test="@isfk='1'">
         </xsl:when>
-	<xsl:when test="//lbDMF/columntypes/columntype[@name=$FieldName][@tablename=$TableName][@specialcolumn='1']">
+	<xsl:when test="//lbDMF/columntypes/columntype[@name=$FieldName][@tablename=$TableNamesView][@specialcolumn='1']">
 	</xsl:when>
 	<xsl:otherwise>
 		<xsl:choose>

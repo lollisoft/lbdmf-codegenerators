@@ -96,12 +96,12 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 			
 <xsl:for-each select="//lbDMF/formularfields/formular[@formularid=$FormularID]">
 <xsl:variable name="FieldName" select="@name"/> 
-<xsl:variable name="TableName" select="@tablename"/>
+<xsl:variable name="TableNameSimpleCRUDFormView" select="@tablename"/>
  
 <xsl:choose>
 	<xsl:when test="@isfk='1'">
         </xsl:when>
-	<xsl:when test="//lbDMF/columntypes/columntype[@name=$FieldName][@tablename=$TableName][@specialcolumn='1']">
+	<xsl:when test="//lbDMF/columntypes/columntype[@name=$FieldName][@tablename=$TableNameSimpleCRUDFormView][@specialcolumn='1']">
 	</xsl:when>
 	<xsl:otherwise>
 		<xsl:choose>
@@ -127,14 +127,14 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 		
 		public void Refresh()
 		{
-<xsl:variable name="TableName">
+<xsl:variable name="TableNameRefresh">
 <xsl:for-each select="//lbDMF/formularfields/formular[@formularid=$FormularID]">
 <xsl:if test="position()=1">
 <xsl:value-of select="@tablename"/>
 </xsl:if>
 </xsl:for-each>
 </xsl:variable>
-			DevExpress.Xpo.XPCollection&lt;<xsl:value-of select="$ApplicationName"/>Common<xsl:if test="$USE_XPO='yes'">.XPO</xsl:if>.<xsl:value-of select="$TableName"/>&gt; coll = new DevExpress.Xpo.XPCollection&lt;<xsl:value-of select="$ApplicationName"/>Common<xsl:if test="$USE_XPO='yes'">.XPO</xsl:if>.<xsl:value-of select="$TableName"/>&gt;();
+			DevExpress.Xpo.XPCollection&lt;<xsl:value-of select="$ApplicationName"/>Common<xsl:if test="$USE_XPO='yes'">.XPO</xsl:if>.<xsl:value-of select="$TableNameRefresh"/>&gt; coll = new DevExpress.Xpo.XPCollection&lt;<xsl:value-of select="$ApplicationName"/>Common<xsl:if test="$USE_XPO='yes'">.XPO</xsl:if>.<xsl:value-of select="$TableNameRefresh"/>&gt;();
 			<xsl:value-of select="$FormularName"/>BindingSource.DataSource = coll;
 			<xsl:value-of select="$FormularName"/>BindingSource.Position = position;
 		}

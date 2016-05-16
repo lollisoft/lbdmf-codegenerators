@@ -44,6 +44,7 @@ lbDMF - Distributed Multiplatform Framework
 // FITNESS FOR A PARTICULAR PURPOSE.
 //===============================================================================
 
+// Template: TableEntity.cs
 using System;
 
 namespace <xsl:value-of select="$ApplicationName"/>Common
@@ -66,7 +67,7 @@ namespace <xsl:value-of select="$ApplicationName"/>Common
 			get { return id; }
 		}
 
-		<xsl:for-each select="//lbDMF/dbcolumns/column[@tablename=$TableName]">
+		<xsl:for-each select="//lbDMF/dbcolumns/column[@tableid=$TableID]">
 		<xsl:choose>
 			<xsl:when test="@typ='Bit'">
 		/// &lt;summary&gt;

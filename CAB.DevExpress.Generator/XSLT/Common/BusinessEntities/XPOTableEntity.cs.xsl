@@ -32,8 +32,7 @@ lbDMF - Distributed Multiplatform Framework
 <xsl:import href="../../exsl.xsl"/>
 
 <xsl:template name="XPOTableEntity.cs">
-<xsl:param name="ApplicationID"/><xsl:param name="ApplicationName"/><xsl:param name="TableName"/><xsl:param name="TableID"/>
-//===============================================================================
+<xsl:param name="ApplicationID"/><xsl:param name="ApplicationName"/><xsl:param name="TableName"/><xsl:param name="TableID"/>//===============================================================================
 // Microsoft patterns &amp; practices
 // CompositeUI Application Block
 //===============================================================================
@@ -44,6 +43,7 @@ lbDMF - Distributed Multiplatform Framework
 // FITNESS FOR A PARTICULAR PURPOSE.
 //===============================================================================
 
+// Template: XPOTableEntity.cs
 using System;
 using DevExpress.Xpo;
 

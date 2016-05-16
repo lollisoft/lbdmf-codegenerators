@@ -81,7 +81,9 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 			//this.<xsl:value-of select="$FormularName"/>BindingSource = new System.Windows.Forms.BindingSource(this.components);
 <xsl:for-each select="//lbDMF/formularfields/formular[@formularid=$FormularID]">
 <xsl:variable name="FieldName" select="@name"/> 
+
 <xsl:variable name="TableName" select="@tablename"/>
+
 <xsl:choose>
 	<xsl:when test="@isfk='1'">
 			//this.<xsl:value-of select="@name"/>BindingSource = new System.Windows.Forms.BindingSource(this.components);
@@ -95,7 +97,9 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 			
 <xsl:for-each select="//lbDMF/formularfields/formular[@formularid=$FormularID]">
 <xsl:variable name="FieldName" select="@name"/> 
+
 <xsl:variable name="TableName" select="@tablename"/>
+
 <xsl:choose>
 	<xsl:when test="@isfk='1'">
 <!-- Lookup Combobox -->	
@@ -114,6 +118,8 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 <xsl:variable name="FKTable" select="@fktable"/>
 <xsl:variable name="FKColumn" select="@name"/>
 <xsl:for-each select="//lbDMF/formularfields/formular[@tablename=$FKTable]">
+		<xsl:variable name="FKFormularRefId" select="@formularid"/>
+		<xsl:if test="//lbDMF/formulare/formular[@ID=$FKFormularRefId][@applicationid=$ApplicationID]/@applicationid=$ApplicationID">
 <xsl:choose>
 	<xsl:when test="@isfk='1'">
 <!-- Lookup Combobox -->	
@@ -176,6 +182,7 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
             //this.gridColumnLookup<xsl:value-of select="$FKColumn"/><xsl:value-of select="$FKTable"/><xsl:value-of select="@name"/> = new DevExpress.XtraGrid.Columns.GridColumn();
 			</xsl:otherwise>
 		</xsl:choose>
+		</xsl:if>
 </xsl:for-each>
 
 	</xsl:when>
@@ -277,7 +284,9 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 <xsl:variable name="DetailFormularID" select="//lbDMF/formulare/formular[@name=$DetailFormularName][@applicationid=$ApplicationID]/@ID"/>
 <xsl:for-each select="//lbDMF/formularfields/formular[@formularid=$DetailFormularID]">
 <xsl:variable name="FieldName" select="@name"/> 
+
 <xsl:variable name="TableName" select="@tablename"/>
+
 <xsl:choose>
 	<xsl:when test="@isfk='1'">
 	</xsl:when>
@@ -355,7 +364,9 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 
 			<xsl:for-each select="//lbDMF/formularfields/formular[@formularid=$FormularID]">
 <xsl:variable name="FieldName" select="@name"/> 
+
 <xsl:variable name="TableName" select="@tablename"/>
+
 <xsl:choose>
 	<xsl:when test="@isfk='1'">
 <!-- Lookup Combobox -->	
@@ -370,8 +381,11 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 <xsl:variable name="FKTable" select="@fktable"/>
 <xsl:variable name="FKColumn" select="@name"/>
 <xsl:for-each select="//lbDMF/formularfields/formular[@tablename=$FKTable]">
+		<xsl:variable name="FKFormularRefId" select="@formularid"/>
+		<xsl:if test="//lbDMF/formulare/formular[@ID=$FKFormularRefId][@applicationid=$ApplicationID]/@applicationid=$ApplicationID">
             // Cast Exception
 			//((System.ComponentModel.ISupportInitialize)(this.gridColumnLookup<xsl:value-of select="$FKColumn"/><xsl:value-of select="$FKTable"/><xsl:value-of select="@name"/>)).BeginInit();
+		</xsl:if>
 </xsl:for-each>
 			
 	</xsl:when>
@@ -457,7 +471,9 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 <xsl:variable name="DetailFormularID" select="//lbDMF/formulare/formular[@name=$DetailFormularName][@applicationid=$ApplicationID]/@ID"/>
 <xsl:for-each select="//lbDMF/formularfields/formular[@formularid=$DetailFormularID]">
 <xsl:variable name="FieldName" select="@name"/> 
+<!--
 <xsl:variable name="TableName" select="@tablename"/>
+-->
 <xsl:choose>
 	<xsl:when test="@isfk='1'">
 	</xsl:when>
@@ -544,6 +560,10 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 			// 
 			// <xsl:value-of select="$FormularName"/>BindingSource
 			// 
+
+<!--
+This is the main table the below detail table lookup will use as parent table.			
+-->		
 <xsl:variable name="TableName">
 <xsl:for-each select="//lbDMF/formularfields/formular[@formularid=$FormularID]">
 <xsl:if test="position()=1">
@@ -587,15 +607,21 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 		</xsl:variable>		
 
 <xsl:variable name="DetailFormularFormularID" select="//lbDMF/formulare/formular[@name=$DetailFormularName][@applicationid=$ApplicationID]/@ID"/>		
+<!--
+
+This was useless and was ignored due to the error.
 
 <xsl:variable name="TableName">
-<xsl:for-each select="//lbDMF/formularfields/formular[@formularid=$DetailFormularFormularID]">
+<xsl:for-each select="//lbDMF/formularfields/formular[@isfk='1'][@formularid=$DetailFormularFormularID]">
 <xsl:if test="position()=1">
 <xsl:value-of select="@tablename"/>
 </xsl:if>
 </xsl:for-each>
 </xsl:variable>
-
+-->
+// This table = <xsl:value-of select="$TableName"/>
+// To what = <xsl:value-of select="$tempDetailFormularName"/>
+// ThisFormularFormularID = <xsl:value-of select="$FormularID"/>
 // DetailFormularFormularID = <xsl:value-of select="$DetailFormularFormularID"/>
 // tablename = <xsl:value-of select="//lbDMF/formularfields/formular[@formularid=$DetailFormularFormularID][@fktable=$TableName]/@tablename"/>
 // name = <xsl:value-of select="//lbDMF/formularfields/formular[@formularid=$DetailFormularFormularID][@fktable=$TableName]/@name"/>
@@ -667,7 +693,9 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 																										
 <xsl:for-each select="//lbDMF/formularfields/formular[@formularid=$FormularID]">
 <xsl:variable name="FieldName" select="@name"/> 
+<!--
 <xsl:variable name="TableName" select="@tablename"/>
+-->
 <xsl:choose>
 	<xsl:when test="@isfk='1'">
 <!-- Lookup Combobox -->	
@@ -790,7 +818,9 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 <!-- Add each main column to the main view column collection. -->
 <xsl:for-each select="//lbDMF/formularfields/formular[@formularid=$FormularID]">
 <xsl:variable name="FieldName" select="@name"/> 
+<!--
 <xsl:variable name="TableName" select="@tablename"/>
+-->
 <xsl:choose>
 	<xsl:when test="@isfk='1'">
 this.grid<xsl:value-of select="$FormularName"/>View.Columns.AddRange(new DevExpress.XtraGrid.Columns.GridColumn[] {this.gridColumn<xsl:value-of select="$FieldName"/>});
@@ -885,7 +915,6 @@ this.grid<xsl:value-of select="$FormularName"/>View.Columns.AddRange(new DevExpr
 
 <xsl:for-each select="//lbDMF/formularfields/formular[@formularid=$DetailFormularID]">
 <xsl:variable name="FieldName" select="@name"/> 
-<xsl:variable name="TableName" select="@tablename"/>
 <xsl:choose>
 	<xsl:when test="@isfk='1'">
 	</xsl:when>
@@ -980,8 +1009,10 @@ this.grid<xsl:value-of select="$FormularName"/>View.Columns.AddRange(new DevExpr
 
 <xsl:for-each select="//lbDMF/formularfields/formular[@formularid=$FormularID]">
 <xsl:variable name="FieldName" select="@name"/> 
-<xsl:variable name="DisplayField" select="@fkname"/> 
+<xsl:variable name="DisplayField" select="@fkname"/>
+<!--
 <xsl:variable name="TableName" select="@tablename"/>
+-->
 <xsl:variable name="DisplayTable" select="@fktable"/>
 <xsl:choose>
 	<xsl:when test="@isfk='1'">
@@ -1049,6 +1080,8 @@ this.grid<xsl:value-of select="$FormularName"/>View.Columns.AddRange(new DevExpr
 <xsl:variable name="FKColumn" select="@name"/>
 <xsl:for-each select="//lbDMF/formularfields/formular[@tablename=$FKTable]">
 <xsl:variable name="DisplayField1" select="@fkname"/> 
+		<xsl:variable name="FKFormularRefId" select="@formularid"/>
+		<xsl:if test="//lbDMF/formulare/formular[@ID=$FKFormularRefId][@applicationid=$ApplicationID]/@applicationid=$ApplicationID">
 
 		<xsl:choose>
 			<xsl:when test="@dbtype='Bit'">
@@ -1280,6 +1313,7 @@ this.grid<xsl:value-of select="$FormularName"/>View.Columns.AddRange(new DevExpr
 			
 </xsl:otherwise>
 </xsl:choose>	
+		</xsl:if>
 	</xsl:for-each>
 
 	</xsl:when>
@@ -1486,8 +1520,10 @@ this.grid<xsl:value-of select="$FormularName"/>View.Columns.AddRange(new DevExpr
 		<xsl:when test="@steptyp='4'">
 <xsl:variable name="DetailFormularID" select="//lbDMF/formulare/formular[@name=$DetailFormularName][@applicationid=$ApplicationID]/@ID"/>
 <xsl:for-each select="//lbDMF/formularfields/formular[@formularid=$DetailFormularID]">
-<xsl:variable name="FieldName" select="@name"/> 
+<xsl:variable name="FieldName" select="@name"/>
+<!--
 <xsl:variable name="TableName" select="@tablename"/>
+-->
 <xsl:choose>
 	<xsl:when test="@isfk='1'">
 	</xsl:when>
@@ -1583,7 +1619,9 @@ this.grid<xsl:value-of select="$FormularName"/>View.Columns.AddRange(new DevExpr
 
 			<xsl:for-each select="//lbDMF/formularfields/formular[@formularid=$FormularID]">
 <xsl:variable name="FieldName" select="@name"/> 
+<!--
 <xsl:variable name="TableName" select="@tablename"/>
+-->
 <xsl:choose>
 	<xsl:when test="@isfk='1'">
 	
@@ -1599,8 +1637,11 @@ this.grid<xsl:value-of select="$FormularName"/>View.Columns.AddRange(new DevExpr
 <xsl:variable name="FKTable" select="@fktable"/>
 <xsl:variable name="FKColumn" select="@name"/>
 <xsl:for-each select="//lbDMF/formularfields/formular[@tablename=$FKTable]">
+		<xsl:variable name="FKFormularRefId" select="@formularid"/>
+		<xsl:if test="//lbDMF/formulare/formular[@ID=$FKFormularRefId][@applicationid=$ApplicationID]/@applicationid=$ApplicationID">
             // Cast Exception
 			//((System.ComponentModel.ISupportInitialize)(this.gridColumnLookup<xsl:value-of select="$FKColumn"/><xsl:value-of select="$FKTable"/><xsl:value-of select="@name"/>)).EndInit();
+		</xsl:if>
 </xsl:for-each>
 
 			//((System.ComponentModel.ISupportInitialize)(this.<xsl:value-of select="@name"/>BindingSource)).EndInit();
@@ -1685,8 +1726,10 @@ this.grid<xsl:value-of select="$FormularName"/>View.Columns.AddRange(new DevExpr
 		
 <xsl:variable name="DetailFormularID" select="//lbDMF/formulare/formular[@name=$DetailFormularName][@applicationid=$ApplicationID]/@ID"/>
 <xsl:for-each select="//lbDMF/formularfields/formular[@formularid=$DetailFormularID]">
-<xsl:variable name="FieldName" select="@name"/> 
+<xsl:variable name="FieldName" select="@name"/>
+<!--
 <xsl:variable name="TableName" select="@tablename"/>
+-->
 <xsl:choose>
 	<xsl:when test="@isfk='1'">
 	</xsl:when>
@@ -1812,8 +1855,10 @@ this.grid<xsl:value-of select="$FormularName"/>View.Columns.AddRange(new DevExpr
 
 <xsl:variable name="DetailFormularID" select="//lbDMF/formulare/formular[@name=$DetailFormularName][@applicationid=$ApplicationID]/@ID"/>
 <xsl:for-each select="//lbDMF/formularfields/formular[@formularid=$DetailFormularID]">
-<xsl:variable name="FieldName" select="@name"/> 
+<xsl:variable name="FieldName" select="@name"/>
+<!--
 <xsl:variable name="TableName" select="@tablename"/>
+-->
 <xsl:choose>
 	<xsl:when test="@isfk='1'">
 	</xsl:when>
@@ -1868,7 +1913,9 @@ this.grid<xsl:value-of select="$FormularName"/>View.Columns.AddRange(new DevExpr
 		
 <xsl:for-each select="//lbDMF/formularfields/formular[@formularid=$FormularID]">
 <xsl:variable name="FieldName" select="@name"/> 
+<!--
 <xsl:variable name="TableName" select="@tablename"/>
+-->
 <xsl:choose>
 	<xsl:when test="@isfk='1'">
         private DevExpress.XtraGrid.Columns.GridColumn gridColumn<xsl:value-of select="$FieldName"/>;
@@ -1886,6 +1933,8 @@ this.grid<xsl:value-of select="$FormularName"/>View.Columns.AddRange(new DevExpr
 <xsl:variable name="FKTable" select="@fktable"/>
 <xsl:variable name="FKColumn" select="@name"/>
 <xsl:for-each select="//lbDMF/formularfields/formular[@tablename=$FKTable]">
+		<xsl:variable name="FKFormularRefId" select="@formularid"/>
+		<xsl:if test="//lbDMF/formulare/formular[@ID=$FKFormularRefId][@applicationid=$ApplicationID]/@applicationid=$ApplicationID">
 <xsl:choose>
 	<xsl:when test="@isfk='1'">
 		private DevExpress.XtraGrid.Views.Grid.GridView repositoryItemSearchLookUpEdit<xsl:value-of select="$FKColumn"/><xsl:value-of select="$FKTable"/><xsl:value-of select="@name"/>View;
@@ -1895,6 +1944,7 @@ this.grid<xsl:value-of select="$FormularName"/>View.Columns.AddRange(new DevExpr
 
 </xsl:choose>
 		private DevExpress.XtraGrid.Columns.GridColumn gridColumnLookup<xsl:value-of select="$FKColumn"/><xsl:value-of select="$FKTable"/><xsl:value-of select="@name"/>;
+		</xsl:if>
 </xsl:for-each>
 		
 		//private System.Windows.Forms.BindingSource <xsl:value-of select="$FieldName"/>BindingSource;

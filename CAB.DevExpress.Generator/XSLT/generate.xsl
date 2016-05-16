@@ -299,9 +299,6 @@ Here I also use the pattern name to not be platform specific.
 
 <xsl:variable name="USE_XPO" select="'yes'"/>
 
-<!-- Common service certificate used for all generated services. There may be the need to use separate per service, but one common for sts. -->
-<xsl:variable name="ServiceCertFingerPrint" select="'8f b4 3c 14 75 e8 ca dd 1d 20 46 c4 46 2e 19 ee d3 91 b1 55'"/>
-
 <!-- Code signing parameters. Please replace these with yours or move them into the model. -->
 
 <xsl:variable name="ManifestCertificateThumbprint" select="'0D4A18AAD6A25A56FCBC827CA4EF0AC22CDDE109'"/>
@@ -351,6 +348,33 @@ Older version on my developer box
 <xsl:variable name="ApplicationID" select="//lbDMF/@applicationid"/>
 <xsl:variable name="DBName" select="//lbDMF/applicationparameter/parameter[@name='DBName'][@applicationid=$ApplicationID]/@value"/>
 <xsl:variable name="DBUser" select="//lbDMF/applicationparameter/parameter[@name='DBUser'][@applicationid=$ApplicationID]/@value"/>
+
+<!-- Common service certificate used for all generated services. There may be the need to use separate per service, but one common for sts. -->
+<xsl:variable name="ServiceCertFingerPrintDefault" select="'8f b4 3c 14 75 e8 ca dd 1d 20 46 c4 46 2e 19 ee d3 91 b1 55'"/>
+
+<xsl:variable name="ServiceCertFingerPrintModel" select="//lbDMF/applicationparameter/parameter[@name='ServiceCertFingerPrint'][@applicationid=$ApplicationID]/@value"/>
+
+<xsl:variable name="ServiceCertFingerPrint">
+<xsl:if test="not($ServiceCertFingerPrintModel)">
+<xsl:value-of select="$ServiceCertFingerPrintDefault"/>
+</xsl:if>
+<xsl:if test="$ServiceCertFingerPrintModel!=''">
+<xsl:value-of select="$ServiceCertFingerPrintModel"/>
+</xsl:if>
+</xsl:variable>
+
+<xsl:variable name="STSCertFingerPrintDefault" select="'8f b4 3c 14 75 e8 ca dd 1d 20 46 c4 46 2e 19 ee d3 91 b1 55'"/>
+
+<xsl:variable name="STSCertFingerPrintModel" select="//lbDMF/applicationparameter/parameter[@name='STSCertFingerPrint'][@applicationid=$ApplicationID]/@value"/>
+
+<xsl:variable name="STSCertFingerPrint">
+<xsl:if test="not($STSCertFingerPrintModel)">
+<xsl:value-of select="$STSCertFingerPrintDefault"/>
+</xsl:if>
+<xsl:if test="$STSCertFingerPrintModel!=''">
+<xsl:value-of select="$STSCertFingerPrintModel"/>
+</xsl:if>
+</xsl:variable>
 
 <!-- Create an application parameter where the data store service will be located. It is a typical WCF baseAddress parameter including transport selection and port. (Eg. net.tcp://your.host.com:port) -->
 <xsl:variable name="DataStoreBaseAddress" select="//lbDMF/applicationparameter/parameter[@name='DataStoreBaseAddress'][@applicationid=$ApplicationID]/@value"/>
@@ -492,11 +516,6 @@ LoggingService '<xsl:value-of select="$LoggingServiceModel"/>'.
 		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
 		<xsl:with-param name="DataStoreBaseAddress" select="$DataStoreBaseAddress"/>
 		<xsl:with-param name="StsBaseAddress" select="$StsBaseAddress"/>
-<!--
-		<xsl:with-param name="CustomDataStorePath" select="$CustomDataStorePath"/>
-		<xsl:with-param name="CustomDataStoreFile" select="$CustomDataStoreFile"/>
--->
-		<xsl:with-param name="ServiceCertFingerPrint" select="$ServiceCertFingerPrint"/>
 		<xsl:with-param name="DevExpressVersion" select="$DEVExpressVersion"/>
 		<xsl:with-param name="DevExpressFileVersion" select="$DEVExpressFileVersion"/>
 
@@ -515,11 +534,6 @@ LoggingService '<xsl:value-of select="$LoggingServiceModel"/>'.
 		<xsl:with-param name="OldToolsVersion" select="$OldToolsVersion"/>
 		<xsl:with-param name="ToolsVersion" select="$ToolsVersion"/>
 		<xsl:with-param name="TargetFrameworkVersion" select="$TargetFrameworkVersion"/>
-<!--
-		<xsl:with-param name="CustomDataStorePath" select="$CustomDataStorePath"/>
-		<xsl:with-param name="CustomDataStoreFile" select="$CustomDataStoreFile"/>
-		<xsl:with-param name="ServiceCertFingerPrint" select="$ServiceCertFingerPrint"/>
--->
 		<xsl:with-param name="DevExpressVersion" select="$DEVExpressVersion"/>
 		<xsl:with-param name="DevExpressFileVersion" select="$DEVExpressFileVersion"/>
 </xsl:call-template>
@@ -537,11 +551,6 @@ LoggingService '<xsl:value-of select="$LoggingServiceModel"/>'.
 		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
 		<xsl:with-param name="DataStoreBaseAddress" select="$DataStoreBaseAddress"/>
 		<xsl:with-param name="StsBaseAddress" select="$StsBaseAddress"/>
-<!--
-		<xsl:with-param name="CustomDataStorePath" select="$CustomDataStorePath"/>
-		<xsl:with-param name="CustomDataStoreFile" select="$CustomDataStoreFile"/>
--->
-		<xsl:with-param name="ServiceCertFingerPrint" select="$ServiceCertFingerPrint"/>
 		<xsl:with-param name="DevExpressVersion" select="$DEVExpressVersion"/>
 		<xsl:with-param name="DevExpressFileVersion" select="$DEVExpressFileVersion"/>
 
@@ -563,11 +572,6 @@ LoggingService '<xsl:value-of select="$LoggingServiceModel"/>'.
 		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
 		<xsl:with-param name="DataStoreBaseAddress" select="$DataStoreBaseAddress"/>
 		<xsl:with-param name="StsBaseAddress" select="$StsBaseAddress"/>
-<!--
-		<xsl:with-param name="CustomDataStorePath" select="$CustomDataStorePath"/>
-		<xsl:with-param name="CustomDataStoreFile" select="$CustomDataStoreFile"/>
--->
-		<xsl:with-param name="ServiceCertFingerPrint" select="$ServiceCertFingerPrint"/>
 		<xsl:with-param name="DevExpressVersion" select="$DEVExpressVersion"/>
 		<xsl:with-param name="DevExpressFileVersion" select="$DEVExpressFileVersion"/>
 
@@ -590,13 +594,10 @@ LoggingService '<xsl:value-of select="$LoggingServiceModel"/>'.
 		<xsl:with-param name="OldToolsVersion" select="$OldToolsVersion"/>
 		<xsl:with-param name="ToolsVersion" select="$ToolsVersion"/>
 		<xsl:with-param name="TargetFrameworkVersion" select="$TargetFrameworkVersion"/>
-<!--
-		<xsl:with-param name="CustomDataStorePath" select="$CustomDataStorePath"/>
-		<xsl:with-param name="CustomDataStoreFile" select="$CustomDataStoreFile"/>
-		<xsl:with-param name="ServiceCertFingerPrint" select="$ServiceCertFingerPrint"/>
--->
 		<xsl:with-param name="DevExpressVersion" select="$DEVExpressVersion"/>
 		<xsl:with-param name="DevExpressFileVersion" select="$DEVExpressFileVersion"/>
+		<xsl:with-param name="ServiceCertFingerPrint" select="$ServiceCertFingerPrint"/>
+		<xsl:with-param name="STSCertFingerPrint" select="$STSCertFingerPrint"/>
 </xsl:call-template>
 
 
@@ -612,6 +613,7 @@ LoggingService '<xsl:value-of select="$LoggingServiceModel"/>'.
 		<xsl:with-param name="CustomDataStorePath" select="$CustomDataStorePath"/>
 		<xsl:with-param name="CustomDataStoreFile" select="$CustomDataStoreFile"/>
 		<xsl:with-param name="ServiceCertFingerPrint" select="$ServiceCertFingerPrint"/>
+		<xsl:with-param name="STSCertFingerPrint" select="$STSCertFingerPrint"/>
 		<xsl:with-param name="DevExpressVersion" select="$DEVExpressVersion"/>
 		<xsl:with-param name="DevExpressFileVersion" select="$DEVExpressFileVersion"/>
 </xsl:call-template>
@@ -649,6 +651,7 @@ LoggingService '<xsl:value-of select="$LoggingServiceModel"/>'.
 		<xsl:with-param name="DataStoreBaseAddress" select="$DataStoreBaseAddress"/>
 		<xsl:with-param name="StsBaseAddress" select="$StsBaseAddress"/>
 		<xsl:with-param name="ServiceCertFingerPrint" select="$ServiceCertFingerPrint"/>
+		<xsl:with-param name="STSCertFingerPrint" select="$STSCertFingerPrint"/>
 </xsl:call-template>
 
 <xsl:call-template name="generate.sts.servicesecurity">
@@ -732,12 +735,6 @@ LoggingService '<xsl:value-of select="$LoggingServiceModel"/>'.
 		<xsl:with-param name="OldToolsVersion" select="$OldToolsVersion"/>
 		<xsl:with-param name="ToolsVersion" select="$ToolsVersion"/>
 		<xsl:with-param name="TargetFrameworkVersion" select="$TargetFrameworkVersion"/>
-<!--		
-		<xsl:with-param name="ManifestCertificateThumbprint" select="'0D4A18AAD6A25A56FCBC827CA4EF0AC22CDDE109'"/>
-		<xsl:with-param name="ManifestKeyFile" select="'..\..\..\Certs\ssl.lollisoft.de.codesign.pfx'"/>
-		<xsl:with-param name="PublisherName" select="'Lollisoft Software Entwicklung'"/>
-		<xsl:with-param name="SupportUrl" select="'http://www.lollisoft.de'"/>
--->		
 </xsl:call-template>
 </exsl:document>
 

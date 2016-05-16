@@ -55,6 +55,7 @@ lbDMF - Distributed Multiplatform Framework
 <xsl:param name="CustomDataStorePath"/>
 <xsl:param name="CustomDataStoreFile"/>
 <xsl:param name="ServiceCertFingerPrint"/>
+<xsl:param name="STSCertFingerPrint"/>
 <xsl:param name="DevExpressVersion"/>
 <xsl:param name="DevExpressFileVersion"/>
 
@@ -74,6 +75,7 @@ lbDMF - Distributed Multiplatform Framework
 		<xsl:with-param name="StsBaseAddress" select="$StsBaseAddress"/>
 		<xsl:with-param name="LoggingBaseAddress" select="$LoggingBaseAddress"/>
 		<xsl:with-param name="ServiceCertFingerPrint" select="$ServiceCertFingerPrint"/>
+		<xsl:with-param name="STSCertFingerPrint" select="$STSCertFingerPrint"/>
 </xsl:call-template>
 </exsl:document>
 
