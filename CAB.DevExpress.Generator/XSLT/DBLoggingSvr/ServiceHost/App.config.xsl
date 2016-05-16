@@ -39,7 +39,8 @@ lbDMF - Distributed Multiplatform Framework
 <xsl:param name="StsBaseAddress"/>
 <xsl:param name="LoggingBaseAddress"/>
 <xsl:param name="DataStoreBaseAddress"/>
-<xsl:param name="ServiceCertFingerPrint"/>&lt;?xml version="1.0"?&gt;
+<xsl:param name="ServiceCertFingerPrint"/>
+<xsl:param name="STSCertFingerPrint"/>&lt;?xml version="1.0"?&gt;
 &lt;configuration&gt;
   &lt;configSections&gt;
     &lt;section name="StsService" type="StsService.STSConfiguration, StsService"/&gt;
@@ -182,14 +183,14 @@ lbDMF - Distributed Multiplatform Framework
       &lt;serviceBehaviors&gt;
         &lt;behavior name="PublicSampleService" returnUnknownExceptionsAsFaults="false"&gt;
           &lt;serviceCredentials&gt;
-            &lt;serviceCertificate findValue="8f b4 3c 14 75 e8 ca dd 1d 20 46 c4 46 2e 19 ee d3 91 b1 55" storeLocation="LocalMachine" storeName="My" x509FindType="FindByThumbprint"/&gt;
+            &lt;serviceCertificate findValue="<xsl:value-of select="$ServiceCertFingerPrint"/>" storeLocation="LocalMachine" storeName="My" x509FindType="FindByThumbprint"/&gt;
             &lt;!--
             http://social.msdn.microsoft.com/Forums/en-US/d5d0f452-f413-46fb-8308-a79a1ef68414/multiple-values-for-audience-uris
             http://msdn.microsoft.com/en-us/library/hh568638%28v=vs.110%29.aspx
             --&gt;
             &lt;issuedTokenAuthentication allowUntrustedRsaIssuers="true" audienceUriMode="Always" revocationMode="NoCheck" certificateValidationMode="None"&gt;
               &lt;knownCertificates&gt;
-                &lt;add storeLocation="LocalMachine" storeName="My" findValue="8f b4 3c 14 75 e8 ca dd 1d 20 46 c4 46 2e 19 ee d3 91 b1 55" x509FindType="FindByThumbprint"/&gt;
+                &lt;add storeLocation="LocalMachine" storeName="My" findValue="<xsl:value-of select="$STSCertFingerPrint"/>" x509FindType="FindByThumbprint"/&gt;
               &lt;/knownCertificates&gt;
 
               &lt;allowedAudienceUris&gt;
@@ -210,7 +211,7 @@ lbDMF - Distributed Multiplatform Framework
             --&gt;
             &lt;issuedTokenAuthentication allowUntrustedRsaIssuers="true" audienceUriMode="Always" revocationMode="NoCheck" certificateValidationMode="None"&gt;
               &lt;knownCertificates&gt;
-                &lt;add storeLocation="LocalMachine" storeName="My" findValue="8f b4 3c 14 75 e8 ca dd 1d 20 46 c4 46 2e 19 ee d3 91 b1 55" x509FindType="FindByThumbprint"/&gt;
+                &lt;add storeLocation="LocalMachine" storeName="My" findValue="<xsl:value-of select="$STSCertFingerPrint"/>" x509FindType="FindByThumbprint"/&gt;
               &lt;/knownCertificates&gt;
 
               &lt;allowedAudienceUris&gt;
@@ -222,7 +223,7 @@ lbDMF - Distributed Multiplatform Framework
         &lt;/behavior&gt;
         &lt;behavior name="ServiceBehaviorWithUserName"&gt;
           &lt;serviceCredentials&gt;
-            &lt;serviceCertificate findValue="8f b4 3c 14 75 e8 ca dd 1d 20 46 c4 46 2e 19 ee d3 91 b1 55" storeLocation="LocalMachine" storeName="My" x509FindType="FindByThumbprint"/&gt;
+            &lt;serviceCertificate findValue="<xsl:value-of select="$ServiceCertFingerPrint"/>" storeLocation="LocalMachine" storeName="My" x509FindType="FindByThumbprint"/&gt;
 
             &lt;userNameAuthentication userNamePasswordValidationMode="Custom" customUserNamePasswordValidatorType="StsService.STSUserNameValidator, StsService"/&gt;
 
@@ -244,7 +245,7 @@ lbDMF - Distributed Multiplatform Framework
 
         &lt;behavior name="ServiceBehavior"&gt;
           &lt;serviceCredentials&gt;
-            &lt;serviceCertificate findValue="8f b4 3c 14 75 e8 ca dd 1d 20 46 c4 46 2e 19 ee d3 91 b1 55" storeLocation="LocalMachine" storeName="My" x509FindType="FindByThumbprint"/&gt;
+            &lt;serviceCertificate findValue="<xsl:value-of select="$ServiceCertFingerPrint"/>" storeLocation="LocalMachine" storeName="My" x509FindType="FindByThumbprint"/&gt;
 
             &lt;!-- Only for Mutual Certificate --&gt;
             &lt;clientCertificate&gt;
@@ -273,7 +274,7 @@ lbDMF - Distributed Multiplatform Framework
     &lt;add key="IncludeExceptionDetailInFaults" value="false"/&gt;
     &lt;add key="CertLoc" value="LocalComputer"/&gt;
     &lt;add key="CertGroup" value="My"/&gt;
-    &lt;add key="Fingerprint" value="8f b4 3c 14 75 e8 ca dd 1d 20 46 c4 46 2e 19 ee d3 91 b1 55"/&gt;
+    &lt;add key="Fingerprint" value="<xsl:value-of select="$ServiceCertFingerPrint"/>"/&gt;
 
     &lt;add key="UsingIdentityFoundationConfig" value="no"/&gt;
   &lt;/appSettings&gt;

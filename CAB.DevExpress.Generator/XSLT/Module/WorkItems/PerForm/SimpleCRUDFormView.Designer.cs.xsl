@@ -97,7 +97,6 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 			
 <xsl:for-each select="//lbDMF/formularfields/formular[@formularid=$FormularID]">
 <xsl:variable name="FieldName" select="@name"/> 
-<xsl:variable name="TableName" select="@tablename"/>
 <xsl:choose>
 	<xsl:when test="@isfk='1'">
     </xsl:when>
@@ -130,7 +129,6 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 
 <xsl:for-each select="//lbDMF/formularfields/formular[@formularid=$FormularID]">
 <xsl:variable name="FieldName" select="@name"/> 
-<xsl:variable name="TableName" select="@tablename"/>
 <xsl:choose>
 	<xsl:when test="@isfk='1'">
     </xsl:when>
@@ -165,7 +163,6 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 
 <xsl:for-each select="//lbDMF/formularfields/formular[@formularid=$FormularID]">
 <xsl:variable name="FieldName" select="@name"/> 
-<xsl:variable name="TableName" select="@tablename"/>
 <xsl:choose>
 	<xsl:when test="@isfk='1'">
     </xsl:when>
@@ -246,7 +243,6 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 
 <xsl:for-each select="//lbDMF/formularfields/formular[@formularid=$FormularID]">
 <xsl:variable name="FieldName" select="@name"/> 
-<xsl:variable name="TableName" select="@tablename"/>
 <xsl:choose>
 	<xsl:when test="@isfk='1'">
     </xsl:when>
@@ -341,7 +337,6 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 			this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
 <xsl:for-each select="//lbDMF/formularfields/formular[@formularid=$FormularID]">
 <xsl:variable name="FieldName" select="@name"/> 
-<xsl:variable name="TableName" select="@tablename"/>
 <xsl:choose>
 	<xsl:when test="@isfk='1'">
     </xsl:when>
@@ -385,7 +380,6 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 <xsl:variable name="fields">
 <xsl:for-each select="//lbDMF/formularfields/formular[@formularid=$FormularID]">
 <xsl:variable name="FieldName" select="@name"/> 
-<xsl:variable name="TableName" select="@tablename"/>
 <xsl:if test="position()=last()">
 <xsl:value-of select="last()*26+6+1"/>
 </xsl:if>
@@ -403,7 +397,6 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 
 <xsl:for-each select="//lbDMF/formularfields/formular[@formularid=$FormularID]">
 <xsl:variable name="FieldName" select="@name"/> 
-<xsl:variable name="TableName" select="@tablename"/>
 
 <xsl:variable name="ViewIn" select="//lbDMF/formularparameter/parameter[@formularid=$FormularID][@name=$FieldName]/@value"/>
 <xsl:choose>
@@ -443,7 +436,6 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 
 <xsl:for-each select="//lbDMF/formularfields/formular[@formularid=$FormularID]">
 <xsl:variable name="FieldName" select="@name"/> 
-<xsl:variable name="TableName" select="@tablename"/>
 
 <xsl:choose>
 	<xsl:when test="@isfk='1'">

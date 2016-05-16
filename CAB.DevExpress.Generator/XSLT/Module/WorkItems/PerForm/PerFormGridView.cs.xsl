@@ -129,12 +129,12 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 <!-- Custom formatted fields -->			
 <xsl:for-each select="//lbDMF/formularfields/formular[@formularid=$FormularID]">
 <xsl:variable name="FieldName" select="@name"/> 
-<xsl:variable name="TableName" select="@tablename"/>
+<xsl:variable name="TableNamePerFormGridView" select="@tablename"/>
  
 <xsl:choose>
 	<xsl:when test="@isfk='1'">
         </xsl:when>
-	<xsl:when test="//lbDMF/columntypes/columntype[@name=$FieldName][@tablename=$TableName][@specialcolumn='1']">
+	<xsl:when test="//lbDMF/columntypes/columntype[@name=$FieldName][@tablename=$TableNamePerFormGridView][@specialcolumn='1']">
 	</xsl:when>
 	<xsl:otherwise>
 		<xsl:choose>
@@ -186,7 +186,6 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 <xsl:variable name="DetailFormularID" select="//lbDMF/formulare/formular[@name=$DetailFormularName][@applicationid=$ApplicationID]/@ID"/>
 <xsl:for-each select="//lbDMF/formularfields/formular[@formularid=$DetailFormularID]">
 <xsl:variable name="FieldName" select="@name"/> 
-<xsl:variable name="TableName" select="@tablename"/>
 <xsl:choose>
 	<xsl:when test="@isfk='1'">
 	</xsl:when>

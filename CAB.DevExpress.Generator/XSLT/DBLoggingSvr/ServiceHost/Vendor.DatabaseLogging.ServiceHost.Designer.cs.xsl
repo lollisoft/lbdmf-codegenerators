@@ -37,8 +37,7 @@ lbDMF - Distributed Multiplatform Framework
 <xsl:param name="ApplicationName"/>
 <xsl:param name="SUPPORT_BROKERED_AUTH"/>
 <xsl:param name="StsBaseAddress"/>
-<xsl:param name="DataStoreBaseAddress"/>
-<xsl:param name="ServiceCertFingerPrint"/>namespace <xsl:value-of select="$LoggingVendorName"/>.DatabaseLogging.Service
+<xsl:param name="DataStoreBaseAddress"/>namespace <xsl:value-of select="$LoggingVendorName"/>.DatabaseLogging.Service
 {
     partial class DatabaseLoggingService
     {

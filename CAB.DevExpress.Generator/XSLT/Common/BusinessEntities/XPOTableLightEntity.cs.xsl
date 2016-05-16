@@ -32,8 +32,7 @@ lbDMF - Distributed Multiplatform Framework
 <xsl:import href="../../exsl.xsl"/>
 
 <xsl:template name="XPOTableLightEntity.cs">
-<xsl:param name="ApplicationID"/><xsl:param name="ApplicationName"/><xsl:param name="TableName"/><xsl:param name="TableID"/>
-//===============================================================================
+<xsl:param name="ApplicationID"/><xsl:param name="ApplicationName"/><xsl:param name="TableName"/><xsl:param name="TableID"/>//===============================================================================
 // Microsoft patterns &amp; practices
 // CompositeUI Application Block
 //===============================================================================
@@ -44,6 +43,7 @@ lbDMF - Distributed Multiplatform Framework
 // FITNESS FOR A PARTICULAR PURPOSE.
 //===============================================================================
 
+// Template: XPOTableLightEntity.cs
 using System;
 using DevExpress.Xpo;
 
@@ -82,7 +82,7 @@ namespace <xsl:value-of select="$ApplicationName"/>Common.XPO
             set { SetPropertyValue&lt;int&gt;("ID", ref _id, value); }
         }
 
-		<xsl:for-each select="//lbDMF/dbcolumns/column[@tablename=$TableName]">
+		<xsl:for-each select="//lbDMF/dbcolumns/column[@tableid=$TableID]">
 
 <xsl:variable name="ColumnID" select="@ID"/>
 	
@@ -248,17 +248,21 @@ namespace <xsl:value-of select="$ApplicationName"/>Common.XPO
 </xsl:choose>
 </xsl:for-each>
 
-		// Relation definitions (collection side) <xsl:value-of select="$TableName"/>
+		// Relation definitions (collection side) <xsl:value-of select="$TableName"/> Id: <xsl:value-of select="$TableID"/>
 <!-- The collection side. -->
+
 		<xsl:for-each select="//lbDMF/foreignkeys/foreignkey[@pktable=$TableName]">
+		<xsl:variable name="FKTableRefId" select="@tableid"/>
+		<xsl:if test="//lbDMF/dbtables/table[@ID=$FKTableRefId][@anwendungenid=$ApplicationID]/@anwendungenid=$ApplicationID">
 		[Association("<xsl:value-of select="@pktable"/>-<xsl:value-of select="@fktable"/>_<xsl:value-of select="@fkcolumn"/>")]
 		[DisplayName("<xsl:value-of select="concat(translate(substring(@fktable, 1, 1), 'abcdefghijklmnopqrstuvwxyz', 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'), substring(@fktable, 2))"/>")]
 		public XPCollection&lt;<xsl:value-of select="@fktable"/>&gt; <xsl:value-of select="@fktable"/>_<xsl:value-of select="@fkcolumn"/> { get { return GetCollection&lt;<xsl:value-of select="@fktable"/>&gt;("<xsl:value-of select="@fktable"/>_<xsl:value-of select="@fkcolumn"/>"); } }
+		</xsl:if>
 		</xsl:for-each>
 
-		// Relation definitions (single side)
+		// Relation definitions (single side) <xsl:value-of select="$TableName"/> Id: <xsl:value-of select="$TableID"/>
 <!-- The single side. -->
-		<xsl:for-each select="//lbDMF/foreignkeys/foreignkey[@fktable=$TableName]">
+		<xsl:for-each select="//lbDMF/foreignkeys/foreignkey[@tableid=$TableID][@fktable=$TableName]">
 		private <xsl:value-of select="@pktable"/> _<xsl:value-of select="@fkcolumn"/>;
 		[Association("<xsl:value-of select="@pktable"/>-<xsl:value-of select="$TableName"/>_<xsl:value-of select="@fkcolumn"/>")]
 		[DisplayName("<xsl:value-of select="concat(translate(substring(@pktable, 1, 1), 'abcdefghijklmnopqrstuvwxyz', 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'), substring(@pktable, 2))"/>")]

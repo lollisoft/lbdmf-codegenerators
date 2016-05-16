@@ -88,7 +88,6 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 			this.components = new System.ComponentModel.Container();
 		<xsl:for-each select="//lbDMF/formularfields/formular[@formularid=$FormularID]">
 <xsl:variable name="FieldName" select="@name"/> 
-<xsl:variable name="TableName" select="@tablename"/>
 
 <xsl:if test="//lbDMF/formularparameter/parameter[@formularid=$FormularID][@name=$FieldName][@value='header_group']">
 			this.lbl<xsl:value-of select="@name"/> = new System.Windows.Forms.Label();
@@ -100,7 +99,6 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 
 		<xsl:for-each select="//lbDMF/formularfields/formular[@formularid=$FormularID]">
 <xsl:variable name="FieldName" select="@name"/> 
-<xsl:variable name="TableName" select="@tablename"/>
 
 <xsl:if test="//lbDMF/formularparameter/parameter[@formularid=$FormularID][@name=$FieldName][@value='header_group']">
 			this.txt<xsl:value-of select="@name"/> = new DevExpress.XtraEditors.TextEdit();
@@ -113,7 +111,6 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 			this.SuspendLayout();
 		<xsl:for-each select="//lbDMF/formularfields/formular[@formularid=$FormularID]">
 <xsl:variable name="FieldName" select="@name"/> 
-<xsl:variable name="TableName" select="@tablename"/>
 
 <xsl:if test="//lbDMF/formularparameter/parameter[@formularid=$FormularID][@name=$FieldName][@value='header_group']">
 			// 
@@ -150,7 +147,6 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 			this.txt<xsl:value-of select="$FormularName"/>ID.TabIndex = 0;
 		<xsl:for-each select="//lbDMF/formularfields/formular[@formularid=$FormularID]">
 <xsl:variable name="FieldName" select="@name"/> 
-<xsl:variable name="TableName" select="@tablename"/>
 
 <xsl:if test="//lbDMF/formularparameter/parameter[@formularid=$FormularID][@name=$FieldName][@value='header_group']">
 			// 
@@ -187,7 +183,6 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 			this.Controls.Add(this.lbl<xsl:value-of select="$FormularName"/>ID);
 		<xsl:for-each select="//lbDMF/formularfields/formular[@formularid=$FormularID]">
 <xsl:variable name="FieldName" select="@name"/> 
-<xsl:variable name="TableName" select="@tablename"/>
 
 <xsl:if test="//lbDMF/formularparameter/parameter[@formularid=$FormularID][@name=$FieldName][@value='header_group']">
 			this.Controls.Add(this.lbl<xsl:value-of select="@name"/>);
@@ -200,8 +195,6 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 <!-- Count the fields to calculate the height of the form 26 = field height, 6 = offset from 0 to first field, 1 = one pixel -->
 <xsl:variable name="fields">
 <xsl:for-each select="//lbDMF/formularfields/formular[@formularid=$FormularID]">
-<xsl:variable name="FieldName" select="@name"/> 
-<xsl:variable name="TableName" select="@tablename"/>
 <xsl:if test="position()=last()">
 <xsl:value-of select="last()*26+6+1"/>
 </xsl:if>
@@ -224,7 +217,7 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 
 		<xsl:for-each select="//lbDMF/formularfields/formular[@formularid=$FormularID]">
 <xsl:variable name="FieldName" select="@name"/> 
-<xsl:variable name="TableName" select="@tablename"/>
+<xsl:variable name="TableNameLabels" select="@tablename"/>
 
 <xsl:variable name="ViewIn" select="//lbDMF/formularparameter/parameter[@formularid=$FormularID][@name=$FieldName]/@value"/>
 
@@ -233,7 +226,7 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 	<xsl:when test="@isfk='1'">
             System.Windows.Forms.Label lbl<xsl:value-of select="@name"/> = new System.Windows.Forms.Label();
     </xsl:when>
-	<xsl:when test="//lbDMF/columntypes/columntype[@name=$FieldName][@tablename=$TableName][@specialcolumn='1']">
+	<xsl:when test="//lbDMF/columntypes/columntype[@name=$FieldName][@tablename=$TableNameLabels][@specialcolumn='1']">
 		// Special column <xsl:value-of select="@name"/>
 	</xsl:when>
 	<xsl:otherwise>
@@ -269,7 +262,7 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 
 		<xsl:for-each select="//lbDMF/formularfields/formular[@formularid=$FormularID]">
 <xsl:variable name="FieldName" select="@name"/> 
-<xsl:variable name="TableName" select="@tablename"/>
+<xsl:variable name="TableNameTexts" select="@tablename"/>
 
 <xsl:if test="//lbDMF/formularparameter/parameter[@formularid=$FormularID][@name=$FieldName][@value='header_group']">
 
@@ -277,7 +270,7 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 	<xsl:when test="@isfk='1'">
             System.Windows.Forms.Label <xsl:value-of select="@name"/>Label = new System.Windows.Forms.Label();
     </xsl:when>
-	<xsl:when test="//lbDMF/columntypes/columntype[@name=$FieldName][@tablename=$TableName][@specialcolumn='1']">
+	<xsl:when test="//lbDMF/columntypes/columntype[@name=$FieldName][@tablename=$TableNameTexts][@specialcolumn='1']">
 		// Special column <xsl:value-of select="@name"/>
 	</xsl:when>
 	<xsl:otherwise>

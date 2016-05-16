@@ -80,6 +80,8 @@ lbDMF - Distributed Multiplatform Framework
 <xsl:param name="OldToolsVersion"/>
 <xsl:param name="ToolsVersion"/>
 <xsl:param name="TargetFrameworkVersion"/>
+<xsl:param name="ServiceCertFingerPrint"/>
+<xsl:param name="STSCertFingerPrint"/>
 
 <!-- According to the structural nature, building the namespace may be automated -->
 <!-- Decide about how to structure the URI's (p.95)-->
@@ -166,6 +168,8 @@ lbDMF - Distributed Multiplatform Framework
 		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
 		<xsl:with-param name="StsBaseAddress" select="$StsBaseAddress"/>
 		<xsl:with-param name="LoggingBaseAddress" select="$LoggingBaseAddress"/>
+		<xsl:with-param name="ServiceCertFingerPrint" select="$ServiceCertFingerPrint"/>
+		<xsl:with-param name="STSCertFingerPrint" select="$STSCertFingerPrint"/>
 </xsl:call-template>
 </exsl:document>
 

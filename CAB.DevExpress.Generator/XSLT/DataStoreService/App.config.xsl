@@ -38,7 +38,8 @@ lbDMF - Distributed Multiplatform Framework
 <xsl:param name="DataStoreBaseAddress"/>
 <xsl:param name="StsBaseAddress"/>
 <xsl:param name="LoggingBaseAddress"/>
-<xsl:param name="ServiceCertFingerPrint"/>&lt;?xml version="1.0" encoding="utf-8" ?&gt;
+<xsl:param name="ServiceCertFingerPrint"/>
+<xsl:param name="STSCertFingerPrint"/>&lt;?xml version="1.0" encoding="utf-8" ?&gt;
 &lt;configuration&gt;
  
   &lt;configSections&gt;
@@ -54,10 +55,28 @@ lbDMF - Distributed Multiplatform Framework
       &lt;/audienceUris&gt;
       &lt;issuerNameRegistry type="Microsoft.IdentityModel.Tokens.ConfigurationBasedIssuerNameRegistry, Microsoft.IdentityModel, Version=3.5.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35"&gt;
         &lt;trustedIssuers&gt;
-          &lt;add thumbprint="<xsl:value-of select="$ServiceCertFingerPrint"/>" name="<xsl:value-of select="$StsBaseAddress"/>/sts/"/&gt;
+&lt;!-- 
+This is the STS service's own token that may be trusted to. The service
+implementation will trust to an STS. The trusted STS token must be exported
+from the hosting machine of the STS service - without the private key.
+
+Here you reference the token for the STS service you trust.
+--&gt;
+          &lt;add thumbprint="<xsl:value-of select="$STSCertFingerPrint"/>" name="<xsl:value-of select="$StsBaseAddress"/>/sts/"/&gt;
         &lt;/trustedIssuers&gt;
       &lt;/issuerNameRegistry&gt;
       &lt;serviceCertificate&gt;
+&lt;!--
+This token will be configured in the STS Management app per ApprovedAudience entry.
+It is used in the certificateReference element of the serviceCertificate node within
+the identityModel and is the sercice's own certificate.
+
+To make the STS service work with this certificate, you must also export the public
+part of that certificate from the service implementation machine. (At least from one).
+
+TODO: How to automate this installation step?
+
+--&gt;
         &lt;certificateReference
                     x509FindType="FindByThumbprint"
                     findValue="<xsl:value-of select="$ServiceCertFingerPrint"/>"
@@ -128,6 +147,7 @@ lbDMF - Distributed Multiplatform Framework
     &lt;add key="IncludeExceptionDetailInFaults" value="false"/&gt;
     &lt;add key="CertLoc" value="LocalComputer"/&gt;
     &lt;add key="CertGroup" value="My"/&gt;
+	&lt;!-- Not used in the Brokered_Auth setup --&gt;
     &lt;add key="Fingerprint" value="<xsl:value-of select="$ServiceCertFingerPrint"/>"/&gt;
     &lt;add key="LoggingServiceEndpoint" value="LoggingServiceEndpoint"/&gt;
 
@@ -145,8 +165,10 @@ lbDMF - Distributed Multiplatform Framework
 	
     &lt;!-- put your application id here --&gt;
     &lt;add key="LogApplicationId" value="0"/&gt;
-    &lt;add key="LogDeploymentEnvironmentId" value="1"/&gt;
-    &lt;add key="LogMachineId" value="1"/&gt;
+    &lt;!-- put your environment id here --&gt;
+    &lt;add key="LogDeploymentEnvironmentId" value="0"/&gt;
+    &lt;!-- put your machine id here --&gt;
+    &lt;add key="LogMachineId" value="0"/&gt;
   &lt;/appSettings&gt;
 
   &lt;startup useLegacyV2RuntimeActivationPolicy="true"&gt;
@@ -272,7 +294,18 @@ lbDMF - Distributed Multiplatform Framework
             --&gt;
             &lt;issuedTokenAuthentication allowUntrustedRsaIssuers="true" audienceUriMode="Always" revocationMode="NoCheck" certificateValidationMode="None"&gt;
               &lt;knownCertificates&gt;
-                &lt;add storeLocation="LocalMachine" storeName="My" findValue="<xsl:value-of select="$ServiceCertFingerPrint"/>" x509FindType="FindByThumbprint"/&gt;
+&lt;!-- 
+This is the STS service's own token that may be trusted to. The service
+implementation will trust to an STS. The trusted STS token must be exported
+from the hosting machine of the STS service - without the private key.
+The storeLocation, storeName must match the place you chose for the public
+certificate you import.
+
+TODO: How to automate this installation step?
+
+Here you define, where the certificate can be found.
+--&gt;
+                &lt;add storeLocation="LocalMachine" storeName="My" findValue="<xsl:value-of select="$STSCertFingerPrint"/>" x509FindType="FindByThumbprint"/&gt;
               &lt;/knownCertificates&gt;
 
               &lt;allowedAudienceUris&gt;
@@ -286,13 +319,6 @@ lbDMF - Distributed Multiplatform Framework
 	  
       &lt;endpointBehaviors&gt;
         &lt;behavior name="ServiceBehavior"&gt;
-          &lt;!--clientCredentials&gt;
-            &lt;clientCertificate findValue="8f b4 3c 14 75 e8 ca dd 1d 20 46 c4 46 2e 19 ee d3 91 b1 55" storeLocation="LocalMachine" storeName="My" x509FindType="FindByThumbprint"/&gt;
-            &lt;serviceCertificate&gt;
-              &lt;defaultCertificate findValue="8f b4 3c 14 75 e8 ca dd 1d 20 46 c4 46 2e 19 ee d3 91 b1 55" storeLocation="LocalMachine" storeName="My" x509FindType="FindByThumbprint"/&gt;
-              &lt;authentication revocationMode="NoCheck" certificateValidationMode="None"&gt;&lt;/authentication&gt;
-            &lt;/serviceCertificate&gt;
-          &lt;/clientCredentials--&gt;
         &lt;/behavior&gt;
       &lt;/endpointBehaviors&gt;
 	  

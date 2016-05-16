@@ -78,21 +78,21 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 		
 <xsl:for-each select="//lbDMF/formularfields/formular[@formularid=$FormularID]">
 <xsl:variable name="FieldName" select="@name"/> 
-<xsl:variable name="TableName" select="@tablename"/>
+<xsl:variable name="TableNameLayoutCRUDFormView" select="@tablename"/>
 <xsl:variable name="FKTableName" select="@fktable"/>
  
 <xsl:choose>
 	<xsl:when test="@isfk='1'">
-		private <xsl:value-of select="$FKTableName"/>Service _<xsl:value-of select="$FieldName"/><xsl:value-of select="$TableName"/>Service;
+		private <xsl:value-of select="$FKTableName"/>Service _<xsl:value-of select="$FieldName"/><xsl:value-of select="$TableNameLayoutCRUDFormView"/>Service;
 
 		// Make sure our required anwendungenService is available
 		[ServiceDependency]
-		public <xsl:value-of select="$FKTableName"/>Service <xsl:value-of select="$FieldName"/><xsl:value-of select="$TableName"/>Service
+		public <xsl:value-of select="$FKTableName"/>Service <xsl:value-of select="$FieldName"/><xsl:value-of select="$TableNameLayoutCRUDFormView"/>Service
 		{
 			set 
 			{ 
-				_<xsl:value-of select="$FieldName"/><xsl:value-of select="$TableName"/>Service = value;
-				<xsl:value-of select="$FieldName"/><xsl:value-of select="$TableName"/>BindingSource.DataSource = _<xsl:value-of select="$FieldName"/><xsl:value-of select="$TableName"/>Service.Load();
+				_<xsl:value-of select="$FieldName"/><xsl:value-of select="$TableNameLayoutCRUDFormView"/>Service = value;
+				<xsl:value-of select="$FieldName"/><xsl:value-of select="$TableNameLayoutCRUDFormView"/>BindingSource.DataSource = _<xsl:value-of select="$FieldName"/><xsl:value-of select="$TableNameLayoutCRUDFormView"/>Service.Load();
 			}
 		}
     </xsl:when>
@@ -127,12 +127,12 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 
 <xsl:for-each select="//lbDMF/formularfields/formular[@formularid=$FormularID]">
 <xsl:variable name="FieldName" select="@name"/> 
-<xsl:variable name="TableName" select="@tablename"/>
+<xsl:variable name="TableNameLayoutCRUDFormView" select="@tablename"/>
  
 <xsl:choose>
 	<xsl:when test="@isfk='1'">
         </xsl:when>
-	<xsl:when test="//lbDMF/columntypes/columntype[@name=$FieldName][@tablename=$TableName][@specialcolumn='1']">
+	<xsl:when test="//lbDMF/columntypes/columntype[@name=$FieldName][@tablename=$TableNameLayoutCRUDFormView][@specialcolumn='1']">
 	</xsl:when>
 	<xsl:otherwise>
 		<xsl:choose>
@@ -181,14 +181,14 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
 
 		public void Refresh()
 		{
-<xsl:variable name="TableName">
+<xsl:variable name="TableNameRefresh">
 <xsl:for-each select="//lbDMF/formularfields/formular[@formularid=$FormularID]">
 <xsl:if test="position()=1">
 <xsl:value-of select="@tablename"/>
 </xsl:if>
 </xsl:for-each>
 </xsl:variable>
-			DevExpress.Xpo.XPCollection&lt;<xsl:value-of select="$ApplicationName"/>Common<xsl:if test="$USE_XPO='yes'">.XPO</xsl:if>.<xsl:value-of select="$TableName"/>&gt; coll = new DevExpress.Xpo.XPCollection&lt;<xsl:value-of select="$ApplicationName"/>Common<xsl:if test="$USE_XPO='yes'">.XPO</xsl:if>.<xsl:value-of select="$TableName"/>&gt;();
+			DevExpress.Xpo.XPCollection&lt;<xsl:value-of select="$ApplicationName"/>Common<xsl:if test="$USE_XPO='yes'">.XPO</xsl:if>.<xsl:value-of select="$TableNameRefresh"/>&gt; coll = new DevExpress.Xpo.XPCollection&lt;<xsl:value-of select="$ApplicationName"/>Common<xsl:if test="$USE_XPO='yes'">.XPO</xsl:if>.<xsl:value-of select="$TableNameRefresh"/>&gt;();
 			<xsl:value-of select="$FormularName"/>BindingSource.DataSource = coll;
 			<xsl:value-of select="$FormularName"/>BindingSource.Position = position;
 		}

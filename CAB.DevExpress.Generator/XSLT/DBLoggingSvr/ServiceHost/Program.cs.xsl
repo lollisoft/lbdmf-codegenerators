@@ -37,8 +37,7 @@ lbDMF - Distributed Multiplatform Framework
 <xsl:param name="ApplicationName"/>
 <xsl:param name="SUPPORT_BROKERED_AUTH"/>
 <xsl:param name="StsBaseAddress"/>
-<xsl:param name="DataStoreBaseAddress"/>
-<xsl:param name="ServiceCertFingerPrint"/>using System;
+<xsl:param name="DataStoreBaseAddress"/>using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Linq;

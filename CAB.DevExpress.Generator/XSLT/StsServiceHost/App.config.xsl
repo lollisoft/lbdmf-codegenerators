@@ -37,11 +37,19 @@ lbDMF - Distributed Multiplatform Framework
 <xsl:param name="SUPPORT_BROKERED_AUTH"/>
 <xsl:param name="StsBaseAddress"/>
 <xsl:param name="DataStoreBaseAddress"/>
-<xsl:param name="ServiceCertFingerPrint"/>&lt;?xml version="1.0" encoding="utf-8" ?&gt;
+<xsl:param name="ServiceCertFingerPrint"/>
+<xsl:param name="STSCertFingerPrint"/>&lt;?xml version="1.0" encoding="utf-8" ?&gt;
 &lt;configuration&gt;
   &lt;configSections&gt;
     &lt;section name="StsService" type="StsService.STSConfiguration, StsService"/&gt;
   &lt;/configSections&gt;
+
+&lt;!-- 
+The STS service will use the STSCertFingerPrint variable at all places.
+No service, other than STS servive and STS management service is configured.
+And the STS management service is located near the STS service and thus uses
+the same certificate. (At least with my understanding)
+--&gt;
   
   &lt;system.diagnostics&gt;
     &lt;sources&gt;
@@ -238,14 +246,14 @@ http://stackoverflow.com/questions/10144348/configuring-wcf-client-gives-the-err
       &lt;serviceBehaviors&gt;
         &lt;behavior name="PublicSampleService" returnUnknownExceptionsAsFaults="false"&gt;
           &lt;serviceCredentials&gt;
-            &lt;serviceCertificate findValue="<xsl:value-of select="$ServiceCertFingerPrint"/>" storeLocation="LocalMachine" storeName="My" x509FindType="FindByThumbprint"/&gt;
+            &lt;serviceCertificate findValue="<xsl:value-of select="$STSCertFingerPrint"/>" storeLocation="LocalMachine" storeName="My" x509FindType="FindByThumbprint"/&gt;
             &lt;!--
             http://social.msdn.microsoft.com/Forums/en-US/d5d0f452-f413-46fb-8308-a79a1ef68414/multiple-values-for-audience-uris
             http://msdn.microsoft.com/en-us/library/hh568638%28v=vs.110%29.aspx
             --&gt;
             &lt;issuedTokenAuthentication allowUntrustedRsaIssuers="true" audienceUriMode="Always" revocationMode="NoCheck" certificateValidationMode="None"&gt;
               &lt;knownCertificates&gt;
-                &lt;add storeLocation="LocalMachine" storeName="My" findValue="<xsl:value-of select="$ServiceCertFingerPrint"/>" x509FindType="FindByThumbprint"/&gt;
+                &lt;add storeLocation="LocalMachine" storeName="My" findValue="<xsl:value-of select="$STSCertFingerPrint"/>" x509FindType="FindByThumbprint"/&gt;
               &lt;/knownCertificates&gt;
 
               &lt;allowedAudienceUris&gt;
@@ -266,7 +274,7 @@ http://stackoverflow.com/questions/10144348/configuring-wcf-client-gives-the-err
             --&gt;
             &lt;issuedTokenAuthentication allowUntrustedRsaIssuers="true" audienceUriMode="Always" revocationMode="NoCheck" certificateValidationMode="None"&gt;
               &lt;knownCertificates&gt;
-                &lt;add storeLocation="LocalMachine" storeName="My" findValue="<xsl:value-of select="$ServiceCertFingerPrint"/>" x509FindType="FindByThumbprint"/&gt;
+                &lt;add storeLocation="LocalMachine" storeName="My" findValue="<xsl:value-of select="$STSCertFingerPrint"/>" x509FindType="FindByThumbprint"/&gt;
               &lt;/knownCertificates&gt;
 
               &lt;allowedAudienceUris&gt;
@@ -278,7 +286,7 @@ http://stackoverflow.com/questions/10144348/configuring-wcf-client-gives-the-err
         &lt;/behavior&gt;
         &lt;behavior name="ServiceBehaviorWithUserName"&gt;
           &lt;serviceCredentials&gt;
-            &lt;serviceCertificate findValue="<xsl:value-of select="$ServiceCertFingerPrint"/>" storeLocation="LocalMachine" storeName="My" x509FindType="FindByThumbprint"/&gt;
+            &lt;serviceCertificate findValue="<xsl:value-of select="$STSCertFingerPrint"/>" storeLocation="LocalMachine" storeName="My" x509FindType="FindByThumbprint"/&gt;
 
             &lt;userNameAuthentication userNamePasswordValidationMode="Custom" customUserNamePasswordValidatorType="StsService.STSUserNameValidator, StsService"/&gt;
 
@@ -300,7 +308,7 @@ http://stackoverflow.com/questions/10144348/configuring-wcf-client-gives-the-err
 
         &lt;behavior name="ServiceBehavior"&gt;
           &lt;serviceCredentials&gt;
-            &lt;serviceCertificate findValue="<xsl:value-of select="$ServiceCertFingerPrint"/>" storeLocation="LocalMachine" storeName="My" x509FindType="FindByThumbprint"/&gt;
+            &lt;serviceCertificate findValue="<xsl:value-of select="$STSCertFingerPrint"/>" storeLocation="LocalMachine" storeName="My" x509FindType="FindByThumbprint"/&gt;
 
             &lt;!-- Only for Mutual Certificate --&gt;
             &lt;clientCertificate&gt;
@@ -322,9 +330,9 @@ http://stackoverflow.com/questions/10144348/configuring-wcf-client-gives-the-err
       &lt;!-- the config for the saml token issuer, this is the only config we use. This token is used to sign the SAML token --&gt;
       &lt;serviceTokens&gt;
         &lt;!-- SAML Authority certificate --&gt;
-        &lt;add uri="http://schemas.xmlsoap.org/ws/2005/02/trust/RST/Issue" storeLocation="LocalMachine" storeName="My" findValue="<xsl:value-of select="$ServiceCertFingerPrint"/>" findType="FindByThumbprint"/&gt;
+        &lt;add uri="http://schemas.xmlsoap.org/ws/2005/02/trust/RST/Issue" storeLocation="LocalMachine" storeName="My" findValue="<xsl:value-of select="$STSCertFingerPrint"/>" findType="FindByThumbprint"/&gt;
         &lt;!-- StsManagement service --&gt;
-        &lt;add uri="<xsl:value-of select="$DataStoreBaseAddress"/>/StsManagementService" storeLocation="LocalMachine" storeName="My" findValue="<xsl:value-of select="$ServiceCertFingerPrint"/>" findType="FindByThumbprint"/&gt;	
+        &lt;add uri="<xsl:value-of select="$DataStoreBaseAddress"/>/StsManagementService" storeLocation="LocalMachine" storeName="My" findValue="<xsl:value-of select="$STSCertFingerPrint"/>" findType="FindByThumbprint"/&gt;	
       &lt;/serviceTokens&gt;
     &lt;/samlTokenIssuer&gt;
   &lt;/StsService&gt;
