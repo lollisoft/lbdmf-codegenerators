@@ -441,7 +441,7 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
             this.gridColumnLookup<xsl:value-of select="$FKColumn"/><xsl:value-of select="$FKTable"/><xsl:value-of select="@name"/>.Name = "gridColumnLookup<xsl:value-of select="$FKColumn"/><xsl:value-of select="$FKTable"/><xsl:value-of select="@name"/>";
             this.gridColumnLookup<xsl:value-of select="$FKColumn"/><xsl:value-of select="$FKTable"/><xsl:value-of select="@name"/>.Visible = true;
             this.gridColumnLookup<xsl:value-of select="$FKColumn"/><xsl:value-of select="$FKTable"/><xsl:value-of select="@name"/>.FieldName = "<xsl:value-of select="@name"/>!";
-            this.gridColumnLookup<xsl:value-of select="$FKColumn"/><xsl:value-of select="$FKTable"/><xsl:value-of select="@name"/>.VisibleIndex = <xsl:value-of select="position()-1"/>;
+            //this.gridColumnLookup<xsl:value-of select="$FKColumn"/><xsl:value-of select="$FKTable"/><xsl:value-of select="@name"/>.VisibleIndex = <xsl:value-of select="position()-1"/>;
 			this.repositoryItemSearchLookUpEdit<xsl:value-of select="$FKColumn"/><xsl:value-of select="$FKTable"/><xsl:value-of select="@name"/>.DisplayMember = "_<xsl:value-of select="$DisplayField1"/>";
 			this.repositoryItemSearchLookUpEdit<xsl:value-of select="$FKColumn"/><xsl:value-of select="$FKTable"/><xsl:value-of select="@name"/>.ValueMember = "This";
 			this.gridColumnLookup<xsl:value-of select="$FKColumn"/><xsl:value-of select="$FKTable"/><xsl:value-of select="@name"/>.ColumnEdit = repositoryItemSearchLookUpEdit<xsl:value-of select="$FKColumn"/><xsl:value-of select="$FKTable"/><xsl:value-of select="@name"/>;
@@ -458,7 +458,7 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
             this.gridColumnLookup<xsl:value-of select="$FKColumn"/><xsl:value-of select="$FKTable"/><xsl:value-of select="@name"/>.Name = "gridColumnLookup<xsl:value-of select="$FKColumn"/><xsl:value-of select="$FKTable"/><xsl:value-of select="@name"/>";
             this.gridColumnLookup<xsl:value-of select="$FKColumn"/><xsl:value-of select="$FKTable"/><xsl:value-of select="@name"/>.FieldName = "_<xsl:value-of select="@name"/>";
             this.gridColumnLookup<xsl:value-of select="$FKColumn"/><xsl:value-of select="$FKTable"/><xsl:value-of select="@name"/>.Visible = true;
-            this.gridColumnLookup<xsl:value-of select="$FKColumn"/><xsl:value-of select="$FKTable"/><xsl:value-of select="@name"/>.VisibleIndex = <xsl:value-of select="position()-1"/>;
+            //this.gridColumnLookup<xsl:value-of select="$FKColumn"/><xsl:value-of select="$FKTable"/><xsl:value-of select="@name"/>.VisibleIndex = <xsl:value-of select="position()-1"/>;
 			</xsl:when>
 			<xsl:when test="@dbtype='Float'">
             this.gridLookUpEditView<xsl:value-of select="$FKColumn"/>.Columns.Add(gridColumnLookup<xsl:value-of select="$FKColumn"/><xsl:value-of select="$FKTable"/><xsl:value-of select="@name"/>);
@@ -470,7 +470,7 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
             this.gridColumnLookup<xsl:value-of select="$FKColumn"/><xsl:value-of select="$FKTable"/><xsl:value-of select="@name"/>.Name = "gridColumnLookup<xsl:value-of select="$FKColumn"/><xsl:value-of select="$FKTable"/><xsl:value-of select="@name"/>";
             this.gridColumnLookup<xsl:value-of select="$FKColumn"/><xsl:value-of select="$FKTable"/><xsl:value-of select="@name"/>.FieldName = "_<xsl:value-of select="@name"/>";
             this.gridColumnLookup<xsl:value-of select="$FKColumn"/><xsl:value-of select="$FKTable"/><xsl:value-of select="@name"/>.Visible = true;
-            this.gridColumnLookup<xsl:value-of select="$FKColumn"/><xsl:value-of select="$FKTable"/><xsl:value-of select="@name"/>.VisibleIndex = <xsl:value-of select="position()-1"/>;
+            //this.gridColumnLookup<xsl:value-of select="$FKColumn"/><xsl:value-of select="$FKTable"/><xsl:value-of select="@name"/>.VisibleIndex = <xsl:value-of select="position()-1"/>;
 			</xsl:when>
 			<xsl:when test="@dbtype='Integer'">
             this.gridLookUpEditView<xsl:value-of select="$FKColumn"/>.Columns.Add(gridColumnLookup<xsl:value-of select="$FKColumn"/><xsl:value-of select="$FKTable"/><xsl:value-of select="@name"/>);
@@ -482,7 +482,7 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
             this.gridColumnLookup<xsl:value-of select="$FKColumn"/><xsl:value-of select="$FKTable"/><xsl:value-of select="@name"/>.Name = "gridColumnLookup<xsl:value-of select="$FKColumn"/><xsl:value-of select="$FKTable"/><xsl:value-of select="@name"/>";
             this.gridColumnLookup<xsl:value-of select="$FKColumn"/><xsl:value-of select="$FKTable"/><xsl:value-of select="@name"/>.FieldName = "_<xsl:value-of select="@name"/>";
             this.gridColumnLookup<xsl:value-of select="$FKColumn"/><xsl:value-of select="$FKTable"/><xsl:value-of select="@name"/>.Visible = true;
-            this.gridColumnLookup<xsl:value-of select="$FKColumn"/><xsl:value-of select="$FKTable"/><xsl:value-of select="@name"/>.VisibleIndex = <xsl:value-of select="position()-1"/>;
+            //this.gridColumnLookup<xsl:value-of select="$FKColumn"/><xsl:value-of select="$FKTable"/><xsl:value-of select="@name"/>.VisibleIndex = <xsl:value-of select="position()-1"/>;
 			</xsl:when>
 			<xsl:when test="@dbtype='String'">
             this.gridLookUpEditView<xsl:value-of select="$FKColumn"/>.Columns.Add(gridColumnLookup<xsl:value-of select="$FKColumn"/><xsl:value-of select="$FKTable"/><xsl:value-of select="@name"/>);
@@ -494,7 +494,7 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
             this.gridColumnLookup<xsl:value-of select="$FKColumn"/><xsl:value-of select="$FKTable"/><xsl:value-of select="@name"/>.Name = "gridColumnLookup<xsl:value-of select="$FKColumn"/><xsl:value-of select="$FKTable"/><xsl:value-of select="@name"/>";
             this.gridColumnLookup<xsl:value-of select="$FKColumn"/><xsl:value-of select="$FKTable"/><xsl:value-of select="@name"/>.FieldName = "_<xsl:value-of select="@name"/>";
             this.gridColumnLookup<xsl:value-of select="$FKColumn"/><xsl:value-of select="$FKTable"/><xsl:value-of select="@name"/>.Visible = true;
-            this.gridColumnLookup<xsl:value-of select="$FKColumn"/><xsl:value-of select="$FKTable"/><xsl:value-of select="@name"/>.VisibleIndex = <xsl:value-of select="position()-1"/>;
+            //this.gridColumnLookup<xsl:value-of select="$FKColumn"/><xsl:value-of select="$FKTable"/><xsl:value-of select="@name"/>.VisibleIndex = <xsl:value-of select="position()-1"/>;
 			</xsl:when>
 			<xsl:when test="@dbtype='Date'">
             this.gridLookUpEditView<xsl:value-of select="$FKColumn"/>.Columns.Add(gridColumnLookup<xsl:value-of select="$FKColumn"/><xsl:value-of select="$FKTable"/><xsl:value-of select="@name"/>);
@@ -506,7 +506,7 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
             this.gridColumnLookup<xsl:value-of select="$FKColumn"/><xsl:value-of select="$FKTable"/><xsl:value-of select="@name"/>.Name = "gridColumnLookup<xsl:value-of select="$FKColumn"/><xsl:value-of select="$FKTable"/><xsl:value-of select="@name"/>";
             this.gridColumnLookup<xsl:value-of select="$FKColumn"/><xsl:value-of select="$FKTable"/><xsl:value-of select="@name"/>.FieldName = "_<xsl:value-of select="@name"/>";
             this.gridColumnLookup<xsl:value-of select="$FKColumn"/><xsl:value-of select="$FKTable"/><xsl:value-of select="@name"/>.Visible = true;
-            this.gridColumnLookup<xsl:value-of select="$FKColumn"/><xsl:value-of select="$FKTable"/><xsl:value-of select="@name"/>.VisibleIndex = <xsl:value-of select="position()-1"/>;
+            //this.gridColumnLookup<xsl:value-of select="$FKColumn"/><xsl:value-of select="$FKTable"/><xsl:value-of select="@name"/>.VisibleIndex = <xsl:value-of select="position()-1"/>;
 			</xsl:when>
 			<xsl:when test="@dbtype='DateTime'">
             this.gridLookUpEditView<xsl:value-of select="$FKColumn"/>.Columns.Add(gridColumnLookup<xsl:value-of select="$FKColumn"/><xsl:value-of select="$FKTable"/><xsl:value-of select="@name"/>);
@@ -518,7 +518,7 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
             this.gridColumnLookup<xsl:value-of select="$FKColumn"/><xsl:value-of select="$FKTable"/><xsl:value-of select="@name"/>.Name = "gridColumnLookup<xsl:value-of select="$FKColumn"/><xsl:value-of select="$FKTable"/><xsl:value-of select="@name"/>";
             this.gridColumnLookup<xsl:value-of select="$FKColumn"/><xsl:value-of select="$FKTable"/><xsl:value-of select="@name"/>.FieldName = "_<xsl:value-of select="@name"/>";
             this.gridColumnLookup<xsl:value-of select="$FKColumn"/><xsl:value-of select="$FKTable"/><xsl:value-of select="@name"/>.Visible = true;
-            this.gridColumnLookup<xsl:value-of select="$FKColumn"/><xsl:value-of select="$FKTable"/><xsl:value-of select="@name"/>.VisibleIndex = <xsl:value-of select="position()-1"/>;
+            //this.gridColumnLookup<xsl:value-of select="$FKColumn"/><xsl:value-of select="$FKTable"/><xsl:value-of select="@name"/>.VisibleIndex = <xsl:value-of select="position()-1"/>;
 			</xsl:when>
 			<xsl:when test="@dbtype='PhoneNumber'">
             this.gridLookUpEditView<xsl:value-of select="$FKColumn"/>.Columns.Add(gridColumnLookup<xsl:value-of select="$FKColumn"/><xsl:value-of select="$FKTable"/><xsl:value-of select="@name"/>);
@@ -530,7 +530,7 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
             this.gridColumnLookup<xsl:value-of select="$FKColumn"/><xsl:value-of select="$FKTable"/><xsl:value-of select="@name"/>.Name = "gridColumnLookup<xsl:value-of select="$FKColumn"/><xsl:value-of select="$FKTable"/><xsl:value-of select="@name"/>";
             this.gridColumnLookup<xsl:value-of select="$FKColumn"/><xsl:value-of select="$FKTable"/><xsl:value-of select="@name"/>.FieldName = "_<xsl:value-of select="@name"/>";
             this.gridColumnLookup<xsl:value-of select="$FKColumn"/><xsl:value-of select="$FKTable"/><xsl:value-of select="@name"/>.Visible = true;
-            this.gridColumnLookup<xsl:value-of select="$FKColumn"/><xsl:value-of select="$FKTable"/><xsl:value-of select="@name"/>.VisibleIndex = <xsl:value-of select="position()-1"/>;
+            //this.gridColumnLookup<xsl:value-of select="$FKColumn"/><xsl:value-of select="$FKTable"/><xsl:value-of select="@name"/>.VisibleIndex = <xsl:value-of select="position()-1"/>;
             // Phonenumber format
             //this.gridColumnLookup<xsl:value-of select="$FKColumn"/><xsl:value-of select="$FKTable"/><xsl:value-of select="@name"/>.ColumnEdit = this.repositoryItemTextEdit<xsl:value-of select="$FieldName"/>;
 			</xsl:when>
@@ -552,7 +552,7 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
             this.gridColumnLookup<xsl:value-of select="$FKColumn"/><xsl:value-of select="$FKTable"/><xsl:value-of select="@name"/>.Name = "gridColumnLookup<xsl:value-of select="$FKColumn"/><xsl:value-of select="$FKTable"/><xsl:value-of select="@name"/>";
             this.gridColumnLookup<xsl:value-of select="$FKColumn"/><xsl:value-of select="$FKTable"/><xsl:value-of select="@name"/>.FieldName = "_<xsl:value-of select="@name"/>";
             this.gridColumnLookup<xsl:value-of select="$FKColumn"/><xsl:value-of select="$FKTable"/><xsl:value-of select="@name"/>.Visible = true;
-            this.gridColumnLookup<xsl:value-of select="$FKColumn"/><xsl:value-of select="$FKTable"/><xsl:value-of select="@name"/>.VisibleIndex = <xsl:value-of select="position()-1"/>;
+            //this.gridColumnLookup<xsl:value-of select="$FKColumn"/><xsl:value-of select="$FKTable"/><xsl:value-of select="@name"/>.VisibleIndex = <xsl:value-of select="position()-1"/>;
 			</xsl:when>
 			<xsl:when test="@dbtype='ApprovedClaimField'">
             this.gridLookUpEditView<xsl:value-of select="$FKColumn"/>.Columns.Add(gridColumnLookup<xsl:value-of select="$FKColumn"/><xsl:value-of select="$FKTable"/><xsl:value-of select="@name"/>);
@@ -564,7 +564,7 @@ namespace <xsl:value-of select="$ApplicationName"/>Module.WorkItems.<xsl:value-o
             this.gridColumnLookup<xsl:value-of select="$FKColumn"/><xsl:value-of select="$FKTable"/><xsl:value-of select="@name"/>.Name = "gridColumnLookup<xsl:value-of select="$FKColumn"/><xsl:value-of select="$FKTable"/><xsl:value-of select="@name"/>";
             this.gridColumnLookup<xsl:value-of select="$FKColumn"/><xsl:value-of select="$FKTable"/><xsl:value-of select="@name"/>.FieldName = "_<xsl:value-of select="@name"/>";
             this.gridColumnLookup<xsl:value-of select="$FKColumn"/><xsl:value-of select="$FKTable"/><xsl:value-of select="@name"/>.Visible = true;
-            this.gridColumnLookup<xsl:value-of select="$FKColumn"/><xsl:value-of select="$FKTable"/><xsl:value-of select="@name"/>.VisibleIndex = <xsl:value-of select="position()-1"/>;
+            //this.gridColumnLookup<xsl:value-of select="$FKColumn"/><xsl:value-of select="$FKTable"/><xsl:value-of select="@name"/>.VisibleIndex = <xsl:value-of select="position()-1"/>;
 			</xsl:when>
 		<xsl:otherwise>
 			// Unknown data type: <xsl:value-of select="@dbtype"/>
