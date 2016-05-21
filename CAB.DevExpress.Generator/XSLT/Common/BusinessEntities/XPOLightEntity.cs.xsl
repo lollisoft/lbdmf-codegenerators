@@ -44,6 +44,7 @@ lbDMF - Distributed Multiplatform Framework
 // FITNESS FOR A PARTICULAR PURPOSE.
 //===============================================================================
 
+// Template: XPOLightEntity.cs
 using System;
 using DevExpress.Xpo;
 
@@ -181,10 +182,10 @@ namespace <xsl:value-of select="$ApplicationName"/>Common.XPO
 </xsl:for-each>
 
 		// Relation definitions
-
 	<xsl:for-each select="//lbDMF/formularactions/action[@formularid=$FormularID]">
 		<xsl:variable name="actionid" select="@actionid"/>
 		<xsl:variable name="event" select="@event"/>
+
 		<xsl:for-each select="//lbDMF/actionsteps/action[@actionid=$actionid]">
 
 		<xsl:variable name="tempDetailFormularName" select="@what"/>
@@ -212,6 +213,7 @@ namespace <xsl:value-of select="$ApplicationName"/>Common.XPO
 	
 	<xsl:choose>
 		<xsl:when test="@steptyp='4'">
+	// actionid = <xsl:value-of select="$actionid"/>	
 	//<xsl:value-of select="$DetailFormularName"/>* detailForm_<xsl:value-of select="$DetailFormularName"/>;
 	[Association("<xsl:value-of select="$FormularName"/>-<xsl:value-of select="$DetailFormularName"/>")]
 	public XPCollection&lt;<xsl:value-of select="$DetailFormularName"/>&gt; <xsl:value-of select="$DetailFormularName"/> { get { return GetCollection&lt;<xsl:value-of select="$DetailFormularName"/>&gt;("<xsl:value-of select="$DetailFormularName"/>"); } }
