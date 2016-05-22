@@ -96,6 +96,10 @@ lbDMF - Distributed Multiplatform Framework
       &lt;HintPath&gt;..\..\..\Lib\Microsoft.Practices.EnterpriseLibrary.Security.dll&lt;/HintPath&gt;
     &lt;/Reference&gt;
 </xsl:if>
+    &lt;Reference Include="<xsl:value-of select="$ApplicationName"/>Common, Version=0.0.0.0, Culture=neutral, processorArchitecture=MSIL"&gt;
+      &lt;SpecificVersion&gt;False&lt;/SpecificVersion&gt;
+      &lt;HintPath&gt;..\bin\<xsl:value-of select="$ApplicationName"/>Common.dll&lt;/HintPath&gt;
+    &lt;/Reference&gt;
     &lt;Reference Include="DevExpress.Data.<xsl:value-of select="$DevExpressFileVersion"/>, Version=<xsl:value-of select="$DevExpressVersion"/>, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" /&gt;
 <xsl:if test="$USE_XPO='yes'">
     &lt;Reference Include="DevExpress.Xpo.<xsl:value-of select="$DevExpressFileVersion"/>, Version=<xsl:value-of select="$DevExpressVersion"/>, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" /&gt;
@@ -123,12 +127,6 @@ lbDMF - Distributed Multiplatform Framework
     &lt;Compile Include="IssuedTokenCache.cs" /&gt;
     &lt;Compile Include="IssuedTokenCacheBase.cs" /&gt;
     &lt;Compile Include="SecureCredentials.cs" /&gt;
-  &lt;/ItemGroup&gt;
-  &lt;ItemGroup&gt;
-    &lt;ProjectReference Include="..\Common\lbDMFManagerCommon.csproj"&gt;
-      &lt;Project&gt;{5461523C-4DCE-4672-BC72-7F0C99501F43}&lt;/Project&gt;
-      &lt;Name&gt;lbDMFManagerCommon&lt;/Name&gt;
-    &lt;/ProjectReference&gt;
   &lt;/ItemGroup&gt;
   &lt;Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" /&gt;
 &lt;/Project&gt;

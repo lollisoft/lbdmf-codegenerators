@@ -89,6 +89,10 @@ lbDMF - Distributed Multiplatform Framework
 <xsl:if test="$USE_XPO='yes'">
     &lt;Reference Include="DevExpress.Xpo.<xsl:value-of select="$DevExpressFileVersion"/>, Version=<xsl:value-of select="$DevExpressVersion"/>, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" /&gt;
 </xsl:if>
+    &lt;Reference Include="Microsoft.Practices.CompositeUI, Version=1.0.51205.0, Culture=neutral, processorArchitecture=MSIL"&gt;
+      &lt;SpecificVersion&gt;False&lt;/SpecificVersion&gt;
+      &lt;HintPath&gt;..\..\..\Blocks\bin\Microsoft.Practices.CompositeUI.dll&lt;/HintPath&gt;
+    &lt;/Reference&gt;
     &lt;Reference Include="System" /&gt;
     &lt;Reference Include="System.Data" /&gt;
     &lt;Reference Include="System.Xml" /&gt;
@@ -165,12 +169,6 @@ lbDMF - Distributed Multiplatform Framework
     &lt;Compile Include="DataStoreFactory.cs" /&gt;
 </xsl:if>
     &lt;Compile Include="Properties\AssemblyInfo.cs" /&gt;
-  &lt;/ItemGroup&gt;
-  &lt;ItemGroup&gt;
-    &lt;ProjectReference Include="..\..\..\Blocks\CAB\CS\Source\CompositeUI\CompositeUI.csproj"&gt;
-      &lt;Project&gt;{C478E40B-A05E-4C69-9AB3-7A3BB374243F}&lt;/Project&gt;
-      &lt;Name&gt;CompositeUI&lt;/Name&gt;
-    &lt;/ProjectReference&gt;
   &lt;/ItemGroup&gt;
   &lt;Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" /&gt;
 &lt;/Project&gt;

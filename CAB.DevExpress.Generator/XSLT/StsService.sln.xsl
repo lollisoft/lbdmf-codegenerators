@@ -44,6 +44,10 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "StsServiceHost", "StsServic
 	EndProjectSection
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "StsService", "StsService\StsService.csproj", "{08B88B05-85CF-407E-9C70-DE8BDDFDF4E8}"
+	ProjectSection(ProjectDependencies) = postProject
+		{922A3F5D-253A-4944-83CD-AF72AA943FE9} = {922A3F5D-253A-4944-83CD-AF72AA943FE9}
+		{FF1A3B50-3BA1-4A71-8F6B-5012B3E91F85} = {FF1A3B50-3BA1-4A71-8F6B-5012B3E91F85}
+	EndProjectSection
 EndProject
 Project("{930C7802-8A8C-48F9-8165-68863BCCD9DD}") = "StsServiceSetup", "StsServiceSetup\StsServiceSetup.wixproj", "{39F23985-023C-472E-A1D1-9D5908C14358}"
 	ProjectSection(ProjectDependencies) = postProject

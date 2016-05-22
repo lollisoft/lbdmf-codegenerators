@@ -57,7 +57,7 @@ lbDMF - Distributed Multiplatform Framework
     &lt;DefineConstants&gt;Debug&lt;/DefineConstants&gt;
   &lt;/PropertyGroup&gt;
   &lt;PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|x86' "&gt;
-    &lt;OutputPath&gt;bin\$(Configuration)\&lt;/OutputPath&gt;
+    &lt;OutputPath&gt;..\bin\&lt;/OutputPath&gt;
     &lt;IntermediateOutputPath&gt;obj\$(Configuration)\&lt;/IntermediateOutputPath&gt;
   &lt;/PropertyGroup&gt;
   &lt;ItemGroup&gt;
