@@ -713,6 +713,8 @@ LoggingService '<xsl:value-of select="$LoggingServiceModel"/>'.
 <xsl:call-template name="Build.bat">
 		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
 		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
+		<xsl:with-param name="LoggingServiceModel" select="$LoggingServiceModel"/>
+		<xsl:with-param name="LoggingVendorName" select="$LoggingVendorName"/>
 </xsl:call-template>
 </exsl:document>
 
