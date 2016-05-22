@@ -65,7 +65,7 @@ lbDMF - Distributed Multiplatform Framework
   &lt;PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' "&gt;
     &lt;DebugType&gt;pdbonly&lt;/DebugType&gt;
     &lt;Optimize&gt;true&lt;/Optimize&gt;
-    &lt;OutputPath&gt;bin\Release\&lt;/OutputPath&gt;
+    &lt;OutputPath&gt;..\bin\&lt;/OutputPath&gt;
     &lt;DefineConstants&gt;TRACE&lt;/DefineConstants&gt;
     &lt;ErrorReport&gt;prompt&lt;/ErrorReport&gt;
     &lt;WarningLevel&gt;4&lt;/WarningLevel&gt;
@@ -84,6 +84,14 @@ lbDMF - Distributed Multiplatform Framework
     &lt;Reference Include="<xsl:value-of select="$LoggingVendorName"/>.DatabaseLogging.ServiceInterfaces, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL"&gt;
       &lt;SpecificVersion&gt;False&lt;/SpecificVersion&gt;
       &lt;HintPath&gt;..\bin\<xsl:value-of select="$LoggingVendorName"/>.DatabaseLogging.ServiceInterfaces.dll&lt;/HintPath&gt;
+    &lt;/Reference&gt;
+    &lt;Reference Include="StsSecurity, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL"&gt;
+      &lt;SpecificVersion&gt;False&lt;/SpecificVersion&gt;
+      &lt;HintPath&gt;..\bin\StsSecurity.dll&lt;/HintPath&gt;
+    &lt;/Reference&gt;
+    &lt;Reference Include="StsServiceInterfaces, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL"&gt;
+      &lt;SpecificVersion&gt;False&lt;/SpecificVersion&gt;
+      &lt;HintPath&gt;..\bin\StsServiceInterfaces.dll&lt;/HintPath&gt;
     &lt;/Reference&gt;
     &lt;Reference Include="System" /&gt;
     &lt;Reference Include="System.configuration" /&gt;
@@ -127,16 +135,6 @@ lbDMF - Distributed Multiplatform Framework
       &lt;LastGenOutput&gt;Resources.Designer.cs&lt;/LastGenOutput&gt;
       &lt;SubType&gt;Designer&lt;/SubType&gt;
     &lt;/EmbeddedResource&gt;
-  &lt;/ItemGroup&gt;
-  &lt;ItemGroup&gt;
-    &lt;ProjectReference Include="..\StsSecurity\StsSecurity.csproj"&gt;
-      &lt;Project&gt;{922a3f5d-253a-4944-83cd-af72aa943fe9}&lt;/Project&gt;
-      &lt;Name&gt;StsSecurity&lt;/Name&gt;
-    &lt;/ProjectReference&gt;
-    &lt;ProjectReference Include="..\StsServiceInterfaces\StsServiceInterfaces.csproj"&gt;
-      &lt;Project&gt;{ff1a3b50-3ba1-4a71-8f6b-5012b3e91f85}&lt;/Project&gt;
-      &lt;Name&gt;StsServiceInterfaces&lt;/Name&gt;
-    &lt;/ProjectReference&gt;
   &lt;/ItemGroup&gt;
   &lt;Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" /&gt;
   &lt;!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
