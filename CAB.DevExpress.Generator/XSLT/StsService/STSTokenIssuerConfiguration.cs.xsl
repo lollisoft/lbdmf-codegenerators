@@ -52,6 +52,7 @@ using System.ServiceModel.Security.Tokens;
 using System.Text;
 using System.Xml;
 using lbDMFManagerSecurity.Authentication;
+using System.Diagnostics;
 
 namespace StsService
 {
@@ -62,11 +63,15 @@ namespace StsService
         private ConfigurationProperty _ttlInSeconds = new ConfigurationProperty("ttlInSeconds", typeof(int), 300, ConfigurationPropertyOptions.None);
         private ConfigurationPropertyCollection _properties = new ConfigurationPropertyCollection();
 
+        TraceSource trace;
+
         private static object _lock = new object();
 
         public STSTokenIssuerConfiguration()
             : base()
         {
+            trace = new TraceSource("StsService");
+
             _properties.Add(_serviceTokens);
             _properties.Add(_ttlInSeconds);
         }
@@ -82,6 +87,7 @@ namespace StsService
         public SecurityToken GetAuthorityToken()
         {
             EndpointAddress endpoint = new EndpointAddress(Constants.Trust.Actions.Issue);
+            trace.TraceInformation(string.Format("SecurityTokenService.GetAuthorityToken() Endpoint {0}", endpoint.Uri));
             return GetServiceToken(endpoint);
         }
 
@@ -120,6 +126,9 @@ namespace StsService
             X509SecurityToken token = null;
             try
             {
+                trace.TraceInformation(string.Format("STSTokenIssuerConfiguration.GetXPOSecurityTokenFromDefinition() Token search value for {0} from database is {1}", serviceToken._uri, serviceToken._certificate_find_value));
+
+
                 store.Open(OpenFlags.OpenExistingOnly);
                 X509Certificate2Collection collection = store.Certificates.Find(fType, serviceToken._certificate_find_value, true);
 
@@ -134,6 +143,10 @@ namespace StsService
                 token = new X509SecurityToken(certificate);
 
             }
+            catch (Exception e)
+            {
+                trace.TraceEvent(TraceEventType.Error, 1, string.Format("STSTokenIssuerConfiguration.GetXPOSecurityTokenFromDefinition() Token for {0} from database not found ({1}).", serviceToken._uri, serviceToken._certificate_find_value));
+            }
             finally
             {
                 store.Close();
@@ -144,8 +157,13 @@ namespace StsService
 		
         protected SecurityToken GetXPOServiceToken(EndpointAddress appliesTo)
         {
+            if (appliesTo == null)
+                throw new ArgumentNullException("appliesTo");
+
             //TODO: Add all roles for the current ligged in user
             IIdentity p1 = ServiceSecurityContext.Current.PrimaryIdentity;
+
+            trace.TraceInformation(string.Format("STSTokenIssuerConfiguration.GetXPOServiceToken() Get mapped token to user {0} for {1}", p1.Name, appliesTo.Uri.AbsoluteUri));
 
             usersService usersService = new usersService();
 
@@ -157,7 +175,10 @@ namespace StsService
 
 
             if (token_config == null)
-                return null;
+            {
+				trace.TraceInformation(string.Format("STSTokenIssuerConfiguration.GetXPOServiceToken() No mapped token to user found."));
+				return null;
+			}
 
             //ServiceTokenConfiguration serviceToken = ((ServiceTokenCollection)base[_serviceTokens]).Item(appliesTo);
 
