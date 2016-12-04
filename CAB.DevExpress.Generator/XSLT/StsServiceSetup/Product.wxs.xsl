@@ -75,6 +75,8 @@ lbDMF - Distributed Multiplatform Framework
         &lt;File Id="DevExpress.Data.<xsl:value-of select="$DevExpressFileVersion"/>.dll" Name="DevExpress.Data.<xsl:value-of select="$DevExpressFileVersion"/>.dll" Source="..\bin\DevExpress.Data.<xsl:value-of select="$DevExpressFileVersion"/>.dll" Vital="yes" DiskId="1"/&gt;
         &lt;File Id="DevExpress.Xpo.<xsl:value-of select="$DevExpressFileVersion"/>.dll" Name="DevExpress.Xpo.<xsl:value-of select="$DevExpressFileVersion"/>.dll" Source="..\bin\DevExpress.Xpo.<xsl:value-of select="$DevExpressFileVersion"/>.dll" Vital="yes" DiskId="1"/&gt;
         &lt;File Id="System.Data.SQLite.dll" Name="System.Data.SQLite.dll" Source="..\..\..\Lib\System.Data.SQLite.dll" Vital="yes" DiskId="1"/&gt;
+        &lt;File Id="System.Data.SQLite.32Bit.dll" Name="System.Data.SQLite.32Bit.dll" Source="..\..\..\Lib\System.Data.SQLite.32Bit.dll" Vital="yes" DiskId="1"/&gt;
+        &lt;File Id="System.Data.SQLite.64Bit.dll" Name="System.Data.SQLite.64Bit.dll" Source="..\..\..\Lib\System.Data.SQLite.64Bit.dll" Vital="yes" DiskId="1"/&gt;
         &lt;ServiceInstall
 					Id="ServiceInstaller"
 					Type="ownProcess"
