@@ -350,7 +350,7 @@ Older version on my developer box
 <xsl:variable name="DBUser" select="//lbDMF/applicationparameter/parameter[@name='DBUser'][@applicationid=$ApplicationID]/@value"/>
 
 <!-- Common service certificate used for all generated services. There may be the need to use separate per service, but one common for sts. -->
-<xsl:variable name="ServiceCertFingerPrintDefault" select="'8f b4 3c 14 75 e8 ca dd 1d 20 46 c4 46 2e 19 ee d3 91 b1 55'"/>
+<xsl:variable name="ServiceCertFingerPrintDefault" select="'6c 38 55 87 4d a9 69 0d 81 da a6 7f db 24 15 58 88 51 45 c8'"/>
 
 <xsl:variable name="ServiceCertFingerPrintModel" select="//lbDMF/applicationparameter/parameter[@name='ServiceCertFingerPrint'][@applicationid=$ApplicationID]/@value"/>
 
@@ -363,7 +363,7 @@ Older version on my developer box
 </xsl:if>
 </xsl:variable>
 
-<xsl:variable name="STSCertFingerPrintDefault" select="'8f b4 3c 14 75 e8 ca dd 1d 20 46 c4 46 2e 19 ee d3 91 b1 55'"/>
+<xsl:variable name="STSCertFingerPrintDefault" select="'6c 38 55 87 4d a9 69 0d 81 da a6 7f db 24 15 58 88 51 45 c8'"/>
 
 <xsl:variable name="STSCertFingerPrintModel" select="//lbDMF/applicationparameter/parameter[@name='STSCertFingerPrint'][@applicationid=$ApplicationID]/@value"/>
 
