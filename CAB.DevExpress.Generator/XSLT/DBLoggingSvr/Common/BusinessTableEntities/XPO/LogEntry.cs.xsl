@@ -50,6 +50,7 @@
 // FITNESS FOR A PARTICULAR PURPOSE.
 //===============================================================================
 
+// Template: XPOTableLightEntity.cs
 using System;
 using DevExpress.Xpo;
 
@@ -110,10 +111,9 @@ namespace DatabaseLoggingCommon.XPO
 		public DateTime _When { get; set; }
 			
 
-		// Relation definitions (collection side) LogEntry
+		// Relation definitions (collection side) LogEntry Id: 41
 
-		// Relation definitions (single side)
-
+		// Relation definitions (single side) LogEntry Id: 41
 		private Application _Application;
 		[Association("Application-LogEntry_Application")]
 		[DisplayName("Application")]
@@ -128,6 +128,14 @@ namespace DatabaseLoggingCommon.XPO
 		public Machine Machine {
 		get { return _Machine; }
 		set { SetPropertyValue("Machine", ref _Machine, value); }
+		}
+	
+		private IPAddress _IPAddress;
+		[Association("IPAddress-LogEntry_IPAddress")]
+		[DisplayName("IPAddress")]
+		public IPAddress IPAddress {
+		get { return _IPAddress; }
+		set { SetPropertyValue("IPAddress", ref _IPAddress, value); }
 		}
 	
 	}
