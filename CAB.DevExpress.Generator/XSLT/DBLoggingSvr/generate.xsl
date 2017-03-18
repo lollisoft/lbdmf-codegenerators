@@ -39,6 +39,8 @@ lbDMF - Distributed Multiplatform Framework
 <xsl:import href="Common/BusinessTableEntities/XPO/Application.cs.xsl"/>
 <xsl:import href="Common/BusinessTableEntities/XPO/Application_Environment.cs.xsl"/>
 <xsl:import href="Common/BusinessTableEntities/XPO/DeploymentEnvironment.cs.xsl"/>
+<xsl:import href="Common/BusinessTableEntities/XPO/GeoLocation.cs.xsl"/>
+<xsl:import href="Common/BusinessTableEntities/XPO/IPAddress.cs.xsl"/>
 <xsl:import href="Common/BusinessTableEntities/XPO/LogEntry.cs.xsl"/>
 <xsl:import href="Common/BusinessTableEntities/XPO/Machine.cs.xsl"/>
 <xsl:import href="Common/Properties/AssemblyInfo.cs.xsl"/>
@@ -307,6 +309,22 @@ lbDMF - Distributed Multiplatform Framework
 
 <exsl:document href="DevExpressSmartClient/{$ApplicationName}/{$LoggingVendorName}.DatabaseLogging.Common/BusinessTableEntities/XPO/DeploymentEnvironment.cs" method="text">
 <xsl:call-template name="Table.XPLiteObject.DeploymentEnvironment.cs">
+		<xsl:with-param name="LoggingVendorName" select="$LoggingVendorName"/>
+		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
+		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
+</xsl:call-template>
+</exsl:document>
+
+<exsl:document href="DevExpressSmartClient/{$ApplicationName}/{$LoggingVendorName}.DatabaseLogging.Common/BusinessTableEntities/XPO/GeoLocation.cs" method="text">
+<xsl:call-template name="Table.XPLiteObject.GeoLocation.cs">
+		<xsl:with-param name="LoggingVendorName" select="$LoggingVendorName"/>
+		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
+		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
+</xsl:call-template>
+</exsl:document>
+
+<exsl:document href="DevExpressSmartClient/{$ApplicationName}/{$LoggingVendorName}.DatabaseLogging.Common/BusinessTableEntities/XPO/IPAddress.cs" method="text">
+<xsl:call-template name="Table.XPLiteObject.IPAddress.cs">
 		<xsl:with-param name="LoggingVendorName" select="$LoggingVendorName"/>
 		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
 		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>

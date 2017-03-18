@@ -101,6 +101,8 @@
     &lt;Compile Include="BusinessTableEntities\XPO\Machine.cs" /&gt;
     &lt;Compile Include="BusinessTableEntities\XPO\DeploymentEnvironment.cs" /&gt;
     &lt;Compile Include="BusinessTableEntities\XPO\Application_Environment.cs" /&gt;
+    &lt;Compile Include="BusinessTableEntities\XPO\GeoLocation.cs" /&gt;
+    &lt;Compile Include="BusinessTableEntities\XPO\IPAddress.cs" /&gt;
     &lt;Compile Include="BusinessTableEntities\XPO\LogEntry.cs" /&gt;
     &lt;Compile Include="DataStoreFactory.cs" /&gt;
     &lt;Compile Include="Properties\AssemblyInfo.cs" /&gt;

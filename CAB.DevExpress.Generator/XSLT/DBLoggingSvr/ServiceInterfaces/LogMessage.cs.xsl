@@ -57,7 +57,10 @@ namespace <xsl:value-of select="$LoggingVendorName"/>.DatabaseLogging.ServiceInt
 
         [DataMember]
         public string Message { get; set; }
-    }
+
+        [DataMember]
+        public string IPAddress { get; set; }
+	}
 }
 </xsl:template>
 </xsl:stylesheet>
