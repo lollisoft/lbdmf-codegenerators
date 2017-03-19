@@ -32,7 +32,7 @@ lbDMF - Distributed Multiplatform Framework
 <xsl:import href="../exsl.xsl"/>
 
 <xsl:template name="ShellApp.config">
-<xsl:param name="LoggingVendorName"/>
+<xsl:param name="LoggingNamespaceName"/>
 <xsl:param name="ApplicationID"/>
 <xsl:param name="ApplicationName"/>
 <xsl:param name="SUPPORT_BROKERED_AUTH"/>
@@ -131,7 +131,7 @@ lbDMF - Distributed Multiplatform Framework
 
       &lt;endpoint name="LoggingServiceEndpoint" address="<xsl:value-of select="$LoggingBaseAddress"/>/logging"
 				binding="customBinding"
-				contract="<xsl:value-of select="$LoggingVendorName"/>.DatabaseLogging.ServiceInterfaces.ILoggingService"
+				contract="<xsl:value-of select="$LoggingNamespaceName"/>.DatabaseLogging.ServiceInterfaces.ILoggingService"
 				behaviorConfiguration="ServiceBehavior"
 				bindingConfiguration="PublicServiceBinding"&gt;
       &lt;/endpoint&gt;
@@ -230,7 +230,7 @@ lbDMF - Distributed Multiplatform Framework
     &lt;/sources&gt;
     &lt;trace autoflush="true" indentsize="4"&gt;
       &lt;listeners&gt;
-        &lt;add name="DBTraceListener" type="<xsl:value-of select="$LoggingVendorName"/>.Common.Logging.Trace.DatabaseListener, <xsl:value-of select="$LoggingVendorName"/>.Common.Logging"/&gt;
+        &lt;add name="DBTraceListener" type="<xsl:value-of select="$LoggingNamespaceName"/>.Common.Logging.Trace.DatabaseListener, <xsl:value-of select="$LoggingNamespaceName"/>.Common.Logging"/&gt;
         &lt;remove name="Default" /&gt;
       &lt;/listeners&gt;
     &lt;/trace&gt;

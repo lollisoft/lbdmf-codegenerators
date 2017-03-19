@@ -34,7 +34,7 @@
 <xsl:template name="Vendor.DatabaseLogging.Common.csproj">
 <xsl:param name="VSVersion"/>
 <xsl:param name="VSVersionYear"/>
-<xsl:param name="LoggingVendorName"/>
+<xsl:param name="LoggingNamespaceName"/>
 <xsl:param name="OldToolsVersion"/>
 <xsl:param name="TargetFrameworkVersion"/>
 <xsl:param name="ToolsVersion"/>
@@ -49,8 +49,8 @@
     &lt;ProjectGuid&gt;{5461523C-4DCE-4672-BC72-7F0C99501F43}&lt;/ProjectGuid&gt;
     &lt;OutputType&gt;Library&lt;/OutputType&gt;
     &lt;AppDesignerFolder&gt;Properties&lt;/AppDesignerFolder&gt;
-    &lt;RootNamespace&gt;<xsl:value-of select="$LoggingVendorName"/>.DatabaseLogging.Common&lt;/RootNamespace&gt;
-    &lt;AssemblyName&gt;<xsl:value-of select="$LoggingVendorName"/>.DatabaseLogging.Common&lt;/AssemblyName&gt;
+    &lt;RootNamespace&gt;<xsl:value-of select="$LoggingNamespaceName"/>.DatabaseLogging.Common&lt;/RootNamespace&gt;
+    &lt;AssemblyName&gt;<xsl:value-of select="$LoggingNamespaceName"/>.DatabaseLogging.Common&lt;/AssemblyName&gt;
     &lt;SccProjectName&gt;
     &lt;/SccProjectName&gt;
     &lt;SccLocalPath&gt;

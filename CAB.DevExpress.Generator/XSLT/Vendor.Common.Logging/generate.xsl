@@ -40,7 +40,7 @@ lbDMF - Distributed Multiplatform Framework
 
 
 <xsl:template name="generate.vendor.common.logging">
-<xsl:param name="LoggingVendorName"/>
+<xsl:param name="LoggingNamespaceName"/>
 <xsl:param name="ApplicationID"/>
 <xsl:param name="ApplicationName"/>
 <xsl:param name="DataStoreBaseAddress"/>
@@ -51,49 +51,49 @@ lbDMF - Distributed Multiplatform Framework
 <xsl:param name="ToolsVersion"/>
 <xsl:param name="TargetFrameworkVersion"/>
 
-<exsl:document href="DevExpressSmartClient/{$ApplicationName}/{$LoggingVendorName}.Common.Logging/Interfaces/IDatabaseTracer.cs" method="text">
+<exsl:document href="DevExpressSmartClient/{$ApplicationName}/{$LoggingNamespaceName}.Common.Logging/Interfaces/IDatabaseTracer.cs" method="text">
 <xsl:call-template name="IDatabaseTracer.cs">
-		<xsl:with-param name="LoggingVendorName" select="$LoggingVendorName"/>
+		<xsl:with-param name="LoggingNamespaceName" select="$LoggingNamespaceName"/>
 		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
 		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
 </xsl:call-template>
 </exsl:document>
 
-<exsl:document href="DevExpressSmartClient/{$ApplicationName}/{$LoggingVendorName}.Common.Logging/Properties/AssemblyInfo.cs" method="text">
+<exsl:document href="DevExpressSmartClient/{$ApplicationName}/{$LoggingNamespaceName}.Common.Logging/Properties/AssemblyInfo.cs" method="text">
 <xsl:call-template name="Common.Logging.AssemblyInfo.cs">
-		<xsl:with-param name="LoggingVendorName" select="$LoggingVendorName"/>
+		<xsl:with-param name="LoggingNamespaceName" select="$LoggingNamespaceName"/>
 		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
 		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
 </xsl:call-template>
 </exsl:document>
 
-<exsl:document href="DevExpressSmartClient/{$ApplicationName}/{$LoggingVendorName}.Common.Logging/Trace/DatabaseListener.cs" method="text">
+<exsl:document href="DevExpressSmartClient/{$ApplicationName}/{$LoggingNamespaceName}.Common.Logging/Trace/DatabaseListener.cs" method="text">
 <xsl:call-template name="DatabaseListener.cs">
-		<xsl:with-param name="LoggingVendorName" select="$LoggingVendorName"/>
+		<xsl:with-param name="LoggingNamespaceName" select="$LoggingNamespaceName"/>
 		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
 		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
 </xsl:call-template>
 </exsl:document>
 
-<exsl:document href="DevExpressSmartClient/{$ApplicationName}/{$LoggingVendorName}.Common.Logging/Trace/DatabaseTracerFactory.cs" method="text">
+<exsl:document href="DevExpressSmartClient/{$ApplicationName}/{$LoggingNamespaceName}.Common.Logging/Trace/DatabaseTracerFactory.cs" method="text">
 <xsl:call-template name="DatabaseTracerFactory.cs">
-		<xsl:with-param name="LoggingVendorName" select="$LoggingVendorName"/>
+		<xsl:with-param name="LoggingNamespaceName" select="$LoggingNamespaceName"/>
 		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
 		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
 </xsl:call-template>
 </exsl:document>
 
-<exsl:document href="DevExpressSmartClient/{$ApplicationName}/{$LoggingVendorName}.Common.Logging/Trace/NullDatabaseTracer.cs" method="text">
+<exsl:document href="DevExpressSmartClient/{$ApplicationName}/{$LoggingNamespaceName}.Common.Logging/Trace/NullDatabaseTracer.cs" method="text">
 <xsl:call-template name="NullDatabaseTracer.cs">
-		<xsl:with-param name="LoggingVendorName" select="$LoggingVendorName"/>
+		<xsl:with-param name="LoggingNamespaceName" select="$LoggingNamespaceName"/>
 		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
 		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
 </xsl:call-template>
 </exsl:document>
 
-<exsl:document href="DevExpressSmartClient/{$ApplicationName}/{$LoggingVendorName}.Common.Logging/{$LoggingVendorName}.Common.Logging.csproj" method="text">
+<exsl:document href="DevExpressSmartClient/{$ApplicationName}/{$LoggingNamespaceName}.Common.Logging/{$LoggingNamespaceName}.Common.Logging.csproj" method="text">
 <xsl:call-template name="Vendor.Common.Logging.csproj">
-		<xsl:with-param name="LoggingVendorName" select="$LoggingVendorName"/>
+		<xsl:with-param name="LoggingNamespaceName" select="$LoggingNamespaceName"/>
 		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
 		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
 		<xsl:with-param name="OldToolsVersion" select="$OldToolsVersion"/>

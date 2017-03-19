@@ -34,11 +34,11 @@
 <xsl:template name="Vendor.Common.Logging.sln">
 <xsl:param name="VSVersion"/>
 <xsl:param name="VSVersionYear"/>
-<xsl:param name="LoggingVendorName"/>
+<xsl:param name="LoggingNamespaceName"/>
 <xsl:param name="ApplicationID"/>
 <xsl:param name="ApplicationName"/>Microsoft Visual Studio Solution File, Format Version <xsl:value-of select="$VSVersion"/>
 # Visual Studio <xsl:value-of select="$VSVersionYear"/>
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "<xsl:value-of select="$LoggingVendorName"/>.Common.Logging", "<xsl:value-of select="$LoggingVendorName"/>.Common.Logging\<xsl:value-of select="$LoggingVendorName"/>.Common.Logging.csproj", "{3651825F-57E9-4679-96D1-DBE5C1B99651}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "<xsl:value-of select="$LoggingNamespaceName"/>.Common.Logging", "<xsl:value-of select="$LoggingNamespaceName"/>.Common.Logging\<xsl:value-of select="$LoggingNamespaceName"/>.Common.Logging.csproj", "{3651825F-57E9-4679-96D1-DBE5C1B99651}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution

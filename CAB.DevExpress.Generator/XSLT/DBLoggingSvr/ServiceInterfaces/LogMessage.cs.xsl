@@ -34,7 +34,7 @@
 <xsl:template name="LogMessage.cs">
 <xsl:param name="VSVersion"/>
 <xsl:param name="VSVersionYear"/>
-<xsl:param name="LoggingVendorName"/>
+<xsl:param name="LoggingNamespaceName"/>
 <xsl:param name="W3CNamespaceURI"/><!-- Taken from Web Service Contract Design and Versioning (p.94)-->
 <xsl:param name="ApplicationID"/>
 <xsl:param name="ApplicationName"/>using System;
@@ -44,7 +44,7 @@ using System.Linq;
 using System.Runtime.Serialization;
 using System.Text;
 
-namespace <xsl:value-of select="$LoggingVendorName"/>.DatabaseLogging.ServiceInterfaces
+namespace <xsl:value-of select="$LoggingNamespaceName"/>.DatabaseLogging.ServiceInterfaces
 {
     [DataContract(Namespace = "<xsl:value-of select="$W3CNamespaceURI"/>")]
     public class LogMessage

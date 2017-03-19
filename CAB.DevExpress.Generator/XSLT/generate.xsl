@@ -427,7 +427,10 @@ only sense to create the service in the logging data model it self.
 <!--
 The vendor name that becomes part in code such as namespace, project name and so forth. Specify a name at best conforming to C# namespaces.
 -->
-<xsl:variable name="LoggingVendorNameModel" select="//lbDMF/applicationparameter/parameter[@name='LoggingVendorName'][@applicationid=$ApplicationID]/@value"/>
+<xsl:variable name="LoggingManufacturerNameModel" select="//lbDMF/applicationparameter/parameter[@name='LoggingManufacturerName'][@applicationid=$ApplicationID]/@value"/>
+<xsl:variable name="LoggingNamespaceNameModel" select="//lbDMF/applicationparameter/parameter[@name='LoggingNamespaceName'][@applicationid=$ApplicationID]/@value"/>
+<xsl:variable name="LoggingProductNameModel" select="//lbDMF/applicationparameter/parameter[@name='LoggingProductName'][@applicationid=$ApplicationID]/@value"/>
+
 <!--
 Service contracts using WSDL documents and XSD schema, contain namespaces. Specify your vendor base URI here.
 -->
@@ -435,16 +438,59 @@ Service contracts using WSDL documents and XSD schema, contain namespaces. Speci
 <xsl:variable name="ProductCode" select="//lbDMF/applicationparameter/parameter[@name='ProductCode'][@applicationid=$ApplicationID]/@value"/>
 <xsl:variable name="ProductVersion" select="//lbDMF/applicationparameter/parameter[@name='ProductVersion'][@applicationid=$ApplicationID]/@value"/>
 <xsl:variable name="UpgradeCode" select="//lbDMF/applicationparameter/parameter[@name='UpgradeCode'][@applicationid=$ApplicationID]/@value"/>
+
 <xsl:variable name="InternalDBName" select="//lbDMF/applicationparameter/parameter[@name='InternalDBName'][@applicationid=$ApplicationID]/@value"/>
 <xsl:variable name="OrginalApplicationName" select="//lbDMF/applications/application[@ID=$ApplicationID]/@name"/>
-<xsl:variable name="LoggingVendorNameIn">
+<xsl:variable name="LoggingProductNameIn">
 	<xsl:call-template name="SubstringReplace">
 		<xsl:with-param name="stringIn">
 	<xsl:call-template name="SubstringReplace">
 		<xsl:with-param name="stringIn">
 	<xsl:call-template name="SubstringReplace">
 		<xsl:with-param name="stringIn">
-			<xsl:value-of select="$LoggingVendorNameModel"/>
+			<xsl:value-of select="$LoggingProductNameModel"/>
+		</xsl:with-param>
+		<xsl:with-param name="substringIn" select="'-'"/>
+		<xsl:with-param name="substringOut" select="''"/>
+	</xsl:call-template>
+		</xsl:with-param>
+		<xsl:with-param name="substringIn" select="'>'"/>
+		<xsl:with-param name="substringOut" select="''"/>
+	</xsl:call-template>
+		</xsl:with-param>
+		<xsl:with-param name="substringIn" select="' '"/>
+		<xsl:with-param name="substringOut" select="''"/>
+	</xsl:call-template>
+</xsl:variable>
+<xsl:variable name="LoggingManufacturerNameIn">
+	<xsl:call-template name="SubstringReplace">
+		<xsl:with-param name="stringIn">
+	<xsl:call-template name="SubstringReplace">
+		<xsl:with-param name="stringIn">
+	<xsl:call-template name="SubstringReplace">
+		<xsl:with-param name="stringIn">
+			<xsl:value-of select="$LoggingManufacturerNameModel"/>
+		</xsl:with-param>
+		<xsl:with-param name="substringIn" select="'-'"/>
+		<xsl:with-param name="substringOut" select="''"/>
+	</xsl:call-template>
+		</xsl:with-param>
+		<xsl:with-param name="substringIn" select="'>'"/>
+		<xsl:with-param name="substringOut" select="''"/>
+	</xsl:call-template>
+		</xsl:with-param>
+		<xsl:with-param name="substringIn" select="' '"/>
+		<xsl:with-param name="substringOut" select="''"/>
+	</xsl:call-template>
+</xsl:variable>
+<xsl:variable name="LoggingNamespaceNameIn">
+	<xsl:call-template name="SubstringReplace">
+		<xsl:with-param name="stringIn">
+	<xsl:call-template name="SubstringReplace">
+		<xsl:with-param name="stringIn">
+	<xsl:call-template name="SubstringReplace">
+		<xsl:with-param name="stringIn">
+			<xsl:value-of select="$LoggingNamespaceNameModel"/>
 		</xsl:with-param>
 		<xsl:with-param name="substringIn" select="'-'"/>
 		<xsl:with-param name="substringOut" select="''"/>
@@ -482,36 +528,71 @@ Service contracts using WSDL documents and XSD schema, contain namespaces. Speci
 
 
 
+<xsl:variable name="W3CNamespaceVendorBaseURI">
+<xsl:if test="$W3CNamespaceVendorBaseURIModel!=''"><xsl:value-of select="$W3CNamespaceVendorBaseURIModel"/></xsl:if>
+<xsl:if test="$W3CNamespaceVendorBaseURIModel='' or not($W3CNamespaceVendorBaseURIModel)"><xsl:value-of select="'http://www.lollisoft.de'"/></xsl:if>
+</xsl:variable>
+
+<xsl:variable name="LoggingManufacturerName">
+<xsl:if test="$LoggingManufacturerNameIn!=''"><xsl:value-of select="$LoggingManufacturerNameIn"/></xsl:if>
+<xsl:if test="$LoggingManufacturerNameIn='' or not($LoggingManufacturerNameIn)"><xsl:value-of select="'Lollisoft Software Development'"/></xsl:if>
+</xsl:variable>
+
+<xsl:variable name="LoggingNamespaceName">
+<xsl:if test="$LoggingNamespaceNameIn!=''"><xsl:value-of select="$LoggingNamespaceNameIn"/></xsl:if>
+<xsl:if test="$LoggingNamespaceNameIn='' or not($LoggingNamespaceNameIn)"><xsl:value-of select="'Lollisoft'"/></xsl:if>
+</xsl:variable>
+
+<xsl:variable name="LoggingProductName">
+<xsl:if test="$LoggingProductNameIn!=''"><xsl:value-of select="$LoggingProductNameIn"/></xsl:if>
+<xsl:if test="$LoggingProductNameIn='' or not($LoggingProductNameIn)"><xsl:value-of select="'Lollisoft Logging Service'"/></xsl:if>
+</xsl:variable>
+
+<!-- Vendor logging product code and version -->
+<xsl:variable name="LoggingProductVersionModel" select="//lbDMF/applicationparameter/parameter[@name='LoggingProductVersion'][@applicationid=$ApplicationID]/@value"/>
+<xsl:variable name="LoggingProductCodeModel" select="//lbDMF/applicationparameter/parameter[@name='LoggingProductCode'][@applicationid=$ApplicationID]/@value"/>
+<xsl:variable name="LoggingUpgradeCodeModel" select="//lbDMF/applicationparameter/parameter[@name='LoggingUpgradeCode'][@applicationid=$ApplicationID]/@value"/>
+
+<xsl:variable name="LoggingProductVersion">
+<xsl:if test="$LoggingProductVersionModel!=''"><xsl:value-of select="$LoggingProductVersionModel"/></xsl:if>
+<xsl:if test="$LoggingProductVersionModel='' or not($LoggingProductVersionModel)"><xsl:value-of select="'1.0.0.0'"/></xsl:if>
+</xsl:variable>
+
+<xsl:variable name="LoggingProductCode">
+<xsl:if test="$LoggingProductCodeModel!=''"><xsl:value-of select="$LoggingProductCodeModel"/></xsl:if>
+<xsl:if test="$LoggingProductCodeModel='' or not($LoggingProductCodeModel)"><xsl:value-of select="'4FA4AA4E-1640-4218-BED5-864530C91CD3'"/></xsl:if>
+</xsl:variable>
+
+<xsl:variable name="LoggingUpgradeCode">
+<xsl:if test="$LoggingUpgradeCodeModel!=''"><xsl:value-of select="$LoggingUpgradeCodeModel"/></xsl:if>
+<xsl:if test="$LoggingUpgradeCodeModel='' or not($LoggingUpgradeCodeModel)"><xsl:value-of select="'4FA4AA4E-1640-4218-BED5-864530C91CD3'"/></xsl:if>
+</xsl:variable>
+
 Have application ID = <xsl:value-of select="$ApplicationID"/>
 Create <xsl:value-of select="$OrginalApplicationName"/>
 DBName <xsl:value-of select="$DBName"/>
 InternalDBName <xsl:value-of select="$InternalDBName"/>
 StsBaseAddress <xsl:value-of select="$StsBaseAddress"/>
 DataStoreBaseAddress <xsl:value-of select="$DataStoreBaseAddress"/>
-LoggingVendorNameIn '<xsl:value-of select="$LoggingVendorNameIn"/>'
+LoggingManufacturerNameIn '<xsl:value-of select="$LoggingManufacturerNameIn"/>'
+LoggingProductNameIn '<xsl:value-of select="$LoggingProductNameIn"/>'
+LoggingNamespaceNameIn '<xsl:value-of select="$LoggingNamespaceNameIn"/>'
 
-
-<xsl:variable name="W3CNamespaceVendorBaseURI">
-<xsl:if test="$W3CNamespaceVendorBaseURIModel!=''"><xsl:value-of select="$W3CNamespaceVendorBaseURIModel"/></xsl:if>
-<xsl:if test="$W3CNamespaceVendorBaseURIModel='' or not($W3CNamespaceVendorBaseURIModel)"><xsl:value-of select="'http://www.lollisoft.de'"/></xsl:if>
-</xsl:variable>
-
-<xsl:variable name="LoggingVendorName">
-<xsl:if test="$LoggingVendorNameIn!=''"><xsl:value-of select="$LoggingVendorNameIn"/></xsl:if>
-<xsl:if test="$LoggingVendorNameIn=''"><xsl:value-of select="$ApplicationName"/></xsl:if>
-</xsl:variable>
-
-Creating common code using vendor as of '<xsl:value-of select="$LoggingVendorName"/>'.
+Creating common code using namespace as of '<xsl:value-of select="$LoggingNamespaceName"/>'.
 LoggingImplementation '<xsl:value-of select="$LoggingImplementationModel"/>'.
 
 LoggingService '<xsl:value-of select="$LoggingServiceModel"/>'.
+LoggingProductName '<xsl:value-of select="$LoggingProductName"/>'.
+LoggingProductVersion '<xsl:value-of select="$LoggingProductVersion"/>'.
+LoggingProductCode '<xsl:value-of select="$LoggingProductCode"/>'.
+LoggingUpgradeCode '<xsl:value-of select="$LoggingUpgradeCode"/>'.
 
 <!-- New logging functionality -->
 
 
-<exsl:document href="DevExpressSmartClient/{$ApplicationName}/{$LoggingVendorName}.Common.Logging.sln" method="text">
+<exsl:document href="DevExpressSmartClient/{$ApplicationName}/{$LoggingNamespaceName}.Common.Logging.sln" method="text">
 <xsl:call-template name="Vendor.Common.Logging.sln">
-		<xsl:with-param name="LoggingVendorName" select="$LoggingVendorName"/>
+		<xsl:with-param name="LoggingNamespaceName" select="$LoggingNamespaceName"/>
 		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
 		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
 		<xsl:with-param name="DataStoreBaseAddress" select="$DataStoreBaseAddress"/>
@@ -526,7 +607,7 @@ LoggingService '<xsl:value-of select="$LoggingServiceModel"/>'.
 
 
 <xsl:call-template name="generate.vendor.common.logging">
-		<xsl:with-param name="LoggingVendorName" select="$LoggingVendorName"/>
+		<xsl:with-param name="LoggingNamespaceName" select="$LoggingNamespaceName"/>
 		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
 		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
 		<xsl:with-param name="DataStoreBaseAddress" select="$DataStoreBaseAddress"/>
@@ -543,9 +624,9 @@ LoggingService '<xsl:value-of select="$LoggingServiceModel"/>'.
 
 <xsl:if test="$LoggingServiceModel='generate'">
 
-<exsl:document href="DevExpressSmartClient/{$ApplicationName}/{$LoggingVendorName}.DatabaseLogging.Service.sln" method="text">
+<exsl:document href="DevExpressSmartClient/{$ApplicationName}/{$LoggingNamespaceName}.DatabaseLogging.Service.sln" method="text">
 <xsl:call-template name="Vendor.DatabaseLogging.Service.sln">
-		<xsl:with-param name="LoggingVendorName" select="$LoggingVendorName"/>
+		<xsl:with-param name="LoggingNamespaceName" select="$LoggingNamespaceName"/>
 		<xsl:with-param name="LoggingService" select="$LoggingServiceModel"/>
 		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
 		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
@@ -563,9 +644,9 @@ LoggingService '<xsl:value-of select="$LoggingServiceModel"/>'.
 
 <xsl:if test="not($LoggingServiceModel) or $LoggingServiceModel!='generate'">
 
-<exsl:document href="DevExpressSmartClient/{$ApplicationName}/{$LoggingVendorName}.DatabaseLogging.ServiceClient.sln" method="text">
+<exsl:document href="DevExpressSmartClient/{$ApplicationName}/{$LoggingNamespaceName}.DatabaseLogging.ServiceClient.sln" method="text">
 <xsl:call-template name="Vendor.DatabaseLogging.Service.sln">
-		<xsl:with-param name="LoggingVendorName" select="$LoggingVendorName"/>
+		<xsl:with-param name="LoggingNamespaceName" select="$LoggingNamespaceName"/>
 		<!-- When LoggingImplementationModel = client, it includes only interace into solution. When LoggingImplementationModel =  server, it includes all. -->	
 		<xsl:with-param name="LoggingService" select="$LoggingServiceModel"/>
 		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
@@ -583,7 +664,12 @@ LoggingService '<xsl:value-of select="$LoggingServiceModel"/>'.
 </xsl:if>
 
 <xsl:call-template name="generate.vendor.logging.service">
-		<xsl:with-param name="LoggingVendorName" select="$LoggingVendorName"/>
+		<xsl:with-param name="LoggingManufacturerName" select="$LoggingManufacturerName"/>
+		<xsl:with-param name="LoggingProductName" select="$LoggingProductName"/>
+		<xsl:with-param name="LoggingNamespaceName" select="$LoggingNamespaceName"/>
+		<xsl:with-param name="ProductVersion" select="$LoggingProductVersion"/>
+		<xsl:with-param name="ProductCode" select="$LoggingProductCode"/>
+		<xsl:with-param name="UpgradeCode" select="$LoggingUpgradeCode"/>
 		<xsl:with-param name="W3CNamespaceVendorBaseURI" select="$W3CNamespaceVendorBaseURI"/>
 		<xsl:with-param name="LoggingService" select="$LoggingServiceModel"/>
 		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
@@ -604,7 +690,7 @@ LoggingService '<xsl:value-of select="$LoggingServiceModel"/>'.
 <!-- New datastore service -->
 
 <xsl:call-template name="generate.datastore.service">
-		<xsl:with-param name="LoggingVendorName" select="$LoggingVendorName"/>
+		<xsl:with-param name="LoggingNamespaceName" select="$LoggingNamespaceName"/>
 		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
 		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
 		<xsl:with-param name="DataStoreBaseAddress" select="$DataStoreBaseAddress"/>
@@ -619,7 +705,7 @@ LoggingService '<xsl:value-of select="$LoggingServiceModel"/>'.
 </xsl:call-template>
 
 <xsl:call-template name="generate.datastore.service.setup">
-		<xsl:with-param name="LoggingVendorName" select="$LoggingVendorName"/>
+		<xsl:with-param name="LoggingNamespaceName" select="$LoggingNamespaceName"/>
 		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
 		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
 		<xsl:with-param name="ProductCode" select="$ProductCode"/>
@@ -638,7 +724,7 @@ LoggingService '<xsl:value-of select="$LoggingServiceModel"/>'.
 </xsl:call-template>
 
 <xsl:call-template name="generate.sts.service">
-		<xsl:with-param name="LoggingVendorName" select="$LoggingVendorName"/>
+		<xsl:with-param name="LoggingNamespaceName" select="$LoggingNamespaceName"/>
 		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
 		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
 		<xsl:with-param name="DataStoreBaseAddress" select="$DataStoreBaseAddress"/>
@@ -714,7 +800,7 @@ LoggingService '<xsl:value-of select="$LoggingServiceModel"/>'.
 		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
 		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
 		<xsl:with-param name="LoggingServiceModel" select="$LoggingServiceModel"/>
-		<xsl:with-param name="LoggingVendorName" select="$LoggingVendorName"/>
+		<xsl:with-param name="LoggingNamespaceName" select="$LoggingNamespaceName"/>
 </xsl:call-template>
 </exsl:document>
 
@@ -727,7 +813,7 @@ LoggingService '<xsl:value-of select="$LoggingServiceModel"/>'.
 
 <exsl:document href="DevExpressSmartClient/{$ApplicationName}/ShellCommon/ShellCommon.csproj" method="text">
 <xsl:call-template name="ShellCommon.csproj">
-		<xsl:with-param name="LoggingVendorName" select="$LoggingVendorName"/>
+		<xsl:with-param name="LoggingNamespaceName" select="$LoggingNamespaceName"/>
 		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
 		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
 		<xsl:with-param name="DevExpressVersion" select="$DEVExpressVersion"/>
@@ -777,7 +863,7 @@ LoggingService '<xsl:value-of select="$LoggingServiceModel"/>'.
 
 <exsl:document href="DevExpressSmartClient/{$ApplicationName}/ShellCommon/LoggingServiceTracer.cs" method="text">
 <xsl:call-template name="LoggingServiceTracer.cs">
-		<xsl:with-param name="LoggingVendorName" select="$LoggingVendorName"/>
+		<xsl:with-param name="LoggingNamespaceName" select="$LoggingNamespaceName"/>
 		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
 		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
 </xsl:call-template>
@@ -849,7 +935,7 @@ LoggingService '<xsl:value-of select="$LoggingServiceModel"/>'.
 
 <exsl:document href="DevExpressSmartClient/{$ApplicationName}/Shell/Shell.csproj" method="text">
 <xsl:call-template name="Shell.csproj">
-		<xsl:with-param name="LoggingVendorName" select="$LoggingVendorName"/>
+		<xsl:with-param name="LoggingNamespaceName" select="$LoggingNamespaceName"/>
 		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
 		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
 		<xsl:with-param name="DevExpressVersion" select="$DEVExpressVersion"/>
@@ -873,7 +959,7 @@ LoggingService '<xsl:value-of select="$LoggingServiceModel"/>'.
 
 <exsl:document href="DevExpressSmartClient/{$ApplicationName}/Shell/App.config" method="text">
 <xsl:call-template name="ShellApp.config">
-		<xsl:with-param name="LoggingVendorName" select="$LoggingVendorName"/>
+		<xsl:with-param name="LoggingNamespaceName" select="$LoggingNamespaceName"/>
 		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
 		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
 		<xsl:with-param name="SUPPORT_BROKERED_AUTH" select="$SUPPORT_BROKERED_AUTH"/>
@@ -886,7 +972,7 @@ LoggingService '<xsl:value-of select="$LoggingServiceModel"/>'.
 
 <exsl:document href="DevExpressSmartClient/{$ApplicationName}/Shell/ShellApplication.cs" method="text">
 <xsl:call-template name="ShellApplication.cs">
-		<xsl:with-param name="LoggingVendorName" select="$LoggingVendorName"/>
+		<xsl:with-param name="LoggingNamespaceName" select="$LoggingNamespaceName"/>
 		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
 		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
 		<xsl:with-param name="USE_DATASTORECLIENT" select="$USE_DATASTORECLIENT"/>

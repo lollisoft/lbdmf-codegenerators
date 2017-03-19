@@ -46,7 +46,7 @@ lbDMF - Distributed Multiplatform Framework
 <xsl:import href="ProjectInstaller.resx.xsl"/>
 
 <xsl:template name="generate.datastore.service">
-<xsl:param name="LoggingVendorName"/>
+<xsl:param name="LoggingNamespaceName"/>
 <xsl:param name="ApplicationID"/>
 <xsl:param name="ApplicationName"/>
 <xsl:param name="DataStoreBaseAddress"/>
@@ -68,7 +68,7 @@ lbDMF - Distributed Multiplatform Framework
 
 <exsl:document href="DevExpressSmartClient/{$ApplicationName}/DataStoreService/App.config" method="text">
 <xsl:call-template name="ServiceApp.config">
-		<xsl:with-param name="LoggingVendorName" select="$LoggingVendorName"/>
+		<xsl:with-param name="LoggingNamespaceName" select="$LoggingNamespaceName"/>
 		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
 		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
 		<xsl:with-param name="DataStoreBaseAddress" select="$DataStoreBaseAddress"/>
@@ -90,7 +90,7 @@ lbDMF - Distributed Multiplatform Framework
 
 <exsl:document href="DevExpressSmartClient/{$ApplicationName}/DataStoreService/{$ApplicationName}DataStoreService.csproj" method="text">
 <xsl:call-template name="DataStoreService.csproj">
-		<xsl:with-param name="LoggingVendorName" select="$LoggingVendorName"/>
+		<xsl:with-param name="LoggingNamespaceName" select="$LoggingNamespaceName"/>
 		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
 		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
 		<xsl:with-param name="DevExpressVersion" select="$DEVExpressVersion"/>
@@ -137,7 +137,7 @@ lbDMF - Distributed Multiplatform Framework
 
 <exsl:document href="DevExpressSmartClient/{$ApplicationName}/DataStoreService/LoggingServiceTracer.cs" method="text">
 <xsl:call-template name="Server.LoggingServiceTracer.cs">
-		<xsl:with-param name="LoggingVendorName" select="$LoggingVendorName"/>
+		<xsl:with-param name="LoggingNamespaceName" select="$LoggingNamespaceName"/>
 		<xsl:with-param name="ApplicationID" select="//lbDMF/@applicationid"/>
 		<xsl:with-param name="ApplicationName" select="$ApplicationName"/>
 </xsl:call-template>

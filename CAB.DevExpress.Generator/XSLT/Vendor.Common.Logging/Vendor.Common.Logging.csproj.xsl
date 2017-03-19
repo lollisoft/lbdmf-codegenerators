@@ -34,7 +34,7 @@
 <xsl:template name="Vendor.Common.Logging.csproj">
 <xsl:param name="VSVersion"/>
 <xsl:param name="VSVersionYear"/>
-<xsl:param name="LoggingVendorName"/>
+<xsl:param name="LoggingNamespaceName"/>
 <xsl:param name="OldToolsVersion"/>
 <xsl:param name="ToolsVersion"/>
 <xsl:param name="ApplicationID"/>
@@ -46,8 +46,8 @@
     &lt;ProjectGuid&gt;{3651825F-57E9-4679-96D1-DBE5C1B99651}&lt;/ProjectGuid&gt;
     &lt;OutputType&gt;Library&lt;/OutputType&gt;
     &lt;AppDesignerFolder&gt;Properties&lt;/AppDesignerFolder&gt;
-    &lt;RootNamespace&gt;<xsl:value-of select="$LoggingVendorName"/>.Common.Logging&lt;/RootNamespace&gt;
-    &lt;AssemblyName&gt;<xsl:value-of select="$LoggingVendorName"/>.Common.Logging&lt;/AssemblyName&gt;
+    &lt;RootNamespace&gt;<xsl:value-of select="$LoggingNamespaceName"/>.Common.Logging&lt;/RootNamespace&gt;
+    &lt;AssemblyName&gt;<xsl:value-of select="$LoggingNamespaceName"/>.Common.Logging&lt;/AssemblyName&gt;
     &lt;OldToolsVersion&gt;<xsl:value-of select="$OldToolsVersion"/>&lt;/OldToolsVersion&gt;
     &lt;TargetFrameworkVersion&gt;<xsl:value-of select="$TargetFrameworkVersion"/>&lt;/TargetFrameworkVersion&gt;
     &lt;FileAlignment&gt;512&lt;/FileAlignment&gt;

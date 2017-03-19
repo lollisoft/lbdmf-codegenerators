@@ -34,7 +34,7 @@
 <xsl:template name="Vendor.DatabaseLogging.Common.AssemblyInfo.cs">
 <xsl:param name="VSVersion"/>
 <xsl:param name="VSVersionYear"/>
-<xsl:param name="LoggingVendorName"/>
+<xsl:param name="LoggingNamespaceName"/>
 <xsl:param name="ApplicationID"/>
 <xsl:param name="ApplicationName"/>using System;
 using System.Reflection;

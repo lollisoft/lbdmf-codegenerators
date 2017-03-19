@@ -32,7 +32,7 @@ lbDMF - Distributed Multiplatform Framework
 <xsl:import href="../exsl.xsl"/>
 
 <xsl:template name="ServiceApp.config">
-<xsl:param name="LoggingVendorName"/>
+<xsl:param name="LoggingNamespaceName"/>
 <xsl:param name="ApplicationID"/>
 <xsl:param name="ApplicationName"/>
 <xsl:param name="DataStoreBaseAddress"/>
@@ -129,12 +129,12 @@ TODO: How to automate this installation step?
 		name="ServiceModelTextTraceListener" traceOutputOptions="DateTime"&gt;
       &lt;filter type="" /&gt;
     &lt;/add&gt;
-    &lt;add name="DBTraceListener" type="<xsl:value-of select="$LoggingVendorName"/>.Common.Logging.Trace.DatabaseListener, <xsl:value-of select="$LoggingVendorName"/>.Common.Logging"/&gt;
+    &lt;add name="DBTraceListener" type="<xsl:value-of select="$LoggingNamespaceName"/>.Common.Logging.Trace.DatabaseListener, <xsl:value-of select="$LoggingNamespaceName"/>.Common.Logging"/&gt;
   &lt;/sharedListeners&gt;
   &lt;trace autoflush="true" indentsize="4"&gt;
     &lt;listeners&gt;
       &lt;add name="<xsl:value-of select="$ApplicationName"/>ServiceListener" type="System.Diagnostics.TextWriterTraceListener" initializeData="Service.log" /&gt;
-      &lt;add name="DBTraceListener" type="<xsl:value-of select="$LoggingVendorName"/>.Common.Logging.Trace.DatabaseListener, <xsl:value-of select="$LoggingVendorName"/>.Common.Logging"/&gt;
+      &lt;add name="DBTraceListener" type="<xsl:value-of select="$LoggingNamespaceName"/>.Common.Logging.Trace.DatabaseListener, <xsl:value-of select="$LoggingNamespaceName"/>.Common.Logging"/&gt;
       &lt;remove name="Default" /&gt;
     &lt;/listeners&gt;
   &lt;/trace&gt;
@@ -187,7 +187,7 @@ TODO: How to automate this installation step?
     &lt;client&gt;
       &lt;endpoint name="LoggingServiceEndpoint" address="<xsl:value-of select="$LoggingBaseAddress"/>/logging"
 				binding="customBinding"
-				contract="<xsl:value-of select="$LoggingVendorName"/>.DatabaseLogging.ServiceInterfaces.ILoggingService"
+				contract="<xsl:value-of select="$LoggingNamespaceName"/>.DatabaseLogging.ServiceInterfaces.ILoggingService"
 				behaviorConfiguration="ServiceBehavior"
 				bindingConfiguration="LoggingServiceBinding"&gt;
       &lt;/endpoint&gt;

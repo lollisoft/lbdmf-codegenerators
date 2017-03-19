@@ -32,11 +32,11 @@ lbDMF - Distributed Multiplatform Framework
 <xsl:import href="../exsl.xsl"/>
 
 <xsl:template name="Server.LoggingServiceTracer.cs">
-<xsl:param name="LoggingVendorName"/>
+<xsl:param name="LoggingNamespaceName"/>
 <xsl:param name="ApplicationID"/>
-<xsl:param name="ApplicationName"/>using <xsl:value-of select="$LoggingVendorName"/>.Common.Logging.Interfaces;
-using <xsl:value-of select="$LoggingVendorName"/>.Common.Logging.Trace;
-using <xsl:value-of select="$LoggingVendorName"/>.DatabaseLogging.ServiceInterfaces;
+<xsl:param name="ApplicationName"/>using <xsl:value-of select="$LoggingNamespaceName"/>.Common.Logging.Interfaces;
+using <xsl:value-of select="$LoggingNamespaceName"/>.Common.Logging.Trace;
+using <xsl:value-of select="$LoggingNamespaceName"/>.DatabaseLogging.ServiceInterfaces;
 using Microsoft.IdentityModel.Protocols.WSTrust;
 using Microsoft.IdentityModel.Claims;
 using System;
