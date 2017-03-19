@@ -32,7 +32,7 @@ lbDMF - Distributed Multiplatform Framework
 <xsl:import href="../exsl.xsl"/>
 
 <xsl:template name="LoggingServiceTracer.cs">
-<xsl:param name="LoggingVendorName"/>
+<xsl:param name="LoggingNamespaceName"/>
 <xsl:param name="ApplicationID"/>
 <xsl:param name="ApplicationName"/>
 <xsl:param name="OldToolsVersion"/>
@@ -43,8 +43,8 @@ lbDMF - Distributed Multiplatform Framework
 <xsl:param name="ManifestCertificateThumbprint"/>
 <xsl:param name="ManifestKeyFile"/>
 <xsl:param name="DevExpressFileVersion"/>
-<xsl:param name="DevExpressVersion"/><xsl:param name="USE_XPO"/><xsl:param name="DB_ENGINE"/>using <xsl:value-of select="$LoggingVendorName"/>.Common.Logging.Interfaces;
-using <xsl:value-of select="$LoggingVendorName"/>.Common.Logging.Trace;
+<xsl:param name="DevExpressVersion"/><xsl:param name="USE_XPO"/><xsl:param name="DB_ENGINE"/>using <xsl:value-of select="$LoggingNamespaceName"/>.Common.Logging.Interfaces;
+using <xsl:value-of select="$LoggingNamespaceName"/>.Common.Logging.Trace;
 using <xsl:value-of select="$ApplicationName"/>Security;
 using Microsoft.Practices.CompositeUI;
 using Microsoft.Practices.ObjectBuilder;
@@ -60,7 +60,7 @@ using System.ServiceModel;
 using System.ServiceModel.Description;
 using System.ServiceModel.Security;
 using System.Text;
-using <xsl:value-of select="$LoggingVendorName"/>.DatabaseLogging.ServiceInterfaces;
+using <xsl:value-of select="$LoggingNamespaceName"/>.DatabaseLogging.ServiceInterfaces;
 
 namespace ShellCommon
 {

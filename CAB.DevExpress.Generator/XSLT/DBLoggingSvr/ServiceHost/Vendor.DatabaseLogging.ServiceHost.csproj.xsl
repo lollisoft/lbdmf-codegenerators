@@ -36,7 +36,7 @@ lbDMF - Distributed Multiplatform Framework
 <xsl:param name="ApplicationName"/>
 <xsl:param name="SUPPORT_BROKERED_AUTH"/>
 <xsl:param name="StsBaseAddress"/>
-<xsl:param name="LoggingVendorName"/>
+<xsl:param name="LoggingNamespaceName"/>
 <xsl:param name="DataStoreBaseAddress"/>&lt;?xml version="1.0" encoding="utf-8"?&gt;
 &lt;Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003"&gt;
   &lt;Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" /&gt;
@@ -46,8 +46,8 @@ lbDMF - Distributed Multiplatform Framework
     &lt;ProjectGuid&gt;{B88254EB-B64E-4DE4-9A63-60B5FA5B69E6}&lt;/ProjectGuid&gt;
     &lt;OutputType&gt;WinExe&lt;/OutputType&gt;
     &lt;AppDesignerFolder&gt;Properties&lt;/AppDesignerFolder&gt;
-    &lt;RootNamespace&gt;<xsl:value-of select="$LoggingVendorName"/>.DatabaseLogging.ServiceHost&lt;/RootNamespace&gt;
-    &lt;AssemblyName&gt;<xsl:value-of select="$LoggingVendorName"/>.DatabaseLogging.ServiceHost&lt;/AssemblyName&gt;
+    &lt;RootNamespace&gt;<xsl:value-of select="$LoggingNamespaceName"/>.DatabaseLogging.ServiceHost&lt;/RootNamespace&gt;
+    &lt;AssemblyName&gt;<xsl:value-of select="$LoggingNamespaceName"/>.DatabaseLogging.ServiceHost&lt;/AssemblyName&gt;
     &lt;TargetFrameworkVersion&gt;v4.0&lt;/TargetFrameworkVersion&gt;
     &lt;FileAlignment&gt;512&lt;/FileAlignment&gt;
     &lt;TargetFrameworkProfile /&gt;
@@ -94,11 +94,11 @@ lbDMF - Distributed Multiplatform Framework
     &lt;Reference Include="System.Xml" /&gt;
   &lt;/ItemGroup&gt;
   &lt;ItemGroup&gt;
-    &lt;Compile Include="<xsl:value-of select="$LoggingVendorName"/>.DatabaseLogging.ServiceHost.cs"&gt;
+    &lt;Compile Include="<xsl:value-of select="$LoggingNamespaceName"/>.DatabaseLogging.ServiceHost.cs"&gt;
       &lt;SubType&gt;Component&lt;/SubType&gt;
     &lt;/Compile&gt;
-    &lt;Compile Include="<xsl:value-of select="$LoggingVendorName"/>.DatabaseLogging.ServiceHost.Designer.cs"&gt;
-      &lt;DependentUpon&gt;<xsl:value-of select="$LoggingVendorName"/>.DatabaseLogging.ServiceHost.cs&lt;/DependentUpon&gt;
+    &lt;Compile Include="<xsl:value-of select="$LoggingNamespaceName"/>.DatabaseLogging.ServiceHost.Designer.cs"&gt;
+      &lt;DependentUpon&gt;<xsl:value-of select="$LoggingNamespaceName"/>.DatabaseLogging.ServiceHost.cs&lt;/DependentUpon&gt;
     &lt;/Compile&gt;
     &lt;Compile Include="Program.cs" /&gt;
     &lt;Compile Include="Properties\AssemblyInfo.cs" /&gt;
@@ -109,17 +109,17 @@ lbDMF - Distributed Multiplatform Framework
     &lt;/None&gt;
   &lt;/ItemGroup&gt;
   &lt;ItemGroup&gt;
-    &lt;ProjectReference Include="..\<xsl:value-of select="$LoggingVendorName"/>.DatabaseLogging.Common\<xsl:value-of select="$LoggingVendorName"/>.DatabaseLogging.Common.csproj"&gt;
+    &lt;ProjectReference Include="..\<xsl:value-of select="$LoggingNamespaceName"/>.DatabaseLogging.Common\<xsl:value-of select="$LoggingNamespaceName"/>.DatabaseLogging.Common.csproj"&gt;
       &lt;Project&gt;{5461523c-4dce-4672-bc72-7f0c99501f43}&lt;/Project&gt;
-      &lt;Name&gt;<xsl:value-of select="$LoggingVendorName"/>.DatabaseLogging.Common&lt;/Name&gt;
+      &lt;Name&gt;<xsl:value-of select="$LoggingNamespaceName"/>.DatabaseLogging.Common&lt;/Name&gt;
     &lt;/ProjectReference&gt;
-    &lt;ProjectReference Include="..\<xsl:value-of select="$LoggingVendorName"/>.DatabaseLogging.ServiceInterfaces\<xsl:value-of select="$LoggingVendorName"/>.DatabaseLogging.ServiceInterfaces.csproj"&gt;
+    &lt;ProjectReference Include="..\<xsl:value-of select="$LoggingNamespaceName"/>.DatabaseLogging.ServiceInterfaces\<xsl:value-of select="$LoggingNamespaceName"/>.DatabaseLogging.ServiceInterfaces.csproj"&gt;
       &lt;Project&gt;{d4e85c0c-1f75-4dd3-b502-8be5d9f454b5}&lt;/Project&gt;
-      &lt;Name&gt;<xsl:value-of select="$LoggingVendorName"/>.DatabaseLogging.ServiceInterfaces&lt;/Name&gt;
+      &lt;Name&gt;<xsl:value-of select="$LoggingNamespaceName"/>.DatabaseLogging.ServiceInterfaces&lt;/Name&gt;
     &lt;/ProjectReference&gt;
-    &lt;ProjectReference Include="..\<xsl:value-of select="$LoggingVendorName"/>.DatabaseLogging.Service\<xsl:value-of select="$LoggingVendorName"/>.DatabaseLogging.Service.csproj"&gt;
+    &lt;ProjectReference Include="..\<xsl:value-of select="$LoggingNamespaceName"/>.DatabaseLogging.Service\<xsl:value-of select="$LoggingNamespaceName"/>.DatabaseLogging.Service.csproj"&gt;
       &lt;Project&gt;{3d1741e0-1390-4e3a-b253-b09a291d5429}&lt;/Project&gt;
-      &lt;Name&gt;<xsl:value-of select="$LoggingVendorName"/>.DatabaseLogging.Service&lt;/Name&gt;
+      &lt;Name&gt;<xsl:value-of select="$LoggingNamespaceName"/>.DatabaseLogging.Service&lt;/Name&gt;
     &lt;/ProjectReference&gt;
   &lt;/ItemGroup&gt;
   &lt;Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" /&gt;

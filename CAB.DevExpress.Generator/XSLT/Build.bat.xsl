@@ -35,7 +35,7 @@ lbDMF - Distributed Multiplatform Framework
 <xsl:param name="ApplicationID"/>
 <xsl:param name="ApplicationName"/>
 <xsl:param name="LoggingServiceModel"/>
-<xsl:param name="LoggingVendorName"/>@set CONFIGURATION=/p:Configuration=Debug
+<xsl:param name="LoggingNamespaceName"/>@set CONFIGURATION=/p:Configuration=Debug
 @rem "/p:Platform=Any CPU"
  
 @set VERBOSITY=/verbosity:q
@@ -49,12 +49,12 @@ lbDMF - Distributed Multiplatform Framework
 @pause Start building projects
 
 
-msbuild /nologo          %CONFIGURATION% %VERBOSITY% "<xsl:value-of select="$LoggingVendorName"/>.Common.Logging.sln"
+msbuild /nologo          %CONFIGURATION% %VERBOSITY% "<xsl:value-of select="$LoggingNamespaceName"/>.Common.Logging.sln"
 <xsl:if test="not($LoggingServiceModel) or $LoggingServiceModel!='generate'">
-msbuild /nologo          %CONFIGURATION% %VERBOSITY% "<xsl:value-of select="$LoggingVendorName"/>.DatabaseLogging.ServiceClient.sln"
+msbuild /nologo          %CONFIGURATION% %VERBOSITY% "<xsl:value-of select="$LoggingNamespaceName"/>.DatabaseLogging.ServiceClient.sln"
 </xsl:if>
 <xsl:if test="$LoggingServiceModel='generate'">
-msbuild /nologo          %CONFIGURATION% %VERBOSITY% "<xsl:value-of select="$LoggingVendorName"/>.DatabaseLogging.Service.sln"
+msbuild /nologo          %CONFIGURATION% %VERBOSITY% "<xsl:value-of select="$LoggingNamespaceName"/>.DatabaseLogging.Service.sln"
 </xsl:if>
 msbuild /nologo          %CONFIGURATION% %VERBOSITY% "StsService.sln"
 msbuild /nologo          %CONFIGURATION% %VERBOSITY% "<xsl:value-of select="$ApplicationName"/>.sln"

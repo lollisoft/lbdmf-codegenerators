@@ -32,7 +32,7 @@ lbDMF - Distributed Multiplatform Framework
 <xsl:import href="../exsl.xsl"/>
 
 <xsl:template name="DataStoreService.csproj">
-<xsl:param name="LoggingVendorName"/>
+<xsl:param name="LoggingNamespaceName"/>
 <xsl:param name="ApplicationID"/>
 <xsl:param name="DevExpressFileVersion"/>
 <xsl:param name="DevExpressVersion"/>
@@ -97,13 +97,13 @@ lbDMF - Distributed Multiplatform Framework
     &lt;Reference Include="<xsl:value-of select="$ApplicationName"/>Common"&gt;
       &lt;HintPath&gt;..\bin\<xsl:value-of select="$ApplicationName"/>Common.dll&lt;/HintPath&gt;
     &lt;/Reference&gt;
-    &lt;Reference Include="<xsl:value-of select="$LoggingVendorName"/>.Common.Logging, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL"&gt;
+    &lt;Reference Include="<xsl:value-of select="$LoggingNamespaceName"/>.Common.Logging, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL"&gt;
       &lt;SpecificVersion&gt;False&lt;/SpecificVersion&gt;
-      &lt;HintPath&gt;..\bin\<xsl:value-of select="$LoggingVendorName"/>.Common.Logging.dll&lt;/HintPath&gt;
+      &lt;HintPath&gt;..\bin\<xsl:value-of select="$LoggingNamespaceName"/>.Common.Logging.dll&lt;/HintPath&gt;
     &lt;/Reference&gt;
-    &lt;Reference Include="<xsl:value-of select="$LoggingVendorName"/>.DatabaseLogging.ServiceInterfaces, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL"&gt;
+    &lt;Reference Include="<xsl:value-of select="$LoggingNamespaceName"/>.DatabaseLogging.ServiceInterfaces, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL"&gt;
       &lt;SpecificVersion&gt;False&lt;/SpecificVersion&gt;
-      &lt;HintPath&gt;..\bin\<xsl:value-of select="$LoggingVendorName"/>.DatabaseLogging.ServiceInterfaces.dll&lt;/HintPath&gt;
+      &lt;HintPath&gt;..\bin\<xsl:value-of select="$LoggingNamespaceName"/>.DatabaseLogging.ServiceInterfaces.dll&lt;/HintPath&gt;
     &lt;/Reference&gt;
     &lt;Reference Include="Microsoft.IdentityModel, Version=3.5.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL" /&gt;
     &lt;Reference Include="System" /&gt;

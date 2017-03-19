@@ -32,12 +32,12 @@ lbDMF - Distributed Multiplatform Framework
 <xsl:import href="../../exsl.xsl"/>
 
 <xsl:template name="Vendor.DatabaseLogging.ServiceHost.Designer.cs">
-<xsl:param name="LoggingVendorName"/>
+<xsl:param name="LoggingNamespaceName"/>
 <xsl:param name="ApplicationID"/>
 <xsl:param name="ApplicationName"/>
 <xsl:param name="SUPPORT_BROKERED_AUTH"/>
 <xsl:param name="StsBaseAddress"/>
-<xsl:param name="DataStoreBaseAddress"/>namespace <xsl:value-of select="$LoggingVendorName"/>.DatabaseLogging.Service
+<xsl:param name="DataStoreBaseAddress"/>namespace <xsl:value-of select="$LoggingNamespaceName"/>.DatabaseLogging.Service
 {
     partial class DatabaseLoggingService
     {

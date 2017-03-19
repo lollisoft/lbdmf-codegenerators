@@ -34,21 +34,21 @@
 <xsl:template name="Vendor.DatabaseLogging.Service.sln">
 <xsl:param name="VSVersion"/>
 <xsl:param name="VSVersionYear"/>
-<xsl:param name="LoggingVendorName"/>
+<xsl:param name="LoggingNamespaceName"/>
 <xsl:param name="LoggingService"/>
 <xsl:param name="ApplicationID"/>
 <xsl:param name="ApplicationName"/>Microsoft Visual Studio Solution File, Format Version <xsl:value-of select="$VSVersion"/>
 # Visual Studio <xsl:value-of select="$VSVersionYear"/><xsl:if test="$LoggingService='generate'">
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "<xsl:value-of select="$LoggingVendorName"/>.DatabaseLogging.ServiceHost", "<xsl:value-of select="$LoggingVendorName"/>.DatabaseLogging.ServiceHost\<xsl:value-of select="$LoggingVendorName"/>.DatabaseLogging.ServiceHost.csproj", "{B88254EB-B64E-4DE4-9A63-60B5FA5B69E6}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "<xsl:value-of select="$LoggingNamespaceName"/>.DatabaseLogging.ServiceHost", "<xsl:value-of select="$LoggingNamespaceName"/>.DatabaseLogging.ServiceHost\<xsl:value-of select="$LoggingNamespaceName"/>.DatabaseLogging.ServiceHost.csproj", "{B88254EB-B64E-4DE4-9A63-60B5FA5B69E6}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "<xsl:value-of select="$LoggingVendorName"/>.DatabaseLogging.Common", "<xsl:value-of select="$LoggingVendorName"/>.DatabaseLogging.Common\<xsl:value-of select="$LoggingVendorName"/>.DatabaseLogging.Common.csproj", "{5461523C-4DCE-4672-BC72-7F0C99501F43}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "<xsl:value-of select="$LoggingNamespaceName"/>.DatabaseLogging.Common", "<xsl:value-of select="$LoggingNamespaceName"/>.DatabaseLogging.Common\<xsl:value-of select="$LoggingNamespaceName"/>.DatabaseLogging.Common.csproj", "{5461523C-4DCE-4672-BC72-7F0C99501F43}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "<xsl:value-of select="$LoggingVendorName"/>.DatabaseLogging.Service", "<xsl:value-of select="$LoggingVendorName"/>.DatabaseLogging.Service\<xsl:value-of select="$LoggingVendorName"/>.DatabaseLogging.Service.csproj", "{3D1741E0-1390-4E3A-B253-B09A291D5429}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "<xsl:value-of select="$LoggingNamespaceName"/>.DatabaseLogging.Service", "<xsl:value-of select="$LoggingNamespaceName"/>.DatabaseLogging.Service\<xsl:value-of select="$LoggingNamespaceName"/>.DatabaseLogging.Service.csproj", "{3D1741E0-1390-4E3A-B253-B09A291D5429}"
 	ProjectSection(ProjectDependencies) = postProject
 		{5461523C-4DCE-4672-BC72-7F0C99501F43} = {5461523C-4DCE-4672-BC72-7F0C99501F43}
 	EndProjectSection
 EndProject
-Project("{930C7802-8A8C-48F9-8165-68863BCCD9DD}") = "<xsl:value-of select="$LoggingVendorName"/>.DatabaseLogging.ServiceSetup", "<xsl:value-of select="$LoggingVendorName"/>.DatabaseLogging.ServiceSetup\<xsl:value-of select="$LoggingVendorName"/>.DatabaseLogging.ServiceSetup.wixproj", "{2DDAC4A9-A8B4-4242-8EFC-3D5BB444EE50}"
+Project("{930C7802-8A8C-48F9-8165-68863BCCD9DD}") = "<xsl:value-of select="$LoggingNamespaceName"/>.DatabaseLogging.ServiceSetup", "<xsl:value-of select="$LoggingNamespaceName"/>.DatabaseLogging.ServiceSetup\<xsl:value-of select="$LoggingNamespaceName"/>.DatabaseLogging.ServiceSetup.wixproj", "{2DDAC4A9-A8B4-4242-8EFC-3D5BB444EE50}"
 	ProjectSection(ProjectDependencies) = postProject
 		{D4E85C0C-1F75-4DD3-B502-8BE5D9F454B5} = {D4E85C0C-1F75-4DD3-B502-8BE5D9F454B5}
 		{5461523C-4DCE-4672-BC72-7F0C99501F43} = {5461523C-4DCE-4672-BC72-7F0C99501F43}
@@ -57,7 +57,7 @@ Project("{930C7802-8A8C-48F9-8165-68863BCCD9DD}") = "<xsl:value-of select="$Logg
 	EndProjectSection
 EndProject
 </xsl:if>
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "<xsl:value-of select="$LoggingVendorName"/>.DatabaseLogging.ServiceInterfaces", "<xsl:value-of select="$LoggingVendorName"/>.DatabaseLogging.ServiceInterfaces\<xsl:value-of select="$LoggingVendorName"/>.DatabaseLogging.ServiceInterfaces.csproj", "{D4E85C0C-1F75-4DD3-B502-8BE5D9F454B5}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "<xsl:value-of select="$LoggingNamespaceName"/>.DatabaseLogging.ServiceInterfaces", "<xsl:value-of select="$LoggingNamespaceName"/>.DatabaseLogging.ServiceInterfaces\<xsl:value-of select="$LoggingNamespaceName"/>.DatabaseLogging.ServiceInterfaces.csproj", "{D4E85C0C-1F75-4DD3-B502-8BE5D9F454B5}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution

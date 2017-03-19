@@ -34,7 +34,7 @@
 <xsl:template name="NullDatabaseTracer.cs">
 <xsl:param name="VSVersion"/>
 <xsl:param name="VSVersionYear"/>
-<xsl:param name="LoggingVendorName"/>
+<xsl:param name="LoggingNamespaceName"/>
 <xsl:param name="ApplicationID"/>
 <xsl:param name="ApplicationName"/>using System;
 using System.Diagnostics;
@@ -42,9 +42,9 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using <xsl:value-of select="$LoggingVendorName"/>.Common.Logging.Interfaces;
+using <xsl:value-of select="$LoggingNamespaceName"/>.Common.Logging.Interfaces;
 
-namespace <xsl:value-of select="$LoggingVendorName"/>.Common.Logging.Trace
+namespace <xsl:value-of select="$LoggingNamespaceName"/>.Common.Logging.Trace
 {
     public class NullDatabaseTracer : IDatabaseTracer
     {

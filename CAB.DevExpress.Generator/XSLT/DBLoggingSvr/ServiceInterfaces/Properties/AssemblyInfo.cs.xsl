@@ -32,7 +32,7 @@
 <xsl:import href="../../../exsl.xsl"/>
 
 <xsl:template name="Vendor.DatabaseLogging.ServiceInterfaces.AssemblyInfo.cs">
-<xsl:param name="LoggingVendorName"/>
+<xsl:param name="LoggingNamespaceName"/>
 <xsl:param name="VSVersion"/>
 <xsl:param name="VSVersionYear"/>
 <xsl:param name="ApplicationID"/>
@@ -43,11 +43,11 @@ using System.Runtime.InteropServices;
 // Allgemeine Informationen über eine Assembly werden über die folgenden 
 // Attribute gesteuert. Ändern Sie diese Attributwerte, um die Informationen zu ändern,
 // die mit einer Assembly verknüpft sind.
-[assembly: AssemblyTitle("<xsl:value-of select="$LoggingVendorName"/>.DatabaseLogging.ServiceInterfaces")]
+[assembly: AssemblyTitle("<xsl:value-of select="$LoggingNamespaceName"/>.DatabaseLogging.ServiceInterfaces")]
 [assembly: AssemblyDescription("")]
 [assembly: AssemblyConfiguration("")]
 [assembly: AssemblyCompany("")]
-[assembly: AssemblyProduct("<xsl:value-of select="$LoggingVendorName"/>.DatabaseLogging.ServiceInterfaces")]
+[assembly: AssemblyProduct("<xsl:value-of select="$LoggingNamespaceName"/>.DatabaseLogging.ServiceInterfaces")]
 [assembly: AssemblyCopyright("Copyright (c) 2016")]
 [assembly: AssemblyTrademark("")]
 [assembly: AssemblyCulture("")]

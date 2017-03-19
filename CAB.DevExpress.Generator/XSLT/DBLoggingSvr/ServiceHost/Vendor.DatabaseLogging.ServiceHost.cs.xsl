@@ -32,7 +32,7 @@ lbDMF - Distributed Multiplatform Framework
 <xsl:import href="../../exsl.xsl"/>
 
 <xsl:template name="Vendor.DatabaseLogging.ServiceHost.cs">
-<xsl:param name="LoggingVendorName"/>
+<xsl:param name="LoggingNamespaceName"/>
 <xsl:param name="ApplicationID"/>
 <xsl:param name="ApplicationName"/>
 <xsl:param name="SUPPORT_BROKERED_AUTH"/>
@@ -51,10 +51,10 @@ using System.ServiceModel;
 using System.ServiceProcess;
 using System.Text;
 using System.Threading.Tasks;
-using <xsl:value-of select="$LoggingVendorName"/>.DatabaseLogging.ServiceInterfaces;
+using <xsl:value-of select="$LoggingNamespaceName"/>.DatabaseLogging.ServiceInterfaces;
 using Microsoft.IdentityModel.Tokens;
 
-namespace <xsl:value-of select="$LoggingVendorName"/>.DatabaseLogging.Service
+namespace <xsl:value-of select="$LoggingNamespaceName"/>.DatabaseLogging.Service
 {
     public partial class DatabaseLoggingService : ServiceBase
     {
