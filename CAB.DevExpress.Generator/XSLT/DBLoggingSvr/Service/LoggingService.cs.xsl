@@ -80,12 +80,15 @@ namespace <xsl:value-of select="$LoggingNamespaceName"/>.DatabaseLogging.Service
 
 	                    XPCollection&lt;IPAddress&gt; collIPAddress = new XPCollection&lt;IPAddress&gt;(uow);
 
+						// Backward compatibility
+						if (string.IsNullOrEmpty(message.IPAddress)) message.IPAddress = "Undefined";
+						
 						IPAddress ipaddress = collIPAddress.FirstOrDefault(a =&gt; a._Value == message.IPAddress); 
 
 						if (ipaddress == null)
 						{
 							ipaddress = new IPAddress();
-							ipaddress._Name = "Undefined";
+							ipaddress._Name = message.IPAddress; // Lookup host name
 							ipaddress._Value = message.IPAddress;
 						}
 						
