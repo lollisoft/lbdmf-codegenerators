@@ -282,11 +282,17 @@ namespace <xsl:value-of select="$ApplicationName"/>DataStoreService
 
         public void TraceMessage(string message, TraceEventType eventType)
         {
+            OperationContext context = OperationContext.Current;
+            MessageProperties properties = context.IncomingMessageProperties;
+            RemoteEndpointMessageProperty endpoint = properties[RemoteEndpointMessageProperty.Name] as RemoteEndpointMessageProperty;
+            string address = endpoint.Address;
+
             LogMessage(new LogMessage
             {
 				ClientTimestamp = DateTime.Now,
                 EventType = eventType,
-                Message = message
+                Message = message,
+                IPAddress = address
             });
         }
     }
