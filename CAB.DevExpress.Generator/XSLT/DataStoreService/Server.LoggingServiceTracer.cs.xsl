@@ -53,6 +53,7 @@ using System.Configuration;
 using System.ServiceModel.Security;
 using System.Security.Cryptography.X509Certificates;
 using System.Collections.Concurrent;
+using System.ServiceModel.Channels;
 
 namespace <xsl:value-of select="$ApplicationName"/>DataStoreService
 {
