@@ -302,7 +302,10 @@ Here I also use the pattern name to not be platform specific.
 <!-- Code signing parameters. Please replace these with yours or move them into the model. -->
 
 <xsl:variable name="ManifestCertificateThumbprint" select="'0D4A18AAD6A25A56FCBC827CA4EF0AC22CDDE109'"/>
+<xsl:variable name="ManifestKeyFile" select="''"/>
+<!--
 <xsl:variable name="ManifestKeyFile" select="'..\..\..\Certs\ssl.lollisoft.de.codesign.pfx'"/>
+-->
 <xsl:variable name="PublisherName" select="'Lollisoft Software Entwicklung'"/>
 <xsl:variable name="SupportUrl" select="'http://www.lollisoft.de'"/>
 <xsl:variable name="PublisherBaseUrl" select="'\\yoda\lothar\SoftwareDevelopment\ClickOnceReleases'"/>
@@ -950,7 +953,7 @@ LoggingUpgradeCode '<xsl:value-of select="$LoggingUpgradeCode"/>'.
 		<xsl:with-param name="TargetFrameworkVersion" select="$TargetFrameworkVersion"/>
 
 		<xsl:with-param name="ManifestCertificateThumbprint" select="'0D4A18AAD6A25A56FCBC827CA4EF0AC22CDDE109'"/>
-		<xsl:with-param name="ManifestKeyFile" select="'..\..\..\Certs\ssl.lollisoft.de.codesign.pfx'"/>
+		<xsl:with-param name="ManifestKeyFile" select="$ManifestKeyFile"/>
 		<xsl:with-param name="PublisherName" select="'Lollisoft Software Entwicklung'"/>
 		<xsl:with-param name="PublisherBaseUrl" select="'\\yoda\lothar\SoftwareDevelopment\ClickOnceReleases'"/>
 		<xsl:with-param name="InstallBaseUrl" select="'http://sourceforge.net/projects/lbdmf/files'"/>	
