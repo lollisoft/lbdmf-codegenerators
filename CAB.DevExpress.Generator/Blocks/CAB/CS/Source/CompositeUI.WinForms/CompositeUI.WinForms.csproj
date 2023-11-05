@@ -15,7 +15,7 @@
     <OldToolsVersion>3.5</OldToolsVersion>
     <UpgradeBackupLocation>
     </UpgradeBackupLocation>
-    <TargetFrameworkVersion>v3.5</TargetFrameworkVersion>
+    <TargetFrameworkVersion>v4.5</TargetFrameworkVersion>
     <IsWebBootstrapper>false</IsWebBootstrapper>
     <PublishUrl>publish\</PublishUrl>
     <Install>true</Install>
@@ -31,6 +31,7 @@
     <ApplicationVersion>1.0.0.%2a</ApplicationVersion>
     <UseApplicationTrust>false</UseApplicationTrust>
     <BootstrapperEnabled>true</BootstrapperEnabled>
+    <TargetFrameworkProfile />
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
     <DebugSymbols>true</DebugSymbols>
@@ -42,6 +43,7 @@
     <WarningLevel>4</WarningLevel>
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
     <DocumentationFile>bin\Debug\Microsoft.Practices.CompositeUI.WinForms.XML</DocumentationFile>
+    <Prefer32Bit>false</Prefer32Bit>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
     <DebugType>pdbonly</DebugType>
@@ -52,6 +54,7 @@
     <WarningLevel>4</WarningLevel>
     <DocumentationFile>bin\Release\Microsoft.Practices.CompositeUI.WinForms.XML</DocumentationFile>
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <Prefer32Bit>false</Prefer32Bit>
   </PropertyGroup>
   <ItemGroup>
     <Reference Include="Microsoft.Practices.ObjectBuilder, Version=1.0.51206.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
@@ -96,19 +99,13 @@
     <Compile Include="Workspaces\TabSmartPartInfo.cs" />
     <Compile Include="ToolStripItemCommandAdapter.cs" />
     <Compile Include="FormShellApplication.cs" />
-    <Compile Include="Workspaces\DeckWorkspace.cs">
-      <SubType>Component</SubType>
-    </Compile>
+    <Compile Include="Workspaces\DeckWorkspace.cs" />
     <Compile Include="Workspaces\MdiWorkspace.cs">
     </Compile>
-    <Compile Include="Workspaces\TabWorkspace.cs">
-      <SubType>Component</SubType>
-    </Compile>
+    <Compile Include="Workspaces\TabWorkspace.cs" />
     <Compile Include="Workspaces\WindowWorkspace.cs" />
     <Compile Include="Workspaces\WorkspaceUtilities.cs" />
-    <Compile Include="Workspaces\ZoneWorkspace.cs">
-      <SubType>Component</SubType>
-    </Compile>
+    <Compile Include="Workspaces\ZoneWorkspace.cs" />
     <Compile Include="Workspaces\ZoneSmartPartInfo.cs" />
     <Compile Include="Workspaces\WindowSmartPartInfo.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
@@ -117,9 +114,7 @@
       <DesignTime>True</DesignTime>
       <AutoGen>True</AutoGen>
     </Compile>
-    <Compile Include="SmartPartPlaceholder.cs">
-      <SubType>Component</SubType>
-    </Compile>
+    <Compile Include="SmartPartPlaceholder.cs" />
     <Compile Include="Workspaces\ZoneWorkspace.Designer.cs">
       <DependentUpon>ZoneWorkspace.cs</DependentUpon>
     </Compile>

@@ -15,7 +15,7 @@ using System.ComponentModel;
 using System.Globalization;
 using System.Windows.Forms;
 using Microsoft.Practices.CompositeUI.SmartParts;
-using Microsoft.Practices.CompositeUI.Utility;
+//using Microsoft.Practices.CompositeUI.Utility;
 using System.Collections.ObjectModel;
 
 namespace Microsoft.Practices.CompositeUI.WinForms
