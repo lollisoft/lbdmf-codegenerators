@@ -957,7 +957,7 @@ LoggingUpgradeCode '<xsl:value-of select="$LoggingUpgradeCode"/>'.
 		<xsl:with-param name="ManifestKeyFile" select="$ManifestKeyFile"/>
 		<xsl:with-param name="PublisherName" select="$PublisherName"/>
 		<xsl:with-param name="PublisherVersion" select="$PublisherVersion"/>
-		<xsl:with-param name="PublisherBaseUrl" select="'\\yoda\lothar\SoftwareDevelopment\ClickOnceReleases'"/>
+		<xsl:with-param name="PublisherBaseUrl" select="$PublisherBaseUrl"/>
 		<xsl:with-param name="InstallBaseUrl" select="'http://sourceforge.net/projects/lbdmf/files'"/>	
 		<xsl:with-param name="SupportUrl" select="'http://www.lollisoft.de'"/>
 		<xsl:with-param name="ApplicationSuffix" select="'App'"/>
