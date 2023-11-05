@@ -40,6 +40,7 @@ lbDMF - Distributed Multiplatform Framework
 <xsl:param name="TargetFrameworkVersion"/>
 <xsl:param name="LastPublishVersion"/>
 <xsl:param name="PublisherName"/>
+<xsl:param name="PublisherVersion"/>
 <xsl:param name="PublisherBaseUrl"/>
 <xsl:param name="InstallBaseUrl"/>
 <xsl:param name="ApplicationSuffix"/>
@@ -98,7 +99,7 @@ lbDMF - Distributed Multiplatform Framework
     &lt;CreateDesktopShortcut&gt;true&lt;/CreateDesktopShortcut&gt;
     &lt;MapFileExtensions&gt;true&lt;/MapFileExtensions&gt;
     &lt;ApplicationRevision&gt;0&lt;/ApplicationRevision&gt;
-    &lt;ApplicationVersion&gt;1.0.0.0&lt;/ApplicationVersion&gt;
+    &lt;ApplicationVersion&gt;$PublisherVersion&lt;/ApplicationVersion&gt;
     &lt;UseApplicationTrust&gt;false&lt;/UseApplicationTrust&gt;
     &lt;BootstrapperEnabled&gt;true&lt;/BootstrapperEnabled&gt;
   &lt;/PropertyGroup&gt;
@@ -395,6 +396,26 @@ lbDMF - Distributed Multiplatform Framework
       &lt;FileType&gt;Assembly&lt;/FileType&gt;
     &lt;/PublishFile&gt;
     &lt;PublishFile Include="DevExpress.Data.<xsl:value-of select="$DevExpressFileVersion"/>"&gt;
+      &lt;Visible&gt;False&lt;/Visible&gt;
+      &lt;Group&gt;
+      &lt;/Group&gt;
+      &lt;TargetPath&gt;
+      &lt;/TargetPath&gt;
+      &lt;PublishState&gt;Include&lt;/PublishState&gt;
+      &lt;IncludeHash&gt;True&lt;/IncludeHash&gt;
+      &lt;FileType&gt;Assembly&lt;/FileType&gt;
+    &lt;/PublishFile&gt;
+    &lt;PublishFile Include="DevExpress.Diagram.<xsl:value-of select="$DevExpressFileVersion"/>"&gt;
+      &lt;Visible&gt;False&lt;/Visible&gt;
+      &lt;Group&gt;
+      &lt;/Group&gt;
+      &lt;TargetPath&gt;
+      &lt;/TargetPath&gt;
+      &lt;PublishState&gt;Include&lt;/PublishState&gt;
+      &lt;IncludeHash&gt;True&lt;/IncludeHash&gt;
+      &lt;FileType&gt;Assembly&lt;/FileType&gt;
+    &lt;/PublishFile&gt;
+    &lt;PublishFile Include="DevExpress.Pdf.<xsl:value-of select="$DevExpressFileVersion"/>"&gt;
       &lt;Visible&gt;False&lt;/Visible&gt;
       &lt;Group&gt;
       &lt;/Group&gt;
