@@ -339,10 +339,13 @@ Older version on my developer box
 <xsl:variable name="DEVExpressVersion" select="'12.2.5.0'"/>
 <xsl:variable name="DEVExpressFileVersion" select="'v12.2'"/>
 
+<xsl:variable name="DEVExpressVersion" select="'13.2.5.0'"/>
+<xsl:variable name="DEVExpressFileVersion" select="'v13.2'"/>
+
 -->
 
-<xsl:variable name="DEVExpressVersion" select="'15.2.3.0'"/>
-<xsl:variable name="DEVExpressFileVersion" select="'v15.2'"/>
+<xsl:variable name="DEVExpressVersion" select="'18.1.18.0'"/>
+<xsl:variable name="DEVExpressFileVersion" select="'v18.1'"/>
 
 <xsl:template match="lbDMF">
 <xsl:variable name="ApplicationID" select="//lbDMF/@applicationid"/>
