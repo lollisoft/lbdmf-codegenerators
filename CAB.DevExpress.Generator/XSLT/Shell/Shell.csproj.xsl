@@ -99,7 +99,7 @@ lbDMF - Distributed Multiplatform Framework
     &lt;CreateDesktopShortcut&gt;true&lt;/CreateDesktopShortcut&gt;
     &lt;MapFileExtensions&gt;true&lt;/MapFileExtensions&gt;
     &lt;ApplicationRevision&gt;0&lt;/ApplicationRevision&gt;
-    &lt;ApplicationVersion&gt;$PublisherVersion&lt;/ApplicationVersion&gt;
+    &lt;ApplicationVersion&gt;<xsl:value-of select="$PublisherVersion"/>&lt;/ApplicationVersion&gt;
     &lt;UseApplicationTrust&gt;false&lt;/UseApplicationTrust&gt;
     &lt;BootstrapperEnabled&gt;true&lt;/BootstrapperEnabled&gt;
   &lt;/PropertyGroup&gt;
