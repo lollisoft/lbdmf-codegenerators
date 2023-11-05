@@ -307,8 +307,9 @@ Here I also use the pattern name to not be platform specific.
 <xsl:variable name="ManifestKeyFile" select="'..\..\..\Certs\ssl.lollisoft.de.codesign.pfx'"/>
 -->
 <xsl:variable name="PublisherName" select="'Lollisoft Software Entwicklung'"/>
+<xsl:variable name="PublisherVersion" select="'1.0.0.4'"/>
 <xsl:variable name="SupportUrl" select="'http://www.lollisoft.de'"/>
-<xsl:variable name="PublisherBaseUrl" select="'\\yoda\lothar\SoftwareDevelopment\ClickOnceReleases'"/>
+<xsl:variable name="PublisherBaseUrl" select="'\\yoda\lothar\lothar\SoftwareDevelopment\ClickOnceReleases'"/>
 
 <!-- 
 	Using XPOLight means that the backend will expect an existing database. 
@@ -954,7 +955,8 @@ LoggingUpgradeCode '<xsl:value-of select="$LoggingUpgradeCode"/>'.
 
 		<xsl:with-param name="ManifestCertificateThumbprint" select="'0D4A18AAD6A25A56FCBC827CA4EF0AC22CDDE109'"/>
 		<xsl:with-param name="ManifestKeyFile" select="$ManifestKeyFile"/>
-		<xsl:with-param name="PublisherName" select="'Lollisoft Software Entwicklung'"/>
+		<xsl:with-param name="PublisherName" select="$PublisherName"/>
+		<xsl:with-param name="PublisherVersion" select="$PublisherVersion"/>
 		<xsl:with-param name="PublisherBaseUrl" select="'\\yoda\lothar\SoftwareDevelopment\ClickOnceReleases'"/>
 		<xsl:with-param name="InstallBaseUrl" select="'http://sourceforge.net/projects/lbdmf/files'"/>	
 		<xsl:with-param name="SupportUrl" select="'http://www.lollisoft.de'"/>
