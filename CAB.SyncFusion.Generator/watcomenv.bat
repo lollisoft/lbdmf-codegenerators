@@ -106,7 +106,7 @@ set DEVROOT_MAKE=%DEVLW%/%BASE_MAKE%
 set DEVROOT_MAKE_BASE=%DEVLW%/%BASE_MAKE%
 
 REM Current location for the dependent wx library (subst Q: C:\Q - thus C:\Q ...)
-set WXWIN=C:\Q\develop\wxwin\wx
+set WXWIN=Z:\Q\develop\wxwin\wx
 set wxBase_Win=%WXWIN%\lib
 set wxBase=%wxBase_Win:\=/%
 
@@ -243,7 +243,7 @@ REM -------------------
 
 set path=C:\Program Files\GNU\WinCvs 1.2;%PATH%
 
-set path="C:\Q\develop\Tools\Inno Setup";%PATH%
+set path="Q:\develop\Tools\Inno Setup";%PATH%
 
 if "%2"=="JENKINS" goto CCBUILD_END:
 if "%2"=="CC" goto CCBUILD_END:
@@ -255,9 +255,9 @@ exit
 :CCBUILD_END
 
 REM Tools used but are prerequisites and may be located anywhere.
-SET PATH=c:\q\develop\tools\tar;c:\q\develop\tools\bison;%DEVLW%\Q\develop\Tools\mingw\bin;%DEVLW%\Q\develop\Tools\MkMk;%DEVLW%\Q\develop\Tools\BinBuildTools;%DEVLW%\Q\develop\Tools\bin;%DEVLW%\Q\develop\Projects\bin;%DEVLW%\Q\develop\Tools\WGet\bin;%PATH%
+SET PATH=q:\develop\tools\tar;q:\develop\tools\bison;%DEVLW%\Q\develop\Tools\mingw\bin;%DEVLW%\Q\develop\Tools\MkMk;%DEVLW%\Q\develop\Tools\BinBuildTools;%DEVLW%\Q\develop\Tools\bin;%DEVLW%\Q\develop\Projects\bin;%DEVLW%\Q\develop\Tools\WGet\bin;%PATH%
 
-cd %DEVROOT%\Projects\CPP\BaseDevelopment
+cd %DEVROOT%\Projects\lbdmf\BaseDevelopment
 
 REM SET OSNAME=Windows_NT
 SET CRUISECONTROL=yes
