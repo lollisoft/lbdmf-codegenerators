@@ -243,7 +243,7 @@ REM -------------------
 
 set path=C:\Program Files\GNU\WinCvs 1.2;%PATH%
 
-set path="Q:\develop\Tools\Inno Setup";%PATH%
+set path="Z:\Q\develop\Tools\Inno Setup";%PATH%
 
 if "%2"=="JENKINS" goto CCBUILD_END:
 if "%2"=="CC" goto CCBUILD_END:
