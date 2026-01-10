@@ -112,7 +112,7 @@ namespace CustomAuthenticationService {
             config.SetServiceOperationAccessRule("IsUserAllowed", ServiceOperationRights.AllRead);
             config.SetServiceOperationAccessRule("CanReadMembers", ServiceOperationRights.AllRead);
             config.SetServiceOperationAccessRule("CurrentUserId", ServiceOperationRights.AllRead);
-            config.SetServiceOperationAccessRule("CurrentWebPreferenceId", ServiceOperationRights.AllRead);
+            //config.SetServiceOperationAccessRule("CurrentWebPreferenceId", ServiceOperationRights.AllRead);
             config.DataServiceBehavior.MaxProtocolVersion = DataServiceProtocolVersion.V3;
             config.DataServiceBehavior.AcceptProjectionRequests = true;
         }
@@ -171,6 +171,7 @@ namespace CustomAuthenticationService {
         {
             return (Guid)SecuritySystem.Instance.UserId;
         }
+/*
         [WebGet]
         public Guid CurrentWebPreferenceId()
         {
@@ -199,6 +200,7 @@ namespace CustomAuthenticationService {
 
             return Guid.Empty;
         }
+*/		
     }
 }
 </xsl:template>

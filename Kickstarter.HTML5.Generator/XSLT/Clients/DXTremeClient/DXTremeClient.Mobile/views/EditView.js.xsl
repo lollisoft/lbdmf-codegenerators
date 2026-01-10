@@ -32,9 +32,7 @@ lbDMF - Distributed Multiplatform Framework
 <xsl:import href="../../../../exsl.xsl"/>
 
 <xsl:template name="dxtreme.mobile.EditView.js">
-<xsl:param name="ApplicationID"/><xsl:param name="ApplicationName"/><xsl:param name="FormularID"/><xsl:param name="FormularName"/>
-
-DXTremeClient.<xsl:value-of select="$FormularName"/>Edit = function (params) {
+<xsl:param name="ApplicationID"/><xsl:param name="ApplicationName"/><xsl:param name="FormularID"/><xsl:param name="FormularName"/>DXTremeClient.<xsl:value-of select="$FormularName"/>Edit = function (params) {
     var viewModel = {
         ErrorMessage: ko.observable(),
         DoNotify: ko.observable(true),

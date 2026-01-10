@@ -31,9 +31,7 @@ lbDMF - Distributed Multiplatform Framework
 -->
 <xsl:import href="../../../../exsl.xsl"/>
 
-<xsl:template name="dxtreme.mobile.DetailView.js">
-<xsl:param name="ApplicationID"/><xsl:param name="ApplicationName"/><xsl:param name="FormularID"/><xsl:param name="FormularName"/><xsl:param name="Stereotype"/>
-DXTremeClient.<xsl:value-of select="$FormularName"/>Details = function (params) {
+<xsl:template name="dxtreme.mobile.DetailView.js"><xsl:param name="ApplicationID"/><xsl:param name="ApplicationName"/><xsl:param name="FormularID"/><xsl:param name="FormularName"/><xsl:param name="Stereotype"/>DXTremeClient.<xsl:value-of select="$FormularName"/>Details = function (params) {
 <xsl:if test="$Stereotype='preferencepage'">
     var dataSource = ko.observableArray();
 </xsl:if>

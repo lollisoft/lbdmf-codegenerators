@@ -32,8 +32,7 @@ lbDMF - Distributed Multiplatform Framework
 <xsl:import href="../../../../exsl.xsl"/>
 
 <xsl:template name="dxtreme.mobile.EditView.dxview">
-<xsl:param name="ApplicationID"/><xsl:param name="ApplicationName"/><xsl:param name="FormularID"/><xsl:param name="FormularName"/>
-&lt;div data-options="dxView : { name: '<xsl:value-of select="$FormularName"/>Edit', title: '<xsl:value-of select="$FormularName"/>' } "&gt;
+<xsl:param name="ApplicationID"/><xsl:param name="ApplicationName"/><xsl:param name="FormularID"/><xsl:param name="FormularName"/>&lt;div data-options="dxView : { name: '<xsl:value-of select="$FormularName"/>Edit', title: '<xsl:value-of select="$FormularName"/>' } "&gt;
     &lt;div data-bind="dxCommand: { action: handleSave, id: 'save', title: 'Save', icon: 'save' }"&gt;&lt;/div&gt;
     &lt;div data-options="dxContent : { targetPlaceholder: 'myheader' } "&gt;
         &lt;div data-bind="dxToolbar: {

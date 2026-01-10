@@ -32,8 +32,7 @@ lbDMF - Distributed Multiplatform Framework
 <xsl:import href="../../../../exsl.xsl"/>
 
 <xsl:template name="dxtreme.mobile.ListView.dxview">
-<xsl:param name="ApplicationID"/><xsl:param name="ApplicationName"/><xsl:param name="FormularID"/><xsl:param name="FormularName"/>
-&lt;div data-options="dxView : { name: '<xsl:value-of select="$FormularName"/>', title: '<xsl:value-of select="$FormularName"/>', targetFrame: 'navigation' } " &gt;
+<xsl:param name="ApplicationID"/><xsl:param name="ApplicationName"/><xsl:param name="FormularID"/><xsl:param name="FormularName"/>&lt;div data-options="dxView : { name: '<xsl:value-of select="$FormularName"/>', title: '<xsl:value-of select="$FormularName"/>', targetFrame: 'navigation' } " &gt;
     &lt;div data-bind="dxCommand: { action: '#<xsl:value-of select="$FormularName"/>Edit', id: 'create', title: 'Add', icon: 'plus' }"&gt;&lt;/div&gt;
     &lt;div data-options="dxContent : { targetPlaceholder: 'myheader' } " &gt;
         &lt;div data-bind="dxToolbar: { items: [
@@ -46,13 +45,12 @@ lbDMF - Distributed Multiplatform Framework
     &lt;div  data-options="dxContent : { targetPlaceholder: 'content' } " &gt;             
         &lt;div data-bind="dxList: { dataSource: dataSource, pullRefreshEnabled: true }"&gt;
           &lt;div data-bind="dxAction: '#<xsl:value-of select="$FormularName"/>Details/{oid}'" data-options="dxTemplate : { name: 'item' } " &gt;
-                &lt;div class="<xsl:value-of select="$FormularName"/>-icon"&gt;
-                    &lt;img data-bind="attr: { src: ($data.Photo) }" width="60" height="60" /&gt;
-                &lt;/div&gt;
                 &lt;div class="<xsl:value-of select="$FormularName"/>-info"&gt;
 <xsl:for-each select="//lbDMF/formularfields/formular[@formularid=$FormularID]">
 <xsl:variable name="FieldName" select="@name"/>
+<xsl:if test="position()=1">
                     &lt;div class="<xsl:value-of select="$FormularName"/>-<xsl:value-of select="$FieldName"/>" data-bind="text: $data.<xsl:value-of select="$FieldName"/>"&gt;&lt;/div&gt;
+</xsl:if>
 </xsl:for-each>
                 &lt;/div&gt;
           &lt;/div&gt;                  
