@@ -31,9 +31,7 @@ lbDMF - Distributed Multiplatform Framework
 -->
 <xsl:import href="../../../../exsl.xsl"/>
 
-<xsl:template name="dxtreme.mobile.ListView.js">
-<xsl:param name="ApplicationID"/><xsl:param name="ApplicationName"/><xsl:param name="FormularID"/><xsl:param name="FormularName"/>
-DXTremeClient.<xsl:value-of select="$FormularName"/> = function (params) {
+<xsl:template name="dxtreme.mobile.ListView.js"><xsl:param name="ApplicationID"/><xsl:param name="ApplicationName"/><xsl:param name="FormularID"/><xsl:param name="FormularName"/>DXTremeClient.<xsl:value-of select="$FormularName"/> = function (params) {
     var dataSource = ko.observableArray();
     return {
         ErrorMessage: ko.observable(),
@@ -41,7 +39,8 @@ DXTremeClient.<xsl:value-of select="$FormularName"/> = function (params) {
         dataSource: {
             store: DXTremeClient.db.<xsl:value-of select="$FormularName"/>,
             sort: [{ field: "<xsl:for-each select="//lbDMF/formularfields/formular[@formularid=$FormularID]"><xsl:variable name="FieldName" select="@name"/><xsl:if test="position()=1">_<xsl:value-of select="$FieldName"/></xsl:if></xsl:for-each>", desc: false }],
-            select: ["oid", <xsl:for-each select="//lbDMF/formularfields/formular[@formularid=$FormularID]"><xsl:variable name="FieldName" select="@name"/>"_<xsl:value-of select="$FieldName"/>"<xsl:if test="position()!=last()">, </xsl:if></xsl:for-each>],
+            select: ["oid", <xsl:for-each select="//lbDMF/formularfields/formular[@formularid=$FormularID]">
+			<xsl:variable name="FieldName" select="@name"/><xsl:if test="position()=1">"_<xsl:value-of select="$FieldName"/>"</xsl:if></xsl:for-each>],
             map: function (item) {
                 return new DXTremeClient.<xsl:value-of select="$FormularName"/>ViewModel(item);
             }

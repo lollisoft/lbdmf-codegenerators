@@ -48,7 +48,8 @@ lbDMF - Distributed Multiplatform Framework
     };
     var isUserAllowed = function (userAllowed) {
         if (userAllowed) {
-            DXTremeClient.DataManipulationRight.CurrentWebPreferenceId(currentPreferenceId);
+            //DXTremeClient.DataManipulationRight.CurrentWebPreferenceId(currentPreferenceId
+			DXTremeClient.app.navigate("Anwendungen");
         } else {
             var popup = $("#logonFailedoverlay").data("dxPopup");
             popup.show();

@@ -75,7 +75,7 @@ namespace DBCreator {
                 objectSpace.CommitChanges();
             }
 			//TODO: Define a Contact class in your UML model that is used here to create a contact for the user account that is being created.
-            AddContact(userName, lastName);//, email, photo, newUser.Oid);
+            //AddContact(userName, lastName);//, email, photo, newUser.Oid);
         }
 		
 <xsl:for-each select="formulare/formular[@applicationid=$ApplicationID][@typid='1']">
