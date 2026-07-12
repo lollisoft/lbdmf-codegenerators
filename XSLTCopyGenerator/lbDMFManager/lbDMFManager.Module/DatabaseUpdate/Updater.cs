@@ -85,7 +85,7 @@ public class Updater : ModuleUpdater {
         if (tenant == null) {
             tenant = ObjectSpace.CreateObject<Tenant>();
             tenant.Name = tenantName;
-            tenant.ConnectionString = $"Integrated Security=SSPI;MultipleActiveResultSets=True;Data Source=(localdb)\\mssqllocaldb;Initial Catalog={databaseName}";
+            tenant.ConnectionString = $"Integrated Security=SSPI;MultipleActiveResultSets=True;Data Source=LAPTOP-02RLMPT3;Initial Catalog={databaseName};TrustServerCertificate=true";
         }
         return tenant;
     }
