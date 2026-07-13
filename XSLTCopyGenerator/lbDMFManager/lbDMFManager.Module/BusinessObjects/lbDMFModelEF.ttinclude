@@ -1,0 +1,145 @@
+﻿<#@ assembly name="$(ProjectDir)lbDMF2XAF.dll" #>
+
+<#@ import namespace="lbDMF2XAF" #>
+
+<#@ import namespace="System.Xml.Serialization" #>
+
+<#+
+    public class lbDMFTypeMapping
+    {
+        public static bool IsNavigatable(lbDMF model, lbDMFForeignkey foreignkey)
+        {
+            lbDMFColumn column = LookupColumn(model, foreignkey);
+            lbDMFColumn master_column = LookupMasterColumn(model, foreignkey);
+
+            if (column != null && master_column != null) return IsFormDefined(model, column) && IsMasterDetailDefined(model, column, master_column);
+
+            return true;
+        }
+
+        private static lbDMFColumn LookupMasterColumn(lbDMF model, lbDMFForeignkey foreignkey)
+        {
+            return model.dbcolumns.FirstOrDefault(c => c.tablename == foreignkey.pktable && c.name == foreignkey.pkcolumn);
+        }
+
+        private static bool IsMasterDetailDefined(lbDMF model, lbDMFColumn column, lbDMFColumn master_column)
+        {
+            formular detailForm = GetFormular(model, column);
+            formular masterForm = GetFormular(model, master_column);
+
+            if (detailForm == null) return false;
+            if (masterForm == null) return false;
+
+            foreach (var fa in model.formularactions.Where(fa => fa.formularid == masterForm.ID))
+            {
+                var bMasterDetailStep = model.actionsteps.Any(st => st.actionid == fa.actionid && st.what == detailForm.name && st.steptyp == "4");
+                if (bMasterDetailStep) 
+                    return true;
+            }
+
+            return false;
+        }
+
+        private static string GetFormularId(lbDMF model, lbDMFColumn column)
+        {
+            formular formularfield = model.formularfields.FirstOrDefault(ff => ff.tablename == column.tablename);
+
+            formular form = model.formulare.FirstOrDefault(f => f.ID == formularfield.formularid);
+
+            if (form == null) return "-1";
+
+            return form.ID;
+        }
+
+        private static formular GetFormular(lbDMF model, lbDMFColumn column)
+        {
+            formular formularfield = model.formularfields.FirstOrDefault(ff => ff.tablename == column.tablename);
+
+            if (formularfield == null) return null;
+
+            formular form = model.formulare.FirstOrDefault(f => f.ID == formularfield.formularid);
+
+            return form;
+        }
+
+        private static bool IsFormDefined(lbDMF model, lbDMFColumn column)
+        {
+            formular formularfield = model.formularfields.FirstOrDefault(ff => ff.tablename == column.tablename);
+
+            if (formularfield == null) return false;
+
+            formular form = model.formulare.FirstOrDefault(f => f.ID == formularfield.formularid);
+
+            bool defined = form != null;
+
+            return defined;
+        }
+
+        private static lbDMFColumn LookupColumn(lbDMF model, lbDMFForeignkey foreignkey)
+        {
+            return model.dbcolumns.FirstOrDefault(c => c.tableid == foreignkey.tableid && c.name == foreignkey.fkcolumn);
+        }
+
+        public static bool IsPrimaryKey(lbDMF model, lbDMFColumn column)
+        {
+            return model.primarykeys.Any(a => a.pkcolumn == column.name);
+        }
+
+        public static bool IsForeignKey(lbDMF model, lbDMFColumn column)
+        {
+            return model.foreignkeys.Any(a => a.fktable == column.tablename && a.fkcolumn == column.name);
+        }
+
+        public static bool IsForeignKey(lbDMF model, lbDMFColumn column, ref string Key)
+        {
+            bool keyAvailable = IsForeignKey(model, column);
+
+            if (keyAvailable) Key = column.name;
+
+            return keyAvailable;
+        }
+
+        // Renamed from GetXPOType to reflect standard .NET / EF Core Target Types
+        public static string GetNETType(lbDMFColumn column)
+        {
+            string mappedType = "";
+
+            switch (column.typ)
+            {
+                case "Bit":
+                case "BIT":
+                case "BOOLEAN":
+                    mappedType = "bool";
+                    break;
+                case "Float":
+                case "FLOAT":
+                    mappedType = "float";
+                    break;
+                case "int4":
+                    mappedType = "int";
+                    break;
+                case "bpchar":
+                    mappedType = "string";
+                    break;
+                default:
+                    mappedType = "string"; // Standard fallback for unhandled types
+                    break;
+            }
+
+            return mappedType;
+        }
+
+        // Renamed from GetXPOFieldName to escape C# reserved keywords
+        public static string GetEscapedFieldName(lbDMFColumn column)
+        {
+            string fieldName = column.name;
+
+            if (fieldName == "value" || fieldName == "interface" || fieldName == "namespace" || fieldName == "event") 
+            {
+                fieldName = column.name + "1";
+            }
+
+            return fieldName;
+        }
+    }
+#>
