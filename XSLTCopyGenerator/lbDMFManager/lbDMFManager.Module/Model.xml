@@ -1,0 +1,750 @@
+<lbDMF applicationid="1" backend="DatabaseLayerGateway" platform="windows">
+<applications>
+<application ID="1" name="lbDMF Manager" title="Application lbDMF Manager" module="lbDynApp" functor="instanceOfApplication" interface="lb_I_Application"/>
+</applications>
+<applicationformulars>
+<applicationformular ID="1" formularid="1" applicationid="1"/>
+<applicationformular ID="2" formularid="2" applicationid="1"/>
+<applicationformular ID="3" formularid="3" applicationid="1"/>
+<applicationformular ID="4" formularid="4" applicationid="1"/>
+<applicationformular ID="5" formularid="5" applicationid="1"/>
+<applicationformular ID="6" formularid="6" applicationid="1"/>
+<applicationformular ID="7" formularid="7" applicationid="1"/>
+<applicationformular ID="8" formularid="8" applicationid="1"/>
+<applicationformular ID="9" formularid="9" applicationid="1"/>
+<applicationformular ID="10" formularid="10" applicationid="1"/>
+<applicationformular ID="11" formularid="11" applicationid="1"/>
+<applicationformular ID="12" formularid="12" applicationid="1"/>
+<applicationformular ID="13" formularid="13" applicationid="1"/>
+<applicationformular ID="14" formularid="14" applicationid="1"/>
+<applicationformular ID="15" formularid="15" applicationid="1"/>
+<applicationformular ID="16" formularid="16" applicationid="1"/>
+<applicationformular ID="17" formularid="17" applicationid="1"/>
+<applicationformular ID="18" formularid="18" applicationid="1"/>
+<applicationformular ID="19" formularid="19" applicationid="1"/>
+<applicationformular ID="20" formularid="20" applicationid="1"/>
+<applicationformular ID="21" formularid="21" applicationid="1"/>
+<applicationformular ID="22" formularid="22" applicationid="1"/>
+</applicationformulars>
+<formulare>
+<formular ID="1" name="Benutzer" toolbarimage="kuser.png" menuname="Benutzer verwalten" eventname="manageBenutzer" menuhelp="Edit data of Benutzer" applicationid="1" typid="1"/>
+<formular ID="2" name="DBType" toolbarimage="field_types.png" menuname="DBType verwalten" eventname="manageDBType" menuhelp="Edit data of DBType" applicationid="1" typid="1"/>
+<formular ID="3" name="FormularFields" toolbarimage="formular_field.png" menuname="FormularFields verwalten" eventname="manageFormularFields" menuhelp="Edit data of FormularFields" applicationid="1" typid="1"/>
+<formular ID="4" name="Formulare" toolbarimage="kpersonalizer.png" menuname="Formulare verwalten" eventname="manageFormulare" menuhelp="Edit data of Formulare" applicationid="1" typid="1"/>
+<formular ID="5" name="Anwendungen" toolbarimage="kthememgr.png" menuname="Anwendungen verwalten" eventname="manageAnwendungen" menuhelp="Edit data of Anwendungen" applicationid="1" typid="1"/>
+<formular ID="6" name="Formular_Parameter" toolbarimage="formular_params.png" menuname="Formular_Parameter verwalten" eventname="manageFormular_Parameter" menuhelp="Edit data of Formular_Parameter" applicationid="1" typid="1"/>
+<formular ID="7" name="AnwendungenBenutzer" toolbarimage="User_application.png" menuname="AnwendungenBenutzer verwalten" eventname="manageAnwendungenBenutzer" menuhelp="Edit data of AnwendungenBenutzer" applicationid="1" typid="1"/>
+<formular ID="8" name="FormulareAnwendung" toolbarimage="app_formulare.png" menuname="FormulareAnwendung verwalten" eventname="manageFormulareAnwendung" menuhelp="Edit data of FormulareAnwendung" applicationid="1" typid="1"/>
+<formular ID="9" name="Aktionen" toolbarimage="cache.png" menuname="Aktionen verwalten" eventname="manageAktionen" menuhelp="Edit data of Aktionen" applicationid="1" typid="1"/>
+<formular ID="10" name="Uebersetzungen" toolbarimage="babelfish.png" menuname="Uebersetzungen verwalten" eventname="manageUebersetzungen" menuhelp="Edit data of Uebersetzungen" applicationid="1" typid="1"/>
+<formular ID="11" name="Formularaktionenzuordnen" toolbarimage="actions_formulare.png" menuname="Formularaktionenzuordnen verwalten" eventname="manageFormularaktionenzuordnen" menuhelp="Edit data of Formularaktionenzuordnen" applicationid="1" typid="1"/>
+<formular ID="12" name="Anwendungsparameter" toolbarimage="app_params.png" menuname="Anwendungsparameter verwalten" eventname="manageAnwendungsparameter" menuhelp="Edit data of Anwendungsparameter" applicationid="1" typid="1"/>
+<formular ID="13" name="Aktionsschrittezuordnen" toolbarimage="action_steps.png" menuname="Aktionsschrittezuordnen verwalten" eventname="manageAktionsschrittezuordnen" menuhelp="Edit data of Aktionsschrittezuordnen" applicationid="1" typid="1"/>
+<formular ID="14" name="Reportdefinitionen" toolbarimage="print_class.png" menuname="Reportdefinitionen verwalten" eventname="manageReportdefinitionen" menuhelp="Edit data of Reportdefinitionen" applicationid="1" typid="1"/>
+<formular ID="15" name="Reportparameter" toolbarimage="kword.png" menuname="Reportparameter verwalten" eventname="manageReportparameter" menuhelp="Edit data of Reportparameter" applicationid="1" typid="1"/>
+<formular ID="16" name="FormularTypen" toolbarimage=" " menuname="FormularTypen verwalten" eventname="manageFormularTypen" menuhelp="Edit data of FormularTypen" applicationid="1" typid="1"/>
+<formular ID="17" name="Tables" toolbarimage=" " menuname="Tables verwalten" eventname="manageTables" menuhelp="Edit data of Tables" applicationid="1" typid="1"/>
+<formular ID="18" name="Columns" toolbarimage=" " menuname="Columns verwalten" eventname="manageColumns" menuhelp="Edit data of Columns" applicationid="1" typid="1"/>
+<formular ID="19" name="PrimaryKeys" toolbarimage=" " menuname="PrimaryKeys verwalten" eventname="managePrimaryKeys" menuhelp="Edit data of PrimaryKeys" applicationid="1" typid="1"/>
+<formular ID="20" name="ForeignKeys" toolbarimage=" " menuname="ForeignKeys verwalten" eventname="manageForeignKeys" menuhelp="Edit data of ForeignKeys" applicationid="1" typid="1"/>
+<formular ID="21" name="Designer (Anwendungen)" toolbarimage="newApplication.png" menuname="Anwendungsdesigner" eventname="designAnwendungen" menuhelp="DSL Anwendungsdesigner" applicationid="1" typid="2"/>
+<formular ID="22" name="Designer (Formulare)" toolbarimage="kpersonalizer.png" menuname="Formularedesigner" eventname="designFormulare" menuhelp="DSL Formularedesigner" applicationid="1" typid="3"/>
+</formulare>
+<primarykeys>
+<primarykey ID="1" tableid="1" pkschema=" " pktable="action_parameters" pkcolumn="id" keysequence="0"/>
+<primarykey ID="2" tableid="2" pkschema=" " pktable="action_step_parameter" pkcolumn="id" keysequence="0"/>
+<primarykey ID="3" tableid="3" pkschema=" " pktable="action_step_transitions" pkcolumn="id" keysequence="0"/>
+<primarykey ID="4" tableid="4" pkschema=" " pktable="action_steps" pkcolumn="id" keysequence="0"/>
+<primarykey ID="5" tableid="5" pkschema=" " pktable="action_types" pkcolumn="id" keysequence="0"/>
+<primarykey ID="6" tableid="6" pkschema=" " pktable="actions" pkcolumn="id" keysequence="0"/>
+<primarykey ID="7" tableid="7" pkschema=" " pktable="anwendungen" pkcolumn="id" keysequence="0"/>
+<primarykey ID="8" tableid="8" pkschema=" " pktable="anwendungen_formulare" pkcolumn="id" keysequence="0"/>
+<primarykey ID="9" tableid="9" pkschema=" " pktable="anwendungs_parameter" pkcolumn="id" keysequence="0"/>
+<primarykey ID="10" tableid="10" pkschema=" " pktable="anwendungsberechtigungen" pkcolumn="id" keysequence="0"/>
+<primarykey ID="11" tableid="11" pkschema=" " pktable="applevel_plugin_registry" pkcolumn="id" keysequence="0"/>
+<primarykey ID="12" tableid="12" pkschema=" " pktable="codegentarget" pkcolumn="id" keysequence="0"/>
+<primarykey ID="13" tableid="13" pkschema=" " pktable="column_types" pkcolumn="id" keysequence="0"/>
+<primarykey ID="14" tableid="14" pkschema=" " pktable="foreignkey_visibledata_mapping" pkcolumn="id" keysequence="0"/>
+<primarykey ID="15" tableid="15" pkschema=" " pktable="formular_actions" pkcolumn="id" keysequence="0"/>
+<primarykey ID="16" tableid="16" pkschema=" " pktable="formular_parameters" pkcolumn="id" keysequence="0"/>
+<primarykey ID="17" tableid="17" pkschema=" " pktable="formulare" pkcolumn="id" keysequence="0"/>
+<primarykey ID="18" tableid="18" pkschema=" " pktable="formularfields" pkcolumn="id" keysequence="0"/>
+<primarykey ID="19" tableid="19" pkschema=" " pktable="formulartypen" pkcolumn="id" keysequence="0"/>
+<primarykey ID="20" tableid="20" pkschema=" " pktable="regressiontest" pkcolumn="id" keysequence="0"/>
+<primarykey ID="21" tableid="21" pkschema=" " pktable="report_element_types" pkcolumn="id" keysequence="0"/>
+<primarykey ID="22" tableid="22" pkschema=" " pktable="report_elements" pkcolumn="id" keysequence="0"/>
+<primarykey ID="23" tableid="23" pkschema=" " pktable="report_parameters" pkcolumn="id" keysequence="0"/>
+<primarykey ID="24" tableid="24" pkschema=" " pktable="report_texts" pkcolumn="id" keysequence="0"/>
+<primarykey ID="25" tableid="25" pkschema=" " pktable="reports" pkcolumn="id" keysequence="0"/>
+<primarykey ID="26" tableid="26" pkschema=" " pktable="translations" pkcolumn="id" keysequence="0"/>
+<primarykey ID="27" tableid="27" pkschema=" " pktable="user_anwendungen" pkcolumn="id" keysequence="0"/>
+<primarykey ID="28" tableid="28" pkschema=" " pktable="users" pkcolumn="id" keysequence="0"/>
+<primarykey ID="29" tableid="29" pkschema=" " pktable="dbtype" pkcolumn="id" keysequence="0"/>
+<primarykey ID="30" tableid="30" pkschema=" " pktable="dbtable" pkcolumn="id" keysequence="0"/>
+<primarykey ID="31" tableid="31" pkschema=" " pktable="dbcolumn" pkcolumn="id" keysequence="0"/>
+<primarykey ID="32" tableid="32" pkschema=" " pktable="dbforeignkey" pkcolumn="id" keysequence="0"/>
+<primarykey ID="33" tableid="33" pkschema=" " pktable="dbprimarykey" pkcolumn="id" keysequence="0"/>
+</primarykeys>
+<foreignkeys>
+<foreignkey ID="1" tableid="1" pkschema=" " pktable="actions" pkcolumn="id" fkschema=" " fktable="action_parameters" fkcolumn="actionid" keysequence="0" updaterule="0" deleterule="0"/>
+<foreignkey ID="2" tableid="2" pkschema=" " pktable="action_steps" pkcolumn="id" fkschema=" " fktable="action_step_parameter" fkcolumn="action_step_id" keysequence="0" updaterule="0" deleterule="0"/>
+<foreignkey ID="3" tableid="3" pkschema=" " pktable="action_steps" pkcolumn="id" fkschema=" " fktable="action_step_transitions" fkcolumn="dst_actionid" keysequence="0" updaterule="0" deleterule="0"/>
+<foreignkey ID="4" tableid="3" pkschema=" " pktable="action_steps" pkcolumn="id" fkschema=" " fktable="action_step_transitions" fkcolumn="src_actionid" keysequence="0" updaterule="0" deleterule="0"/>
+<foreignkey ID="5" tableid="4" pkschema=" " pktable="action_types" pkcolumn="id" fkschema=" " fktable="action_steps" fkcolumn="type" keysequence="0" updaterule="0" deleterule="0"/>
+<foreignkey ID="6" tableid="4" pkschema=" " pktable="actions" pkcolumn="id" fkschema=" " fktable="action_steps" fkcolumn="actionid" keysequence="0" updaterule="0" deleterule="0"/>
+<foreignkey ID="7" tableid="6" pkschema=" " pktable="action_types" pkcolumn="id" fkschema=" " fktable="actions" fkcolumn="typ" keysequence="0" updaterule="0" deleterule="0"/>
+<foreignkey ID="8" tableid="6" pkschema=" " pktable="anwendungen" pkcolumn="id" fkschema=" " fktable="actions" fkcolumn="anwendungenid" keysequence="0" updaterule="0" deleterule="0"/>
+<foreignkey ID="9" tableid="8" pkschema=" " pktable="anwendungen" pkcolumn="id" fkschema=" " fktable="anwendungen_formulare" fkcolumn="anwendungid" keysequence="0" updaterule="0" deleterule="0"/>
+<foreignkey ID="10" tableid="8" pkschema=" " pktable="formulare" pkcolumn="id" fkschema=" " fktable="anwendungen_formulare" fkcolumn="formularid" keysequence="0" updaterule="0" deleterule="0"/>
+<foreignkey ID="11" tableid="9" pkschema=" " pktable="anwendungen" pkcolumn="id" fkschema=" " fktable="anwendungs_parameter" fkcolumn="anwendungid" keysequence="0" updaterule="0" deleterule="0"/>
+<foreignkey ID="12" tableid="10" pkschema=" " pktable="formulare" pkcolumn="id" fkschema=" " fktable="anwendungsberechtigungen" fkcolumn="idformular" keysequence="0" updaterule="0" deleterule="0"/>
+<foreignkey ID="13" tableid="10" pkschema=" " pktable="users" pkcolumn="id" fkschema=" " fktable="anwendungsberechtigungen" fkcolumn="iduser" keysequence="0" updaterule="0" deleterule="0"/>
+<foreignkey ID="14" tableid="15" pkschema=" " pktable="actions" pkcolumn="id" fkschema=" " fktable="formular_actions" fkcolumn="action" keysequence="0" updaterule="0" deleterule="0"/>
+<foreignkey ID="15" tableid="15" pkschema=" " pktable="formulare" pkcolumn="id" fkschema=" " fktable="formular_actions" fkcolumn="formular" keysequence="0" updaterule="0" deleterule="0"/>
+<foreignkey ID="16" tableid="16" pkschema=" " pktable="formulare" pkcolumn="id" fkschema=" " fktable="formular_parameters" fkcolumn="formularid" keysequence="0" updaterule="0" deleterule="0"/>
+<foreignkey ID="17" tableid="17" pkschema=" " pktable="anwendungen" pkcolumn="id" fkschema=" " fktable="formulare" fkcolumn="anwendungid" keysequence="0" updaterule="0" deleterule="0"/>
+<foreignkey ID="18" tableid="17" pkschema=" " pktable="formulartypen" pkcolumn="id" fkschema=" " fktable="formulare" fkcolumn="typ" keysequence="0" updaterule="0" deleterule="0"/>
+<foreignkey ID="19" tableid="18" pkschema=" " pktable="formulare" pkcolumn="id" fkschema=" " fktable="formularfields" fkcolumn="formularid" keysequence="0" updaterule="0" deleterule="0"/>
+<foreignkey ID="20" tableid="18" pkschema=" " pktable="dbtype" pkcolumn="id" fkschema=" " fktable="formularfields" fkcolumn="dbtypeid" keysequence="0" updaterule="0" deleterule="0"/>
+<foreignkey ID="21" tableid="22" pkschema=" " pktable="report_element_types" pkcolumn="id" fkschema=" " fktable="report_elements" fkcolumn="typ" keysequence="0" updaterule="0" deleterule="0"/>
+<foreignkey ID="22" tableid="22" pkschema=" " pktable="reports" pkcolumn="id" fkschema=" " fktable="report_elements" fkcolumn="reportid" keysequence="0" updaterule="0" deleterule="0"/>
+<foreignkey ID="23" tableid="23" pkschema=" " pktable="reports" pkcolumn="id" fkschema=" " fktable="report_parameters" fkcolumn="reportid" keysequence="0" updaterule="0" deleterule="0"/>
+<foreignkey ID="24" tableid="24" pkschema=" " pktable="report_elements" pkcolumn="id" fkschema=" " fktable="report_texts" fkcolumn="elementid" keysequence="0" updaterule="0" deleterule="0"/>
+<foreignkey ID="25" tableid="27" pkschema=" " pktable="anwendungen" pkcolumn="id" fkschema=" " fktable="user_anwendungen" fkcolumn="anwendungenid" keysequence="0" updaterule="0" deleterule="0"/>
+<foreignkey ID="26" tableid="27" pkschema=" " pktable="users" pkcolumn="id" fkschema=" " fktable="user_anwendungen" fkcolumn="userid" keysequence="0" updaterule="0" deleterule="0"/>
+<foreignkey ID="27" tableid="28" pkschema=" " pktable="anwendungen" pkcolumn="id" fkschema=" " fktable="users" fkcolumn="lastapp" keysequence="0" updaterule="0" deleterule="0"/>
+<foreignkey ID="28" tableid="30" pkschema=" " pktable="anwendungen" pkcolumn="id" fkschema=" " fktable="dbtable" fkcolumn="anwendungenid" keysequence="0" updaterule="0" deleterule="0"/>
+<foreignkey ID="29" tableid="31" pkschema=" " pktable="dbtable" pkcolumn="id" fkschema=" " fktable="dbcolumn" fkcolumn="dbtableid" keysequence="0" updaterule="0" deleterule="0"/>
+<foreignkey ID="30" tableid="32" pkschema=" " pktable="dbtable" pkcolumn="id" fkschema=" " fktable="dbforeignkey" fkcolumn="dbtableid" keysequence="0" updaterule="0" deleterule="0"/>
+<foreignkey ID="31" tableid="33" pkschema=" " pktable="dbtable" pkcolumn="id" fkschema=" " fktable="dbprimarykey" fkcolumn="dbtableid" keysequence="0" updaterule="0" deleterule="0"/>
+</foreignkeys>
+<dbtables count="33">
+<table ID="1" name="action_parameters" anwendungenid="1" remarks="BOUML_0x1fb82_4"/>
+<table ID="2" name="action_step_parameter" anwendungenid="1" remarks="BOUML_0x1fc02_4"/>
+<table ID="3" name="action_step_transitions" anwendungenid="1" remarks="BOUML_0x1fc82_4"/>
+<table ID="4" name="action_steps" anwendungenid="1" remarks="BOUML_0x1fd02_4"/>
+<table ID="5" name="action_types" anwendungenid="1" remarks="BOUML_0x1fd82_4"/>
+<table ID="6" name="actions" anwendungenid="1" remarks="BOUML_0x1fe02_4"/>
+<table ID="7" name="anwendungen" anwendungenid="1" remarks="BOUML_0x1fe82_4"/>
+<table ID="8" name="anwendungen_formulare" anwendungenid="1" remarks="BOUML_0x1ff02_4"/>
+<table ID="9" name="anwendungs_parameter" anwendungenid="1" remarks="BOUML_0x1ff82_4"/>
+<table ID="10" name="anwendungsberechtigungen" anwendungenid="1" remarks="BOUML_0x20002_4"/>
+<table ID="11" name="applevel_plugin_registry" anwendungenid="1" remarks="BOUML_0x20082_4"/>
+<table ID="12" name="codegentarget" anwendungenid="1" remarks="BOUML_0x20102_4"/>
+<table ID="13" name="column_types" anwendungenid="1" remarks="BOUML_0x20182_4"/>
+<table ID="14" name="foreignkey_visibledata_mapping" anwendungenid="1" remarks="BOUML_0x20202_4"/>
+<table ID="15" name="formular_actions" anwendungenid="1" remarks="BOUML_0x20282_4"/>
+<table ID="16" name="formular_parameters" anwendungenid="1" remarks="BOUML_0x20302_4"/>
+<table ID="17" name="formulare" anwendungenid="1" remarks="BOUML_0x20382_4"/>
+<table ID="18" name="formularfields" anwendungenid="1" remarks="BOUML_0x24a02_4"/>
+<table ID="19" name="formulartypen" anwendungenid="1" remarks="BOUML_0x20402_4"/>
+<table ID="20" name="regressiontest" anwendungenid="1" remarks="BOUML_0x20482_4"/>
+<table ID="21" name="report_element_types" anwendungenid="1" remarks="BOUML_0x20502_4"/>
+<table ID="22" name="report_elements" anwendungenid="1" remarks="BOUML_0x20582_4"/>
+<table ID="23" name="report_parameters" anwendungenid="1" remarks="BOUML_0x20602_4"/>
+<table ID="24" name="report_texts" anwendungenid="1" remarks="BOUML_0x20682_4"/>
+<table ID="25" name="reports" anwendungenid="1" remarks="BOUML_0x20702_4"/>
+<table ID="26" name="translations" anwendungenid="1" remarks="BOUML_0x20782_4"/>
+<table ID="27" name="user_anwendungen" anwendungenid="1" remarks="BOUML_0x20802_4"/>
+<table ID="28" name="users" anwendungenid="1" remarks="BOUML_0x20882_4"/>
+<table ID="29" name="dbtype" anwendungenid="1" remarks="BOUML_0x24a82_4"/>
+<table ID="30" name="dbtable" anwendungenid="1" remarks="BOUML_0x27e82_4"/>
+<table ID="31" name="dbcolumn" anwendungenid="1" remarks="BOUML_0x27f02_4"/>
+<table ID="32" name="dbforeignkey" anwendungenid="1" remarks="BOUML_0x27f82_4"/>
+<table ID="33" name="dbprimarykey" anwendungenid="1" remarks="BOUML_0x28002_4"/>
+</dbtables>
+<dbcolumns>
+<column tablename="action_parameters" tableid="1" name="id" remarks="id" typ="int4" len="-1" nullable="0"/>
+<column tablename="action_parameters" tableid="1" name="name" remarks="name" typ="bpchar" len="-1" nullable="0"/>
+<column tablename="action_parameters" tableid="1" name="value" remarks="value" typ="bpchar" len="-1" nullable="0"/>
+<column tablename="action_parameters" tableid="1" name="interface" remarks="interface" typ="bpchar" len="-1" nullable="0"/>
+<column tablename="action_parameters" tableid="1" name="description" remarks="description" typ="bpchar" len="-1" nullable="0"/>
+<column tablename="action_parameters" tableid="1" name="actionid" remarks="actionid" typ="int4" len="-1" nullable="0"/>
+<column tablename="action_step_parameter" tableid="2" name="id" remarks="id" typ="int4" len="-1" nullable="0"/>
+<column tablename="action_step_parameter" tableid="2" name="name" remarks="name" typ="bpchar" len="-1" nullable="0"/>
+<column tablename="action_step_parameter" tableid="2" name="value" remarks="value" typ="bpchar" len="-1" nullable="0"/>
+<column tablename="action_step_parameter" tableid="2" name="interface" remarks="interface" typ="bpchar" len="-1" nullable="0"/>
+<column tablename="action_step_parameter" tableid="2" name="description" remarks="description" typ="bpchar" len="-1" nullable="0"/>
+<column tablename="action_step_parameter" tableid="2" name="action_step_id" remarks="action_step_id" typ="int4" len="-1" nullable="0"/>
+<column tablename="action_step_transitions" tableid="3" name="id" remarks="id" typ="int4" len="-1" nullable="0"/>
+<column tablename="action_step_transitions" tableid="3" name="expression" remarks="expression" typ="bpchar" len="-1" nullable="0"/>
+<column tablename="action_step_transitions" tableid="3" name="description" remarks="description" typ="bpchar" len="-1" nullable="0"/>
+<column tablename="action_step_transitions" tableid="3" name="dst_actionid" remarks="dst_actionid" typ="int4" len="-1" nullable="0"/>
+<column tablename="action_step_transitions" tableid="3" name="src_actionid" remarks="src_actionid" typ="int4" len="-1" nullable="0"/>
+<column tablename="action_steps" tableid="4" name="id" remarks="id" typ="int4" len="-1" nullable="0"/>
+<column tablename="action_steps" tableid="4" name="bezeichnung" remarks="bezeichnung" typ="bpchar" len="-1" nullable="0"/>
+<column tablename="action_steps" tableid="4" name="a_order_nr" remarks="a_order_nr" typ="int4" len="-1" nullable="0"/>
+<column tablename="action_steps" tableid="4" name="what" remarks="what" typ="bpchar" len="-1" nullable="0"/>
+<column tablename="action_steps" tableid="4" name="type" remarks="type" typ="int4" len="-1" nullable="0"/>
+<column tablename="action_steps" tableid="4" name="actionid" remarks="actionid" typ="int4" len="-1" nullable="0"/>
+<column tablename="action_types" tableid="5" name="id" remarks="id" typ="int4" len="-1" nullable="0"/>
+<column tablename="action_types" tableid="5" name="bezeichnung" remarks="bezeichnung" typ="bpchar" len="-1" nullable="0"/>
+<column tablename="action_types" tableid="5" name="action_handler" remarks="action_handler" typ="bpchar" len="-1" nullable="0"/>
+<column tablename="action_types" tableid="5" name="module" remarks="module" typ="bpchar" len="-1" nullable="0"/>
+<column tablename="actions" tableid="6" name="id" remarks="id" typ="int4" len="-1" nullable="0"/>
+<column tablename="actions" tableid="6" name="name" remarks="name" typ="bpchar" len="-1" nullable="0"/>
+<column tablename="actions" tableid="6" name="source" remarks="source" typ="bpchar" len="-1" nullable="0"/>
+<column tablename="actions" tableid="6" name="target" remarks="target" typ="bpchar" len="-1" nullable="0"/>
+<column tablename="actions" tableid="6" name="typ" remarks="typ" typ="int4" len="-1" nullable="0"/>
+<column tablename="actions" tableid="6" name="anwendungenid" remarks="anwendungenid" typ="int4" len="-1" nullable="0"/>
+<column tablename="anwendungen" tableid="7" name="id" remarks="id" typ="int4" len="-1" nullable="0"/>
+<column tablename="anwendungen" tableid="7" name="name" remarks="name" typ="bpchar" len="-1" nullable="0"/>
+<column tablename="anwendungen" tableid="7" name="titel" remarks="titel" typ="bpchar" len="-1" nullable="0"/>
+<column tablename="anwendungen" tableid="7" name="modulename" remarks="modulename" typ="bpchar" len="-1" nullable="0"/>
+<column tablename="anwendungen" tableid="7" name="functor" remarks="functor" typ="bpchar" len="-1" nullable="0"/>
+<column tablename="anwendungen" tableid="7" name="interface" remarks="interface" typ="bpchar" len="-1" nullable="0"/>
+<column tablename="anwendungen_formulare" tableid="8" name="id" remarks="id" typ="int4" len="-1" nullable="0"/>
+<column tablename="anwendungen_formulare" tableid="8" name="anwendungid" remarks="anwendungid" typ="int4" len="-1" nullable="0"/>
+<column tablename="anwendungen_formulare" tableid="8" name="formularid" remarks="formularid" typ="int4" len="-1" nullable="0"/>
+<column tablename="anwendungen_formulare" tableid="8" name="purpose" remarks="purpose" typ="bpchar" len="-1" nullable="0"/>
+<column tablename="anwendungs_parameter" tableid="9" name="id" remarks="id" typ="int4" len="-1" nullable="0"/>
+<column tablename="anwendungs_parameter" tableid="9" name="parametername" remarks="parametername" typ="bpchar" len="-1" nullable="0"/>
+<column tablename="anwendungs_parameter" tableid="9" name="parametervalue" remarks="parametervalue" typ="bpchar" len="-1" nullable="0"/>
+<column tablename="anwendungs_parameter" tableid="9" name="anwendungid" remarks="anwendungid" typ="int4" len="-1" nullable="0"/>
+<column tablename="anwendungsberechtigungen" tableid="10" name="id" remarks="id" typ="int4" len="-1" nullable="0"/>
+<column tablename="anwendungsberechtigungen" tableid="10" name="idformular" remarks="idformular" typ="int4" len="-1" nullable="0"/>
+<column tablename="anwendungsberechtigungen" tableid="10" name="iduser" remarks="iduser" typ="int4" len="-1" nullable="0"/>
+<column tablename="applevel_plugin_registry" tableid="11" name="id" remarks="id" typ="int4" len="-1" nullable="0"/>
+<column tablename="applevel_plugin_registry" tableid="11" name="anwendungid" remarks="anwendungid" typ="int4" len="-1" nullable="0"/>
+<column tablename="codegentarget" tableid="12" name="id" remarks="id" typ="int4" len="-1" nullable="0"/>
+<column tablename="codegentarget" tableid="12" name="name" remarks="name" typ="bpchar" len="-1" nullable="0"/>
+<column tablename="codegentarget" tableid="12" name="titel" remarks="titel" typ="bpchar" len="-1" nullable="0"/>
+<column tablename="codegentarget" tableid="12" name="modulename" remarks="modulename" typ="bpchar" len="-1" nullable="0"/>
+<column tablename="codegentarget" tableid="12" name="functor" remarks="functor" typ="bpchar" len="-1" nullable="0"/>
+<column tablename="codegentarget" tableid="12" name="interface" remarks="interface" typ="bpchar" len="-1" nullable="0"/>
+<column tablename="column_types" tableid="13" name="id" remarks="id" typ="int4" len="-1" nullable="0"/>
+<column tablename="column_types" tableid="13" name="name" remarks="name" typ="bpchar" len="-1" nullable="0"/>
+<column tablename="column_types" tableid="13" name="tablename" remarks="tablename" typ="bpchar" len="-1" nullable="0"/>
+<column tablename="column_types" tableid="13" name="controltype" remarks="controltype" typ="bpchar" len="-1" nullable="0"/>
+<column tablename="foreignkey_visibledata_mapping" tableid="14" name="id" remarks="id" typ="int4" len="-1" nullable="0"/>
+<column tablename="foreignkey_visibledata_mapping" tableid="14" name="fkname" remarks="fkname" typ="bpchar" len="-1" nullable="0"/>
+<column tablename="foreignkey_visibledata_mapping" tableid="14" name="fktable" remarks="fktable" typ="bpchar" len="-1" nullable="0"/>
+<column tablename="foreignkey_visibledata_mapping" tableid="14" name="pkname" remarks="pkname" typ="bpchar" len="-1" nullable="0"/>
+<column tablename="foreignkey_visibledata_mapping" tableid="14" name="pktable" remarks="pktable" typ="bpchar" len="-1" nullable="0"/>
+<column tablename="formular_actions" tableid="15" name="id" remarks="id" typ="int4" len="-1" nullable="0"/>
+<column tablename="formular_actions" tableid="15" name="event" remarks="event" typ="bpchar" len="-1" nullable="0"/>
+<column tablename="formular_actions" tableid="15" name="action" remarks="action" typ="int4" len="-1" nullable="0"/>
+<column tablename="formular_actions" tableid="15" name="formular" remarks="formular" typ="int4" len="-1" nullable="0"/>
+<column tablename="formular_parameters" tableid="16" name="id" remarks="id" typ="int4" len="-1" nullable="0"/>
+<column tablename="formular_parameters" tableid="16" name="parametername" remarks="parametername" typ="bpchar" len="-1" nullable="0"/>
+<column tablename="formular_parameters" tableid="16" name="parametervalue" remarks="parametervalue" typ="bpchar" len="-1" nullable="0"/>
+<column tablename="formular_parameters" tableid="16" name="formularid" remarks="formularid" typ="int4" len="-1" nullable="0"/>
+<column tablename="formulare" tableid="17" name="id" remarks="id" typ="int4" len="-1" nullable="0"/>
+<column tablename="formulare" tableid="17" name="name" remarks="name" typ="bpchar" len="-1" nullable="0"/>
+<column tablename="formulare" tableid="17" name="menuname" remarks="menuname" typ="bpchar" len="-1" nullable="0"/>
+<column tablename="formulare" tableid="17" name="menuorder" remarks="menuorder" typ="int4" len="-1" nullable="0"/>
+<column tablename="formulare" tableid="17" name="eventname" remarks="eventname" typ="bpchar" len="-1" nullable="0"/>
+<column tablename="formulare" tableid="17" name="menuhilfe" remarks="menuhilfe" typ="bpchar" len="-1" nullable="0"/>
+<column tablename="formulare" tableid="17" name="toolbarimage" remarks="toolbarimage" typ="bpchar" len="-1" nullable="0"/>
+<column tablename="formulare" tableid="17" name="anwendungid" remarks="anwendungid" typ="int4" len="-1" nullable="0"/>
+<column tablename="formulare" tableid="17" name="typ" remarks="typ" typ="int4" len="-1" nullable="0"/>
+<column tablename="formularfields" tableid="18" name="id" remarks="id" typ="int4" len="-1" nullable="0"/>
+<column tablename="formularfields" tableid="18" name="name" remarks="name" typ="bpchar" len="-1" nullable="0"/>
+<column tablename="formularfields" tableid="18" name="tablename" remarks="tablename" typ="bpchar" len="-1" nullable="0"/>
+<column tablename="formularfields" tableid="18" name="formularid" remarks="formularid" typ="int4" len="-1" nullable="0"/>
+<column tablename="formularfields" tableid="18" name="dbtypeid" remarks="dbtypeid" typ="int4" len="-1" nullable="0"/>
+<column tablename="formularfields" tableid="18" name="isfk" remarks="isfk" typ="BOOLEAN" len="-1" nullable="0"/>
+<column tablename="formularfields" tableid="18" name="fkname" remarks="fkname" typ="bpchar" len="-1" nullable="0"/>
+<column tablename="formularfields" tableid="18" name="fktable" remarks="fktable" typ="bpchar" len="-1" nullable="0"/>
+<column tablename="formularfields" tableid="18" name="dbtype" remarks="dbtype" typ="bpchar" len="-1" nullable="0"/>
+<column tablename="formulartypen" tableid="19" name="id" remarks="id" typ="int4" len="-1" nullable="0"/>
+<column tablename="formulartypen" tableid="19" name="handlermodule" remarks="handlermodule" typ="bpchar" len="-1" nullable="0"/>
+<column tablename="formulartypen" tableid="19" name="handlerfunctor" remarks="handlerfunctor" typ="bpchar" len="-1" nullable="0"/>
+<column tablename="formulartypen" tableid="19" name="handlerinterface" remarks="handlerinterface" typ="bpchar" len="-1" nullable="0"/>
+<column tablename="formulartypen" tableid="19" name="namespace" remarks="namespace" typ="bpchar" len="-1" nullable="0"/>
+<column tablename="formulartypen" tableid="19" name="beschreibung" remarks="beschreibung" typ="bpchar" len="-1" nullable="0"/>
+<column tablename="regressiontest" tableid="20" name="id" remarks="id" typ="int4" len="-1" nullable="0"/>
+<column tablename="regressiontest" tableid="20" name="test" remarks="test" typ="bpchar" len="-1" nullable="0"/>
+<column tablename="report_element_types" tableid="21" name="id" remarks="id" typ="int4" len="-1" nullable="0"/>
+<column tablename="report_element_types" tableid="21" name="name" remarks="name" typ="bpchar" len="-1" nullable="0"/>
+<column tablename="report_element_types" tableid="21" name="description" remarks="description" typ="bpchar" len="-1" nullable="0"/>
+<column tablename="report_elements" tableid="22" name="id" remarks="id" typ="int4" len="-1" nullable="0"/>
+<column tablename="report_elements" tableid="22" name="name" remarks="name" typ="bpchar" len="-1" nullable="0"/>
+<column tablename="report_elements" tableid="22" name="x" remarks="x" typ="int4" len="-1" nullable="0"/>
+<column tablename="report_elements" tableid="22" name="y" remarks="y" typ="int4" len="-1" nullable="0"/>
+<column tablename="report_elements" tableid="22" name="w" remarks="w" typ="int4" len="-1" nullable="0"/>
+<column tablename="report_elements" tableid="22" name="h" remarks="h" typ="int4" len="-1" nullable="0"/>
+<column tablename="report_elements" tableid="22" name="description" remarks="description" typ="bpchar" len="-1" nullable="0"/>
+<column tablename="report_elements" tableid="22" name="typ" remarks="typ" typ="int4" len="-1" nullable="0"/>
+<column tablename="report_elements" tableid="22" name="reportid" remarks="reportid" typ="int4" len="-1" nullable="0"/>
+<column tablename="report_parameters" tableid="23" name="id" remarks="id" typ="int4" len="-1" nullable="0"/>
+<column tablename="report_parameters" tableid="23" name="name" remarks="name" typ="bpchar" len="-1" nullable="0"/>
+<column tablename="report_parameters" tableid="23" name="value" remarks="value" typ="int4" len="-1" nullable="0"/>
+<column tablename="report_parameters" tableid="23" name="reportid" remarks="reportid" typ="int4" len="-1" nullable="0"/>
+<column tablename="report_texts" tableid="24" name="id" remarks="id" typ="int4" len="-1" nullable="0"/>
+<column tablename="report_texts" tableid="24" name="line" remarks="line" typ="int4" len="-1" nullable="0"/>
+<column tablename="report_texts" tableid="24" name="text" remarks="text" typ="bpchar" len="-1" nullable="0"/>
+<column tablename="report_texts" tableid="24" name="elementid" remarks="elementid" typ="int4" len="-1" nullable="0"/>
+<column tablename="reports" tableid="25" name="id" remarks="id" typ="int4" len="-1" nullable="0"/>
+<column tablename="reports" tableid="25" name="name" remarks="name" typ="bpchar" len="-1" nullable="0"/>
+<column tablename="reports" tableid="25" name="description" remarks="description" typ="bpchar" len="-1" nullable="0"/>
+<column tablename="translations" tableid="26" name="id" remarks="id" typ="int4" len="-1" nullable="0"/>
+<column tablename="translations" tableid="26" name="text" remarks="text" typ="bpchar" len="-1" nullable="0"/>
+<column tablename="translations" tableid="26" name="translated" remarks="translated" typ="bpchar" len="-1" nullable="0"/>
+<column tablename="translations" tableid="26" name="language" remarks="language" typ="bpchar" len="-1" nullable="0"/>
+<column tablename="user_anwendungen" tableid="27" name="id" remarks="id" typ="int4" len="-1" nullable="0"/>
+<column tablename="user_anwendungen" tableid="27" name="anwendungenid" remarks="anwendungenid" typ="int4" len="-1" nullable="0"/>
+<column tablename="user_anwendungen" tableid="27" name="userid" remarks="userid" typ="int4" len="-1" nullable="0"/>
+<column tablename="users" tableid="28" name="id" remarks="id" typ="int4" len="-1" nullable="0"/>
+<column tablename="users" tableid="28" name="name" remarks="name" typ="bpchar" len="-1" nullable="0"/>
+<column tablename="users" tableid="28" name="vorname" remarks="vorname" typ="bpchar" len="-1" nullable="0"/>
+<column tablename="users" tableid="28" name="userid" remarks="userid" typ="bpchar" len="-1" nullable="0"/>
+<column tablename="users" tableid="28" name="passwort" remarks="passwort" typ="bpchar" len="-1" nullable="0"/>
+<column tablename="users" tableid="28" name="lastapp" remarks="lastapp" typ="int4" len="-1" nullable="0"/>
+<column tablename="dbtype" tableid="29" name="id" remarks="id" typ="int4" len="-1" nullable="0"/>
+<column tablename="dbtype" tableid="29" name="name" remarks="name" typ="bpchar" len="-1" nullable="0"/>
+<column tablename="dbtype" tableid="29" name="description" remarks="description" typ="bpchar" len="-1" nullable="0"/>
+<column tablename="dbtable" tableid="30" name="id" remarks="id" typ="int4" len="-1" nullable="0"/>
+<column tablename="dbtable" tableid="30" name="catalogname" remarks="catalogname" typ="bpchar" len="-1" nullable="0"/>
+<column tablename="dbtable" tableid="30" name="schemaname" remarks="schemaname" typ="bpchar" len="-1" nullable="0"/>
+<column tablename="dbtable" tableid="30" name="tablename" remarks="tablename" typ="bpchar" len="-1" nullable="0"/>
+<column tablename="dbtable" tableid="30" name="tabletype" remarks="tabletype" typ="bpchar" len="-1" nullable="0"/>
+<column tablename="dbtable" tableid="30" name="tableremarks" remarks="tableremarks" typ="bpchar" len="-1" nullable="0"/>
+<column tablename="dbtable" tableid="30" name="anwendungenid" remarks="anwendungenid" typ="int4" len="-1" nullable="0"/>
+<column tablename="dbcolumn" tableid="31" name="id" remarks="id" typ="int4" len="-1" nullable="0"/>
+<column tablename="dbcolumn" tableid="31" name="columnname" remarks="columnname" typ="bpchar" len="-1" nullable="0"/>
+<column tablename="dbcolumn" tableid="31" name="columnremarks" remarks="columnremarks" typ="bpchar" len="-1" nullable="0"/>
+<column tablename="dbcolumn" tableid="31" name="typename" remarks="typename" typ="bpchar" len="-1" nullable="0"/>
+<column tablename="dbcolumn" tableid="31" name="columnsize" remarks="columnsize" typ="int4" len="-1" nullable="0"/>
+<column tablename="dbcolumn" tableid="31" name="nullable" remarks="nullable" typ="BOOLEAN" len="-1" nullable="0"/>
+<column tablename="dbcolumn" tableid="31" name="tablename" remarks="tablename" typ="bpchar" len="-1" nullable="0"/>
+<column tablename="dbcolumn" tableid="31" name="dbtableid" remarks="dbtableid" typ="int4" len="-1" nullable="0"/>
+<column tablename="dbforeignkey" tableid="32" name="id" remarks="id" typ="int4" len="-1" nullable="0"/>
+<column tablename="dbforeignkey" tableid="32" name="pkcatalog" remarks="pkcatalog" typ="bpchar" len="-1" nullable="0"/>
+<column tablename="dbforeignkey" tableid="32" name="pkschema" remarks="pkschema" typ="bpchar" len="-1" nullable="0"/>
+<column tablename="dbforeignkey" tableid="32" name="pktable" remarks="pktable" typ="bpchar" len="-1" nullable="0"/>
+<column tablename="dbforeignkey" tableid="32" name="pkcolumn" remarks="pkcolumn" typ="bpchar" len="-1" nullable="0"/>
+<column tablename="dbforeignkey" tableid="32" name="fkcatalog" remarks="fkcatalog" typ="bpchar" len="-1" nullable="0"/>
+<column tablename="dbforeignkey" tableid="32" name="fkschema" remarks="fkschema" typ="bpchar" len="-1" nullable="0"/>
+<column tablename="dbforeignkey" tableid="32" name="fktable" remarks="fktable" typ="bpchar" len="-1" nullable="0"/>
+<column tablename="dbforeignkey" tableid="32" name="fkcolumn" remarks="fkcolumn" typ="bpchar" len="-1" nullable="0"/>
+<column tablename="dbforeignkey" tableid="32" name="keysequence" remarks="keysequence" typ="int4" len="-1" nullable="0"/>
+<column tablename="dbforeignkey" tableid="32" name="updaterule" remarks="updaterule" typ="int4" len="-1" nullable="0"/>
+<column tablename="dbforeignkey" tableid="32" name="deleterule" remarks="deleterule" typ="int4" len="-1" nullable="0"/>
+<column tablename="dbforeignkey" tableid="32" name="dbtableid" remarks="dbtableid" typ="int4" len="-1" nullable="0"/>
+<column tablename="dbprimarykey" tableid="33" name="id" remarks="id" typ="int4" len="-1" nullable="0"/>
+<column tablename="dbprimarykey" tableid="33" name="tablecatalog" remarks="tablecatalog" typ="bpchar" len="-1" nullable="0"/>
+<column tablename="dbprimarykey" tableid="33" name="tableschema" remarks="tableschema" typ="bpchar" len="-1" nullable="0"/>
+<column tablename="dbprimarykey" tableid="33" name="tablename" remarks="tablename" typ="bpchar" len="-1" nullable="0"/>
+<column tablename="dbprimarykey" tableid="33" name="columnname" remarks="columnname" typ="bpchar" len="-1" nullable="0"/>
+<column tablename="dbprimarykey" tableid="33" name="columnname2" remarks="columnname2" typ="bpchar" len="-1" nullable="0"/>
+<column tablename="dbprimarykey" tableid="33" name="keysequence" remarks="keysequence" typ="int4" len="-1" nullable="0"/>
+<column tablename="dbprimarykey" tableid="33" name="dbtableid" remarks="dbtableid" typ="int4" len="-1" nullable="0"/>
+</dbcolumns>
+<formularfields>
+<formular ID="1" name="passwort" tablename="users" dbtype="String" isfk="0" fkname=" " fktable=" " formularid="1"/>
+<formular ID="2" name="userid" tablename="users" dbtype="String" isfk="0" fkname=" " fktable=" " formularid="1"/>
+<formular ID="3" name="vorname" tablename="users" dbtype="String" isfk="0" fkname=" " fktable=" " formularid="1"/>
+<formular ID="4" name="name" tablename="users" dbtype="String" isfk="0" fkname=" " fktable=" " formularid="1"/>
+<formular ID="5" name="name" tablename="dbtype" dbtype="String" isfk="0" fkname=" " fktable=" " formularid="2"/>
+<formular ID="6" name="description" tablename="dbtype" dbtype="String" isfk="0" fkname=" " fktable=" " formularid="2"/>
+<formular ID="7" name="name" tablename="formularfields" dbtype="String" isfk="0" fkname=" " fktable=" " formularid="3"/>
+<formular ID="8" name="dbtype" tablename="formularfields" dbtype="String" isfk="0" fkname=" " fktable=" " formularid="3"/>
+<formular ID="9" name="tablename" tablename="formularfields" dbtype="String" isfk="0" fkname=" " fktable=" " formularid="3"/>
+<formular ID="10" name="isfk" tablename="formularfields" dbtype="Bit" isfk="0" fkname=" " fktable=" " formularid="3"/>
+<formular ID="11" name="fkname" tablename="formularfields" dbtype="String" isfk="0" fkname=" " fktable=" " formularid="3"/>
+<formular ID="12" name="fktable" tablename="formularfields" dbtype="String" isfk="0" fkname=" " fktable=" " formularid="3"/>
+<formular ID="13" name="formularid" tablename="formularfields" dbtype="Integer" isfk="1" fkname="name" fktable="formulare" formularid="3"/>
+<formular ID="14" name="dbtypeid" tablename="formularfields" dbtype="Integer" isfk="1" fkname="name" fktable="dbtype" formularid="3"/>
+<formular ID="15" name="name" tablename="formulare" dbtype="String" isfk="0" fkname=" " fktable=" " formularid="4"/>
+<formular ID="16" name="menuname" tablename="formulare" dbtype="String" isfk="0" fkname=" " fktable=" " formularid="4"/>
+<formular ID="17" name="menuhilfe" tablename="formulare" dbtype="String" isfk="0" fkname=" " fktable=" " formularid="4"/>
+<formular ID="18" name="eventname" tablename="formulare" dbtype="String" isfk="0" fkname=" " fktable=" " formularid="4"/>
+<formular ID="19" name="toolbarimage" tablename="formulare" dbtype="String" isfk="0" fkname=" " fktable=" " formularid="4"/>
+<formular ID="20" name="anwendungid" tablename="formulare" dbtype="Integer" isfk="1" fkname="name" fktable="anwendungen" formularid="4"/>
+<formular ID="21" name="typ" tablename="formulare" dbtype="Integer" isfk="1" fkname="beschreibung" fktable="formulartypen" formularid="4"/>
+<formular ID="22" name="titel" tablename="anwendungen" dbtype="String" isfk="0" fkname=" " fktable=" " formularid="5"/>
+<formular ID="23" name="name" tablename="anwendungen" dbtype="String" isfk="0" fkname=" " fktable=" " formularid="5"/>
+<formular ID="24" name="interface" tablename="anwendungen" dbtype="String" isfk="0" fkname=" " fktable=" " formularid="5"/>
+<formular ID="25" name="functor" tablename="anwendungen" dbtype="String" isfk="0" fkname=" " fktable=" " formularid="5"/>
+<formular ID="26" name="modulename" tablename="anwendungen" dbtype="String" isfk="0" fkname=" " fktable=" " formularid="5"/>
+<formular ID="27" name="parametervalue" tablename="formular_parameters" dbtype="String" isfk="0" fkname=" " fktable=" " formularid="6"/>
+<formular ID="28" name="parametername" tablename="formular_parameters" dbtype="String" isfk="0" fkname=" " fktable=" " formularid="6"/>
+<formular ID="29" name="formularid" tablename="formular_parameters" dbtype="Integer" isfk="1" fkname="name" fktable="formulare" formularid="6"/>
+<formular ID="30" name="userid" tablename="user_anwendungen" dbtype="Integer" isfk="1" fkname="userid" fktable="users" formularid="7"/>
+<formular ID="31" name="anwendungenid" tablename="user_anwendungen" dbtype="Integer" isfk="1" fkname="name" fktable="anwendungen" formularid="7"/>
+<formular ID="32" name="anwendungid" tablename="anwendungen_formulare" dbtype="Integer" isfk="1" fkname="name" fktable="anwendungen" formularid="8"/>
+<formular ID="33" name="formularid" tablename="anwendungen_formulare" dbtype="Integer" isfk="1" fkname="name" fktable="formulare" formularid="8"/>
+<formular ID="34" name="purpose" tablename="anwendungen_formulare" dbtype="String" isfk="0" fkname=" " fktable=" " formularid="8"/>
+<formular ID="35" name="target" tablename="actions" dbtype="String" isfk="0" fkname=" " fktable=" " formularid="9"/>
+<formular ID="36" name="source" tablename="actions" dbtype="String" isfk="0" fkname=" " fktable=" " formularid="9"/>
+<formular ID="37" name="name" tablename="actions" dbtype="String" isfk="0" fkname=" " fktable=" " formularid="9"/>
+<formular ID="38" name="typ" tablename="actions" dbtype="Integer" isfk="1" fkname="bezeichnung" fktable="action_types" formularid="9"/>
+<formular ID="39" name="anwendungenid" tablename="actions" dbtype="Integer" isfk="1" fkname="name" fktable="anwendungen" formularid="9"/>
+<formular ID="40" name="translated" tablename="translations" dbtype="String" isfk="0" fkname=" " fktable=" " formularid="10"/>
+<formular ID="41" name="text" tablename="translations" dbtype="String" isfk="0" fkname=" " fktable=" " formularid="10"/>
+<formular ID="42" name="event" tablename="formular_actions" dbtype="String" isfk="0" fkname=" " fktable=" " formularid="11"/>
+<formular ID="43" name="action" tablename="formular_actions" dbtype="Integer" isfk="1" fkname="name" fktable="actions" formularid="11"/>
+<formular ID="44" name="formular" tablename="formular_actions" dbtype="Integer" isfk="1" fkname="name" fktable="formulare" formularid="11"/>
+<formular ID="45" name="parametervalue" tablename="anwendungs_parameter" dbtype="String" isfk="0" fkname=" " fktable=" " formularid="12"/>
+<formular ID="46" name="parametername" tablename="anwendungs_parameter" dbtype="String" isfk="0" fkname=" " fktable=" " formularid="12"/>
+<formular ID="47" name="anwendungid" tablename="anwendungs_parameter" dbtype="Integer" isfk="1" fkname="name" fktable="anwendungen" formularid="12"/>
+<formular ID="48" name="bezeichnung" tablename="action_steps" dbtype="String" isfk="0" fkname=" " fktable=" " formularid="13"/>
+<formular ID="49" name="what" tablename="action_steps" dbtype="String" isfk="0" fkname=" " fktable=" " formularid="13"/>
+<formular ID="50" name="a_order_nr" tablename="action_steps" dbtype="Integer" isfk="0" fkname=" " fktable=" " formularid="13"/>
+<formular ID="51" name="type" tablename="action_steps" dbtype="Integer" isfk="1" fkname="bezeichnung" fktable="action_types" formularid="13"/>
+<formular ID="52" name="actionid" tablename="action_steps" dbtype="Integer" isfk="1" fkname="name" fktable="actions" formularid="13"/>
+<formular ID="53" name="description" tablename="reports" dbtype="String" isfk="0" fkname=" " fktable=" " formularid="14"/>
+<formular ID="54" name="name" tablename="reports" dbtype="String" isfk="0" fkname=" " fktable=" " formularid="14"/>
+<formular ID="55" name="value" tablename="report_parameters" dbtype="Integer" isfk="0" fkname=" " fktable=" " formularid="15"/>
+<formular ID="56" name="name" tablename="report_parameters" dbtype="String" isfk="0" fkname=" " fktable=" " formularid="15"/>
+<formular ID="57" name="reportid" tablename="report_parameters" dbtype="Integer" isfk="1" fkname="name" fktable="reports" formularid="15"/>
+<formular ID="58" name="handlername" tablename="formulartypen" dbtype="String" isfk="0" fkname=" " fktable=" " formularid="16"/>
+<formular ID="59" name="handlerfunctor" tablename="formulartypen" dbtype="String" isfk="0" fkname=" " fktable=" " formularid="16"/>
+<formular ID="60" name="handlerintarface" tablename="formulartypen" dbtype="String" isfk="0" fkname=" " fktable=" " formularid="16"/>
+<formular ID="61" name="namespace" tablename="formulartypen" dbtype="String" isfk="0" fkname=" " fktable=" " formularid="16"/>
+<formular ID="62" name="beschreibung" tablename="formulartypen" dbtype="String" isfk="0" fkname=" " fktable=" " formularid="16"/>
+<formular ID="63" name="catalogname" tablename="dbtable" dbtype="String" isfk="0" fkname=" " fktable=" " formularid="17"/>
+<formular ID="64" name="schemaname" tablename="dbtable" dbtype="String" isfk="0" fkname=" " fktable=" " formularid="17"/>
+<formular ID="65" name="tablename" tablename="dbtable" dbtype="String" isfk="0" fkname=" " fktable=" " formularid="17"/>
+<formular ID="66" name="tabletype" tablename="dbtable" dbtype="String" isfk="0" fkname=" " fktable=" " formularid="17"/>
+<formular ID="67" name="tableremarks" tablename="dbtable" dbtype="String" isfk="0" fkname=" " fktable=" " formularid="17"/>
+<formular ID="68" name="anwendungenid" tablename="dbtable" dbtype="Integer" isfk="1" fkname="name" fktable="anwendungen" formularid="17"/>
+<formular ID="69" name="columnname" tablename="dbcolumn" dbtype="String" isfk="0" fkname=" " fktable=" " formularid="18"/>
+<formular ID="70" name="columnremarks" tablename="dbcolumn" dbtype="String" isfk="0" fkname=" " fktable=" " formularid="18"/>
+<formular ID="71" name="typename" tablename="dbcolumn" dbtype="String" isfk="0" fkname=" " fktable=" " formularid="18"/>
+<formular ID="72" name="columnsize" tablename="dbcolumn" dbtype="Integer" isfk="0" fkname=" " fktable=" " formularid="18"/>
+<formular ID="73" name="nullable" tablename="dbcolumn" dbtype="Bit" isfk="0" fkname=" " fktable=" " formularid="18"/>
+<formular ID="74" name="tablename" tablename="dbcolumn" dbtype="String" isfk="0" fkname=" " fktable=" " formularid="18"/>
+<formular ID="75" name="dbtableid" tablename="dbcolumn" dbtype="Integer" isfk="1" fkname="tablename" fktable="dbtable" formularid="18"/>
+<formular ID="76" name="tablecatalog" tablename="dbprimarykey" dbtype="String" isfk="0" fkname=" " fktable=" " formularid="19"/>
+<formular ID="77" name="tableschema" tablename="dbprimarykey" dbtype="String" isfk="0" fkname=" " fktable=" " formularid="19"/>
+<formular ID="78" name="tablename" tablename="dbprimarykey" dbtype="String" isfk="0" fkname=" " fktable=" " formularid="19"/>
+<formular ID="79" name="columnname" tablename="dbprimarykey" dbtype="String" isfk="0" fkname=" " fktable=" " formularid="19"/>
+<formular ID="80" name="columnname2" tablename="dbprimarykey" dbtype="String" isfk="0" fkname=" " fktable=" " formularid="19"/>
+<formular ID="81" name="keysequence" tablename="dbprimarykey" dbtype="Integer" isfk="0" fkname=" " fktable=" " formularid="19"/>
+<formular ID="82" name="dbtableid" tablename="dbprimarykey" dbtype="Integer" isfk="1" fkname="tablename" fktable="dbtable" formularid="19"/>
+<formular ID="83" name="pkcatalog" tablename="dbforeignkey" dbtype="String" isfk="0" fkname=" " fktable=" " formularid="20"/>
+<formular ID="84" name="pkschema" tablename="dbforeignkey" dbtype="String" isfk="0" fkname=" " fktable=" " formularid="20"/>
+<formular ID="85" name="pktable" tablename="dbforeignkey" dbtype="String" isfk="0" fkname=" " fktable=" " formularid="20"/>
+<formular ID="86" name="pkcolumn" tablename="dbforeignkey" dbtype="String" isfk="0" fkname=" " fktable=" " formularid="20"/>
+<formular ID="87" name="fkcatalog" tablename="dbforeignkey" dbtype="String" isfk="0" fkname=" " fktable=" " formularid="20"/>
+<formular ID="88" name="fkschema" tablename="dbforeignkey" dbtype="String" isfk="0" fkname=" " fktable=" " formularid="20"/>
+<formular ID="89" name="fktable" tablename="dbforeignkey" dbtype="String" isfk="0" fkname=" " fktable=" " formularid="20"/>
+<formular ID="90" name="fkcolumn" tablename="dbforeignkey" dbtype="String" isfk="0" fkname=" " fktable=" " formularid="20"/>
+<formular ID="91" name="dbtableid" tablename="dbforeignkey" dbtype="Integer" isfk="1" fkname="tablename" fktable="dbtable" formularid="20"/>
+</formularfields>
+<columntypes>
+<columntype tablename="Aktionen" name="ID" specialcolumn="false" controltype=" " readonly="1"/>
+<columntype tablename="Aktionen" name="Id" specialcolumn="false" controltype=" " readonly="1"/>
+<columntype tablename="Aktionen" name="id" specialcolumn="false" controltype=" " readonly="1"/>
+<columntype tablename="Aktionsschrittezuordnen" name="ID" specialcolumn="false" controltype=" " readonly="1"/>
+<columntype tablename="Aktionsschrittezuordnen" name="Id" specialcolumn="false" controltype=" " readonly="1"/>
+<columntype tablename="Aktionsschrittezuordnen" name="id" specialcolumn="false" controltype=" " readonly="1"/>
+<columntype tablename="AnwendungenBenutzer" name="ID" specialcolumn="false" controltype=" " readonly="1"/>
+<columntype tablename="AnwendungenBenutzer" name="Id" specialcolumn="false" controltype=" " readonly="1"/>
+<columntype tablename="AnwendungenBenutzer" name="id" specialcolumn="false" controltype=" " readonly="1"/>
+<columntype tablename="Anwendungen" name="ID" specialcolumn="false" controltype=" " readonly="1"/>
+<columntype tablename="Anwendungen" name="Id" specialcolumn="false" controltype=" " readonly="1"/>
+<columntype tablename="Anwendungen" name="id" specialcolumn="false" controltype=" " readonly="1"/>
+<columntype tablename="Anwendungsparameter" name="ID" specialcolumn="false" controltype=" " readonly="1"/>
+<columntype tablename="Anwendungsparameter" name="Id" specialcolumn="false" controltype=" " readonly="1"/>
+<columntype tablename="Anwendungsparameter" name="id" specialcolumn="false" controltype=" " readonly="1"/>
+<columntype tablename="Benutzer" name="ID" specialcolumn="false" controltype=" " readonly="1"/>
+<columntype tablename="Benutzer" name="Id" specialcolumn="false" controltype=" " readonly="1"/>
+<columntype tablename="Benutzer" name="id" specialcolumn="false" controltype=" " readonly="1"/>
+<columntype tablename="Columns" name="ID" specialcolumn="false" controltype=" " readonly="1"/>
+<columntype tablename="Columns" name="Id" specialcolumn="false" controltype=" " readonly="1"/>
+<columntype tablename="Columns" name="id" specialcolumn="false" controltype=" " readonly="1"/>
+<columntype tablename="DBType" name="ID" specialcolumn="false" controltype=" " readonly="1"/>
+<columntype tablename="DBType" name="Id" specialcolumn="false" controltype=" " readonly="1"/>
+<columntype tablename="DBType" name="id" specialcolumn="false" controltype=" " readonly="1"/>
+<columntype tablename="ForeignKeys" name="ID" specialcolumn="false" controltype=" " readonly="1"/>
+<columntype tablename="ForeignKeys" name="Id" specialcolumn="false" controltype=" " readonly="1"/>
+<columntype tablename="ForeignKeys" name="id" specialcolumn="false" controltype=" " readonly="1"/>
+<columntype tablename="FormularFields" name="ID" specialcolumn="false" controltype=" " readonly="1"/>
+<columntype tablename="FormularFields" name="Id" specialcolumn="false" controltype=" " readonly="1"/>
+<columntype tablename="FormularFields" name="id" specialcolumn="false" controltype=" " readonly="1"/>
+<columntype tablename="FormularTypen" name="ID" specialcolumn="false" controltype=" " readonly="1"/>
+<columntype tablename="FormularTypen" name="Id" specialcolumn="false" controltype=" " readonly="1"/>
+<columntype tablename="FormularTypen" name="id" specialcolumn="false" controltype=" " readonly="1"/>
+<columntype tablename="Formular_Parameter" name="ID" specialcolumn="false" controltype=" " readonly="1"/>
+<columntype tablename="Formular_Parameter" name="Id" specialcolumn="false" controltype=" " readonly="1"/>
+<columntype tablename="Formular_Parameter" name="id" specialcolumn="false" controltype=" " readonly="1"/>
+<columntype tablename="Formularaktionenzuordnen" name="ID" specialcolumn="false" controltype=" " readonly="1"/>
+<columntype tablename="Formularaktionenzuordnen" name="Id" specialcolumn="false" controltype=" " readonly="1"/>
+<columntype tablename="Formularaktionenzuordnen" name="id" specialcolumn="false" controltype=" " readonly="1"/>
+<columntype tablename="FormulareAnwendung" name="ID" specialcolumn="false" controltype=" " readonly="1"/>
+<columntype tablename="FormulareAnwendung" name="Id" specialcolumn="false" controltype=" " readonly="1"/>
+<columntype tablename="FormulareAnwendung" name="id" specialcolumn="false" controltype=" " readonly="1"/>
+<columntype tablename="Formulare" name="ID" specialcolumn="false" controltype=" " readonly="1"/>
+<columntype tablename="Formulare" name="Id" specialcolumn="false" controltype=" " readonly="1"/>
+<columntype tablename="Formulare" name="id" specialcolumn="false" controltype=" " readonly="1"/>
+<columntype tablename="Formulare" name="toolbarimage" specialcolumn="true" controltype="toolbarimagefile" readonly="0"/>
+<columntype tablename="PrimaryKeys" name="ID" specialcolumn="false" controltype=" " readonly="1"/>
+<columntype tablename="PrimaryKeys" name="Id" specialcolumn="false" controltype=" " readonly="1"/>
+<columntype tablename="PrimaryKeys" name="id" specialcolumn="false" controltype=" " readonly="1"/>
+<columntype tablename="Reportdefinitionen" name="ID" specialcolumn="false" controltype=" " readonly="1"/>
+<columntype tablename="Reportdefinitionen" name="Id" specialcolumn="false" controltype=" " readonly="1"/>
+<columntype tablename="Reportdefinitionen" name="id" specialcolumn="false" controltype=" " readonly="1"/>
+<columntype tablename="Reportparameter" name="ID" specialcolumn="false" controltype=" " readonly="1"/>
+<columntype tablename="Reportparameter" name="Id" specialcolumn="false" controltype=" " readonly="1"/>
+<columntype tablename="Reportparameter" name="id" specialcolumn="false" controltype=" " readonly="1"/>
+<columntype tablename="Tables" name="ID" specialcolumn="false" controltype=" " readonly="1"/>
+<columntype tablename="Tables" name="Id" specialcolumn="false" controltype=" " readonly="1"/>
+<columntype tablename="Tables" name="id" specialcolumn="false" controltype=" " readonly="1"/>
+<columntype tablename="Uebersetzungen" name="ID" specialcolumn="false" controltype=" " readonly="1"/>
+<columntype tablename="Uebersetzungen" name="Id" specialcolumn="false" controltype=" " readonly="1"/>
+<columntype tablename="Uebersetzungen" name="id" specialcolumn="false" controltype=" " readonly="1"/>
+</columntypes>
+<formularactions>
+<action ID="1" formularid="1" actionid="1" event="action_master_detail_BOUML_0x21782_0"/>
+<action ID="2" formularid="3" actionid="2" event="action_master_detail_BOUML_0x25f02_0"/>
+<action ID="3" formularid="4" actionid="3" event="action_master_detail_BOUML_0x21802_0"/>
+<action ID="4" formularid="4" actionid="4" event="action_master_detail_BOUML_0x21882_0"/>
+<action ID="5" formularid="4" actionid="5" event="action_master_detail_BOUML_0x25e02_0"/>
+<action ID="6" formularid="5" actionid="6" event="action_master_detail_BOUML_0x21682_0"/>
+<action ID="7" formularid="5" actionid="7" event="action_master_detail_BOUML_0x21702_0"/>
+<action ID="8" formularid="5" actionid="8" event="action_master_detail_BOUML_0x2d202_0"/>
+<action ID="9" formularid="5" actionid="9" event="evt_Anwendungen_Codegenerieren"/>
+<action ID="10" formularid="8" actionid="10" event="action_master_detail_BOUML_0x29402_0"/>
+<action ID="11" formularid="8" actionid="11" event="action_master_detail_BOUML_0x29482_0"/>
+<action ID="12" formularid="9" actionid="12" event="action_master_detail_BOUML_0x21602_0"/>
+<action ID="13" formularid="14" actionid="13" event="action_master_detail_BOUML_0x21902_0"/>
+<action ID="14" formularid="16" actionid="14" event="action_master_detail_BOUML_0x29582_0"/>
+<action ID="15" formularid="17" actionid="15" event="action_master_detail_BOUML_0x2b402_0"/>
+<action ID="16" formularid="17" actionid="16" event="action_master_detail_BOUML_0x2b582_0"/>
+<action ID="17" formularid="17" actionid="17" event="action_master_detail_BOUML_0x2b602_0"/>
+<action ID="18" formularid="5" actionid="18" event="eventGenerateTurboVision_BOUML_0x20e02_39_Buttonpress"/>
+<action ID="19" formularid="5" actionid="19" event="eventactValidateAnwendungen_BOUML_0x1f482_39_FormValidator"/>
+</formularactions>
+<formularparameter>
+<parameter ID="1" name="XMLEntityName" value="entry" formularid="1"/>
+<parameter ID="2" name="RibbonPageName" value="Authentification" formularid="1"/>
+<parameter ID="3" name="RibbonGroupName" value="User Management" formularid="1"/>
+<parameter ID="4" name="query" value="select &quot;passwort&quot;, &quot;userid&quot;, &quot;vorname&quot;, &quot;name&quot; from &quot;users&quot;" formularid="1"/>
+<parameter ID="5" name="XMLEntityName" value="entry" formularid="2"/>
+<parameter ID="6" name="RibbonPageName" value="System Configuration" formularid="2"/>
+<parameter ID="7" name="RibbonGroupName" value="Database" formularid="2"/>
+<parameter ID="8" name="query" value="select &quot;name&quot;, &quot;description&quot; from &quot;dbtype&quot;" formularid="2"/>
+<parameter ID="9" name="XMLEntityName" value="entry" formularid="3"/>
+<parameter ID="10" name="RibbonPageName" value="Applications" formularid="3"/>
+<parameter ID="11" name="RibbonGroupName" value="Forms" formularid="3"/>
+<parameter ID="12" name="query" value="select &quot;name&quot;, &quot;dbtype&quot;, &quot;tablename&quot;, &quot;isfk&quot;, &quot;fkname&quot;, &quot;fktable&quot;, &quot;formularid&quot;, &quot;dbtypeid&quot; from &quot;formularfields&quot;" formularid="3"/>
+<parameter ID="13" name="XMLEntityName" value="entry" formularid="4"/>
+<parameter ID="14" name="query" value="select &quot;name&quot;, &quot;menuname&quot;, &quot;menuhilfe&quot;, &quot;eventname&quot;, &quot;toolbarimage&quot;, &quot;anwendungid&quot;, &quot;typ&quot; from &quot;formulare&quot;" formularid="4"/>
+<parameter ID="15" name="XMLEntityName" value="entry" formularid="5"/>
+<parameter ID="16" name="query" value="select &quot;titel&quot;, &quot;name&quot;, &quot;interface&quot;, &quot;functor&quot;, &quot;modulename&quot; from &quot;anwendungen&quot;" formularid="5"/>
+<parameter ID="17" name="XMLEntityName" value="entry" formularid="6"/>
+<parameter ID="18" name="RibbonPageName" value="Applications" formularid="6"/>
+<parameter ID="19" name="RibbonGroupName" value="Forms" formularid="6"/>
+<parameter ID="20" name="query" value="select &quot;parametervalue&quot;, &quot;parametername&quot;, &quot;formularid&quot; from &quot;formular_parameters&quot;" formularid="6"/>
+<parameter ID="21" name="XMLEntityName" value="entry" formularid="7"/>
+<parameter ID="22" name="RibbonPageName" value="Authentification" formularid="7"/>
+<parameter ID="23" name="RibbonGroupName" value="User Management" formularid="7"/>
+<parameter ID="24" name="query" value="select &quot;userid&quot;, &quot;anwendungenid&quot; from &quot;user_anwendungen&quot;" formularid="7"/>
+<parameter ID="25" name="XMLEntityName" value="entry" formularid="8"/>
+<parameter ID="26" name="RibbonPageName" value="Authentification" formularid="8"/>
+<parameter ID="27" name="RibbonGroupName" value="User Management" formularid="8"/>
+<parameter ID="28" name="query" value="select &quot;anwendungid&quot;, &quot;formularid&quot;, &quot;purpose&quot; from &quot;anwendungen_formulare&quot;" formularid="8"/>
+<parameter ID="29" name="XMLEntityName" value="entry" formularid="9"/>
+<parameter ID="30" name="RibbonPageName" value="Applications" formularid="9"/>
+<parameter ID="31" name="RibbonGroupName" value="Actions" formularid="9"/>
+<parameter ID="32" name="query" value="select &quot;target&quot;, &quot;source&quot;, &quot;name&quot;, &quot;typ&quot;, &quot;anwendungenid&quot; from &quot;actions&quot;" formularid="9"/>
+<parameter ID="33" name="XMLEntityName" value="entry" formularid="10"/>
+<parameter ID="34" name="RibbonPageName" value="Applications" formularid="10"/>
+<parameter ID="35" name="RibbonGroupName" value="Configurations" formularid="10"/>
+<parameter ID="36" name="query" value="select &quot;translated&quot;, &quot;text&quot; from &quot;translations&quot;" formularid="10"/>
+<parameter ID="37" name="XMLEntityName" value="entry" formularid="11"/>
+<parameter ID="38" name="RibbonPageName" value="Applications" formularid="11"/>
+<parameter ID="39" name="RibbonGroupName" value="Forms" formularid="11"/>
+<parameter ID="40" name="query" value="select &quot;event&quot;, &quot;action&quot;, &quot;formular&quot; from &quot;formular_actions&quot;" formularid="11"/>
+<parameter ID="41" name="XMLEntityName" value="entry" formularid="12"/>
+<parameter ID="42" name="RibbonPageName" value="Applications" formularid="12"/>
+<parameter ID="43" name="RibbonGroupName" value="Application Definition" formularid="12"/>
+<parameter ID="44" name="query" value="select &quot;parametervalue&quot;, &quot;parametername&quot;, &quot;anwendungid&quot; from &quot;anwendungs_parameter&quot;" formularid="12"/>
+<parameter ID="45" name="XMLEntityName" value="entry" formularid="13"/>
+<parameter ID="46" name="RibbonPageName" value="Applications" formularid="13"/>
+<parameter ID="47" name="RibbonGroupName" value="Actions" formularid="13"/>
+<parameter ID="48" name="query" value="select &quot;bezeichnung&quot;, &quot;what&quot;, &quot;a_order_nr&quot;, &quot;type&quot;, &quot;actionid&quot; from &quot;action_steps&quot;" formularid="13"/>
+<parameter ID="49" name="XMLEntityName" value="entry" formularid="14"/>
+<parameter ID="50" name="RibbonPageName" value="Reports" formularid="14"/>
+<parameter ID="51" name="RibbonGroupName" value="Definitions" formularid="14"/>
+<parameter ID="52" name="query" value="select &quot;description&quot;, &quot;name&quot; from &quot;reports&quot;" formularid="14"/>
+<parameter ID="53" name="XMLEntityName" value="entry" formularid="15"/>
+<parameter ID="54" name="RibbonPageName" value="Reports" formularid="15"/>
+<parameter ID="55" name="RibbonGroupName" value="Definitions" formularid="15"/>
+<parameter ID="56" name="query" value="select &quot;value&quot;, &quot;name&quot;, &quot;reportid&quot; from &quot;report_parameters&quot;" formularid="15"/>
+<parameter ID="57" name="XMLEntityName" value="entry" formularid="16"/>
+<parameter ID="58" name="RibbonPageName" value="System Configuration" formularid="16"/>
+<parameter ID="59" name="RibbonGroupName" value="Application" formularid="16"/>
+<parameter ID="60" name="query" value="select &quot;handlername&quot;, &quot;handlerfunctor&quot;, &quot;handlerintarface&quot;, &quot;namespace&quot;, &quot;beschreibung&quot; from &quot;formulartypen&quot;" formularid="16"/>
+<parameter ID="61" name="XMLEntityName" value="entry" formularid="17"/>
+<parameter ID="62" name="query" value="select &quot;catalogname&quot;, &quot;schemaname&quot;, &quot;tablename&quot;, &quot;tabletype&quot;, &quot;tableremarks&quot;, &quot;anwendungenid&quot; from &quot;dbtable&quot;" formularid="17"/>
+<parameter ID="63" name="XMLEntityName" value="entry" formularid="18"/>
+<parameter ID="64" name="RibbonPageName" value="System Configuration" formularid="18"/>
+<parameter ID="65" name="RibbonGroupName" value="Database" formularid="18"/>
+<parameter ID="66" name="query" value="select &quot;columnname&quot;, &quot;columnremarks&quot;, &quot;typename&quot;, &quot;columnsize&quot;, &quot;nullable&quot;, &quot;tablename&quot;, &quot;dbtableid&quot; from &quot;dbcolumn&quot;" formularid="18"/>
+<parameter ID="67" name="XMLEntityName" value="entry" formularid="19"/>
+<parameter ID="68" name="RibbonPageName" value="System Configuration" formularid="19"/>
+<parameter ID="69" name="RibbonGroupName" value="Database" formularid="19"/>
+<parameter ID="70" name="query" value="select &quot;tablecatalog&quot;, &quot;tableschema&quot;, &quot;tablename&quot;, &quot;columnname&quot;, &quot;columnname2&quot;, &quot;keysequence&quot;, &quot;dbtableid&quot; from &quot;dbprimarykey&quot;" formularid="19"/>
+<parameter ID="71" name="XMLEntityName" value="entry" formularid="20"/>
+<parameter ID="72" name="RibbonPageName" value="System Configuration" formularid="20"/>
+<parameter ID="73" name="RibbonGroupName" value="Database" formularid="20"/>
+<parameter ID="74" name="query" value="select &quot;pkcatalog&quot;, &quot;pkschema&quot;, &quot;pktable&quot;, &quot;pkcolumn&quot;, &quot;fkcatalog&quot;, &quot;fkschema&quot;, &quot;fktable&quot;, &quot;fkcolumn&quot;, &quot;dbtableid&quot; from &quot;dbforeignkey&quot;" formularid="20"/>
+</formularparameter>
+<applicationparameter>
+<parameter ID="1" name="DBUser" value="dba" applicationid="1"/>
+<parameter ID="2" name="DBPass" value="trainres" applicationid="1"/>
+<parameter ID="3" name="DBName" value="lbDMF" applicationid="1"/>
+<parameter ID="4" name="codegenbasedir" value="C:\lbDMF" applicationid="1"/>
+</applicationparameter>
+<actions>
+<action ID="1" name="AnwendungenBenutzer" source="userid" typ="1" target="BOUML_0x21782_0" applicationid="1"/>
+<action ID="2" name="DBType" source="name" typ="1" target="BOUML_0x25f02_0" applicationid="1"/>
+<action ID="3" name="Formular_Parameter" source="name" typ="1" target="BOUML_0x21802_0" applicationid="1"/>
+<action ID="4" name="Formularaktionenzuordnen" source="name" typ="1" target="BOUML_0x21882_0" applicationid="1"/>
+<action ID="5" name="FormularFields" source="name" typ="1" target="BOUML_0x25e02_0" applicationid="1"/>
+<action ID="6" name="Anwendungsparameter" source="name" typ="1" target="BOUML_0x21682_0" applicationid="1"/>
+<action ID="7" name="Formulare" source="name" typ="1" target="BOUML_0x21702_0" applicationid="1"/>
+<action ID="8" name="Tables" source="name" typ="1" target="BOUML_0x2d202_0" applicationid="1"/>
+<action ID="9" name="Codegenerieren" source="name" typ="1" target=" " applicationid="1"/>
+<action ID="10" name="Formulare" source="name" typ="1" target="BOUML_0x29402_0" applicationid="1"/>
+<action ID="11" name="Anwendungen" source="name" typ="1" target="BOUML_0x29482_0" applicationid="1"/>
+<action ID="12" name="Aktionsschrittezuordnen" source="name" typ="1" target="BOUML_0x21602_0" applicationid="1"/>
+<action ID="13" name="Reportparameter" source="name" typ="1" target="BOUML_0x21902_0" applicationid="1"/>
+<action ID="14" name="Formulare" source="name" typ="1" target="BOUML_0x29582_0" applicationid="1"/>
+<action ID="15" name="Columns" source="tablename" typ="1" target="BOUML_0x2b402_0" applicationid="1"/>
+<action ID="16" name="PrimaryKeys" source="tablename" typ="1" target="BOUML_0x2b582_0" applicationid="1"/>
+<action ID="17" name="ForeignKeys" source="tablename" typ="1" target="BOUML_0x2b602_0" applicationid="1"/>
+<action ID="18" name="GenerateTurboVision" source="name" typ="1" target="BOUML_0x20e02_39" applicationid="1"/>
+<action ID="19" name="actValidateAnwendungen" source="name" typ="0" target="BOUML_0x1f482_39" applicationid="1"/>
+</actions>
+<actiontypes>
+<type ID="1" typename="Buttonpress" handler=" " module=" "/>
+<type ID="4" typename="Open detail form" handler="instanceOflbDetailFormAction" module="lbWorkflowEngine"/>
+<type ID="7" typename="Perform XSLT transformation" handler="instanceOflbDMFXslt" module="lbDMFXslt"/>
+<type ID="10" typename="InitialNode" handler=" " module=" "/>
+<type ID="11" typename="SendSignalAction" handler="instanceOflbSendSignalAction" module="lbDMFBasicActionSteps"/>
+<type ID="12" typename="DecisionNode" handler="instanceOflbDecisionAction" module="lbDMFBasicActionSteps"/>
+<type ID="13" typename="OpaqueAction" handler="instanceOflbOpAqueOperation" module="lbWorkflowEngine"/>
+<type ID="14" typename="FinalNode" handler=" " module=" "/>
+</actiontypes>
+<actionsteps>
+<action ID="1" actionid="1" substep="1" steptyp="4" stepname="Master detail action for AnwendungenBenutzer" what="AnwendungenBenutzer"/>
+<action ID="2" actionid="2" substep="1" steptyp="4" stepname="Master detail action for DBType" what="DBType"/>
+<action ID="3" actionid="3" substep="1" steptyp="4" stepname="Master detail action for Formular_Parameter" what="Formular_Parameter"/>
+<action ID="4" actionid="4" substep="1" steptyp="4" stepname="Master detail action for Formularaktionenzuordnen" what="Formularaktionenzuordnen"/>
+<action ID="5" actionid="5" substep="1" steptyp="4" stepname="Master detail action for FormularFields" what="FormularFields"/>
+<action ID="6" actionid="6" substep="1" steptyp="4" stepname="Master detail action for Anwendungsparameter" what="Anwendungsparameter"/>
+<action ID="7" actionid="7" substep="1" steptyp="4" stepname="Master detail action for Formulare" what="Formulare"/>
+<action ID="8" actionid="8" substep="1" steptyp="4" stepname="Master detail action for Tables" what="Tables"/>
+<action ID="9" actionid="9" substep="1" steptyp="7" stepname="Generate code" what=" "/>
+<action ID="10" actionid="10" substep="1" steptyp="4" stepname="Master detail action for Formulare" what="Formulare"/>
+<action ID="11" actionid="11" substep="1" steptyp="4" stepname="Master detail action for Anwendungen" what="Anwendungen"/>
+<action ID="12" actionid="12" substep="1" steptyp="4" stepname="Master detail action for Aktionsschrittezuordnen" what="Aktionsschrittezuordnen"/>
+<action ID="13" actionid="13" substep="1" steptyp="4" stepname="Master detail action for Reportparameter" what="Reportparameter"/>
+<action ID="14" actionid="14" substep="1" steptyp="4" stepname="Master detail action for Formulare" what="Formulare"/>
+<action ID="15" actionid="15" substep="1" steptyp="4" stepname="Master detail action for Columns" what="Columns"/>
+<action ID="16" actionid="16" substep="1" steptyp="4" stepname="Master detail action for PrimaryKeys" what="PrimaryKeys"/>
+<action ID="17" actionid="17" substep="1" steptyp="4" stepname="Master detail action for ForeignKeys" what="ForeignKeys"/>
+<action ID="18" actionid="18" substep="1" steptyp="10" stepname=" " what=" "/>
+<action ID="19" actionid="18" substep="2" steptyp="14" stepname="FinalNode" what=" "/>
+<action ID="20" actionid="18" substep="3" steptyp="11" stepname="transformXSLT" what=" "/>
+<action ID="21" actionid="18" substep="4" steptyp="11" stepname="exportApplicationToXMLBuffer" what=" "/>
+<action ID="22" actionid="18" substep="5" steptyp="11" stepname="writeStringToFile" what=" "/>
+<action ID="23" actionid="18" substep="6" steptyp="11" stepname="showMsgBox" what=" "/>
+<action ID="24" actionid="18" substep="7" steptyp="11" stepname="transformXSLT" what=" "/>
+<action ID="25" actionid="18" substep="8" steptyp="11" stepname="transformXSLT" what=" "/>
+<action ID="26" actionid="18" substep="9" steptyp="13" stepname="NOP" what=" "/>
+<action ID="27" actionid="18" substep="10" steptyp="11" stepname="showMsgBox" what=" "/>
+<action ID="28" actionid="18" substep="11" steptyp="12" stepname="Unix" what=" "/>
+<action ID="29" actionid="18" substep="12" steptyp="12" stepname="Mac" what=" "/>
+<action ID="30" actionid="18" substep="13" steptyp="12" stepname="Windows" what=" "/>
+<action ID="31" actionid="18" substep="14" steptyp="11" stepname="fileExists" what=" "/>
+<action ID="32" actionid="18" substep="15" steptyp="12" stepname=" " what=" "/>
+<action ID="33" actionid="18" substep="16" steptyp="11" stepname="transformXSLT" what=" "/>
+<action ID="34" actionid="19" substep="1" steptyp="10" stepname=" " what=" "/>
+<action ID="35" actionid="19" substep="2" steptyp="12" stepname=" " what=" "/>
+<action ID="36" actionid="19" substep="3" steptyp="14" stepname="FinalNode" what=" "/>
+<action ID="37" actionid="19" substep="4" steptyp="12" stepname=" " what=" "/>
+<action ID="38" actionid="19" substep="5" steptyp="12" stepname=" " what=" "/>
+<action ID="39" actionid="19" substep="6" steptyp="12" stepname=" " what=" "/>
+<action ID="40" actionid="19" substep="7" steptyp="11" stepname="showMsgBox" what=" "/>
+<action ID="41" actionid="19" substep="8" steptyp="13" stepname="seterror" what=" "/>
+<action ID="42" actionid="19" substep="9" steptyp="11" stepname="showMsgBox" what=" "/>
+<action ID="43" actionid="19" substep="10" steptyp="11" stepname="showMsgBox" what=" "/>
+<action ID="44" actionid="19" substep="11" steptyp="11" stepname="showMsgBox" what=" "/>
+</actionsteps>
+<actionsteptransitions>
+<actionsteptransition ID="1" src_actionid="18" dst_actionid="21" expression=" " description="_BOUML_0x20e02_39"/>
+<actionsteptransition ID="2" src_actionid="20" dst_actionid="26" expression=" " description="_BOUML_0x20e02_39"/>
+<actionsteptransition ID="3" src_actionid="21" dst_actionid="22" expression="file = lala.xml" description="_BOUML_0x20e02_39"/>
+<actionsteptransition ID="4" src_actionid="22" dst_actionid="27" expression=" " description="_BOUML_0x20e02_39"/>
+<actionsteptransition ID="5" src_actionid="23" dst_actionid="26" expression=" " description="_BOUML_0x20e02_39"/>
+<actionsteptransition ID="6" src_actionid="24" dst_actionid="26" expression=" " description="_BOUML_0x20e02_39"/>
+<actionsteptransition ID="7" src_actionid="25" dst_actionid="26" expression=" " description="_BOUML_0x20e02_39"/>
+<actionsteptransition ID="8" src_actionid="26" dst_actionid="19" expression="result = 1" description="_BOUML_0x20e02_39"/>
+<actionsteptransition ID="9" src_actionid="27" dst_actionid="28" expression=" " description="_BOUML_0x20e02_39"/>
+<actionsteptransition ID="10" src_actionid="28" dst_actionid="29" expression=" " description="_BOUML_0x20e02_39"/>
+<actionsteptransition ID="11" src_actionid="28" dst_actionid="25" expression="OSType == &quot;Unix&quot;" description="_BOUML_0x20e02_39"/>
+<actionsteptransition ID="12" src_actionid="29" dst_actionid="30" expression=" " description="_BOUML_0x20e02_39"/>
+<actionsteptransition ID="13" src_actionid="29" dst_actionid="20" expression="OSType == &quot;Mac&quot;" description="_BOUML_0x20e02_39"/>
+<actionsteptransition ID="14" src_actionid="30" dst_actionid="23" expression=" " description="_BOUML_0x20e02_39"/>
+<actionsteptransition ID="15" src_actionid="30" dst_actionid="31" expression="OSType == &quot;Windows&quot;" description="_BOUML_0x20e02_39"/>
+<actionsteptransition ID="16" src_actionid="31" dst_actionid="32" expression=" " description="_BOUML_0x20e02_39"/>
+<actionsteptransition ID="17" src_actionid="32" dst_actionid="24" expression="result == 1" description="_BOUML_0x20e02_39"/>
+<actionsteptransition ID="18" src_actionid="32" dst_actionid="33" expression="result == 0" description="_BOUML_0x20e02_39"/>
+<actionsteptransition ID="19" src_actionid="33" dst_actionid="26" expression=" " description="_BOUML_0x20e02_39"/>
+<actionsteptransition ID="20" src_actionid="34" dst_actionid="35" expression=" " description="_BOUML_0x1f482_39"/>
+<actionsteptransition ID="21" src_actionid="35" dst_actionid="37" expression=" " description="_BOUML_0x1f482_39"/>
+<actionsteptransition ID="22" src_actionid="35" dst_actionid="40" expression="name == &quot;&quot;" description="_BOUML_0x1f482_39"/>
+<actionsteptransition ID="23" src_actionid="37" dst_actionid="38" expression=" " description="_BOUML_0x1f482_39"/>
+<actionsteptransition ID="24" src_actionid="37" dst_actionid="42" expression="interface == &quot;&quot;" description="_BOUML_0x1f482_39"/>
+<actionsteptransition ID="25" src_actionid="38" dst_actionid="39" expression=" " description="_BOUML_0x1f482_39"/>
+<actionsteptransition ID="26" src_actionid="38" dst_actionid="43" expression="functor == &quot;&quot;" description="_BOUML_0x1f482_39"/>
+<actionsteptransition ID="27" src_actionid="39" dst_actionid="36" expression="result = 1" description="_BOUML_0x1f482_39"/>
+<actionsteptransition ID="28" src_actionid="39" dst_actionid="44" expression="modulename == &quot;&quot;" description="_BOUML_0x1f482_39"/>
+<actionsteptransition ID="29" src_actionid="40" dst_actionid="41" expression=" " description="_BOUML_0x1f482_39"/>
+<actionsteptransition ID="30" src_actionid="41" dst_actionid="36" expression="result = 0" description="_BOUML_0x1f482_39"/>
+<actionsteptransition ID="31" src_actionid="42" dst_actionid="41" expression=" " description="_BOUML_0x1f482_39"/>
+<actionsteptransition ID="32" src_actionid="43" dst_actionid="41" expression=" " description="_BOUML_0x1f482_39"/>
+<actionsteptransition ID="33" src_actionid="44" dst_actionid="41" expression=" " description="_BOUML_0x1f482_39"/>
+</actionsteptransitions>
+<actionparameters>
+<actionparameter ID="1" description="A description ..." name="name" value=" " intarface="lb_I_String" actionid="19"/>
+<actionparameter ID="2" description="A description ..." name="interface" value=" " intarface="lb_I_String" actionid="19"/>
+<actionparameter ID="3" description="A description ..." name="functor" value=" " intarface="lb_I_String" actionid="19"/>
+<actionparameter ID="4" description="A description ..." name="modulename" value=" " intarface="lb_I_String" actionid="19"/>
+</actionparameters>
+<actionstepparameters>
+<actionstepparameter ID="1" description="A description ..." name="signal" value="transformXSLT" intarface="lb_I_String" actionid="20"/>
+<actionstepparameter ID="2" description="A description ..." name="source" value="{file}" intarface="lb_I_String" actionid="20"/>
+<actionstepparameter ID="3" description="A description ..." name="stylesheet" value="./wxWrapper.app/Contents/Resources/XSLT/TurboVision/gen_TurboVisionFixedFormularClasses.xsl" intarface="lb_I_String" actionid="20"/>
+<actionstepparameter ID="4" description="A description ..." name="SaveApplicationID" value="{SaveApplicationID}" intarface="lb_I_String" actionid="21"/>
+<actionstepparameter ID="5" description="A description ..." name="signal" value="exportApplicationToXMLBuffer" intarface="lb_I_String" actionid="21"/>
+<actionstepparameter ID="6" description="A description ..." name="signal" value="writeStringToFile" intarface="lb_I_String" actionid="22"/>
+<actionstepparameter ID="7" description="A description ..." name="source" value="{memorybuffer}" intarface="lb_I_String" actionid="22"/>
+<actionstepparameter ID="8" description="A description ..." name="filename" value="{file}" intarface="lb_I_String" actionid="22"/>
+<actionstepparameter ID="9" description="A description ..." name="title" value="Info" intarface="lb_I_String" actionid="23"/>
+<actionstepparameter ID="10" description="A description ..." name="signal" value="showMsgBox" intarface="lb_I_String" actionid="23"/>
+<actionstepparameter ID="11" description="A description ..." name="msg" value="Only Mac, Windows and Unix flavoured machines are supported." intarface="lb_I_String" actionid="23"/>
+<actionstepparameter ID="12" description="A description ..." name="signal" value="transformXSLT" intarface="lb_I_String" actionid="24"/>
+<actionstepparameter ID="13" description="A description ..." name="source" value="{file}" intarface="lb_I_String" actionid="24"/>
+<actionstepparameter ID="14" description="A description ..." name="stylesheet" value="\develop\Projects\CPP\AppDevelopmentDemo\DynamicApp\XSLT_Templates\TurboVision\gen_TurboVisionFixedFormularClasses.xsl" intarface="lb_I_String" actionid="24"/>
+<actionstepparameter ID="15" description="A description ..." name="signal" value="transformXSLT" intarface="lb_I_String" actionid="25"/>
+<actionstepparameter ID="16" description="A description ..." name="source" value="{file}" intarface="lb_I_String" actionid="25"/>
+<actionstepparameter ID="17" description="A description ..." name="stylesheet" value="/usr/share/lbdmf/TurboVision/gen_TurboVisionFixedFormularClasses.xsl" intarface="lb_I_String" actionid="25"/>
+<actionstepparameter ID="18" description="A description ..." name="title" value="Operating system and selected application..." intarface="lb_I_String" actionid="27"/>
+<actionstepparameter ID="19" description="A description ..." name="signal" value="showMsgBox" intarface="lb_I_String" actionid="27"/>
+<actionstepparameter ID="20" description="A description ..." name="msg" value="Os Type is {OSType}. ApplicationId is {SaveApplicationID}" intarface="lb_I_String" actionid="27"/>
+<actionstepparameter ID="21" description="A description ..." name="signal" value="fileExists" intarface="lb_I_String" actionid="31"/>
+<actionstepparameter ID="22" description="A description ..." name="filename" value="\\develop\\Projects\\CPP\\AppDevelopmentDemo\\DynamicApp\\XSLT_Templates\\TurboVision\\gen_TurboVisionFixedFormularClasses.xsl" intarface="lb_I_String" actionid="31"/>
+<actionstepparameter ID="23" description="A description ..." name="signal" value="transformXSLT" intarface="lb_I_String" actionid="33"/>
+<actionstepparameter ID="24" description="A description ..." name="source" value="{file}" intarface="lb_I_String" actionid="33"/>
+<actionstepparameter ID="25" description="A description ..." name="stylesheet" value="\lbDMF\XSLT\TurboVision\gen_TurboVisionFixedFormularClasses.xsl" intarface="lb_I_String" actionid="33"/>
+<actionstepparameter ID="26" description="A description ..." name="title" value="Error" intarface="lb_I_String" actionid="40"/>
+<actionstepparameter ID="27" description="A description ..." name="signal" value="showMsgBox" intarface="lb_I_String" actionid="40"/>
+<actionstepparameter ID="28" description="A description ..." name="msg" value="The name of the application must not be empty" intarface="lb_I_String" actionid="40"/>
+<actionstepparameter ID="29" description="A description ..." name="title" value="Error" intarface="lb_I_String" actionid="42"/>
+<actionstepparameter ID="30" description="A description ..." name="signal" value="showMsgBox" intarface="lb_I_String" actionid="42"/>
+<actionstepparameter ID="31" description="A description ..." name="msg" value="The interface of the application must not be empty" intarface="lb_I_String" actionid="42"/>
+<actionstepparameter ID="32" description="A description ..." name="title" value="Error" intarface="lb_I_String" actionid="43"/>
+<actionstepparameter ID="33" description="A description ..." name="signal" value="showMsgBox" intarface="lb_I_String" actionid="43"/>
+<actionstepparameter ID="34" description="A description ..." name="msg" value="The functor must not be empty" intarface="lb_I_String" actionid="43"/>
+<actionstepparameter ID="35" description="A description ..." name="title" value="Error" intarface="lb_I_String" actionid="44"/>
+<actionstepparameter ID="36" description="A description ..." name="signal" value="showMsgBox" intarface="lb_I_String" actionid="44"/>
+<actionstepparameter ID="37" description="A description ..." name="msg" value="The modulename of the application must not be empty" intarface="lb_I_String" actionid="44"/>
+</actionstepparameters>
+</lbDMF>

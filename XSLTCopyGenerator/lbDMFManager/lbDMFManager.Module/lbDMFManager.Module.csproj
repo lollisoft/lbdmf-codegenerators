@@ -15,6 +15,9 @@
     <EmbeddedResource Include="Model.DesignedDiffs.xafml" />
   </ItemGroup>
   <ItemGroup>
+    <Service Include="{508349B6-6B84-4DF5-91F0-309BEEBAD82D}" />
+  </ItemGroup>
+  <ItemGroup>
     <PackageReference Include="DevExpress.ExpressApp" Version="25.1.12" />
     <PackageReference Include="DevExpress.ExpressApp.AuditTrail.EFCore" Version="25.1.12" />
     <PackageReference Include="DevExpress.ExpressApp.Chart" Version="25.1.12" />
@@ -50,5 +53,16 @@
       <PrivateAssets>none</PrivateAssets>
       <IncludeAssets>all</IncludeAssets>
     </PackageReference>
+  </ItemGroup>
+  <ItemGroup>
+    <None Update="BusinessObjects\lbDMFModelToXafEntitiesEF.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <LastGenOutput>lbDMFModelToXafEntitiesEF.txt</LastGenOutput>
+    </None>
+    <None Update="BusinessObjects\lbDMFModelToXafEntitiesEF.txt">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>lbDMFModelToXafEntitiesEF.tt</DependentUpon>
+    </None>
   </ItemGroup>
 </Project>
