@@ -1,0 +1,165 @@
+<#@ template language="C#" debug="True" hostspecific="True" #>
+<#@ include file="T4.FileManager.VisualStudio.ttinclude" #>
+<#@ include file="lbDMFModelEF.ttinclude" #>
+<#@ output extension=".cs" #>
+
+<#@ assembly name="System.Xml" #>
+
+<#@ import namespace="System.Linq" #>
+<#@ import namespace="System.IO" #>
+<#@ import namespace="System.Xml.Serialization" #>
+
+<#
+    // 1. INITIALIZE MODERN FILE MANAGER
+	T4FileManager manager2 = T4FileManager.Create(this);
+
+    // 2. NATIVE PATH RESOLUTION (Replaces VSHelper, dte, and _textTransformation)
+    // Grabs the exact absolute directory where THIS template file lives
+    string templateDirectory = Path.GetDirectoryName(this.Host.TemplateFile);
+    string xmlPath = Path.Combine(templateDirectory, "..", "Model.xml");
+
+    // 3. SECURELY READ AND PARSE THE XML MAP
+	lbDMF model;
+	using (TextReader reader = new StreamReader(xmlPath))
+	{
+		XmlSerializer serializer = new XmlSerializer(typeof(lbDMF));
+		model = (lbDMF)serializer.Deserialize(reader);
+	}
+	
+	// 1. GENERATE USER EDITABLE ENTITY FILES (Separate Files)
+	foreach (var table in model.dbtables.table) {
+		manager2.StartNewFile(table.name + ".cs", "lbDMFManager.Module", "BusinessObjects");
+#>
+using System;
+using DevExpress.Persistent.Base;
+using DevExpress.Persistent.BaseImpl.EF;
+
+namespace lbDMFManager.Module.BusinessObjects
+{
+    // Inheriting from EF BaseObject ensures standard XAF infrastructure compatibility
+	public partial class <#= table.name #> : BaseObject {
+
+        public <#= table.name #>() : base() { }
+        
+        public override void OnCreated() { base.OnCreated(); }
+
+	}
+}
+<# 
+	}
+	
+	// 2. GENERATE DESIGNER SCHEMAS (Separate Files)
+	foreach (var table in model.dbtables.table) {
+		manager2.StartNewFile(table.name + ".Designer.cs", "lbDMFManager.Module", "BusinessObjects");
+#>
+using System;
+using System.Collections.ObjectModel;
+using System.ComponentModel;
+using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
+using DevExpress.Persistent.Base;
+
+namespace lbDMFManager.Module.BusinessObjects
+{
+	public partial class <#= table.name #> {
+
+		/// <summary>
+		/// The global identifier to link between systems.
+		/// </summary>
+        [Browsable(false)]
+        public virtual Guid GlobalID { get; set; }
+
+	<# foreach (var field in model.dbcolumns.Where(a => a.tableid == table.ID)) { #>
+		<#
+		string Key = "";
+		bool IsForeignKey = lbDMFTypeMapping.IsForeignKey(model, field, ref Key); 
+		#>
+
+		<# if (lbDMFTypeMapping.GetNETType(field) == "int") {  #>
+
+		<# if (!lbDMFTypeMapping.IsPrimaryKey(model, field)) { #>
+
+		<# if (!IsForeignKey) { #>
+        [StringLength(255)]
+        [Column("<#= field.name #>")]
+        [System.ComponentModel.DisplayName(@"<#= field.name #>")]
+        public virtual <#= lbDMFTypeMapping.GetNETType(field) #> <#= lbDMFTypeMapping.GetEscapedFieldName(field) #> { get; set; }
+		<# } #>
+
+		<# } #>
+
+		<# } else { #>
+
+        [StringLength(255)]
+        [Column("<#= field.name #>")]
+        [System.ComponentModel.DisplayName(@"<#= field.name #>")]
+        public virtual <#= lbDMFTypeMapping.GetNETType(field) #> <#= lbDMFTypeMapping.GetEscapedFieldName(field) #> { get; set; }
+
+		<# } #>
+
+	<# } #>
+
+		<# foreach (var foreignkey in model.foreignkeys.Where(k => k.pktable == table.name)) { #>
+		<# if (!lbDMFTypeMapping.IsNavigatable(model, foreignkey)) { #>
+
+		[Browsable(true)]<# } #>
+
+        [InverseProperty("<#= foreignkey.fkcolumn #>")]
+        [System.ComponentModel.DisplayName(@"<#= foreignkey.fktable #>")]
+		public virtual ObservableCollection<<#= foreignkey.fktable #>> <#= foreignkey.fktable #>_<#= foreignkey.fkcolumn #> { get; set; } = new ObservableCollection<<#= foreignkey.fktable #>>();
+
+		<# } #>
+
+		<# foreach (var foreignkey in model.foreignkeys.Where(k => k.fktable == table.name)) { #>
+
+		[Browsable(true)]
+        [System.ComponentModel.DisplayName(@"<#= foreignkey.pktable #>")]
+		public virtual <#= foreignkey.pktable #> <#= foreignkey.fkcolumn #> { get; set; }
+
+		<# } #>
+	}
+}
+<# 
+	}
+#>
+
+<#
+    // 3. GENERATE THE PARTIAL DBCONTEXT INTERFACE WITH EXPLICIT FLUENT RULES
+    manager2.StartNewFile("lbDMFManagerEFCoreDbContext.Generated.cs", "lbDMFManager.Module", "BusinessObjects");
+#>
+using System;
+using Microsoft.EntityFrameworkCore;
+
+namespace lbDMFManager.Module.BusinessObjects
+{
+    public partial class lbDMFManagerEFCoreDbContext 
+    {
+        // --- Automatically Generated Business Entity Tables ---
+	<# foreach (var table in model.dbtables.table) { #>
+        public virtual DbSet<<#= table.name #>> <#= table.name #>s { get; set; }
+	<# } #>
+
+		// This method automatically executes right inside the main OnModelCreating pipeline
+        partial void CustomizeGeneratedMapping(ModelBuilder modelBuilder)
+        {
+	<# foreach (var table in model.dbtables.table) { #>
+            // 1. Forces EF Core to map this class to its own standalone physical DB table (TPT)
+            modelBuilder.Entity<<#= table.name #>>().ToTable("<#= table.name #>");
+	<# } #>
+
+            // 2. Global Safety Pass: Scans ALL generated relationships to disable cascading delete collisions
+            foreach (var entityType in modelBuilder.Model.GetEntityTypes())
+            {
+                foreach (var foreignKey in entityType.GetForeignKeys())
+                {
+                    foreignKey.DeleteBehavior = DeleteBehavior.Restrict;
+                }
+            }
+        }    
+	}
+}
+<#
+    // 4. PERSIST ALL GENERATED SEPARATE FILES TO DISK
+    manager2.Process();
+    manager2 = null;
+#>
