@@ -118,5 +118,6 @@ namespace lbDMFManager.Module.BusinessObjects
                     foreignKey.DeleteBehavior = DeleteBehavior.Restrict;
                 }
             }
-        }    }
+        }    
+	}
 }
