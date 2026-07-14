@@ -1,11 +1,135 @@
-﻿<?xml version="1.0" ?>
-<Application Title="lbDMFManager">
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Application Title="lbDMFManager" Logo="ExpressAppLogo">
   <BOModel>
     <Class Name="DevExpress.Persistent.BaseImpl.EF.PermissionPolicy.PermissionPolicyUser" Caption="Base User" />
+    <Class Name="lbDMFManager.Module.BusinessObjects.action_parameters">
+      <OwnMembers>
+        <Member Name="actionid" LookupProperty="name" />
+      </OwnMembers>
+    </Class>
+    <Class Name="lbDMFManager.Module.BusinessObjects.action_step_parameter">
+      <OwnMembers>
+        <Member Name="action_step_id" LookupProperty="bezeichnung" />
+      </OwnMembers>
+    </Class>
+    <Class Name="lbDMFManager.Module.BusinessObjects.action_step_transitions">
+      <OwnMembers>
+        <Member Name="dst_actionid" LookupProperty="name" />
+        <Member Name="src_actionid" LookupProperty="name" />
+      </OwnMembers>
+    </Class>
+    <Class Name="lbDMFManager.Module.BusinessObjects.action_steps" Caption="Aktionsschritte">
+      <OwnMembers>
+        <Member Name="a_order_nr" Caption="Reihenfolge" />
+        <Member Name="actionid" LookupProperty="name" />
+        <Member Name="bezeichnung" Caption="Bezeichnung" />
+        <Member Name="what" Caption="Was" />
+      </OwnMembers>
+    </Class>
+    <Class Name="lbDMFManager.Module.BusinessObjects.actions" Caption="Aktionen">
+      <OwnMembers>
+        <Member Name="anwendungenid" LookupProperty="name" />
+        <Member Name="name" Caption="Name" />
+      </OwnMembers>
+    </Class>
+    <Class Name="lbDMFManager.Module.BusinessObjects.anwendungen" Caption="Anwendungen">
+      <OwnMembers>
+        <Member Name="functor" Caption="Functor" ToolTip="Eine Funktion im Modul..." />
+        <Member Name="interface1" Caption="Interface" />
+        <Member Name="modulename" Caption="Modulname" />
+        <Member Name="name" Caption="Name" />
+        <Member Name="titel" Caption="Titel" />
+      </OwnMembers>
+    </Class>
+    <Class Name="lbDMFManager.Module.BusinessObjects.anwendungs_parameter">
+      <OwnMembers>
+        <Member Name="parametername" Caption="Name" />
+        <Member Name="parametervalue" Caption="Wert" />
+      </OwnMembers>
+    </Class>
+    <Class Name="lbDMFManager.Module.BusinessObjects.dbcolumn" Caption="Tabellenfeld">
+      <OwnMembers>
+        <Member Name="columnname" Caption="Name" />
+        <Member Name="columnremarks" Caption="Beschreibung" />
+        <Member Name="columnsize" Caption="Länge" />
+        <Member Name="nullable" Caption="Null zulassen" />
+        <Member Name="tablename" Caption="Tabelle" />
+        <Member Name="typename" Caption="Typ" />
+      </OwnMembers>
+    </Class>
+    <Class Name="lbDMFManager.Module.BusinessObjects.dbtable">
+      <OwnMembers>
+        <Member Name="catalogname" Caption="Katalogname" />
+        <Member Name="schemaname" Caption="Schemaname" />
+        <Member Name="tablename" Caption="Tabellenname" />
+        <Member Name="tableremarks" Caption="Beschreibung" />
+        <Member Name="tabletype" Caption="Typ" />
+      </OwnMembers>
+    </Class>
+    <Class Name="lbDMFManager.Module.BusinessObjects.formular_actions" Caption="Formularaktionen">
+      <OwnMembers>
+        <Member Name="action" LookupProperty="name" />
+        <Member Name="event1" Caption="Event" />
+        <Member Name="formular" LookupProperty="name" />
+      </OwnMembers>
+    </Class>
+    <Class Name="lbDMFManager.Module.BusinessObjects.formular_parameters">
+      <OwnMembers>
+        <Member Name="parametername" Caption="Name" />
+        <Member Name="parametervalue" Caption="Wert" />
+      </OwnMembers>
+    </Class>
+    <Class Name="lbDMFManager.Module.BusinessObjects.formulare">
+      <OwnMembers>
+        <Member Name="anwendungid" LookupProperty="name" />
+        <Member Name="eventname" Caption="Eventname" />
+        <Member Name="menuhilfe" Caption="Menühilfe" />
+        <Member Name="menuname" Caption="Menüname" />
+        <Member Name="menuorder" Caption="Menüreihenfolge" />
+        <Member Name="name" Caption="Name" />
+        <Member Name="toolbarimage" Caption="Toolbar Bild" />
+        <Member Name="typ" LookupProperty="beschreibung" />
+      </OwnMembers>
+    </Class>
+    <Class Name="lbDMFManager.Module.BusinessObjects.formularfields">
+      <OwnMembers>
+        <Member Name="dbtype" Caption="Typ" />
+        <Member Name="fkname" Caption="Fremdtabellenfeld" />
+        <Member Name="fktable" Caption="Fremdtabelle" />
+        <Member Name="isfk" Caption="Ist Fremdschlüssel" />
+        <Member Name="name" Caption="Feldname" />
+        <Member Name="tablename" Caption="Tabellenname" />
+      </OwnMembers>
+    </Class>
+    <Class Name="lbDMFManager.Module.BusinessObjects.SimpleForm" DefaultListViewAllowEdit="True" DefaultListViewNewItemRowPosition="Top" />
   </BOModel>
-  <Options>
-    <LayoutManagerOptions RequiredFieldMark="*" />
-  </Options>
+  <NavigationItems>
+    <Items>
+      <Item Id="SimpleDesignGroup" ImageName="BO_Product" ViewId="anwendungen_ListView" ToolTip="Starten Sie hier ein einfaches Design" Caption="Einfaches Design" Index="0" IsNewNode="True">
+        <Items IsNewNode="True">
+          <Item Id="NeueBeispielanwendung" ViewId="anwendungen_ListView" ToolTip="Modellieren Sie hier Ihre Anwendungen" ImageName="BO_Product" Index="0" IsNewNode="True" />
+          <Item Id="@f76a095d-b73d-4dc2-8bef-d7f230b149be" ImageName="Action_WindowList" Caption="Formulare" ToolTip="Modellieren Sie hier Ihre Formulare.&#xD;&#xA;&#xD;&#xA;Für jedes Formular wird auch eine Tabelle mit gleichem Namen erzeugt." ViewId="formulare_ListView" Index="1" IsNewNode="True" />
+          <Item Id="@797ee924-1fd3-4830-a1d0-b13c68f57650" ViewId="formularfields_ListView" Caption="Formularfelder" ToolTip="Modellieren Sie hier Ihre Formularfelder.&#xD;&#xA;&#xD;&#xA;Für jedes Feld wird auch eine Tabellenspalte mit gleichem Namen erzeugt." ImageName="ModelEditor_Views" Index="2" IsNewNode="True" />
+          <Item Id="@CreateProjectFromNavigation" Caption="Neue Anwendung" IsNewNode="True" />
+        </Items>
+      </Item>
+      <Item Id="@62dc5804-656b-4f8c-a4a6-8cb3c6950a7a" ImageName="BO_Product_Group" ViewId="formulare_ListView" Caption="Fortgeschrittenes Design" ToolTip="Verfeinern Sie hier Ihr Design" Index="1" IsNewNode="True">
+        <Items IsNewNode="True">
+          <Item Id="@1b0c5251-139a-44bd-b3c7-460a3ba528f0" ViewId="anwendungen_ListView" ToolTip="Modellieren Sie hier Ihre Anwendungen.&#xD;&#xA;&#xD;&#xA;Das fortgeschrittene Design lässt abweichende Tabellennamen und Tabellenfelder zu. Es müssen dabei nicht für jede Tabelle Formulare existieren und es können mehrere Formulare pro Tabelle erstellt werden." Index="0" ImageName="BO_Product" IsNewNode="True" />
+          <Item Id="@f76a095d-b73d-4dc2-8bef-d7f230b149be" ImageName="Action_WindowList" Caption="Formulare" ToolTip="Modellieren Sie hier Ihre Formulare." ViewId="formulare_ListView" Index="1" IsNewNode="True" />
+          <Item Id="@797ee924-1fd3-4830-a1d0-b13c68f57650" ViewId="formularfields_ListView" Caption="Formularfelder" ToolTip="Modellieren Sie hier Ihre Formularfelder." ImageName="ModelEditor_Views" Index="2" IsNewNode="True" />
+          <Item Id="@3f014aab-162b-49e9-84c5-2ef468dde57a" ViewId="column_types_ListView" ImageName="Action_EditModel" Caption="Formularspaltentypen" Index="3" IsNewNode="True" />
+          <Item Id="@02079f39-9052-4746-9627-4e2172ea3ad3" ImageName="Action_ResumeRecording" Caption="Formularaktionen" ViewId="formular_actions_ListView" Index="4" IsNewNode="True" />
+          <Item Id="@f24b2094-fe26-4b0e-8aa5-e832f0b14e80" ImageName="ModelEditor_Action_Modules" ViewId="dbtable_ListView" Caption="Tabellen" ToolTip="Modellieren Sie hier Ihre Tabellen.&#xD;&#xA;&#xD;&#xA;Das fortgeschrittene Design lässt abweichende Tabellennamen und Tabellenfelder zu. Es müssen dabei nicht für jede Tabelle Formulare existieren und es können mehrere Formulare pro Tabelle erstellt werden.&#xD;&#xA;" Index="5" IsNewNode="True" />
+          <Item Id="@28ec6740-1a1b-4fef-bcbc-5b603d1da134" ViewId="dbcolumn_ListView" ImageName="Action_Inline_Edit" Caption="Tabellenfelder" ToolTip="Modellieren Sie hier Ihre Tabellenfelder.&#xD;&#xA;&#xD;&#xA;Das fortgeschrittene Design lässt abweichende Tabellennamen und Tabellenfelder zu. Es müssen dabei nicht für jede Tabelle Formulare existieren und es können mehrere Formulare pro Tabelle erstellt werden.&#xD;&#xA;" Index="6" IsNewNode="True" />
+          <Item Id="@1662cf33-a685-4be3-8a0d-f01aecb72b2a" ImageName="Action_SimpleAction" ViewId="actions_ListView" Caption="Aktionen" ToolTip="Modellieren Sie hier Ihre Aktionen.&#xD;&#xA;&#xD;&#xA;Aktionen werden in Formularen verwendet. Beispielsweise ein Sprung in dem Formular zugeordnete Daten." Index="7" IsNewNode="True" />
+          <Item Id="@bbdbddef-c88d-4264-92fd-59c7260e4bab" ImageName="BO_WorkflowDefinition" ViewId="action_types_ListView" Caption="Aktionstypen" Index="7" IsNewNode="True" />
+          <Item Id="@4334eb47-66ee-4261-bbb1-5e7789dbbb6c" ImageName="BO_Task" Caption="Aktionsschritte" ViewId="action_steps_ListView" Index="9" IsNewNode="True" />
+          <Item Id="@720987e6-4c92-455d-be54-40d6bfb8d467" ImageName="ModelEditor_ShowUnusableNodes" Caption="Spaltentypen" Index="10" ViewId="dbtype_ListView" IsNewNode="True" />
+        </Items>
+      </Item>
+    </Items>
+  </NavigationItems>
   <Views>
     <ListView Id="ApplicationUser_ListView" Caption="Users" />
     <DetailView Id="ReportDataV2_DetailView">
@@ -42,7 +166,7 @@
                 <LayoutItem Id="StartState" ViewItem="StartState" Index="2" />
               </LayoutGroup>
               <LayoutGroup Id="StateMachine_col2" >
-                <LayoutItem Id="Active" /> 
+                <LayoutItem Id="Active" />
                 <LayoutItem Id="StatePropertyName" ViewItem="StatePropertyName" Index="1" />
                 <LayoutItem Id="ExpandActionsInDetailView" Index="2" />
               </LayoutGroup>
@@ -114,7 +238,7 @@
         </LayoutGroup>
       </Layout>
     </DetailView>
-	<ListView Id="StateMachineState_Transitions_ListView">
+    <ListView Id="StateMachineState_Transitions_ListView">
       <Columns>
         <ColumnInfo Id="TargetState" Index="1" />
         <ColumnInfo Id="Index" Index="2" />
@@ -154,4 +278,14 @@
       </Columns>
     </ListView>
   </Views>
+  <Localization>
+    <LocalizationGroup Name="Enums">
+      <LocalizationGroup Name="lbDMFManager.Module.Controllers.ReadyMadeApplicationActionViewController+ReadyMadeContactManagementApplications" IsNewNode="True" />
+      <LocalizationGroup Name="lbDMFManager.Module.Controllers.ReadyMadeApplicationActionViewController+ReadyMadeCrmApplications" IsNewNode="True" />
+      <LocalizationGroup Name="lbDMFManager.Module.Controllers.ReadyMadeApplicationActionViewController+SimpleApplicationsDomainComponents" IsNewNode="True" />
+    </LocalizationGroup>
+  </Localization>
+  <Options>
+    <LayoutManagerOptions RequiredFieldMark="*" />
+  </Options>
 </Application>
