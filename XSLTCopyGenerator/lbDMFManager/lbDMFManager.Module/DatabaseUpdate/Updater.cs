@@ -74,8 +74,103 @@ public class Updater : ModuleUpdater {
             });
         }
 
+        if (TenantName == null)
+        {
+            InitializeHostDatabase();
+        }
+        else
+        {
+            InitializeTenantDatabase();
+        }
+
         ObjectSpace.CommitChanges(); //This line persists created object(s).
 #endif
+    }
+
+    private void InitializeHostDatabase()
+    {
+        // Optional: Put setup routines for administrative host tenants here if required.
+    }
+
+    private void InitializeTenantDatabase()
+    {
+        // 3. CREATE AUTOMATED ROLE FOR GUESTS & GUEST DOMAINS
+        // This grants out-of-the-box system visibility to non-admins
+        PermissionPolicyRole standardUserRole = ObjectSpace.FirstOrDefault<PermissionPolicyRole>(r => r.Name == "Default");
+        if (standardUserRole == null)
+        {
+            standardUserRole = ObjectSpace.CreateObject<PermissionPolicyRole>();
+            standardUserRole.Name = "Default";
+            standardUserRole.IsAdministrative = false;
+        }
+
+        standardUserRole.AddNavigationPermission("Application/NavigationItems/Items/SimpleDesignGroup", SecurityPermissionState.Allow);
+        standardUserRole.AddNavigationPermission("Application/NavigationItems/Items/ExpertDesignGroup", SecurityPermissionState.Allow);
+
+
+        // 4. MAP FULL DATA ACCESS TO ALL GENERATED BUSINESS OBJECT ENTITIES
+        // Explicitly grants Read, Write, Create, and Delete rights to the non-admin role
+        ConfigureEntityPermission<action_parameters>(standardUserRole);
+        ConfigureEntityPermission<action_step_parameter>(standardUserRole);
+        ConfigureEntityPermission<action_step_transitions>(standardUserRole);
+        ConfigureEntityPermission<action_steps>(standardUserRole);
+        ConfigureEntityPermission<action_types>(standardUserRole);
+        ConfigureEntityPermission<actions>(standardUserRole);
+        ConfigureEntityPermission<anwendungen>(standardUserRole);
+        ConfigureEntityPermission<anwendungen_formulare>(standardUserRole);
+        ConfigureEntityPermission<anwendungs_parameter>(standardUserRole);
+        ConfigureEntityPermission<anwendungsberechtigungen>(standardUserRole);
+        ConfigureEntityPermission<applevel_plugin_registry>(standardUserRole);
+        ConfigureEntityPermission<codegentarget>(standardUserRole);
+        ConfigureEntityPermission<column_types>(standardUserRole);
+        ConfigureEntityPermission<foreignkey_visibledata_mapping>(standardUserRole);
+        ConfigureEntityPermission<formular_actions>(standardUserRole);
+        ConfigureEntityPermission<formular_parameters>(standardUserRole);
+        ConfigureEntityPermission<formulare>(standardUserRole);
+        ConfigureEntityPermission<formularfields>(standardUserRole);
+        ConfigureEntityPermission<formulartypen>(standardUserRole);
+        ConfigureEntityPermission<regressiontest>(standardUserRole);
+        ConfigureEntityPermission<report_element_types>(standardUserRole);
+        ConfigureEntityPermission<report_elements>(standardUserRole);
+        ConfigureEntityPermission<report_parameters>(standardUserRole);
+        ConfigureEntityPermission<report_texts>(standardUserRole);
+        ConfigureEntityPermission<reports>(standardUserRole);
+        ConfigureEntityPermission<translations>(standardUserRole);
+        ConfigureEntityPermission<user_anwendungen>(standardUserRole);
+        ConfigureEntityPermission<users>(standardUserRole);
+        ConfigureEntityPermission<dbtype>(standardUserRole);
+        ConfigureEntityPermission<dbtable>(standardUserRole);
+        ConfigureEntityPermission<dbcolumn>(standardUserRole);
+        ConfigureEntityPermission<dbforeignkey>(standardUserRole);
+        ConfigureEntityPermission<dbprimarykey>(standardUserRole);
+
+        // 5. INJECT CUSTOM INITIAL SEED DATA / DEFAULT SYSTEM OBJECTS
+        // Safeguard check to pre-populate an Anwendungen entry if the model schema is clean
+        anwendungen defaultApp = ObjectSpace.FirstOrDefault<anwendungen>(x => true);
+        if (defaultApp == null)
+        {
+            defaultApp = ObjectSpace.CreateObject<anwendungen>();
+            defaultApp.name = "Prototyp_Basis_Anwendung";
+            defaultApp.titel = "Basis System-Prototyp";
+            // Your custom default DomainObject logic can easily append assignments right here
+        }
+
+        // Flush changes directly into the target tenant database container
+        ObjectSpace.CommitChanges();
+    }
+
+    /// <summary>
+    /// Helper utility to assign standardized Full Access configurations to custom business objects.
+    /// </summary>
+    private void ConfigureEntityPermission<TEntity>(PermissionPolicyRole role) where TEntity : class
+    {
+        // Checks if a permission record for this type already exists in the role array
+        var permission = role.TypePermissions.FirstOrDefault(p => p.TargetType == typeof(TEntity));
+        if (permission == null)
+        {
+            // Configures Full operational capabilities (Read, Write, Create, Delete)
+            role.AddTypePermission<TEntity>(SecurityOperations.FullAccess, SecurityPermissionState.Allow);
+        }
     }
     public override void UpdateDatabaseBeforeUpdateSchema() {
         base.UpdateDatabaseBeforeUpdateSchema();

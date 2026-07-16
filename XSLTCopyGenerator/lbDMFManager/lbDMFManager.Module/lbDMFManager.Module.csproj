@@ -64,5 +64,8 @@
       <AutoGen>True</AutoGen>
       <DependentUpon>lbDMFModelToXafEntitiesEF.tt</DependentUpon>
     </None>
+    <None Update="UnusableNodes.xml">
+      <DependentUpon>Model.DesignedDiffs.xafml</DependentUpon>
+    </None>
   </ItemGroup>
 </Project>
