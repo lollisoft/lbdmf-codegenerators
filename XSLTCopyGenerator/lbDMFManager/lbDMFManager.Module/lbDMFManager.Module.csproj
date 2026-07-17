@@ -55,6 +55,9 @@
     </PackageReference>
   </ItemGroup>
   <ItemGroup>
+    <ProjectReference Include="..\..\lbDMF2XAF\lbDMF2XAF\lbDMF2XAF.csproj" />
+  </ItemGroup>
+  <ItemGroup>
     <None Update="BusinessObjects\lbDMFModelToXafEntitiesEF.tt">
       <Generator>TextTemplatingFileGenerator</Generator>
       <LastGenOutput>lbDMFModelToXafEntitiesEF.txt</LastGenOutput>

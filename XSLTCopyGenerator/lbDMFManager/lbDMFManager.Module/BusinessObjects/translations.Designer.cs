@@ -8,6 +8,16 @@ using DevExpress.Persistent.Base;
 namespace lbDMFManager.Module.BusinessObjects
 {
 	public partial class translations {
+		int _id;
+
+		/// <summary>
+		/// The unique id of the translations.
+		/// </summary>
+        [Browsable(false)]
+		// Tells EF Core and the DB engine: This is a standard native auto-increment column
+        [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
+     	[Key]
+        public virtual int ID { get; set; }
 
 		/// <summary>
 		/// The global identifier to link between systems.
