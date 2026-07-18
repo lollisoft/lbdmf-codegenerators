@@ -24,4 +24,7 @@
   <ItemGroup>
     <ProjectReference Include="..\lbDMFManager.Module\lbDMFManager.Module.csproj" />
   </ItemGroup>
+  <ItemGroup>
+    <Folder Include="Properties\PublishProfiles\" />
+  </ItemGroup>
 </Project>

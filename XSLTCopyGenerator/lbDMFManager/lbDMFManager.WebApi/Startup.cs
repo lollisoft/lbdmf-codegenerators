@@ -245,6 +245,12 @@ public class Startup {
         }
         else {
             app.UseExceptionHandler("/Error");
+            app.UseSwagger();
+            app.UseSwaggerUI(c => {
+                c.SwaggerEndpoint("/swagger/v1/swagger.json", "lbDMFManager WebApi v1");
+                c.OAuthClientId(Configuration["Authentication:AzureAd:ClientId"]);
+                c.OAuthUsePkce();
+            });
             // The default HSTS value is 30 days. To change this for production scenarios, see: https://aka.ms/aspnetcore-hsts.
             app.UseHsts();
         }

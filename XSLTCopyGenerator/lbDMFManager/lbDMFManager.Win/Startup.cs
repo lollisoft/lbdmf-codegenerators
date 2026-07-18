@@ -97,7 +97,12 @@ public class ApplicationBuilder : IDesignTimeApplicationFactory {
 #if DEBUG
                 options.WaitForMiddleTierServerReady();
 #endif
-                options.BaseAddress = new Uri("http://localhost:5000/");
+
+                // --- FIXED: Read dynamically from app.config / appsettings.json instead of hardcoding ---
+                string middleTierUri = System.Configuration.ConfigurationManager.AppSettings["XafMiddleTierServerUri"]
+                                       ?? "http://localhost:5000/";
+                options.BaseAddress = new Uri(middleTierUri);
+                //options.BaseAddress = new Uri("http://localhost:5000/");
                 options.Events.OnHttpClientCreated = client => client.DefaultRequestHeaders.Add("Accept", "application/json");
                 options.Events.OnCustomAuthenticate = (sender, security, args) => {
                     args.Handled = true;
