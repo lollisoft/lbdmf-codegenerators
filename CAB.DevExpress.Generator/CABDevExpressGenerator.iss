@@ -3,8 +3,8 @@
 
 [Setup]
 AppName=lbDMF CAB DevExpress Generator Compilation
-AppVerName=lbDMF CAB DevExpress Generator Compilation 1.3.3
-OutputBaseFilename=lbDMF-CAB-DevExpress-Generator-Compilation-1.3.3
+AppVerName=lbDMF CAB DevExpress Generator Compilation 1.3.6 .Net Framework 4.0
+OutputBaseFilename=lbDMF-CAB-DevExpress-Generator-Compilation-NetFramework40-1.3.6
 AppPublisher=Lothar Behrens
 AppPublisherURL=http://www.lollisoft.de
 AppSupportURL=http://www.lollisoft.de/index.php?module=xarpages&func=display&pid=22
