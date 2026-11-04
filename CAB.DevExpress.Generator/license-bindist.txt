@@ -1,5 +1,5 @@
-lbDMF CAB DevExpress Generator Compilation
-******************************************
+lbDMF CAB DevExpress Generator Compilation version 1.3.6
+********************************************************
 
 This is a XSLT template to create a composite application aimed for prototyping database applications based on UML models.
 The work for this template is about 85 hours of development based on the work of CAB DevExpress Extension Kit.
@@ -10,6 +10,12 @@ Note: The template creates a ClickOnce enabled application. You have to provide 
 Requirements: This code generator requires a .NET Sqlite assembly that could be downloaded if the option for Sqlite is checked.
 This is included, but may be replaced by another version in case of any problems (32/64Bit). Both versions are installed and
 renaming will help.
+
+The package is aligned to DevExpress 15.2.4.0 and a corresponding assembly naming version of v15.2. If you have a newer license
+you were able to upgrade to 18.1.18.0 and v18.1 what I had tested. The included CABDevExpress.ExtensionKit also is aligned to this
+version. If you want to change that, you propably need to make changes due to DevExpress changes that happened in newer versions and
+I haven't tested that. The preset setting was tested with Visual Studio 2017 and is also aligned to .Net Framework 4.0.
+A different package will be created that helps to download the most matching version to have less modifications after an installation.
 
 If you modify existing templates that create code, you need to send back that changes. This is not the case for those templates
 that are required to put things together, such as the main template or those creating project files. You should be able to integrate
@@ -27,15 +33,15 @@ to build the executable from the source.
 
 Licenses:
 
-lbDMF								Distributed Multiplatform Framework
-								Copyright (c) 2000-2013 Lothar Behrens 
+lbDMF							Distributed Multiplatform Framework
+								Copyright (c) 2000-2025 Lothar Behrens 
 								http:///lbdmf.sourceforge.net
 								lothar.behrens@lollisoft.de
 
 CAB								A library to enable composite applications. (patterns & practices - Smart Client Guidance)
 								http://smartclient.codeplex.com/
 
-CAB DevExpress Extension Kit					A library to enable DevExpress applications to integrate into CAB applications.
+CAB DevExpress Extension Kit	A library to enable DevExpress applications to integrate into CAB applications.
 								http://cabdevexpress.codeplex.com/
 
 lbDMF CAB DevExpress Generator Compilation and lbDMF - Distributed Multiplatform Framework
@@ -43,7 +49,7 @@ lbDMF CAB DevExpress Generator Compilation and lbDMF - Distributed Multiplatform
 
     DMF Distributed Multiplatform Framework (the initial goal of this library)
     This file is part of lbDMF.
-    Copyright (C) 2000-2013  Lothar Behrens (lothar.behrens@lollisoft.de)
+    Copyright (C) 2000-2026  Lothar Behrens (lothar.behrens@lollisoft.de)
 
     This library is free software; you can redistribute it and/or
     modify it under the terms of the GNU Lesser General Public
@@ -63,9 +69,9 @@ lbDMF CAB DevExpress Generator Compilation and lbDMF - Distributed Multiplatform
     The author of this work will be reached by e-Mail or paper mail.
     e-Mail: lothar.behrens@lollisoft.de
     p-Mail: Lothar Behrens
-            Ginsterweg 4
+            Odenwaldstraße 24
             
-            65760 Eschborn (germany)
+            63150 Heusenstamm (germany)
 
 
 patterns & practices - Smart Client Guidance
