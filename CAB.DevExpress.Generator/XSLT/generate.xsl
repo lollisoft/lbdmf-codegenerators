@@ -5,7 +5,7 @@ lbDMF - Distributed Multiplatform Framework
 
     DMF Distributed Multiplatform Framework (the initial goal of this library)
     This file is part of lbDMF.
-    Copyright (C) 2000-2013  Lothar Behrens (lothar.behrens@lollisoft.de)
+    Copyright (C) 2000-2026  Lothar Behrens (lothar.behrens@lollisoft.de)
 
     This library is free software; you can redistribute it and/or
     modify it under the terms of the GNU Lesser General Public
@@ -25,9 +25,9 @@ lbDMF - Distributed Multiplatform Framework
     The author of this work will be reached by e-Mail or paper mail.
     e-Mail: lothar.behrens@lollisoft.de
     p-Mail: Lothar Behrens
-            Ginsterweg 4
+            Odenwaldstraße 14
             
-            65760 Eschborn (germany)
+            63150 Heusenstamm (germany)
 -->
 <xsl:import href="exsl.xsl"/>
 
@@ -346,10 +346,25 @@ Older version on my developer box
 <xsl:variable name="DEVExpressVersion" select="'13.2.5.0'"/>
 <xsl:variable name="DEVExpressFileVersion" select="'v13.2'"/>
 
--->
+<xsl:variable name="DEVExpressVersion" select="'15.2.4.0'"/>
+<xsl:variable name="DEVExpressFileVersion" select="'v15.2'"/>
 
 <xsl:variable name="DEVExpressVersion" select="'18.1.18.0'"/>
 <xsl:variable name="DEVExpressFileVersion" select="'v18.1'"/>
+
+-->
+
+
+<!-- 
+TargetFrameworkVersion sticks to v4.0 due to code that
+otherwise need to be changed for this release. I'll create
+a more recent version of the compilation for the settings
+where appliccaple or required. Initially as seen this version
+was build using Visual Studio 2012 and thus that framework.
+-->
+
+<xsl:variable name="DEVExpressVersion" select="'15.2.4.0'"/>
+<xsl:variable name="DEVExpressFileVersion" select="'v15.2'"/>
 
 <xsl:template match="lbDMF">
 <xsl:variable name="ApplicationID" select="//lbDMF/@applicationid"/>
