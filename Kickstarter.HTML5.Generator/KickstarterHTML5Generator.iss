@@ -31,5 +31,5 @@ Source: "..\..\ReferenzProjekte\XAF\UMLSamples\*.*"; DestDir: "{app}\Kickstarter
 [Icons]
 
 [Run]
-Filename: "http://www.lollisoft.de/Kickstarter_HTML5_Generator_Compilation_install_feedback.html"; Flags: shellexec
+Filename: "https://www.lollisoft.de/Kickstarter_HTML5_Generator_Compilation_install_feedback.html"; Flags: shellexec
 
