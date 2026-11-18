@@ -27,5 +27,5 @@ Source: "..\..\ReferenzProjekte\CSharp\SmartClientSoftwareFactory\DevExpress\XSL
 [Icons]
 
 [Run]
-Filename: "http://www.lollisoft.de/index.php?module=xarpages&func=display&pid=22"; Flags: shellexec
+Filename: "http://www.lollisoft.de/cabdevexpress_install_feedback.html"; Flags: shellexec
 
