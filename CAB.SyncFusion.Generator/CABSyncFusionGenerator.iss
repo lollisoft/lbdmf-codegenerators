@@ -27,5 +27,5 @@ Source: "..\..\ReferenzProjekte\CSharp\SyncFusion\SmartClientSoftwareFactory\XSL
 [Icons]
 
 [Run]
-Filename: "http://www.lollisoft.de/cabsyncfusion_install_feedback.html"; Flags: shellexec
+Filename: "https://www.lollisoft.de/cabsyncfusion_install_feedback.html"; Flags: shellexec
 
