@@ -33,5 +33,5 @@ Source: "..\..\AppDevelopment\XSLT_Templates\lbDMFXRCFormular\*.*"; DestDir: "{a
 [Icons]
 
 [Run]
-Filename: "http://www.lollisoft.de/product5_install_feedback.html"; Flags: shellexec
+Filename: "https://www.lollisoft.de/product5_install_feedback.html"; Flags: shellexec
 
