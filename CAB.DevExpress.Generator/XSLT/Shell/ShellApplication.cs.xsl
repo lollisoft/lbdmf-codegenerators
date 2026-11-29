@@ -61,7 +61,12 @@ using Microsoft.Practices.CompositeUI;
 using Microsoft.Practices.CompositeUI.WinForms;
 using Microsoft.Practices.CompositeUI.Services;
 using System.Security.Principal;
+<xsl:if test="$SUPPORT_BROKERED_AUTH!='yes'">
+//using <xsl:value-of select="$ApplicationName"/>Security.Authorization;
+</xsl:if>
+<xsl:if test="$SUPPORT_BROKERED_AUTH='yes'">
 using <xsl:value-of select="$ApplicationName"/>Security.Authorization;
+</xsl:if>
 using System.IO;
 using System.Diagnostics;
 using <xsl:value-of select="$ApplicationName"/>Security;
@@ -74,7 +79,8 @@ namespace <xsl:value-of select="$ApplicationName"/>Shell
     public class lbDMFManagerAuthenticationService : IAuthenticationService
     {
 <xsl:if test="$SUPPORT_BROKERED_AUTH!='yes'">
-        usersService _usersService;
+        //TODO: Check when if this is only not required on local mode
+		//usersService _usersService;
 </xsl:if>
 
         WorkItem _rootWorkItem;
@@ -84,11 +90,12 @@ namespace <xsl:value-of select="$ApplicationName"/>Shell
             _rootWorkItem = rootWorkItem;
 			
 <xsl:if test="$SUPPORT_BROKERED_AUTH!='yes'">
-            <xsl:value-of select="$ApplicationName"/>Module.<xsl:value-of select="$ApplicationName"/>ModuleInit.InitDAL();
+            //TODO: Check if non brokered auth but client server needs this and align settings
+			//<xsl:value-of select="$ApplicationName"/>Module.<xsl:value-of select="$ApplicationName"/>ModuleInit.InitDAL();
 
 			// Important after InitDAL!
-			_usersService = new usersService();
-            _usersService.Load();
+			//_usersService = new usersService();
+            //_usersService.Load();
 </xsl:if>
         }
 
@@ -150,6 +157,8 @@ namespace <xsl:value-of select="$ApplicationName"/>Shell
             return user != "";
 </xsl:if>
 <xsl:if test="$SUPPORT_BROKERED_AUTH!='yes'">
+            //TODO: Check if non brokered auth but client server needs this and align settings
+			/*
 			int count = _usersService.Count();
 
             for (int i = 0; i &lt; count; i++)
@@ -161,6 +170,9 @@ namespace <xsl:value-of select="$ApplicationName"/>Shell
             }
 
             return false;
+			*/
+			// Simple single user application
+			return true;
 </xsl:if>
         }
     }
