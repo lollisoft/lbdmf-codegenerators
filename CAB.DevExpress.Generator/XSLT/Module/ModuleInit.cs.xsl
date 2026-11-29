@@ -67,7 +67,12 @@ using <xsl:value-of select="$ApplicationName"/>Module.Properties;
 using System.Drawing;
 using System.IO;
 using Microsoft.Practices.CompositeUI.Commands;
+<xsl:if test="$SUPPORT_BROKERED_AUTH='yes'">
 using Microsoft.Practices.EnterpriseLibrary.Security;
+</xsl:if>					
+<xsl:if test="$SUPPORT_BROKERED_AUTH!='yes'">
+//using Microsoft.Practices.EnterpriseLibrary.Security;
+</xsl:if>					
 using System.Security.Principal;
 using System.Threading;
 using System.Configuration;
@@ -86,6 +91,11 @@ using Microsoft.Practices.CompositeUI.Services;
 //TODO: Performance measurement at the right place?
 <xsl:if test="$USE_DATASTORECLIENT!='yes'">
 using <xsl:value-of select="$ApplicationName"/>Common;
+using <xsl:value-of select="$ApplicationName"/>Security;
+</xsl:if>					
+<xsl:if test="$SUPPORT_BROKERED_AUTH!='yes'">
+using System.Security;
+using System.Runtime.InteropServices;
 </xsl:if>					
 using ShellCommon;
 
@@ -100,7 +110,12 @@ namespace <xsl:value-of select="$ApplicationName"/>Module
 
 	public class <xsl:value-of select="$ApplicationName"/>ModuleInit : ModuleInit
 	{
+<xsl:if test="$USE_DATASTORECLIENT='yes'">
         IAuthorizationProvider authorizationProvider = null;
+</xsl:if>					
+<xsl:if test="$USE_DATASTORECLIENT!='yes'">
+        //IAuthorizationProvider authorizationProvider = null;
+</xsl:if>					
         IPrincipal principal = null;
 
 		protected static bool _DALInitialized = false;
@@ -386,8 +401,16 @@ namespace <xsl:value-of select="$ApplicationName"/>Module
                 }
 
                 retry--;
+				
+<xsl:if test="$SUPPORT_BROKERED_AUTH='yes'">
                 IAuthenticationService login = workItem.Services.Get&lt;IAuthenticationService&gt;(true);
                 login.Authenticate();
+</xsl:if>					
+<xsl:if test="$SUPPORT_BROKERED_AUTH!='yes'">
+                //TODO: Check if this is only needed for brokered auth or not
+				//IAuthenticationService login = workItem.Services.Get&lt;IAuthenticationService&gt;(true);
+                //login.Authenticate();
+</xsl:if>					
             }
 
             if (retry == 0 &amp;&amp; !InitDAL(cred.UserName, cred.Password))
@@ -400,7 +423,13 @@ namespace <xsl:value-of select="$ApplicationName"/>Module
                 AppDomain.CurrentDomain.SetThreadPrincipal(principal);
                 Thread.CurrentPrincipal = principal;
 
+<xsl:if test="$SUPPORT_BROKERED_AUTH='yes'">
                 authorizationProvider = AuthorizationFactory.GetAuthorizationProvider("Custom Authorization Provider");
+</xsl:if>					
+<xsl:if test="$SUPPORT_BROKERED_AUTH!='yes'">
+                //TODO: Check if this is only needed for brokered auth or not
+                //authorizationProvider = AuthorizationFactory.GetAuthorizationProvider("Custom Authorization Provider");
+</xsl:if>					
             }
             catch (Exception e)
             {
@@ -531,6 +560,12 @@ namespace <xsl:value-of select="$ApplicationName"/>Module
 					//ItemShortcut = new BarShortcut(Keys.Control | Keys.A)
 				};
 
+<xsl:if test="$SUPPORT_BROKERED_AUTH!='yes'">
+				//TODO: Check if non brokered auth also needs auth and when
+				createCommandButton(<xsl:value-of select="$ApplicationName"/>RibbonGroup, <xsl:value-of select="$FormularName"/>, btn<xsl:value-of select="$FormularName"/>, "<xsl:value-of select="$RibbonPageName"/>", "<xsl:value-of select="$RibbonGroupName"/>");
+</xsl:if>
+
+<xsl:if test="$SUPPORT_BROKERED_AUTH='yes'">
                 if (authorizationProvider != null &amp;&amp; authorizationProvider.Authorize(principal, <xsl:value-of select="$FormularName"/>)) 
                 {
 					createCommandButton(<xsl:value-of select="$ApplicationName"/>RibbonGroup, <xsl:value-of select="$FormularName"/>, btn<xsl:value-of select="$FormularName"/>, "<xsl:value-of select="$RibbonPageName"/>", "<xsl:value-of select="$RibbonGroupName"/>");
@@ -542,6 +577,7 @@ namespace <xsl:value-of select="$ApplicationName"/>Module
 						createCommandButton(<xsl:value-of select="$ApplicationName"/>RibbonGroup, <xsl:value-of select="$FormularName"/>, btn<xsl:value-of select="$FormularName"/>, "<xsl:value-of select="$RibbonPageName"/>", "<xsl:value-of select="$RibbonGroupName"/>");
 					}
 				}
+</xsl:if>
 </xsl:for-each>
 
             CreateBarButtonItem(<xsl:value-of select="$ApplicationName"/>RibbonCRUDGroup, "Save", Resources.CommitRow, ref editMenuItemSave, "Home", "File");
@@ -556,7 +592,13 @@ namespace <xsl:value-of select="$ApplicationName"/>Module
             CreateBarButtonItem(<xsl:value-of select="$ApplicationName"/>RibbonCRUDWindowGroup, "ViewFixedForm", Resources.ViewFixedForm, ref editMenuItemSimpleMode, "Settings", "View");
             CreateBarButtonItem(<xsl:value-of select="$ApplicationName"/>RibbonCRUDWindowGroup, "ViewDesignableForm", Resources.ViewDesignableForm, ref editMenuItemDesignableMode, "Settings", "View");
             CreateBarButtonItem(<xsl:value-of select="$ApplicationName"/>RibbonCRUDWindowGroup, "ViewGenericDataLayoutForm", Resources.ViewDesignableForm, ref editMenuItemGenericDataLayoutMode, "Settings", "View");
+<xsl:if test="$SUPPORT_BROKERED_AUTH='yes'">
             CreateBarButtonItem(<xsl:value-of select="$ApplicationName"/>RibbonCRUDWindowGroup, CommandNames.ChangePassword, Resources.Edit32, ref editMenuItemChangePassword, "Settings", "Usersettings");
+</xsl:if>					
+<xsl:if test="$SUPPORT_BROKERED_AUTH!='yes'">
+			//TODO: Check if this is only needed for broketed auth
+            //CreateBarButtonItem(<xsl:value-of select="$ApplicationName"/>RibbonCRUDWindowGroup, CommandNames.ChangePassword, Resources.Edit32, ref editMenuItemChangePassword, "Settings", "Usersettings");
+</xsl:if>					
 
             CreateBarMenuItem(<xsl:value-of select="$ApplicationName"/>RibbonCRUDReportGroup, "Create report", Resources.ViewGrid, ref editMenuItemCreateReport, "Home", "Reports");
 
