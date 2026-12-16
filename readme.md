@@ -13,6 +13,6 @@ And here is the running application with the [CAB DevExpress Generator](https://
 
 ![Running Application Architecture](Images/Running%20app.png)
 
-Interestingly is a COCOMO [calculation](https://openhub.net/p/lbdmf/estimated_cost) that seems to be very off. Today it only tells that in an earlyer time when the COCOMO calculation model was implemented, much more time was needed to implement such an application.
+Interestingly is a COCOMO [calculation](https://openhub.net/p/EdwardsIndexApp/estimated_cost) that seems to be very off. Today it only tells that in an earlyer time when the COCOMO calculation model was implemented, much more time was needed to implement such an application.
 
 ![COCOMO numbers](Images/CostEstimation.png)
