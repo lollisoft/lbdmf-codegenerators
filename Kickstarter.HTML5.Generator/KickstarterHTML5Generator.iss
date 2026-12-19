@@ -20,9 +20,9 @@ LicenseFile=license-bindist.txt
 
 [Files]
 ;Source: "..\..\AppDevelopment\DynamicApp\Code\Targets\lbDMF\makefile.*"; DestDir: "{app}\Develop\Projects\CPP\AppDevelopment\DynamicApp\Code\Targets\lbDMF"; CopyMode: alwaysoverwrite; Flags: recursesubdirs;
-Source: "..\..\ReferenzProjekte\XAF\XSLT\*.*"; DestDir: "{app}\XSLT\Kickstarter.HTML5.Generator.Compilation"; CopyMode: alwaysoverwrite; Flags: recursesubdirs;
-Source: "..\..\ReferenzProjekte\XAF\DXTREME_XAF_Integration\*.*"; DestDir: "{app}\Kickstarter.HTML5.Application"; CopyMode: alwaysoverwrite; Flags: recursesubdirs;
-Source: "..\..\ReferenzProjekte\XAF\UMLSamples\*.*"; DestDir: "{app}\KickstarterUMLSamples"; CopyMode: alwaysoverwrite; Flags: recursesubdirs;
+Source: "XSLT\*.*"; DestDir: "{app}\XSLT\Kickstarter.HTML5.Generator.Compilation"; CopyMode: alwaysoverwrite; Flags: recursesubdirs;
+Source: "DXTREME_XAF_Integration\*.*"; DestDir: "{app}\Kickstarter.HTML5.Application"; CopyMode: alwaysoverwrite; Flags: recursesubdirs;
+Source: "UMLSamples\*.*"; DestDir: "{app}\KickstarterUMLSamples"; CopyMode: alwaysoverwrite; Flags: recursesubdirs;
 ;Source: "..\..\..\Projects\ReferenzProjekte\XAF\XSLT\Kickstarter.HTML5.Generator.Compilation\HTML5Common\*.*"; DestDir: "{app}\XSLT\Kickstarter.HTML5.Generator.Compilation"; CopyMode: alwaysoverwrite; Flags: recursesubdirs;
 ;Source: "..\..\..\Projects\ReferenzProjekte\XAF\XSLT\Kickstarter.HTML5.Generator.Compilation\HTML5PlainJs\*.*"; DestDir: "{app}\XSLT\Kickstarter.HTML5.Generator.Compilation\HTML5PlainJs"; CopyMode: alwaysoverwrite; Flags: recursesubdirs;
 ;Source: "..\..\..\Projects\ReferenzProjekte\XAF\XSLT\Kickstarter.HTML5.Generator.Compilation\HTML5DevExtreme\*.*"; DestDir: "{app}\XSLT\Kickstarter.HTML5.Generator.Compilation\HTML5DevExtreme"; CopyMode: alwaysoverwrite; Flags: recursesubdirs;
