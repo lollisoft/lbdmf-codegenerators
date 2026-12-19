@@ -34,8 +34,8 @@ public class Updater : ModuleUpdater {
 
 #if !RELEASE
         if (TenantName == null) {
-            _ = CreateTenant("company1.com", "lbDMFManager_company1");
-            _ = CreateTenant("company2.com", "lbDMFManager_company2");
+            _ = CreateTenantSqlite("company1.com", "lbDMFManager_company1");
+            _ = CreateTenantSqlite("company2.com", "lbDMFManager_company2");
             ObjectSpace.CommitChanges();
         }
 #endif
@@ -175,7 +175,18 @@ public class Updater : ModuleUpdater {
     public override void UpdateDatabaseBeforeUpdateSchema() {
         base.UpdateDatabaseBeforeUpdateSchema();
     }
-    private Tenant CreateTenant(string tenantName, string databaseName) {
+
+    private Tenant CreateTenantSqlite(string tenantName, string databaseName) {
+        var tenant = ObjectSpace.FirstOrDefault<Tenant>(t => t.Name == tenantName);
+        if (tenant == null) {
+            tenant = ObjectSpace.CreateObject<Tenant>();
+            tenant.Name = tenantName;
+            tenant.ConnectionString = $"Data Source=C:\\XafDemoData\\{databaseName}.db;Cache=Shared;";
+        }
+        return tenant;
+    }
+
+    private Tenant CreateTenantSqlServer(string tenantName, string databaseName) {
         var tenant = ObjectSpace.FirstOrDefault<Tenant>(t => t.Name == tenantName);
         if (tenant == null) {
             tenant = ObjectSpace.CreateObject<Tenant>();

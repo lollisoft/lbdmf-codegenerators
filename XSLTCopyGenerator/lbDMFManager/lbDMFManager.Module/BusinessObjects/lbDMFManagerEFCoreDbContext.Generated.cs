@@ -118,6 +118,15 @@ namespace lbDMFManager.Module.BusinessObjects
                     foreignKey.DeleteBehavior = DeleteBehavior.Restrict;
                 }
             }
-        }    
-	}
+        }
+        protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
+        {
+            // This wrapper is essential to prevent conflicting registrations between runtime and testing utilities
+            if (!optionsBuilder.IsConfigured)
+            {
+                // Fallback option for design-time tools if needed
+                optionsBuilder.UseSqlite("Data Source=C:\\XafDemoData\\lbDMFManager.db;");
+            }
+        }
+    }
 }

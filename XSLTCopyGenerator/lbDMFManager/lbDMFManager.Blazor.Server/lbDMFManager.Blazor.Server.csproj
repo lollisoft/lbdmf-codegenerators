@@ -30,6 +30,7 @@
     <PackageReference Include="DevExpress.ExpressApp.Security.AspNetCore.EFCore" Version="25.1.12" />
     <PackageReference Include="DevExpress.ExpressApp.Validation.Blazor" Version="25.1.12" />
     <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="8.0.17" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="9.0.0" />
     <PackageReference Include="Microsoft.Identity.Web.UI" Version="3.9.3" />
   </ItemGroup>
   <ItemGroup>

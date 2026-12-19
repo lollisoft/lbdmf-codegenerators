@@ -32,7 +32,7 @@ public class ApplicationBuilder : IDesignTimeApplicationFactory {
 
         builder.UseApplication<lbDMFManagerWindowsFormsApplication>();
         builder.Modules
-            .AddAuditTrailEFCore()
+            //.AddAuditTrailEFCore()
             .AddCharts()
             .AddConditionalAppearance()
             .AddDashboards(options => {

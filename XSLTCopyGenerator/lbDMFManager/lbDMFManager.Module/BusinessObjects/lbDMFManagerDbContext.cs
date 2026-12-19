@@ -8,6 +8,8 @@ using DevExpress.ExpressApp.EFCore.DesignTime;
 using DevExpress.Persistent.BaseImpl.EFCore.AuditTrail;
 using DevExpress.Persistent.BaseImpl.EF.Kpi;
 using DevExpress.Persistent.BaseImpl.EF.StateMachine;
+using Microsoft.EntityFrameworkCore.Infrastructure;
+using Microsoft.Extensions.Configuration;
 
 namespace lbDMFManager.Module.BusinessObjects;
 
@@ -15,10 +17,19 @@ namespace lbDMFManager.Module.BusinessObjects;
 // For details, please refer to https://supportcenter.devexpress.com/ticket/details/t933891.
 public class lbDMFManagerContextInitializer : DbContextTypesInfoInitializerBase
 {
+    private readonly string connectionString;
+
+    // 1. Accept IConfiguration in the constructor
+    public lbDMFManagerContextInitializer(IConfiguration configuration)
+    {
+        connectionString = configuration.GetConnectionString("ConnectionString");
+    }
+
     protected override DbContext CreateDbContext()
     {
         var optionsBuilder = new DbContextOptionsBuilder<lbDMFManagerEFCoreDbContext>()
-            .UseSqlServer(";")
+            //.UseSqlServer(";")
+            .UseSqlite(connectionString)
             .UseChangeTrackingProxies()
             .UseObjectSpaceLinkProxies();
         return new lbDMFManagerEFCoreDbContext(optionsBuilder.Options);
@@ -127,5 +138,15 @@ public partial class lbDMFManagerAuditingDbContext : DbContext
         modelBuilder.Entity<AuditEFCoreWeakReference>()
             .HasMany(p => p.UserItems)
             .WithOne(p => p.UserObject);
+    }
+
+    protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
+    {
+        // This wrapper is essential to prevent conflicting registrations between runtime and testing utilities
+        if (!optionsBuilder.IsConfigured)
+        {
+            // Fallback option for design-time tools if needed
+            optionsBuilder.UseSqlite("Data Source=C:\\XafDemoData\\lbDMFManager.db;");
+        }
     }
 }

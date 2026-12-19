@@ -68,7 +68,7 @@ public class Startup {
 #if EASYTEST
                     connectionString = Configuration.GetConnectionString("EasyTestConnectionString");
 #endif
-                    options.UseSqlServer(connectionString);
+                    options.UseSqlite(connectionString);
                     options.UseChangeTrackingProxies();
                     options.UseLazyLoadingProxies();
                 })
@@ -80,25 +80,34 @@ public class Startup {
                 .WithTenantResolver<TenantByEmailResolver>();
 
             builder.ObjectSpaceProviders
-                .AddSecuredEFCore(options => options.PreFetchReferenceProperties())
-                    .WithAuditedDbContext(contexts => {
-                        contexts.Configure<lbDMFManager.Module.BusinessObjects.lbDMFManagerEFCoreDbContext, lbDMFManager.Module.BusinessObjects.lbDMFManagerAuditingDbContext>(
-                            (serviceProvider, businessObjectDbContextOptions) => {
-                                string connectionString = serviceProvider.GetRequiredService<IConnectionStringProvider>().GetConnectionString();
-                                businessObjectDbContextOptions.UseSqlServer(connectionString);
-                                businessObjectDbContextOptions.UseChangeTrackingProxies();
-                                businessObjectDbContextOptions.UseObjectSpaceLinkProxies();
-                                businessObjectDbContextOptions.UseLazyLoadingProxies();
-                            },
-                            (serviceProvider, auditHistoryDbContextOptions) => {
-                                string connectionString = serviceProvider.GetRequiredService<IConnectionStringProvider>().GetConnectionString();
-                                auditHistoryDbContextOptions.UseSqlServer(connectionString);
-                                auditHistoryDbContextOptions.UseChangeTrackingProxies();
-                                auditHistoryDbContextOptions.UseObjectSpaceLinkProxies();
-                                auditHistoryDbContextOptions.UseLazyLoadingProxies();
-                            });
-                    })
-                .AddNonPersistent();
+                 .AddSecuredEFCore(options => options.PreFetchReferenceProperties())
+                     .WithAuditedDbContext(contexts => {
+                         contexts.Configure<lbDMFManager.Module.BusinessObjects.lbDMFManagerEFCoreDbContext, lbDMFManager.Module.BusinessObjects.lbDMFManagerAuditingDbContext>(
+                             (serviceProvider, businessObjectDbContextOptions) => {
+                                 // CRITICAL FIX: Only configure if not already initialized
+                                 if (!businessObjectDbContextOptions.IsConfigured)
+                                 {
+                                     string connectionString = serviceProvider.GetRequiredService<IConnectionStringProvider>().GetConnectionString();
+                                     businessObjectDbContextOptions.UseSqlite(connectionString);
+                                     businessObjectDbContextOptions.UseChangeTrackingProxies();
+                                     businessObjectDbContextOptions.UseObjectSpaceLinkProxies();
+                                     businessObjectDbContextOptions.UseLazyLoadingProxies();
+                                 }
+                             },
+                             (serviceProvider, auditHistoryDbContextOptions) => {
+                                 // CRITICAL FIX: Same check for the auditing context
+                                 if (!auditHistoryDbContextOptions.IsConfigured)
+                                 {
+                                     string connectionString = serviceProvider.GetRequiredService<IConnectionStringProvider>().GetConnectionString();
+                                     auditHistoryDbContextOptions.UseSqlite(connectionString);
+                                     auditHistoryDbContextOptions.UseChangeTrackingProxies();
+                                     auditHistoryDbContextOptions.UseObjectSpaceLinkProxies();
+                                     auditHistoryDbContextOptions.UseLazyLoadingProxies();
+                                 }
+                             });
+                     })
+                 .AddNonPersistent();
+
             builder.Security
                 .UseIntegratedMode(options => {
                     options.Lockout.Enabled = true;

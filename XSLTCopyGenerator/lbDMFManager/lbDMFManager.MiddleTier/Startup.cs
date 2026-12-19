@@ -52,7 +52,7 @@ public class Startup {
 #if EASYTEST
                     connectionString = Configuration.GetConnectionString("EasyTestConnectionString");
 #endif
-                    options.UseSqlServer(connectionString);
+                    options.UseSqlite(connectionString);
                     options.UseChangeTrackingProxies();
                     options.UseLazyLoadingProxies();
                 })
@@ -70,14 +70,14 @@ public class Startup {
                         contexts.Configure<lbDMFManager.Module.BusinessObjects.lbDMFManagerEFCoreDbContext, lbDMFManager.Module.BusinessObjects.lbDMFManagerAuditingDbContext>(
                             (serviceProvider, businessObjectDbContextOptions) => {
                                 string connectionString = serviceProvider.GetRequiredService<IConnectionStringProvider>().GetConnectionString();
-                                businessObjectDbContextOptions.UseSqlServer(connectionString);
+                                businessObjectDbContextOptions.UseSqlite(connectionString);
                                 businessObjectDbContextOptions.UseChangeTrackingProxies();
                                 businessObjectDbContextOptions.UseObjectSpaceLinkProxies();
                                 businessObjectDbContextOptions.UseLazyLoadingProxies();
                             },
                             (serviceProvider, auditHistoryDbContextOptions) => {
                                 string connectionString = serviceProvider.GetRequiredService<IConnectionStringProvider>().GetConnectionString();
-                                auditHistoryDbContextOptions.UseSqlServer(connectionString);
+                                auditHistoryDbContextOptions.UseSqlite(connectionString);
                                 auditHistoryDbContextOptions.UseChangeTrackingProxies();
                                 auditHistoryDbContextOptions.UseObjectSpaceLinkProxies();
                                 auditHistoryDbContextOptions.UseLazyLoadingProxies();

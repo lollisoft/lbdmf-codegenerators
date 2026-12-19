@@ -35,6 +35,35 @@ public class Startup {
     public void ConfigureServices(IServiceCollection services) {
         services.AddScoped<IAuthenticationTokenProvider, JwtTokenProviderService>();
 
+        // 1. Force the DbContext factory to use native SQLite
+        services.AddDbContextFactory<lbDMFManager.Module.BusinessObjects.lbDMFManagerEFCoreDbContext>((serviceProvider, options) => {
+            // CRITICAL FIX: Only apply SQLite if another provider hasn't hijacked the configuration builder yet
+            if (!options.IsConfigured)
+            {
+                string connectionString = Configuration.GetConnectionString("ConnectionString");
+                options.UseSqlite(connectionString);
+                options.UseChangeTrackingProxies();
+                options.UseObjectSpaceLinkProxies();
+                options.UseLazyLoadingProxies();
+                // CRITICAL: Force the service provider container mapping here too
+                options.UseXafServiceProviderContainer(serviceProvider);
+            }
+        }, ServiceLifetime.Scoped);
+
+        // 2. Force the separate auditing DbContext factory to use native SQLite as well
+        services.AddDbContextFactory<lbDMFManager.Module.BusinessObjects.lbDMFManagerAuditingDbContext>((serviceProvider, options) => {
+            if (!options.IsConfigured)
+            {
+                string connectionString = Configuration.GetConnectionString("ConnectionString");
+                options.UseSqlite(connectionString);
+                options.UseChangeTrackingProxies();
+                options.UseObjectSpaceLinkProxies();
+                options.UseLazyLoadingProxies();
+                // CRITICAL: Force the service provider container mapping here too
+                options.UseXafServiceProviderContainer(serviceProvider);
+            }
+        }, ServiceLifetime.Scoped);
+
         services.AddXafWebApi(builder => {
             builder.ConfigureOptions(options => {
                 // Make your business objects available in the Web API and generate the GET, POST, PUT, and DELETE HTTP methods for it.
@@ -51,44 +80,61 @@ public class Startup {
 
             builder.AddMultiTenancy()
 #if !RELEASE
-                .WithTenantDatabaseUpdater()
+                            .WithTenantDatabaseUpdater()
 #endif
-                .WithHostDbContext((serviceProvider, options) => {
-                    string connectionString = Configuration.GetConnectionString("ConnectionString");
+                            .WithHostDbContext((serviceProvider, options) => {
+                                // CRITICAL GUARD CLAUSE: Prevents multi-provider conflicts with hidden XAF loops
+                                if (!options.IsConfigured)
+                                {
+                                    string connectionString = Configuration.GetConnectionString("ConnectionString");
 #if EASYTEST
-                    connectionString = Configuration.GetConnectionString("EasyTestConnectionString");
+                                    connectionString = Configuration.GetConnectionString("EasyTestConnectionString");
 #endif
-                    options.UseSqlServer(connectionString);
-                    options.UseChangeTrackingProxies();
-                    options.UseLazyLoadingProxies();
-                })
-                .WithMultiTenancyModelDifferenceStore(options => {
+                                    options.UseSqlite(connectionString);
+                                    options.UseChangeTrackingProxies();
+                                    options.UseLazyLoadingProxies();
+                                    // CRITICAL: Force the service provider container mapping here too
+                                    options.UseXafServiceProviderContainer(serviceProvider);
+                                }
+                            })
+                            .WithMultiTenancyModelDifferenceStore(options => {
 #if !RELEASE
-                    options.UseTenantSpecificModel = false;
+                                options.UseTenantSpecificModel = false;
 #endif
-                })
-                .WithTenantResolver<TenantByEmailResolver>();
+                            })
+                            .WithTenantResolver<TenantByEmailResolver>();
 
             builder.ObjectSpaceProviders
                 .AddSecuredEFCore(options => options.PreFetchReferenceProperties())
                     .WithAuditedDbContext(contexts => {
                         contexts.Configure<lbDMFManager.Module.BusinessObjects.lbDMFManagerEFCoreDbContext, lbDMFManager.Module.BusinessObjects.lbDMFManagerAuditingDbContext>(
                             (serviceProvider, businessObjectDbContextOptions) => {
-                                string connectionString = serviceProvider.GetRequiredService<IConnectionStringProvider>().GetConnectionString();
-                                businessObjectDbContextOptions.UseSqlServer(connectionString);
-                                businessObjectDbContextOptions.UseChangeTrackingProxies();
-                                businessObjectDbContextOptions.UseObjectSpaceLinkProxies();
-                                businessObjectDbContextOptions.UseLazyLoadingProxies();
+                                if (!businessObjectDbContextOptions.IsConfigured)
+                                {
+                                    string connectionString = serviceProvider.GetRequiredService<IConnectionStringProvider>().GetConnectionString();
+                                    businessObjectDbContextOptions.UseSqlite(connectionString);
+                                    businessObjectDbContextOptions.UseChangeTrackingProxies();
+                                    businessObjectDbContextOptions.UseObjectSpaceLinkProxies();
+                                    businessObjectDbContextOptions.UseLazyLoadingProxies();
+                                    // CRITICAL: Connect XAF Service Provider
+                                    businessObjectDbContextOptions.UseXafServiceProviderContainer(serviceProvider);
+                                }
                             },
                             (serviceProvider, auditHistoryDbContextOptions) => {
-                                string connectionString = serviceProvider.GetRequiredService<IConnectionStringProvider>().GetConnectionString();
-                                auditHistoryDbContextOptions.UseSqlServer(connectionString);
-                                auditHistoryDbContextOptions.UseChangeTrackingProxies();
-                                auditHistoryDbContextOptions.UseObjectSpaceLinkProxies();
-                                auditHistoryDbContextOptions.UseLazyLoadingProxies();
-                            });
+                                if (!auditHistoryDbContextOptions.IsConfigured)
+                                {
+                                    string connectionString = serviceProvider.GetRequiredService<IConnectionStringProvider>().GetConnectionString();
+                                    auditHistoryDbContextOptions.UseSqlite(connectionString);
+                                    auditHistoryDbContextOptions.UseChangeTrackingProxies();
+                                    auditHistoryDbContextOptions.UseObjectSpaceLinkProxies();
+                                    auditHistoryDbContextOptions.UseLazyLoadingProxies();
+                                    // CRITICAL: Connect XAF Service Provider
+                                    auditHistoryDbContextOptions.UseXafServiceProviderContainer(serviceProvider);
+                                }
+                            }
+                        );
                     })
-                .AddNonPersistent();
+                    .AddNonPersistent();
 
             builder.Security
                 .UseIntegratedMode(options => {
