@@ -5,8 +5,8 @@ echo ---------------------------------------------------------------------------
 echo * JENKINS                                                                       * >> readme.txt
 echo --------------------------------------------------------------------------------- >> readme.txt 
 
-call %WORKSPACE%\Products\CAB.SyncFusion.Generator\watcomenv.bat none JENKINS
+call %WORKSPACE%\lbdmfcodegenerators\CAB.SyncFusion.Generator\watcomenv.bat none JENKINS
 
-cd %WORKSPACE%\Products\CAB.SyncFusion.Generator
+cd %WORKSPACE%\lbdmfcodegenerators\CAB.SyncFusion.Generator
 
-%WORKSPACE%\Products\CAB.SyncFusion.Generator\make_product.bat
+%WORKSPACE%\lbdmfcodegenerators\CAB.SyncFusion.Generator\make_product.bat

@@ -5,8 +5,8 @@ echo ---------------------------------------------------------------------------
 echo * JENKINS                                                                       * >> readme.txt
 echo --------------------------------------------------------------------------------- >> readme.txt 
 
-call %WORKSPACE%\Products\Kickstarter.HTML5.Generator\watcomenv.bat none JENKINS
+call %WORKSPACE%\lbdmfcodegenerators\Kickstarter.HTML5.Generator\watcomenv.bat none JENKINS
 
-cd %WORKSPACE%\Products\Kickstarter.HTML5.Generator
+cd %WORKSPACE%\lbdmfcodegenerators\Kickstarter.HTML5.Generator
 
-%WORKSPACE%\Products\Kickstarter.HTML5.Generator\make_product.bat
+%WORKSPACE%\lbdmfcodegenerators\Kickstarter.HTML5.Generator\make_product.bat

@@ -5,8 +5,8 @@ echo ---------------------------------------------------------------------------
 echo * JENKINS                                                                       * >> readme.txt
 echo --------------------------------------------------------------------------------- >> readme.txt 
 
-call %WORKSPACE%\Products\wxWidgets.DialogBlocks.Generator\watcomenv.bat none JENKINS
+call %WORKSPACE%\lbdmfcodegenerators\wxWidgets.DialogBlocks.Generator\watcomenv.bat none JENKINS
 
-cd %WORKSPACE%\Products\wxWidgets.DialogBlocks.Generator
+cd %WORKSPACE%\lbdmfcodegenerators\wxWidgets.DialogBlocks.Generator
 
-%WORKSPACE%\Products\wxWidgets.DialogBlocks.Generator\make_product.bat
+%WORKSPACE%\lbdmfcodegenerators\wxWidgets.DialogBlocks.Generator\make_product.bat
