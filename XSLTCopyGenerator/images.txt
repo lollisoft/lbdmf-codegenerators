@@ -1,0 +1,60 @@
+ Datentr„ger in Laufwerk Q: ist Windows
+ Volumeseriennummer: 9832-52D3
+
+ Verzeichnis von Q:\Develop\Projects\ReferenzProjekte\XAF\lbDMFManager\lbDMFManager.Blazor.Server\wwwroot
+
+09.01.2026  19:48            31.444 favicon.ico
+               1 Datei(en),         31.444 Bytes
+
+ Verzeichnis von Q:\Develop\Projects\ReferenzProjekte\XAF\lbDMFManager\lbDMFManager.Win
+
+09.01.2026  19:48           113.407 ExpressApp.ico
+               1 Datei(en),        113.407 Bytes
+
+     Anzahl der angezeigten Dateien:
+               2 Datei(en),        144.851 Bytes
+               0 Verzeichnis(se), 37.078.360.064 Bytes frei
+ Datentr„ger in Laufwerk Q: ist Windows
+ Volumeseriennummer: 9832-52D3
+
+ Verzeichnis von Q:\Develop\Projects\ReferenzProjekte\XAF\lbDMFManager\lbDMFManager.Blazor.Server\wwwroot\images
+
+09.01.2026  19:48             4.485 Logo.svg
+09.01.2026  19:48               845 SplashScreen.svg
+               2 Datei(en),          5.330 Bytes
+
+ Verzeichnis von Q:\Develop\Projects\ReferenzProjekte\XAF\lbDMFManager\lbDMFManager.Win\Images
+
+09.01.2026  19:48             1.402 Logo.svg
+               1 Datei(en),          1.402 Bytes
+
+     Anzahl der angezeigten Dateien:
+               3 Datei(en),          6.732 Bytes
+               0 Verzeichnis(se), 37.078.360.064 Bytes frei
+ Datentr„ger in Laufwerk Q: ist Windows
+ Volumeseriennummer: 9832-52D3
+
+ Verzeichnis von Q:\Develop\Projects\ReferenzProjekte\XAF\lbDMFManager\lbDMFManager.Win\Images
+
+09.01.2026  19:48             7.486 ExpressAppLogo.png
+               1 Datei(en),          7.486 Bytes
+
+     Anzahl der angezeigten Dateien:
+               1 Datei(en),          7.486 Bytes
+               0 Verzeichnis(se), 37.078.360.064 Bytes frei
+ Datentr„ger in Laufwerk Q: ist Windows
+ Volumeseriennummer: 9832-52D3
+
+ Verzeichnis von Q:\Develop\Projects\ReferenzProjekte\XAF\lbDMF2XAF\lbDMF2XAF
+
+29.12.2013  15:25             1.764 lbDMF2XAF.pfx
+               1 Datei(en),          1.764 Bytes
+
+ Verzeichnis von Q:\Develop\Projects\ReferenzProjekte\XAF\lbDMF2XAF\lbDMF2XAFTest
+
+12.01.2014  01:02             1.764 lbDMF2XAF.pfx
+               1 Datei(en),          1.764 Bytes
+
+     Anzahl der angezeigten Dateien:
+               2 Datei(en),          3.528 Bytes
+               0 Verzeichnis(se), 37.078.355.968 Bytes frei

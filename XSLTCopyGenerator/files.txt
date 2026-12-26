@@ -1,0 +1,876 @@
+ Datentr„ger in Laufwerk Q: ist Windows
+ Volumeseriennummer: 9832-52D3
+
+ Verzeichnis von Q:\Develop\Projects\ReferenzProjekte\XAF\lbDMFManager
+
+21.12.2026  13:20             6.169 lbDMFManager.sln
+               1 Datei(en),          6.169 Bytes
+
+     Anzahl der angezeigten Dateien:
+               1 Datei(en),          6.169 Bytes
+               0 Verzeichnis(se), 37.078.392.832 Bytes frei
+ Datentr„ger in Laufwerk Q: ist Windows
+ Volumeseriennummer: 9832-52D3
+
+ Verzeichnis von Q:\Develop\Projects\ReferenzProjekte\XAF\lbDMFManager\lbDMFManager.Blazor.Server
+
+21.12.2026  13:27             2.087 lbDMFManager.Blazor.Server.csproj
+               1 Datei(en),          2.087 Bytes
+
+ Verzeichnis von Q:\Develop\Projects\ReferenzProjekte\XAF\lbDMFManager\lbDMFManager.E2E.Tests
+
+21.12.2026  13:20             1.507 lbDMFManager.E2E.Tests.csproj
+               1 Datei(en),          1.507 Bytes
+
+ Verzeichnis von Q:\Develop\Projects\ReferenzProjekte\XAF\lbDMFManager\lbDMFManager.MiddleTier
+
+21.12.2026  13:20             1.639 lbDMFManager.MiddleTier.csproj
+               1 Datei(en),          1.639 Bytes
+
+ Verzeichnis von Q:\Develop\Projects\ReferenzProjekte\XAF\lbDMFManager\lbDMFManager.Module
+
+21.12.2026  13:27             4.215 lbDMFManager.Module.csproj
+               1 Datei(en),          4.215 Bytes
+
+ Verzeichnis von Q:\Develop\Projects\ReferenzProjekte\XAF\lbDMFManager\lbDMFManager.WebApi
+
+21.12.2026  13:27             1.642 lbDMFManager.WebApi.csproj
+               1 Datei(en),          1.642 Bytes
+
+ Verzeichnis von Q:\Develop\Projects\ReferenzProjekte\XAF\lbDMFManager\lbDMFManager.Win
+
+21.12.2026  13:20             3.347 lbDMFManager.Win.csproj
+               1 Datei(en),          3.347 Bytes
+
+     Anzahl der angezeigten Dateien:
+               6 Datei(en),         14.437 Bytes
+               0 Verzeichnis(se), 37.078.392.832 Bytes frei
+ Datentr„ger in Laufwerk Q: ist Windows
+ Volumeseriennummer: 9832-52D3
+
+ Verzeichnis von Q:\Develop\Projects\ReferenzProjekte\XAF\lbDMFManager\.vs\lbDMFManager\config
+
+21.12.2026  16:49            83.508 applicationhost.config
+               1 Datei(en),         83.508 Bytes
+
+ Verzeichnis von Q:\Develop\Projects\ReferenzProjekte\XAF\lbDMFManager\lbDMFManager.Blazor.Server
+
+18.07.2026  10:01    <DIR>          .config
+               0 Datei(en),              0 Bytes
+
+ Verzeichnis von Q:\Develop\Projects\ReferenzProjekte\XAF\lbDMFManager\lbDMFManager.MiddleTier
+
+18.07.2026  10:32    <DIR>          .config
+               0 Datei(en),              0 Bytes
+
+ Verzeichnis von Q:\Develop\Projects\ReferenzProjekte\XAF\lbDMFManager\lbDMFManager.MiddleTier\bin\Debug\net8.0\BuildHost-net472
+
+23.05.2024  18:16             3.901 Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.exe.config
+               1 Datei(en),          3.901 Bytes
+
+ Verzeichnis von Q:\Develop\Projects\ReferenzProjekte\XAF\lbDMFManager\lbDMFManager.MiddleTier\bin\Debug\net8.0\BuildHost-netcore
+
+23.05.2024  18:16            36.658 Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.dll.config
+               1 Datei(en),         36.658 Bytes
+
+ Verzeichnis von Q:\Develop\Projects\ReferenzProjekte\XAF\lbDMFManager\lbDMFManager.MiddleTier\obj\Release\net8.0\PubTmp\Out
+
+18.07.2026  21:19               567 web.config
+               1 Datei(en),            567 Bytes
+
+ Verzeichnis von Q:\Develop\Projects\ReferenzProjekte\XAF\lbDMFManager\lbDMFManager.WebApi
+
+18.07.2026  20:27    <DIR>          .config
+               0 Datei(en),              0 Bytes
+
+ Verzeichnis von Q:\Develop\Projects\ReferenzProjekte\XAF\lbDMFManager\lbDMFManager.Win
+
+21.12.2026  15:31             2.755 App.config
+               1 Datei(en),          2.755 Bytes
+
+     Anzahl der angezeigten Dateien:
+               5 Datei(en),        127.389 Bytes
+               3 Verzeichnis(se), 37.078.392.832 Bytes frei
+ Datentr„ger in Laufwerk Q: ist Windows
+ Volumeseriennummer: 9832-52D3
+
+ Verzeichnis von Q:\Develop\Projects\ReferenzProjekte\XAF\lbDMFManager\lbDMFManager.Blazor.Server
+
+21.12.2026  13:20             2.438 BlazorApplication.cs
+21.12.2026  13:20             2.066 BlazorModule.cs
+21.12.2026  13:20             2.882 Program.cs
+21.12.2026  13:27             9.675 Startup.cs
+               4 Datei(en),         17.061 Bytes
+
+ Verzeichnis von Q:\Develop\Projects\ReferenzProjekte\XAF\lbDMFManager\lbDMFManager.Blazor.Server\obj\Debug\net8.0
+
+20.12.2026  01:59               198 .NETCoreApp,Version=v8.0.AssemblyAttributes.cs
+22.07.2026  06:32               770 lbDMFManager.Blazor.Server.GlobalUsings.g.cs
+               2 Datei(en),            968 Bytes
+
+ Verzeichnis von Q:\Develop\Projects\ReferenzProjekte\XAF\lbDMFManager\lbDMFManager.Blazor.Server\Services
+
+21.12.2026  13:20             1.177 CircuitHandlerProxy.cs
+21.12.2026  13:20             1.246 ProxyHubConnectionHandler.cs
+               2 Datei(en),          2.423 Bytes
+
+ Verzeichnis von Q:\Develop\Projects\ReferenzProjekte\XAF\lbDMFManager\lbDMFManager.E2E.Tests
+
+21.12.2026  13:20             7.696 Tests.cs
+               1 Datei(en),          7.696 Bytes
+
+ Verzeichnis von Q:\Develop\Projects\ReferenzProjekte\XAF\lbDMFManager\lbDMFManager.E2E.Tests\obj\Debug\net8.0-windows
+
+20.12.2026  01:59               198 .NETCoreApp,Version=v8.0.AssemblyAttributes.cs
+09.01.2026  19:49               305 lbDMFManager.E2E.Tests.GlobalUsings.g.cs
+               2 Datei(en),            503 Bytes
+
+ Verzeichnis von Q:\Develop\Projects\ReferenzProjekte\XAF\lbDMFManager\lbDMFManager.E2E.Tests\obj\Release\net8.0-windows
+
+18.07.2026  09:35               198 .NETCoreApp,Version=v8.0.AssemblyAttributes.cs
+18.07.2026  09:35             1.240 lbDMFManager.E2E.Tests.AssemblyInfo.cs
+18.07.2026  09:35               305 lbDMFManager.E2E.Tests.GlobalUsings.g.cs
+               3 Datei(en),          1.743 Bytes
+
+ Verzeichnis von Q:\Develop\Projects\ReferenzProjekte\XAF\lbDMFManager\lbDMFManager.MiddleTier
+
+21.12.2026  13:20             2.830 Program.cs
+21.12.2026  13:27             9.901 Startup.cs
+               2 Datei(en),         12.731 Bytes
+
+ Verzeichnis von Q:\Develop\Projects\ReferenzProjekte\XAF\lbDMFManager\lbDMFManager.MiddleTier\JWT
+
+21.12.2026  13:20             1.814 JwtTokenProviderService.cs
+21.12.2026  13:20               985 WebApiAuthenticationController.cs
+               2 Datei(en),          2.799 Bytes
+
+ Verzeichnis von Q:\Develop\Projects\ReferenzProjekte\XAF\lbDMFManager\lbDMFManager.MiddleTier\obj\Debug\net8.0
+
+20.12.2026  01:59               198 .NETCoreApp,Version=v8.0.AssemblyAttributes.cs
+09.01.2026  19:48               770 lbDMFManager.MiddleTier.GlobalUsings.g.cs
+               2 Datei(en),            968 Bytes
+
+ Verzeichnis von Q:\Develop\Projects\ReferenzProjekte\XAF\lbDMFManager\lbDMFManager.MiddleTier\obj\Release\net8.0
+
+18.07.2026  09:35               198 .NETCoreApp,Version=v8.0.AssemblyAttributes.cs
+18.07.2026  09:35             1.082 lbDMFManager.MiddleTier.AssemblyInfo.cs
+18.07.2026  09:35               770 lbDMFManager.MiddleTier.GlobalUsings.g.cs
+18.07.2026  21:19             1.663 lbDMFManager.MiddleTier.MvcApplicationPartsAssemblyInfo.cs
+               4 Datei(en),          3.713 Bytes
+
+ Verzeichnis von Q:\Develop\Projects\ReferenzProjekte\XAF\lbDMFManager\lbDMFManager.Module
+
+21.12.2026  13:20            11.456 LbDmfExporter.cs
+21.12.2026  13:20             5.037 Module.cs
+               2 Datei(en),         16.493 Bytes
+
+ Verzeichnis von Q:\Develop\Projects\ReferenzProjekte\XAF\lbDMFManager\lbDMFManager.Module\BusinessObjects
+
+21.12.2026  13:33               732 actions.cs
+21.12.2026  13:33             2.502 actions.Designer.cs
+21.12.2026  13:33               752 action_parameters.cs
+21.12.2026  13:33             1.749 action_parameters.Designer.cs
+21.12.2026  13:33               742 action_steps.cs
+21.12.2026  13:33             2.677 action_steps.Designer.cs
+21.12.2026  13:33               760 action_step_parameter.cs
+21.12.2026  13:33             1.773 action_step_parameter.Designer.cs
+21.12.2026  13:33               764 action_step_transitions.cs
+21.12.2026  13:33             1.597 action_step_transitions.Designer.cs
+21.12.2026  13:33               742 action_types.cs
+21.12.2026  13:33             1.911 action_types.Designer.cs
+21.12.2026  13:33               740 anwendungen.cs
+21.12.2026  13:33             3.586 anwendungen.Designer.cs
+21.12.2026  13:33               760 anwendungen_formulare.cs
+21.12.2026  13:33             1.378 anwendungen_formulare.Designer.cs
+21.12.2026  13:33               766 anwendungsberechtigungen.cs
+21.12.2026  13:33             1.184 anwendungsberechtigungen.Designer.cs
+21.12.2026  13:33               758 anwendungs_parameter.cs
+21.12.2026  13:33             1.434 anwendungs_parameter.Designer.cs
+21.12.2026  13:33               766 applevel_plugin_registry.cs
+21.12.2026  13:33             1.072 applevel_plugin_registry.Designer.cs
+21.12.2026  13:20             1.297 ApplicationUser.cs
+21.12.2026  13:20             1.330 ApplicationUserLoginInfo.cs
+21.12.2026  13:33               744 codegentarget.cs
+21.12.2026  13:33             1.762 codegentarget.Designer.cs
+21.12.2026  13:33               742 column_types.cs
+21.12.2026  13:33             1.402 column_types.Designer.cs
+21.12.2026  13:33               734 dbcolumn.cs
+21.12.2026  13:33             2.148 dbcolumn.Designer.cs
+21.12.2026  13:33               742 dbforeignkey.cs
+21.12.2026  13:33             3.097 dbforeignkey.Designer.cs
+21.12.2026  13:33               742 dbprimarykey.cs
+21.12.2026  13:33             2.178 dbprimarykey.Designer.cs
+21.12.2026  13:33               732 dbtable.cs
+21.12.2026  13:33             2.684 dbtable.Designer.cs
+21.12.2026  13:33               730 dbtype.cs
+21.12.2026  13:33             1.472 dbtype.Designer.cs
+21.12.2026  13:04               727 DesignTimeAuditDbContextFactory.cs
+21.12.2026  13:04               804 DesignTimeDbContextFactory.cs
+21.12.2026  13:33               778 foreignkey_visibledata_mapping.cs
+21.12.2026  13:33             1.606 foreignkey_visibledata_mapping.Designer.cs
+21.12.2026  13:33               736 formulare.cs
+21.12.2026  13:33             3.710 formulare.Designer.cs
+21.12.2026  13:33               746 formularfields.cs
+21.12.2026  13:33             2.246 formularfields.Designer.cs
+21.12.2026  13:33               744 formulartypen.cs
+21.12.2026  13:33             2.069 formulartypen.Designer.cs
+21.12.2026  13:33               750 formular_actions.cs
+21.12.2026  13:33             1.348 formular_actions.Designer.cs
+21.12.2026  13:33               756 formular_parameters.cs
+21.12.2026  13:33             1.427 formular_parameters.Designer.cs
+21.12.2026  13:27             6.761 lbDMFManagerDbContext.cs
+21.12.2026  13:33             9.301 lbDMFManagerEFCoreDbContext.Generated.cs
+21.12.2026  13:35                 0 lbDMFModelToXafEntitiesEF.cs
+21.12.2026  13:33               746 regressiontest.cs
+21.12.2026  13:33             1.022 regressiontest.Designer.cs
+21.12.2026  13:33               732 reports.cs
+21.12.2026  13:33             1.740 reports.Designer.cs
+21.12.2026  13:33               748 report_elements.cs
+21.12.2026  13:33             2.517 report_elements.Designer.cs
+21.12.2026  13:33               758 report_element_types.cs
+21.12.2026  13:33             1.494 report_element_types.Designer.cs
+21.12.2026  13:33               752 report_parameters.cs
+21.12.2026  13:33             1.373 report_parameters.Designer.cs
+21.12.2026  13:33               742 report_texts.cs
+21.12.2026  13:33             1.376 report_texts.Designer.cs
+21.12.2026  13:33               742 translations.cs
+21.12.2026  13:33             1.396 translations.Designer.cs
+21.12.2026  13:33               728 users.cs
+21.12.2026  13:33             2.279 users.Designer.cs
+21.12.2026  13:33               750 user_anwendungen.cs
+21.12.2026  13:33             1.175 user_anwendungen.Designer.cs
+              73 Datei(en),        107.260 Bytes
+
+ Verzeichnis von Q:\Develop\Projects\ReferenzProjekte\XAF\lbDMFManager\lbDMFManager.Module\DatabaseUpdate
+
+21.12.2026  13:27            12.444 Updater.cs
+               1 Datei(en),         12.444 Bytes
+
+ Verzeichnis von Q:\Develop\Projects\ReferenzProjekte\XAF\lbDMFManager\lbDMFManager.Module\obj\Debug\net8.0
+
+20.12.2026  01:59               198 .NETCoreApp,Version=v8.0.AssemblyAttributes.cs
+09.01.2026  19:48               295 lbDMFManager.Module.GlobalUsings.g.cs
+               2 Datei(en),            493 Bytes
+
+ Verzeichnis von Q:\Develop\Projects\ReferenzProjekte\XAF\lbDMFManager\lbDMFManager.Module\obj\Release\net8.0
+
+18.07.2026  09:35               198 .NETCoreApp,Version=v8.0.AssemblyAttributes.cs
+18.07.2026  09:35             1.070 lbDMFManager.Module.AssemblyInfo.cs
+18.07.2026  09:35               295 lbDMFManager.Module.GlobalUsings.g.cs
+               3 Datei(en),          1.563 Bytes
+
+ Verzeichnis von Q:\Develop\Projects\ReferenzProjekte\XAF\lbDMFManager\lbDMFManager.Module\Services
+
+21.12.2026  13:20             2.078 CustomAuthenticationProvider.cs
+               1 Datei(en),          2.078 Bytes
+
+ Verzeichnis von Q:\Develop\Projects\ReferenzProjekte\XAF\lbDMFManager\lbDMFManager.WebApi
+
+21.12.2026  13:20             2.830 Program.cs
+21.12.2026  13:27            14.256 Startup.cs
+               2 Datei(en),         17.086 Bytes
+
+ Verzeichnis von Q:\Develop\Projects\ReferenzProjekte\XAF\lbDMFManager\lbDMFManager.WebApi\API\Reports
+
+21.12.2026  13:20             4.711 ReportController.cs
+               1 Datei(en),          4.711 Bytes
+
+ Verzeichnis von Q:\Develop\Projects\ReferenzProjekte\XAF\lbDMFManager\lbDMFManager.WebApi\API\Security
+
+21.12.2026  13:20             1.526 AuthenticationController.cs
+21.12.2026  13:20             1.814 JwtTokenProviderService.cs
+               2 Datei(en),          3.340 Bytes
+
+ Verzeichnis von Q:\Develop\Projects\ReferenzProjekte\XAF\lbDMFManager\lbDMFManager.WebApi\obj\Debug\net8.0
+
+20.12.2026  01:59               198 .NETCoreApp,Version=v8.0.AssemblyAttributes.cs
+26.07.2026  07:31               770 lbDMFManager.WebApi.GlobalUsings.g.cs
+               2 Datei(en),            968 Bytes
+
+ Verzeichnis von Q:\Develop\Projects\ReferenzProjekte\XAF\lbDMFManager\lbDMFManager.Win
+
+21.12.2026  13:20             2.142 Program.cs
+21.12.2026  13:27             7.121 Startup.cs
+21.12.2026  13:20             3.185 WinApplication.cs
+21.12.2026  13:20             1.876 WinModule.cs
+21.12.2026  13:20             2.197 XafSplashScreen.cs
+21.12.2026  13:20            10.620 XafSplashScreen.Designer.cs
+               6 Datei(en),         27.141 Bytes
+
+ Verzeichnis von Q:\Develop\Projects\ReferenzProjekte\XAF\lbDMFManager\lbDMFManager.Win\obj\Debug\net8.0-windows
+
+20.12.2026  01:59               198 .NETCoreApp,Version=v8.0.AssemblyAttributes.cs
+09.01.2026  19:49               370 lbDMFManager.Win.GlobalUsings.g.cs
+               2 Datei(en),            568 Bytes
+
+ Verzeichnis von Q:\Develop\Projects\ReferenzProjekte\XAF\lbDMFManager\lbDMFManager.Win\obj\Release\net8.0-windows
+
+18.07.2026  09:35               198 .NETCoreApp,Version=v8.0.AssemblyAttributes.cs
+18.07.2026  09:35             1.220 lbDMFManager.Win.AssemblyInfo.cs
+18.07.2026  09:35               370 lbDMFManager.Win.GlobalUsings.g.cs
+               3 Datei(en),          1.788 Bytes
+
+     Anzahl der angezeigten Dateien:
+             124 Datei(en),        246.538 Bytes
+               0 Verzeichnis(se), 37.078.364.160 Bytes frei
+ Datentr„ger in Laufwerk Q: ist Windows
+ Volumeseriennummer: 9832-52D3
+
+ Verzeichnis von Q:\Develop\Projects\ReferenzProjekte\XAF\lbDMFManager\lbDMFManager.Blazor.Server
+
+21.12.2026  13:20               462 Model.xafml
+               1 Datei(en),            462 Bytes
+
+ Verzeichnis von Q:\Develop\Projects\ReferenzProjekte\XAF\lbDMFManager\lbDMFManager.Module
+
+21.12.2026  13:20            17.018 Model.DesignedDiffs.xafml
+               1 Datei(en),         17.018 Bytes
+
+ Verzeichnis von Q:\Develop\Projects\ReferenzProjekte\XAF\lbDMFManager\lbDMFManager.Win
+
+21.12.2026  13:20               192 Model.xafml
+               1 Datei(en),            192 Bytes
+
+ Verzeichnis von Q:\Develop\Projects\ReferenzProjekte\XAF\lbDMFManager\lbDMFManager.Win\bin\Debug\net8.0-windows
+
+16.07.2026  21:07                58 Model_de-DE.xafml
+               1 Datei(en),             58 Bytes
+
+     Anzahl der angezeigten Dateien:
+               4 Datei(en),         17.730 Bytes
+               0 Verzeichnis(se), 37.078.376.448 Bytes frei
+ Datentr„ger in Laufwerk Q: ist Windows
+ Volumeseriennummer: 9832-52D3
+
+ Verzeichnis von Q:\Develop\Projects\ReferenzProjekte\XAF\lbDMFManager
+
+21.12.2026  17:48            16.733 files.txt
+21.12.2026  17:48             2.416 images.txt
+               2 Datei(en),         19.149 Bytes
+
+ Verzeichnis von Q:\Develop\Projects\ReferenzProjekte\XAF\lbDMFManager\.vs\lbDMFManager\v17
+
+21.12.2026  14:10           115.492 HierarchyCache.v1.txt
+               1 Datei(en),        115.492 Bytes
+
+ Verzeichnis von Q:\Develop\Projects\ReferenzProjekte\XAF\lbDMFManager\lbDMFManager.Blazor.Server
+
+21.12.2026  13:20             1.770 ReadMe.txt
+               1 Datei(en),          1.770 Bytes
+
+ Verzeichnis von Q:\Develop\Projects\ReferenzProjekte\XAF\lbDMFManager\lbDMFManager.Blazor.Server\Controllers
+
+21.12.2026  13:20               761 ReadMe.txt
+               1 Datei(en),            761 Bytes
+
+ Verzeichnis von Q:\Develop\Projects\ReferenzProjekte\XAF\lbDMFManager\lbDMFManager.Blazor.Server\Editors
+
+21.12.2026  13:20               686 ReadMe.txt
+               1 Datei(en),            686 Bytes
+
+ Verzeichnis von Q:\Develop\Projects\ReferenzProjekte\XAF\lbDMFManager\lbDMFManager.Blazor.Server\Images
+
+21.12.2026  13:20               290 ReadMe.txt
+               1 Datei(en),            290 Bytes
+
+ Verzeichnis von Q:\Develop\Projects\ReferenzProjekte\XAF\lbDMFManager\lbDMFManager.Blazor.Server\obj\Debug\net8.0
+
+21.12.2026  17:32            59.690 lbDMFManager.Blazor.Server.csproj.FileListAbsolute.txt
+20.12.2026  02:00                 0 staticwebassets.references.upToDateCheck.txt
+20.12.2026  01:59                 0 staticwebassets.removed.txt
+               3 Datei(en),         59.690 Bytes
+
+ Verzeichnis von Q:\Develop\Projects\ReferenzProjekte\XAF\lbDMFManager\lbDMFManager.E2E.Tests\obj\Debug\net8.0-windows
+
+21.12.2026  17:32            64.793 lbDMFManager.E2E.Tests.csproj.FileListAbsolute.txt
+               1 Datei(en),         64.793 Bytes
+
+ Verzeichnis von Q:\Develop\Projects\ReferenzProjekte\XAF\lbDMFManager\lbDMFManager.MiddleTier
+
+21.12.2026  13:20               718 ReadMe.txt
+               1 Datei(en),            718 Bytes
+
+ Verzeichnis von Q:\Develop\Projects\ReferenzProjekte\XAF\lbDMFManager\lbDMFManager.MiddleTier\obj\Debug\net8.0
+
+21.12.2026  17:32            54.766 lbDMFManager.MiddleTier.csproj.FileListAbsolute.txt
+20.12.2026  02:00                 0 staticwebassets.references.upToDateCheck.txt
+20.12.2026  01:59                 0 staticwebassets.removed.txt
+               3 Datei(en),         54.766 Bytes
+
+ Verzeichnis von Q:\Develop\Projects\ReferenzProjekte\XAF\lbDMFManager\lbDMFManager.MiddleTier\obj\Release\net8.0
+
+18.07.2026  10:29            55.435 lbDMFManager.MiddleTier.csproj.FileListAbsolute.txt
+18.07.2026  21:19            56.368 PublishOutputs.c2db65f740.txt
+               2 Datei(en),        111.803 Bytes
+
+ Verzeichnis von Q:\Develop\Projects\ReferenzProjekte\XAF\lbDMFManager\lbDMFManager.Module
+
+21.12.2026  13:20             1.189 ReadMe.txt
+               1 Datei(en),          1.189 Bytes
+
+ Verzeichnis von Q:\Develop\Projects\ReferenzProjekte\XAF\lbDMFManager\lbDMFManager.Module\BusinessObjects
+
+21.12.2026  13:33                78 lbDMFModelToXafEntitiesEF.txt
+09.01.2026  19:48               927 ReadMe.txt
+               2 Datei(en),          1.005 Bytes
+
+ Verzeichnis von Q:\Develop\Projects\ReferenzProjekte\XAF\lbDMFManager\lbDMFManager.Module\Controllers
+
+21.12.2026  13:20               763 ReadMe.txt
+               1 Datei(en),            763 Bytes
+
+ Verzeichnis von Q:\Develop\Projects\ReferenzProjekte\XAF\lbDMFManager\lbDMFManager.Module\DatabaseUpdate
+
+21.12.2026  13:20               729 ReadMe.txt
+               1 Datei(en),            729 Bytes
+
+ Verzeichnis von Q:\Develop\Projects\ReferenzProjekte\XAF\lbDMFManager\lbDMFManager.Module\Images
+
+21.12.2026  13:20               290 ReadMe.txt
+               1 Datei(en),            290 Bytes
+
+ Verzeichnis von Q:\Develop\Projects\ReferenzProjekte\XAF\lbDMFManager\lbDMFManager.Module\obj\Debug\net8.0
+
+21.12.2026  17:32             2.164 lbDMFManager.Module.csproj.FileListAbsolute.txt
+               1 Datei(en),          2.164 Bytes
+
+ Verzeichnis von Q:\Develop\Projects\ReferenzProjekte\XAF\lbDMFManager\lbDMFManager.Module\obj\Release\net8.0
+
+18.07.2026  09:35             2.198 lbDMFManager.Module.csproj.FileListAbsolute.txt
+               1 Datei(en),          2.198 Bytes
+
+ Verzeichnis von Q:\Develop\Projects\ReferenzProjekte\XAF\lbDMFManager\lbDMFManager.WebApi
+
+21.12.2026  13:20               718 ReadMe.txt
+               1 Datei(en),            718 Bytes
+
+ Verzeichnis von Q:\Develop\Projects\ReferenzProjekte\XAF\lbDMFManager\lbDMFManager.WebApi\API\!!!Feedback
+
+21.12.2026  13:20             1.092 Readme.txt
+               1 Datei(en),          1.092 Bytes
+
+ Verzeichnis von Q:\Develop\Projects\ReferenzProjekte\XAF\lbDMFManager\lbDMFManager.WebApi\API\AuditTrail
+
+21.12.2026  13:20               827 Readme.txt
+               1 Datei(en),            827 Bytes
+
+ Verzeichnis von Q:\Develop\Projects\ReferenzProjekte\XAF\lbDMFManager\lbDMFManager.WebApi\API\FileAttachments
+
+21.12.2026  13:20               763 Readme.txt
+               1 Datei(en),            763 Bytes
+
+ Verzeichnis von Q:\Develop\Projects\ReferenzProjekte\XAF\lbDMFManager\lbDMFManager.WebApi\API\Localization
+
+21.12.2026  13:20               838 Readme.txt
+               1 Datei(en),            838 Bytes
+
+ Verzeichnis von Q:\Develop\Projects\ReferenzProjekte\XAF\lbDMFManager\lbDMFManager.WebApi\API\Reports
+
+21.12.2026  13:20               954 Readme.txt
+               1 Datei(en),            954 Bytes
+
+ Verzeichnis von Q:\Develop\Projects\ReferenzProjekte\XAF\lbDMFManager\lbDMFManager.WebApi\API\Security
+
+21.12.2026  13:20               824 Readme.txt
+               1 Datei(en),            824 Bytes
+
+ Verzeichnis von Q:\Develop\Projects\ReferenzProjekte\XAF\lbDMFManager\lbDMFManager.WebApi\obj\Debug\net8.0
+
+21.12.2026  17:32            53.253 lbDMFManager.WebApi.csproj.FileListAbsolute.txt
+20.12.2026  02:00                 0 staticwebassets.references.upToDateCheck.txt
+20.12.2026  01:59                 0 staticwebassets.removed.txt
+               3 Datei(en),         53.253 Bytes
+
+ Verzeichnis von Q:\Develop\Projects\ReferenzProjekte\XAF\lbDMFManager\lbDMFManager.Win
+
+21.12.2026  13:20             1.214 ReadMe.txt
+               1 Datei(en),          1.214 Bytes
+
+ Verzeichnis von Q:\Develop\Projects\ReferenzProjekte\XAF\lbDMFManager\lbDMFManager.Win\Controllers
+
+21.12.2026  13:20               763 ReadMe.txt
+               1 Datei(en),            763 Bytes
+
+ Verzeichnis von Q:\Develop\Projects\ReferenzProjekte\XAF\lbDMFManager\lbDMFManager.Win\Editors
+
+21.12.2026  13:20             1.489 ReadMe.txt
+               1 Datei(en),          1.489 Bytes
+
+ Verzeichnis von Q:\Develop\Projects\ReferenzProjekte\XAF\lbDMFManager\lbDMFManager.Win\Images
+
+21.12.2026  13:20               290 ReadMe.txt
+               1 Datei(en),            290 Bytes
+
+ Verzeichnis von Q:\Develop\Projects\ReferenzProjekte\XAF\lbDMFManager\lbDMFManager.Win\obj\Debug\net8.0-windows
+
+21.12.2026  17:32            53.376 lbDMFManager.Win.csproj.FileListAbsolute.txt
+               1 Datei(en),         53.376 Bytes
+
+     Anzahl der angezeigten Dateien:
+              40 Datei(en),        554.657 Bytes
+               0 Verzeichnis(se), 37.078.372.352 Bytes frei
+ Datentr„ger in Laufwerk Q: ist Windows
+ Volumeseriennummer: 9832-52D3
+
+ Verzeichnis von Q:\Develop\Projects\ReferenzProjekte\XAF\lbDMFManager\lbDMFManager.MiddleTier\obj\Release\net8.0\PubTmp
+
+18.07.2026  21:19               389 lbDMFManager.MiddleTier.Parameters.xml
+18.07.2026  21:19               206 lbDMFManager.MiddleTier.SourceManifest.xml
+               2 Datei(en),            595 Bytes
+
+ Verzeichnis von Q:\Develop\Projects\ReferenzProjekte\XAF\lbDMFManager\lbDMFManager.Module
+
+21.12.2026  13:20            85.293 Model.xml
+21.12.2026  13:04             1.596 UnusableNodes.xml
+               2 Datei(en),         86.889 Bytes
+
+     Anzahl der angezeigten Dateien:
+               4 Datei(en),         87.484 Bytes
+               0 Verzeichnis(se), 37.078.368.256 Bytes frei
+ Datentr„ger in Laufwerk Q: ist Windows
+ Volumeseriennummer: 9832-52D3
+
+ Verzeichnis von Q:\Develop\Projects\ReferenzProjekte\XAF\lbDMFManager\lbDMFManager.Module
+
+09.01.2026  19:48             9.238 Welcome.html
+               1 Datei(en),          9.238 Bytes
+
+     Anzahl der angezeigten Dateien:
+               1 Datei(en),          9.238 Bytes
+               0 Verzeichnis(se), 37.078.368.256 Bytes frei
+ Datentr„ger in Laufwerk Q: ist Windows
+ Volumeseriennummer: 9832-52D3
+
+ Verzeichnis von Q:\Develop\Projects\ReferenzProjekte\XAF\lbDMFManager\lbDMFManager.Blazor.Server\Pages
+
+21.12.2026  13:20             2.417 _Host.cshtml
+               1 Datei(en),          2.417 Bytes
+
+     Anzahl der angezeigten Dateien:
+               1 Datei(en),          2.417 Bytes
+               0 Verzeichnis(se), 37.078.368.256 Bytes frei
+ Datentr„ger in Laufwerk Q: ist Windows
+ Volumeseriennummer: 9832-52D3
+
+ Verzeichnis von Q:\Develop\Projects\ReferenzProjekte\XAF\lbDMFManager\lbDMFManager.Blazor.Server\Properties\PublishProfiles
+
+21.12.2026  13:20             1.167 IISProfile.pubxml
+               1 Datei(en),          1.167 Bytes
+
+ Verzeichnis von Q:\Develop\Projects\ReferenzProjekte\XAF\lbDMFManager\lbDMFManager.MiddleTier\Properties\PublishProfiles
+
+21.12.2026  13:20             1.188 IISProfile.pubxml
+               1 Datei(en),          1.188 Bytes
+
+ Verzeichnis von Q:\Develop\Projects\ReferenzProjekte\XAF\lbDMFManager\lbDMFManager.WebApi\Properties\PublishProfiles
+
+21.12.2026  13:04             1.100 IISProfile.pubxml
+               1 Datei(en),          1.100 Bytes
+
+     Anzahl der angezeigten Dateien:
+               3 Datei(en),          3.455 Bytes
+               0 Verzeichnis(se), 37.078.368.256 Bytes frei
+ Datentr„ger in Laufwerk Q: ist Windows
+ Volumeseriennummer: 9832-52D3
+
+ Verzeichnis von Q:\Develop\Projects\ReferenzProjekte\XAF\lbDMFManager\lbDMFManager.Blazor.Server\wwwroot\css
+
+21.12.2026  13:20               585 site.css
+               1 Datei(en),            585 Bytes
+
+     Anzahl der angezeigten Dateien:
+               1 Datei(en),            585 Bytes
+               0 Verzeichnis(se), 37.078.368.256 Bytes frei
+ Datentr„ger in Laufwerk Q: ist Windows
+ Volumeseriennummer: 9832-52D3
+
+ Verzeichnis von Q:\Develop\Projects\ReferenzProjekte\XAF\lbDMFManager\lbDMFManager.Module\BusinessObjects
+
+21.12.2026  13:20             6.348 lbDMFModelToXafEntitiesEF.tt
+               1 Datei(en),          6.348 Bytes
+
+     Anzahl der angezeigten Dateien:
+               1 Datei(en),          6.348 Bytes
+               0 Verzeichnis(se), 37.078.368.256 Bytes frei
+ Datentr„ger in Laufwerk Q: ist Windows
+ Volumeseriennummer: 9832-52D3
+
+ Verzeichnis von Q:\Develop\Projects\ReferenzProjekte\XAF\lbDMFManager\lbDMFManager.Module\BusinessObjects
+
+21.12.2026  13:20             5.151 lbDMFModelEF.ttinclude
+21.12.2026  13:20            47.888 T4.FileManager.VisualStudio.ttinclude
+21.12.2026  13:20                93 T4.FileManager.VisualStudio19.ttinclude
+               3 Datei(en),         53.132 Bytes
+
+     Anzahl der angezeigten Dateien:
+               3 Datei(en),         53.132 Bytes
+               0 Verzeichnis(se), 37.078.368.256 Bytes frei
+ Datentr„ger in Laufwerk Q: ist Windows
+ Volumeseriennummer: 9832-52D3
+
+ Verzeichnis von Q:\Develop\Projects\ReferenzProjekte\XAF\lbDMFManager\.vs\lbDMFManager\v17
+
+21.12.2026  17:32            36.124 DocumentLayout.backup.json
+21.12.2026  17:32            36.124 DocumentLayout.json
+               2 Datei(en),         72.248 Bytes
+
+ Verzeichnis von Q:\Develop\Projects\ReferenzProjekte\XAF\lbDMFManager\lbDMFManager.Blazor.Server
+
+21.12.2026  13:20               336 appsettings.Development.json
+21.12.2026  13:27             2.989 appsettings.json
+               2 Datei(en),          3.325 Bytes
+
+ Verzeichnis von Q:\Develop\Projects\ReferenzProjekte\XAF\lbDMFManager\lbDMFManager.Blazor.Server\.config
+
+21.12.2026  13:04               155 dotnet-tools.json
+               1 Datei(en),            155 Bytes
+
+ Verzeichnis von Q:\Develop\Projects\ReferenzProjekte\XAF\lbDMFManager\lbDMFManager.Blazor.Server\obj
+
+21.12.2026  09:50            14.771 lbDMFManager.Blazor.Server.csproj.nuget.dgspec.json
+21.12.2026  09:50           505.244 project.assets.json
+               2 Datei(en),        520.015 Bytes
+
+ Verzeichnis von Q:\Develop\Projects\ReferenzProjekte\XAF\lbDMFManager\lbDMFManager.Blazor.Server\obj\Debug\net8.0
+
+20.12.2026  02:01             8.831 ApiEndpoints.json
+               1 Datei(en),          8.831 Bytes
+
+ Verzeichnis von Q:\Develop\Projects\ReferenzProjekte\XAF\lbDMFManager\lbDMFManager.Blazor.Server\Properties
+
+21.12.2026  13:20               697 launchSettings.json
+               1 Datei(en),            697 Bytes
+
+ Verzeichnis von Q:\Develop\Projects\ReferenzProjekte\XAF\lbDMFManager\lbDMFManager.E2E.Tests\obj
+
+21.12.2026  09:50            14.051 lbDMFManager.E2E.Tests.csproj.nuget.dgspec.json
+21.12.2026  13:32           693.469 project.assets.json
+               2 Datei(en),        707.520 Bytes
+
+ Verzeichnis von Q:\Develop\Projects\ReferenzProjekte\XAF\lbDMFManager\lbDMFManager.MiddleTier
+
+21.12.2026  13:20               336 appsettings.Development.json
+21.12.2026  13:20             2.175 appsettings.json
+               2 Datei(en),          2.511 Bytes
+
+ Verzeichnis von Q:\Develop\Projects\ReferenzProjekte\XAF\lbDMFManager\lbDMFManager.MiddleTier\.config
+
+21.12.2026  13:04               155 dotnet-tools.json
+               1 Datei(en),            155 Bytes
+
+ Verzeichnis von Q:\Develop\Projects\ReferenzProjekte\XAF\lbDMFManager\lbDMFManager.MiddleTier\bin\Debug\net8.0\BuildHost-netcore
+
+23.05.2024  18:18            50.053 Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.deps.json
+23.05.2024  18:18               282 Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.runtimeconfig.json
+               2 Datei(en),         50.335 Bytes
+
+ Verzeichnis von Q:\Develop\Projects\ReferenzProjekte\XAF\lbDMFManager\lbDMFManager.MiddleTier\bin\Release\net8.0
+
+09.01.2026  19:48               336 appsettings.Development.json
+12.07.2026  16:16             2.175 appsettings.json
+18.07.2026  21:19           186.770 lbDMFManager.MiddleTier.deps.json
+18.07.2026  10:29               557 lbDMFManager.MiddleTier.runtimeconfig.json
+               4 Datei(en),        189.838 Bytes
+
+ Verzeichnis von Q:\Develop\Projects\ReferenzProjekte\XAF\lbDMFManager\lbDMFManager.MiddleTier\obj
+
+21.12.2026  09:50            14.392 lbDMFManager.MiddleTier.csproj.nuget.dgspec.json
+21.12.2026  09:50           463.201 project.assets.json
+               2 Datei(en),        477.593 Bytes
+
+ Verzeichnis von Q:\Develop\Projects\ReferenzProjekte\XAF\lbDMFManager\lbDMFManager.MiddleTier\obj\Debug\net8.0
+
+21.12.2026  17:29             2.788 ApiEndpoints.json
+               1 Datei(en),          2.788 Bytes
+
+ Verzeichnis von Q:\Develop\Projects\ReferenzProjekte\XAF\lbDMFManager\lbDMFManager.MiddleTier\obj\Release\net8.0
+
+18.07.2026  10:29               307 staticwebassets.build.json
+18.07.2026  10:29               309 staticwebassets.publish.json
+               2 Datei(en),            616 Bytes
+
+ Verzeichnis von Q:\Develop\Projects\ReferenzProjekte\XAF\lbDMFManager\lbDMFManager.MiddleTier\obj\Release\net8.0\PubTmp\Out
+
+09.01.2026  19:48               336 appsettings.Development.json
+12.07.2026  16:16             2.175 appsettings.json
+18.07.2026  21:19           186.770 lbDMFManager.MiddleTier.deps.json
+18.07.2026  10:29               557 lbDMFManager.MiddleTier.runtimeconfig.json
+               4 Datei(en),        189.838 Bytes
+
+ Verzeichnis von Q:\Develop\Projects\ReferenzProjekte\XAF\lbDMFManager\lbDMFManager.MiddleTier\Properties
+
+21.12.2026  15:32               833 launchSettings.json
+               1 Datei(en),            833 Bytes
+
+ Verzeichnis von Q:\Develop\Projects\ReferenzProjekte\XAF\lbDMFManager\lbDMFManager.Module\bin\Release\net8.0
+
+18.07.2026  09:35           136.586 lbDMFManager.Module.deps.json
+18.07.2026  09:35               409 lbDMFManager.Module.runtimeconfig.json
+               2 Datei(en),        136.995 Bytes
+
+ Verzeichnis von Q:\Develop\Projects\ReferenzProjekte\XAF\lbDMFManager\lbDMFManager.Module\BusinessObjects
+
+21.12.2026  13:33             7.481 lbDMFModelToXafEntitiesEF.info.json
+               1 Datei(en),          7.481 Bytes
+
+ Verzeichnis von Q:\Develop\Projects\ReferenzProjekte\XAF\lbDMFManager\lbDMFManager.Module\obj
+
+21.12.2026  09:50             8.868 lbDMFManager.Module.csproj.nuget.dgspec.json
+21.12.2026  13:32           366.011 project.assets.json
+               2 Datei(en),        374.879 Bytes
+
+ Verzeichnis von Q:\Develop\Projects\ReferenzProjekte\XAF\lbDMFManager\lbDMFManager.WebApi
+
+21.12.2026  13:20               336 appsettings.Development.json
+21.12.2026  13:27             2.175 appsettings.json
+               2 Datei(en),          2.511 Bytes
+
+ Verzeichnis von Q:\Develop\Projects\ReferenzProjekte\XAF\lbDMFManager\lbDMFManager.WebApi\.config
+
+21.12.2026  13:04               155 dotnet-tools.json
+               1 Datei(en),            155 Bytes
+
+ Verzeichnis von Q:\Develop\Projects\ReferenzProjekte\XAF\lbDMFManager\lbDMFManager.WebApi\obj
+
+21.12.2026  09:50            14.214 lbDMFManager.WebApi.csproj.nuget.dgspec.json
+21.12.2026  09:50           479.707 project.assets.json
+               2 Datei(en),        493.921 Bytes
+
+ Verzeichnis von Q:\Develop\Projects\ReferenzProjekte\XAF\lbDMFManager\lbDMFManager.WebApi\obj\Debug\net8.0
+
+21.12.2026  17:29            12.331 ApiEndpoints.json
+               1 Datei(en),         12.331 Bytes
+
+ Verzeichnis von Q:\Develop\Projects\ReferenzProjekte\XAF\lbDMFManager\lbDMFManager.WebApi\obj\Debug\net8.0\EndpointInfo
+
+21.12.2026  17:29            31.976 lbDMFManager.WebApi.json
+               1 Datei(en),         31.976 Bytes
+
+ Verzeichnis von Q:\Develop\Projects\ReferenzProjekte\XAF\lbDMFManager\lbDMFManager.WebApi\Properties
+
+21.12.2026  13:20               843 launchSettings.json
+               1 Datei(en),            843 Bytes
+
+ Verzeichnis von Q:\Develop\Projects\ReferenzProjekte\XAF\lbDMFManager\lbDMFManager.Win\obj
+
+21.12.2026  09:50            16.117 lbDMFManager.Win.csproj.nuget.dgspec.json
+21.12.2026  13:32           504.778 project.assets.json
+               2 Datei(en),        520.895 Bytes
+
+     Anzahl der angezeigten Dateien:
+              45 Datei(en),      3.809.285 Bytes
+               0 Verzeichnis(se), 37.078.355.968 Bytes frei
+ Datentr„ger in Laufwerk Q: ist Windows
+ Volumeseriennummer: 9832-52D3
+
+ Verzeichnis von Q:\Develop\Projects\ReferenzProjekte\XAF\lbDMFManager\lbDMFManager.Blazor.Server
+
+09.01.2026  19:48               451 App.razor
+09.01.2026  19:48               458 _Imports.razor
+               2 Datei(en),            909 Bytes
+
+     Anzahl der angezeigten Dateien:
+               2 Datei(en),            909 Bytes
+               0 Verzeichnis(se), 37.078.360.064 Bytes frei
+ Datentr„ger in Laufwerk Q: ist Windows
+ Volumeseriennummer: 9832-52D3
+
+ Verzeichnis von Q:\Develop\Projects\ReferenzProjekte\XAF\lbDMFManager\lbDMFManager.Win
+
+09.01.2026  19:48            52.266 XafSplashScreen.resx
+               1 Datei(en),         52.266 Bytes
+
+     Anzahl der angezeigten Dateien:
+               1 Datei(en),         52.266 Bytes
+               0 Verzeichnis(se), 37.078.360.064 Bytes frei
+ Datentr„ger in Laufwerk Q: ist Windows
+ Volumeseriennummer: 9832-52D3
+
+ Verzeichnis von Q:\Develop\Projects\ReferenzProjekte\XAF\lbDMF2XAF\lbDMF2XAF
+
+15.01.2026  07:42             2.918 lbDMF2XAF.csproj
+               1 Datei(en),          2.918 Bytes
+
+ Verzeichnis von Q:\Develop\Projects\ReferenzProjekte\XAF\lbDMF2XAF\lbDMF2XAFTest
+
+21.01.2024  14:25             5.639 lbDMF2XAFTest.csproj
+               1 Datei(en),          5.639 Bytes
+
+     Anzahl der angezeigten Dateien:
+               2 Datei(en),          8.557 Bytes
+               0 Verzeichnis(se), 37.078.355.968 Bytes frei
+ Datentr„ger in Laufwerk Q: ist Windows
+ Volumeseriennummer: 9832-52D3
+
+ Verzeichnis von Q:\Develop\Projects\ReferenzProjekte\XAF\lbDMF2XAF\lbDMF2XAF
+
+11.01.2014  23:26             5.168 lbDMFTypeMapping.cs
+29.12.2013  15:25            52.108 Model.cs
+               2 Datei(en),         57.276 Bytes
+
+ Verzeichnis von Q:\Develop\Projects\ReferenzProjekte\XAF\lbDMF2XAF\lbDMF2XAF\obj\Debug
+
+20.12.2026  02:00               208 .NETFramework,Version=v4.0.AssemblyAttributes.cs
+               1 Datei(en),            208 Bytes
+
+ Verzeichnis von Q:\Develop\Projects\ReferenzProjekte\XAF\lbDMF2XAF\lbDMF2XAF\obj\Release
+
+18.07.2026  09:35               208 .NETFramework,Version=v4.0.AssemblyAttributes.cs
+               1 Datei(en),            208 Bytes
+
+ Verzeichnis von Q:\Develop\Projects\ReferenzProjekte\XAF\lbDMF2XAF\lbDMF2XAF\Properties
+
+29.12.2013  15:25             1.535 AssemblyInfo.cs
+               1 Datei(en),          1.535 Bytes
+
+ Verzeichnis von Q:\Develop\Projects\ReferenzProjekte\XAF\lbDMF2XAF\lbDMF2XAFTest
+
+12.01.2014  01:02             1.252 lbDMFManager.cs
+               1 Datei(en),          1.252 Bytes
+
+ Verzeichnis von Q:\Develop\Projects\ReferenzProjekte\XAF\lbDMF2XAF\lbDMF2XAFTest\obj\Debug
+
+20.12.2026  02:00               208 .NETFramework,Version=v4.0.AssemblyAttributes.cs
+               1 Datei(en),            208 Bytes
+
+ Verzeichnis von Q:\Develop\Projects\ReferenzProjekte\XAF\lbDMF2XAF\lbDMF2XAFTest\obj\Release
+
+18.07.2026  09:35               208 .NETFramework,Version=v4.0.AssemblyAttributes.cs
+               1 Datei(en),            208 Bytes
+
+ Verzeichnis von Q:\Develop\Projects\ReferenzProjekte\XAF\lbDMF2XAF\lbDMF2XAFTest\Properties
+
+12.01.2014  01:02             1.570 AssemblyInfo.cs
+21.01.2024  14:25             4.255 Resources.Designer.cs
+               2 Datei(en),          5.825 Bytes
+
+     Anzahl der angezeigten Dateien:
+              10 Datei(en),         66.720 Bytes
+               0 Verzeichnis(se), 37.078.355.968 Bytes frei
+ Datentr„ger in Laufwerk Q: ist Windows
+ Volumeseriennummer: 9832-52D3
+
+ Verzeichnis von Q:\Develop\Projects\ReferenzProjekte\XAF\lbDMF2XAF\lbDMF2XAFTest\Properties
+
+12.01.2014  01:02             6.186 Resources.resx
+               1 Datei(en),          6.186 Bytes
+
+     Anzahl der angezeigten Dateien:
+               1 Datei(en),          6.186 Bytes
+               0 Verzeichnis(se), 37.078.355.968 Bytes frei
+ Datentr„ger in Laufwerk Q: ist Windows
+ Volumeseriennummer: 9832-52D3
+
+ Verzeichnis von Q:\Develop\Projects\ReferenzProjekte\XAF\lbDMF2XAF\lbDMF2XAF
+
+29.12.2013  15:25            85.293 Model.xml
+               1 Datei(en),         85.293 Bytes
+
+ Verzeichnis von Q:\Develop\Projects\ReferenzProjekte\XAF\lbDMF2XAF\lbDMF2XAFTest
+
+12.01.2014  01:02            85.293 Model.xml
+               1 Datei(en),         85.293 Bytes
+
+     Anzahl der angezeigten Dateien:
+               2 Datei(en),        170.586 Bytes
+               0 Verzeichnis(se), 37.078.355.968 Bytes frei
