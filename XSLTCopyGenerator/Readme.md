@@ -1,4 +1,4 @@
-# This is a generator for XSLT templates that literally copies code into it's xsl caunterpart
+# This is a generator for XSLT templates that literally copies code into it's xsl counterpart
 
 The creation of XSLT code generators is tedious when you write all the files manually. It is also more complex when you think of files that are to be copied but are literrally consist of reusable code that is not yet ready within a library.
 
